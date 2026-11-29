@@ -73,6 +73,7 @@ window.I18N_PAGE_PULL_CALC_JP = {
     showSpoilers: 'ネタバレ表示',
     confirmServerChangeReset: 'サーバー設定を変更すると、現在の計画/目標がリセットされます。続けますか？',
     plannerPlaceholderGlobalFirstAnniversaryUnit: 'グローバル1周年キャラクター',
+    plannerPlaceholderGlobalOneHalfAnniversaryUnit: '?????1.5?????????????',
     plannerPlaceholderUnconfirmed: '未確定の計画スロット',
 
     // 計画関連

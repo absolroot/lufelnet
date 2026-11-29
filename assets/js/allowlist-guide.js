@@ -5,10 +5,6 @@
     const DISMISS_MS = 7 * 24 * 60 * 60 * 1000;
     const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
     const DESKTOP = '(min-width: 769px)';
-    const NETWORK_PROBES = [
-        'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js',
-        'https://s.nitropay.com/ads-2620.js'
-    ];
     const state = { status: 'unknown', ready: false };
     let resolveReady;
     const ready = new Promise((resolve) => { resolveReady = resolve; });
@@ -106,33 +102,22 @@
         if (state.ready) return;
         state.status = status; state.ready = true; resolveReady({ ...state });
     }
-    function networkProbe() {
-        if (typeof fetch !== 'function' || !/^https?:$/.test(location.protocol)) return Promise.resolve(false);
-        const timeout = new Promise((resolve) => setTimeout(() => resolve(false), 1800));
-        const requests = Promise.all(NETWORK_PROBES.map((url) => fetch(url, {
-            // Match the method used by actual advertising loaders. Some blockers
-            // deliberately allow HEAD probes while blocking normal script GETs.
-            method: 'GET', mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'
-        }).then(() => false, () => true)));
-        const nitroLoader = new Promise((resolve) => {
-            const current = window.__lufelNitroLoaderStatus;
-            if (current === 'blocked' || current === 'loaded') {
-                resolve(current === 'blocked');
-                return;
-            }
-            const onStatus = (event) => {
-                if (event.detail !== 'blocked' && event.detail !== 'loaded') return;
+    function waitForNitroBlocked() {
+        const current = window.__lufelNitroLoaderStatus;
+        if (current === 'blocked' || current === 'loaded') return Promise.resolve(current === 'blocked');
+
+        return new Promise((resolve) => {
+            const settle = (blocked) => {
+                clearTimeout(timeout);
                 document.removeEventListener('lufel:nitro-loader-status', onStatus);
-                resolve(event.detail === 'blocked');
+                resolve(blocked);
             };
+            const onStatus = (event) => {
+                if (event.detail === 'blocked' || event.detail === 'loaded') settle(event.detail === 'blocked');
+            };
+            const timeout = setTimeout(() => settle(window.__lufelNitroLoaderStatus === 'blocked'), 1800);
             document.addEventListener('lufel:nitro-loader-status', onStatus);
-            setTimeout(() => {
-                document.removeEventListener('lufel:nitro-loader-status', onStatus);
-                resolve(window.__lufelNitroLoaderStatus === 'blocked');
-            }, 1800);
         });
-        const result = Promise.all([requests, nitroLoader]).then(([results, nitroBlocked]) => results.some(Boolean) || nitroBlocked);
-        return Promise.race([result, timeout]);
     }
     function probe() {
         const bait = document.createElement('div');
@@ -155,9 +140,11 @@
             const rect = attached ? bait.getBoundingClientRect() : null;
             const cosmeticBlocked = !attached || !style || style.display === 'none' || style.visibility === 'hidden' || !rect || rect.width === 0 || rect.height === 0;
             if (attached) bait.remove();
-            // Network-only blockers do not hide bait elements. These HEAD checks
-            // do not execute or duplicate advertising code.
-            networkProbe().then((networkBlocked) => finish(cosmeticBlocked || networkBlocked ? 'blocked' : 'clear'));
+            if (cosmeticBlocked) {
+                finish('blocked');
+                return;
+            }
+            waitForNitroBlocked().then((blocked) => finish(blocked ? 'blocked' : 'clear'));
         }, 120);
     }
     function element(tag, className, text) {

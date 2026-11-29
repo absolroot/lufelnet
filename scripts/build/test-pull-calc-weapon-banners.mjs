@@ -52,8 +52,12 @@ planner.isSeaServer = true;
 assert.equal(planner.calculateTargetCosts()[2].weaponBanner, 'chance');
 
 const pendingImages = [];
+const requestedImages = [];
 context.Image = class {
-    set src(_url) { pendingImages.push(() => this.onload()); }
+    set src(url) {
+        requestedImages.push(url);
+        pendingImages.push(() => this.onload());
+    }
 };
 const canvas = { getContext: () => ({}) };
 context.document.getElementById = id => id === 'balanceChart' ? canvas : null;
@@ -69,4 +73,41 @@ pendingImages.reverse().forEach(load => load());
 await new Promise(resolve => setImmediate(resolve));
 assert.deepEqual(chartBalances, [6500]);
 
-console.log('PASS: independent weapon pity, legacy Chance, guaranteed budgets, refinement materials, wallet spending, and latest chart render');
+vm.runInContext(fs.readFileSync(new URL('../../apps/schedule/data.js', import.meta.url), 'utf8'), context);
+planner.targets = [];
+planner.updateTimelineSelection = () => {};
+planner.recalculate = () => {};
+let savedTargets;
+planner.saveData = () => { savedTargets = JSON.stringify(planner.targets); };
+for (const scenario of ['2weeks', '3weeks']) {
+    planner.scheduleScenario = scenario;
+    planner.scheduleReleases = planner.parseScheduleData(context.window.ReleaseScheduleData);
+    const index = planner.scheduleReleases.findIndex(release => release.placeholderId === 'global-1-5-anniversary-unit');
+    assert.ok(index > 0);
+    const release = planner.scheduleReleases[index];
+    assert.equal(release.date, '2026-12-24');
+    assert.match(planner.scheduleReleases[index - 1].version, /^5\.0/);
+    assert.match(planner.scheduleReleases[index + 1].version, /^5\.2/);
+    assert.deepEqual(Array.from(planner.getRenderableScheduleCharacters(release)), ['???']);
+    planner.toggleTarget('???', release.version, release.date);
+    planner.targets = JSON.parse(savedTargets);
+    assert.equal(planner.targets[0].placeholderId, release.placeholderId);
+    assert.ok(Number.isFinite(planner.calculateTargetCosts()[0].charCost));
+    planner.toggleTarget('???', release.version, release.date);
+    assert.deepEqual(JSON.parse(savedTargets), []);
+}
+const release = planner.scheduleReleases.find(release => release.placeholderId === 'global-1-5-anniversary-unit');
+planner.toggleTarget('???', release.version, release.date);
+planner.balanceHistory = [{ balance: 5000, charNames: ['???'] }];
+planner.renderChart();
+assert.equal(requestedImages.at(-1), '/assets/img/character-cards/card_skeleton.webp');
+pendingImages.at(-1)();
+await new Promise(resolve => setImmediate(resolve));
+assert.equal(chartBalances.at(-1), 5000);
+planner.targets[0].characterTarget = 'A2';
+context.window.characterData = { Revealed: { rarity: 5 } };
+planner.reconcilePlannerPlaceholderTargets([{ ...release, characters: ['Revealed'] }]);
+assert.equal(JSON.parse(savedTargets)[0].name, 'Revealed');
+assert.equal(JSON.parse(savedTargets)[0].characterTarget, 'A2');
+
+console.log('PASS: weapon banners, wallet spending, chart rendering, and anniversary placeholder selection, costs, and migration');

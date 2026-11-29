@@ -70,7 +70,6 @@ function renderHomePage({ lang, title, description }) {
     '---',
     'layout: default',
     'custom_css: [tactic-posts]',
-    'custom_js: [tactic-preview, /tactic/share]',
     'custom_data: [/data/character_info.js]',
     `title: ${yamlQuote(title)}`,
     `description: ${yamlQuote(description)}`,

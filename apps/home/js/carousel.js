@@ -1349,13 +1349,14 @@
     const root = document.getElementById(ROOT_ID);
     if (!root || !window.getComputedStyle) return;
     const slides = root.querySelectorAll('.carousel-slide');
+    const alignments = [];
     slides.forEach(slideEl => {
       const left = slideEl.querySelector('.slide-left');
       const fs = slideEl.querySelector('.slide-fivestar');
       if (!left || !fs) return;
       // 자식이 없거나 내용이 없으면 스킵
       if (!fs.textContent.trim()) {
-        left.classList.remove('slide-left-center-fivestar');
+        alignments.push([left, false]);
         return;
       }
       const style = window.getComputedStyle(fs);
@@ -1366,12 +1367,9 @@
       }
       if (lineHeight <= 0) return;
       const lines = fs.offsetHeight / lineHeight;
-      if (lines > 3.1) {
-        left.classList.add('slide-left-center-fivestar');
-      } else {
-        left.classList.remove('slide-left-center-fivestar');
-      }
+      alignments.push([left, lines > 3.1]);
     });
+    alignments.forEach(([left, centered]) => left.classList.toggle('slide-left-center-fivestar', centered));
   }
 
   function enableDrag(track) {
@@ -1560,26 +1558,28 @@
     });
   }
 
+  async function prepareSlideCharacters(region) {
+    await waitHomeI18nReady();
+    updateLcpPreload(null);
+    const rawLang = detectLang();
+    await ensureHomeCharacterDataLoaded(rawLang);
+    await ensureReleaseOrderCharacterDataLoaded(region);
+    return rawLang;
+  }
+
   async function loadSlides() {
     const root = document.getElementById(ROOT_ID);
     if (!root) return;
     window.LufelNitroAds?.recordDebugTiming?.('home-carousel-start', { source: state.region });
-    await waitHomeI18nReady();
-    updateLcpPreload(null);
-
-    const rawLang = detectLang();
-    await ensureHomeCharacterDataLoaded(rawLang);
-    await ensureReleaseOrderCharacterDataLoaded(state.region);
-
-    // Rebuild character index to ensure we have latest characterData
-    characterIndex = buildCharacterReverseIndex();
 
     try {
-      const [data, customRaw, studioPreview] = await Promise.all([
+      const [data, customRaw, studioPreview, rawLang] = await Promise.all([
         fetchGacha(state.region),
         fetchCustomSlides(),
         fetchCarouselStudioPreview(),
+        prepareSlideCharacters(state.region),
       ]);
+      characterIndex = buildCharacterReverseIndex();
       const thief = (data && data.data && data.data.thief) ? data.data.thief : [];
       const merged = consolidateThiefByPrefixAndFiveStar(
         mergeThiefByName(thief)
@@ -1674,6 +1674,7 @@
       render(root);
       window.LufelNitroAds?.recordDebugTiming?.('home-carousel-ready', { source: state.region });
     } catch (err) {
+      await waitHomeI18nReady();
       root.innerHTML = '';
       const errEl = document.createElement('div');
       errEl.style.cssText = 'padding: 12px 8px; color: #f88;';

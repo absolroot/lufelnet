@@ -78,24 +78,6 @@
     return specialSourceNamesCn[normalized] || '';
   }
 
-  // Shared global ad rotation (used by multiple modals)
-  function getSharedAdRotation() {
-    const w = (typeof window !== 'undefined') ? window : globalThis;
-    if (!w.__modalAdRotation) {
-      w.__modalAdRotation = {
-        slots: ['7254578915', '7331282728', '6018201052', '9244892982'],
-        idx: 0
-      };
-    }
-    return w.__modalAdRotation;
-  }
-  function nextSharedAdSlot() {
-    const state = getSharedAdRotation();
-    const slot = state.slots[state.idx % state.slots.length];
-    state.idx++;
-    return slot;
-  }
-
   async function loadSkillSourceMap() {
     if (skillSourceMap) return skillSourceMap;
     if (skillSourceMapLoading) return skillSourceMapLoading;

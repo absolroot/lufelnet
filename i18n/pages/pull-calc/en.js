@@ -73,6 +73,7 @@ window.I18N_PAGE_PULL_CALC_EN = {
     showSpoilers: 'Show Spoilers',
     confirmServerChangeReset: 'Changing server settings will reset your current plan/targets. Continue?',
     plannerPlaceholderGlobalFirstAnniversaryUnit: 'Global 1st Anniversary Unit',
+    plannerPlaceholderGlobalOneHalfAnniversaryUnit: 'Global 1.5 Anniversary Unit (???)',
     plannerPlaceholderUnconfirmed: 'Unconfirmed planning slot',
 
     // Plan related

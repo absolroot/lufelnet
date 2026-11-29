@@ -490,7 +490,9 @@
                     };
                     fallback.src = `${BASE_URL}/assets/img/character-cards/card_skeleton.webp`;
                 };
-                img.src = `${BASE_URL}/assets/img/tier/${charName}.webp`;
+                img.src = this.isPlannerPlaceholderCharacter(charName)
+                    ? `${BASE_URL}/assets/img/character-cards/card_skeleton.webp`
+                    : `${BASE_URL}/assets/img/tier/${charName}.webp`;
             });
         };
 

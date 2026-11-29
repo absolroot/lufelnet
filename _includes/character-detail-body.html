@@ -51,13 +51,30 @@
 </script>
 <script>
   (function () {
-    var characterName = new URLSearchParams(window.location.search).get('name') || window.__CHARACTER_DEFAULT;
+    const characterName = new URLSearchParams(window.location.search).get('name') || window.__CHARACTER_DEFAULT;
     if (characterName !== '코토네') return;
-    var hash = window.__CHARACTER_STYLE_HASHES.kotone;
-    document.write('<style id="kotone-theme-transition">body::before{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#000;opacity:1;transition:opacity 520ms cubic-bezier(.22,1,.36,1)}body.kotone-theme-ready::before{opacity:0}@media (prefers-reduced-motion:reduce){body::before{transition:none}}</style><link id="kotone-character-css" rel="stylesheet" href="{{ site.baseurl }}/data/characters/' + encodeURIComponent(characterName) + '/kotone.css?h=' + encodeURIComponent(hash || '') + '" onload="document.body.classList.add(\'kotone-theme-ready\')">');
+
+    const transition = document.createElement('style');
+    transition.id = 'kotone-theme-transition';
+    transition.textContent = `
+      body::before { content: ""; position: fixed; inset: 0; z-index: 2147483647; pointer-events: none;
+        background: #000; opacity: 1; transition: opacity 520ms cubic-bezier(.22,1,.36,1); }
+      body.kotone-theme-ready::before { opacity: 0; }
+      @media (prefers-reduced-motion: reduce) { body::before { transition: none; } }
+    `;
+
+    const theme = document.createElement('link');
+    theme.id = 'kotone-character-css';
+    theme.rel = 'stylesheet';
+    const hash = window.__CHARACTER_STYLE_HASHES.kotone;
+    theme.href = `{{ site.baseurl }}/data/characters/${encodeURIComponent(characterName)}/kotone.css?h=${encodeURIComponent(hash || '')}`;
+    const reveal = () => document.body.classList.add('kotone-theme-ready');
+    theme.addEventListener('load', reveal, { once: true });
+    theme.addEventListener('error', reveal, { once: true });
+    document.currentScript.before(transition, theme);
   })();
 </script>
-<script src="{{ site.baseurl }}/assets/js/character/character-calc-base.js?h={{ site.data.asset_versions.files['/assets/js/character/character-calc-base.js'] }}"></script>
+<script defer src="{{ site.baseurl }}/assets/js/character/character-calc-base.js?h={{ site.data.asset_versions.files['/assets/js/character/character-calc-base.js'] }}"></script>
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/character-calc.css?h={{ site.data.asset_versions.files['/assets/css/character-calc.css'] }}">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/skill-value-animation.css?h={{ site.data.asset_versions.files['/assets/css/skill-value-animation.css'] }}">
 <script defer src="{{ site.baseurl }}/assets/js/gsap-loader.js?h={{ site.data.asset_versions.files['/assets/js/gsap-loader.js'] }}" data-gsap-src="{{ site.baseurl }}/assets/js/gsap.min.js?h={{ site.data.asset_versions.files['/assets/js/gsap.min.js'] }}"></script>
@@ -588,28 +605,6 @@
             {% include nitro-ad.html id="character-operation-banner" format="multi-size-banner" class="nitro-ad-container--character-card nitro-ad-container--character-operation" placeholder=true collapse_until_rendered=true %}
         </div>
         <!-- 광고 (기본적으로 표시) -->
-        <!--
-        <div id="ad-unit-1" class="ad-unit">
-            <ins class="adsbygoogle" style="display:block;" data-ad-format="fluid" data-ad-layout-key="-gc+3r+68-9q-29"
-                data-ad-client="ca-pub-5862324369257695" data-ad-slot="5373524213"></ins>
-        </div>
-        <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-        <div id="ad-unit-p5-1" class="ad-unit">
-            <ins class="adsbygoogle" style="display:block;" data-ad-format="fluid" data-ad-layout-key="-gc+3r+68-9q-29"
-                data-ad-client="ca-pub-5862324369257695" data-ad-slot="8118051131"></ins>
-        </div>
-        <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-        <div id="ad-unit-p3-1" class="ad-unit">
-            <ins class="adsbygoogle" style="display:block;" data-ad-format="fluid" data-ad-layout-key="-gc+3r+68-9q-29"
-                data-ad-client="ca-pub-5862324369257695" data-ad-slot="2039727945"></ins>
-        </div>
-        <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>-->
     </div>
 
     <!-- 스킬 섹션 -->
@@ -751,31 +746,6 @@
         </div>
 
         <!-- 광고 (기본적으로 표시) -->
-        <!--
-        <div id="ad-unit-2" class="ad-unit">
-            <ins class="adsbygoogle" style="display:block;" data-ad-format="fluid" data-ad-layout-key="-gc+3r+68-9q-29"
-                data-ad-client="ca-pub-5862324369257695" data-ad-slot="5373524213"></ins>
-        </div>
-        <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-
-        <div id="ad-unit-p5-2" class="ad-unit">
-            <ins class="adsbygoogle" style="display:block;" data-ad-format="fluid" data-ad-layout-key="-gc+3r+68-9q-29"
-                data-ad-client="ca-pub-5862324369257695" data-ad-slot="8118051131"></ins>
-        </div>
-        <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-
-        <div id="ad-unit-p3-2" class="ad-unit">
-            <ins class="adsbygoogle" style="display:block;" data-ad-format="fluid" data-ad-layout-key="-gc+3r+68-9q-29"
-                data-ad-client="ca-pub-5862324369257695" data-ad-slot="2039727945"></ins>
-        </div>
-        <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-        <div style="height: 10px;"></div>-->
     </div>
 
     <!-- 속성 심상 섹션 (KR 우선 적용, 기본 숨김) -->
@@ -865,148 +835,6 @@
     </section>
 
     <!-- 최하단 광고-->
-    <!--
-    <div style="height: 24px;"></div>
-
-    <div id="ad-unit-bottom" class="AD-bottom"
-        style="text-align: center; align-items: center; display: flex; justify-content: center;">
-        <ins class="adsbygoogle" style="display:inline-block;width:970px;height:90px"
-            data-ad-client="ca-pub-5862324369257695" data-ad-slot="9244892982"></ins>
-    </div>
-    <script>
-        (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-    <div style="height: 12px;"></div>
-    
-    <style>
-        @media (max-width: 1440px) {
-            .AD-bottom {
-                display: none !important;
-            }
-        }
-    </style>
-
-    <script>
-
-        function showAdAndPush(id) {
-            const el = document.getElementById(id);
-            if (!el) return;
-
-            el.style.display = 'block';
-
-            const checkAndPush = () => {
-                const ins = el.querySelector('.adsbygoogle');
-
-                if (!ins) return;
-
-                // adsbygoogle이 화면에 제대로 포함되어 있고, 최소 width 확보됐는지 확인
-                const isVisible = ins.offsetParent !== null;
-                const widthOk = ins.offsetWidth >= 250;
-
-                if (isVisible && widthOk) {
-                    try {
-                        (adsbygoogle = window.adsbygoogle || []).push({});
-                    } catch (e) {
-                        console.warn("광고 푸시 중 오류 발생:", e, 'id:', id);
-                    }
-                } else {
-                    // 100ms 후 재시도 (최대 10회)
-                    if (!ins.__retryCount) ins.__retryCount = 0;
-                    if (ins.__retryCount < 10) {
-                        ins.__retryCount++;
-                        setTimeout(checkAndPush, 100);
-                    } else {
-                        console.warn(`${id} 광고 푸시 실패: width=${ins.offsetWidth}, visible=${isVisible}`);
-                    }
-                }
-            };
-
-            // 첫 시도
-            requestAnimationFrame(checkAndPush);
-        }
-
-        // push 광고 
-        function pushAdUnitsForCharacter(characterName) {
-            const character = characterData[characterName];
-            if (!character) return;
-
-            try {
-                // 조건에 따라 특정 광고 DOM만 표시 + push 실행
-                if (character.persona5) {
-                    //showAdAndPush('ad-unit-p5-1');
-                    //showAdAndPush('ad-unit-p5-2');
-
-                    const adsToHide = document.querySelectorAll('.ad-unit:not([id^="ad-unit-p5-"])');
-                    adsToHide.forEach(ad => {
-                        if (ad && ad.style) {
-                            ad.style.display = 'none';
-                        }
-                    });
-                } else if (character.persona3) {
-                    //showAdAndPush('ad-unit-p3-1');
-                    //showAdAndPush('ad-unit-p3-2');
-
-                    const adsToHide = document.querySelectorAll('.ad-unit:not([id^="ad-unit-p3-"])');
-                    adsToHide.forEach(ad => {
-                        if (ad && ad.style) {
-                            ad.style.display = 'none';
-                        }
-                    });
-                } else {
-                    //showAdAndPush('ad-unit-1');
-                    //showAdAndPush('ad-unit-2');
-
-                    const p5AdsToHide = document.querySelectorAll('[id^="ad-unit-p5-"]');
-                    const p3AdsToHide = document.querySelectorAll('[id^="ad-unit-p3-"]');
-
-                    p5AdsToHide.forEach(ad => {
-                        if (ad && ad.style) {
-                            ad.style.display = 'none';
-                        }
-                    });
-                    p3AdsToHide.forEach(ad => {
-                        if (ad && ad.style) {
-                            ad.style.display = 'none';
-                        }
-                    });
-                }
-            } catch (error) {
-                console.warn('광고 푸시 중 오류 발생:', error);
-            }
-        }
-
-        const characterName = new URLSearchParams(window.location.search).get('name') || window.__CHARACTER_DEFAULT || '';
-        if (characterName) {
-            // Update ads based on character's persona3, persona5 property
-            pushAdUnitsForCharacter(characterName);
-
-            // 광고 업데이트 후 툴팁 다시 적용
-            setTimeout(() => {
-                if (typeof addTooltips === 'function') {
-                    addTooltips();
-                }
-            }, 200);
-
-            // 광고 흰 박스 숨김
-            setTimeout(() => {
-                document.querySelectorAll(".adsbygoogle").forEach(el => {
-                    const status = el.getAttribute("data-ad-status");
-                    const adslot = el.getAttribute("data-ad-slot");
-                    //console.log("google status", status);
-                    //console.log("google adslot", adslot);
-                    if (status === "unfilled" || el.querySelector("iframe") === null) {
-                        el.style.display = "none";
-                    }
-                });
-            }, 2000);  // 광고 로딩 기다렸다가 1.5초 후 검사
-
-            
-            document.querySelectorAll(".adsbygoogle").forEach((adEl) => {
-                observer.observe(adEl, { attributes: true });
-            });
-        }
-    </script>
-    -->
 </div>
 
 

@@ -59,7 +59,7 @@
 <div class="main-wrapper tactic-library-page">
     <!-- 네비게이션 경로 -->
     <div class="navigation-path page-entrance-part">
-        <script>document.write(`<a id="nav-home" data-i18n="nav_home" href="../../">-</a>`);</script>
+        <a id="nav-home" data-i18n="nav_home" href="../../">-</a>
         <span class="separator">/</span>
         <span class="current-page" id="nav-current" data-i18n="nav_current">-</span>
     </div>
@@ -163,4 +163,4 @@
 </div>
 
 <script defer src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>
-<script src="/assets/js/tactics-viewer.js?h={{ site.data.asset_versions.files['/assets/js/tactics-viewer.js'] }}"></script>
+<script defer src="/assets/js/tactics-viewer.js?h={{ site.data.asset_versions.files['/assets/js/tactics-viewer.js'] }}"></script>

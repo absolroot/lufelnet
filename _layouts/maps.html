@@ -42,14 +42,8 @@
   <meta id="twitter-description" name="twitter:description" content="{% if lang == 'en' %}Explore all P5X Palaces and Mementos.{% elsif lang == 'jp' %}P5X マップビューアー{% else %}P5X 맵 뷰어{% endif %}">
 
   <script src="{{ site.baseurl }}/assets/js/version-manifest.js?h={{ site.data.asset_versions.files['/assets/js/version-manifest.js'] }}"></script>
-  <script>
-    (function loadVersionScripts() {
-      var runtimeHash = '{{ site.data.asset_versions.files['/assets/js/version-runtime.js'] }}';
-      var versionUiHash = '{{ site.data.asset_versions.files['/assets/js/version.js'] }}';
-      document.write('<script src="{{ site.baseurl }}/assets/js/version-runtime.js?h=' + encodeURIComponent(runtimeHash) + '"><\/script>');
-      document.write('<script src="{{ site.baseurl }}/assets/js/version.js?h=' + encodeURIComponent(versionUiHash) + '"><\/script>');
-    })();
-  </script>
+  <script src="{{ site.baseurl }}/assets/js/version-runtime.js?h={{ site.data.asset_versions.files['/assets/js/version-runtime.js'] }}"></script>
+  <script src="{{ site.baseurl }}/assets/js/version.js?h={{ site.data.asset_versions.files['/assets/js/version.js'] }}"></script>
 
   <script>
     // BASE_URL을 전역으로 설정

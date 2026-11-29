@@ -56,6 +56,7 @@ window.getHomeStaticAssetUrl = function (path) {
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/tactic-post-card.css?h={{ site.data.asset_versions.files['/assets/css/tactic-post-card.css'] }}">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/support-dialog.css?h={{ site.data.asset_versions.files['/assets/css/default/support-dialog.css'] }}">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
+<link rel="stylesheet" href="/apps/home/js/carousel.css?h={{ site.data.asset_versions.files['/apps/home/js/carousel.css'] }}">
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -64,11 +65,11 @@ document.addEventListener('DOMContentLoaded', function () {
         .finally(() => window.LufelPageEntrance?.finish());
 }, { once: true });
 </script>
-<script src="/apps/home/js/home-section-state.js?h={{ site.data.asset_versions.files['/apps/home/js/home-section-state.js'] }}"></script>
-<script src="/apps/home/tactic-posts-home.js?h={{ site.data.asset_versions.files['/apps/home/tactic-posts-home.js'] }}"></script>
+<script defer src="/apps/home/js/home-section-state.js?h={{ site.data.asset_versions.files['/apps/home/js/home-section-state.js'] }}"></script>
+<script defer src="/apps/home/tactic-posts-home.js?h={{ site.data.asset_versions.files['/apps/home/tactic-posts-home.js'] }}"></script>
 {% include character-initial-resource-hashes.html %}
-<script src="/apps/home/js/popular-characters.js?h={{ site.data.asset_versions.files['/apps/home/js/popular-characters.js'] }}"></script>
-<script src="/apps/home/js/guides-home.js?h={{ site.data.asset_versions.files['/apps/home/js/guides-home.js'] }}"></script>
+<script defer src="/apps/home/js/popular-characters.js?h={{ site.data.asset_versions.files['/apps/home/js/popular-characters.js'] }}"></script>
+<script defer src="/apps/home/js/guides-home.js?h={{ site.data.asset_versions.files['/apps/home/js/guides-home.js'] }}"></script>
 
 {% if page.alternate_urls %}
 {% for alt in page.alternate_urls %}
@@ -201,7 +202,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
     </div>
     <!-- Guild Bosses Section -->
-    {% include nitro-ad.html id="home-bosses-banner" format="banner" class="nitro-ad-container--home-bosses" placeholder=true %}
+    {% include nitro-ad.html id="home-bosses-banner" format="banner" class="nitro-ad-container--home-bosses" lazy=true visible_margin=100 placeholder=true %}
     <div id="home-bosses-root" class="page-entrance-part section-card-cut" data-home-section="bosses" aria-busy="true"><div class="bosses-card home-boss-skeleton-card" aria-hidden="true"><div class="home-panel-skeleton bosses-loading-placeholder" aria-hidden="true"></div></div></div>
     <div class="separator-line"></div>
     <div class="guides-container page-entrance-part section-card-cut">
@@ -231,45 +232,8 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
 
     <!-- 광고 -->
-    <!--
-    <div class="ads-container responsive-padding">
-        <ins class="adsbygoogle"
-        style="display:block"
-        data-ad-format="fluid"
-        data-ad-layout-key="-gc+3n+7a-ag-4h"
-        data-ad-client="ca-pub-5862324369257695"
-        data-ad-slot="5373524213"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>-->
 
     <!--광고-->
-    <!--
-    <div id="ad-unit-bottom" class="AD-bottom" style="width:100%; margin-top: 32px; text-align: center; align-items: center; display: flex; justify-content: center;">
-    <ins class="adsbygoogle"
-        style="display:inline-block;width:970px;height:90px"
-        data-ad-client="ca-pub-5862324369257695"
-        data-ad-slot="9244892982"></ins>
-    </div>
-    <script>
-        (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-    <div style="height: 20px;"></div>
-
-    <style>
-        @media (max-width: 1440px) {
-            .AD-bottom {
-                display: none !important;
-            }
-        }
-        @media (min-width: 1440px) {
-            .ads-container {
-                display: none !important;
-            }
-        }
-        .responsive-padding { margin: 20px 20px 20px 0; padding: 0 0; }
-        @media (max-width: 1200px) { .responsive-padding {margin: 20px 0 0px 0; padding: 0; } }
-    </style>
-    -->
 </div>
 </div>
 
@@ -279,26 +243,26 @@ document.addEventListener('DOMContentLoaded', function () {
 {% assign home_ui_lang = page.language | default: 'kr' %}
 {% assign home_common_path = '/i18n/common/' | append: home_ui_lang | append: '.js' %}
 {% assign home_page_i18n_path = '/i18n/pages/home/' | append: home_ui_lang | append: '.js' %}
-<script src="{{ home_common_path }}?h={{ site.data.asset_versions.files[home_common_path] }}"></script>
-<script src="{{ home_page_i18n_path }}?h={{ site.data.asset_versions.files[home_page_i18n_path] }}"></script>
+<script defer src="{{ home_common_path }}?h={{ site.data.asset_versions.files[home_common_path] }}"></script>
+<script defer src="{{ home_page_i18n_path }}?h={{ site.data.asset_versions.files[home_page_i18n_path] }}"></script>
 {% unless home_ui_lang == 'kr' %}
-<script src="/i18n/common/kr.js?h={{ site.data.asset_versions.files['/i18n/common/kr.js'] }}"></script>
-<script src="/i18n/pages/home/kr.js?h={{ site.data.asset_versions.files['/i18n/pages/home/kr.js'] }}"></script>
+<script defer src="/i18n/common/kr.js?h={{ site.data.asset_versions.files['/i18n/common/kr.js'] }}"></script>
+<script defer src="/i18n/pages/home/kr.js?h={{ site.data.asset_versions.files['/i18n/pages/home/kr.js'] }}"></script>
 {% endunless %}
-<script src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>
-<script src="/apps/home/js/home-i18n.js?h={{ site.data.asset_versions.files['/apps/home/js/home-i18n.js'] }}"></script>
+<script defer src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>
+<script defer src="/apps/home/js/home-i18n.js?h={{ site.data.asset_versions.files['/apps/home/js/home-i18n.js'] }}"></script>
 <!-- Carousel JS -->
 <script defer src="{{ site.baseurl }}/assets/js/gsap-loader.js?h={{ site.data.asset_versions.files['/assets/js/gsap-loader.js'] }}" data-gsap-src="{{ site.baseurl }}/assets/js/gsap.min.js?h={{ site.data.asset_versions.files['/assets/js/gsap.min.js'] }}"></script>
 <script defer src="/apps/home/js/carousel-motion.js?h={{ site.data.asset_versions.files['/apps/home/js/carousel-motion.js'] }}"></script>
-<script src="/apps/home/js/carousel.js?h={{ site.data.asset_versions.files['/apps/home/js/carousel.js'] }}"></script>
+<script defer src="/apps/home/js/carousel.js?h={{ site.data.asset_versions.files['/apps/home/js/carousel.js'] }}"></script>
 <!-- Tooltip (for affix hover) -->
-<script src="{{ site.baseurl }}/assets/js/tooltip.js?h={{ site.data.asset_versions.files['/assets/js/tooltip.js'] }}"></script>
+<script defer src="{{ site.baseurl }}/assets/js/tooltip.js?h={{ site.data.asset_versions.files['/assets/js/tooltip.js'] }}"></script>
 <!-- Bosses JS -->
-<script src="/apps/home/js/bosses.js?h={{ site.data.asset_versions.files['/apps/home/js/bosses.js'] }}"></script>
+<script defer src="/apps/home/js/bosses.js?h={{ site.data.asset_versions.files['/apps/home/js/bosses.js'] }}"></script>
 <!-- SOS JS -->
-<script src="/apps/home/js/sos.js?h={{ site.data.asset_versions.files['/apps/home/js/sos.js'] }}"></script>
+<script defer src="/apps/home/js/sos.js?h={{ site.data.asset_versions.files['/apps/home/js/sos.js'] }}"></script>
 <!-- Quick Grid JS -->
-<script src="/apps/home/js/quick-grid.js?h={{ site.data.asset_versions.files['/apps/home/js/quick-grid.js'] }}"></script>
+<script defer src="/apps/home/js/quick-grid.js?h={{ site.data.asset_versions.files['/apps/home/js/quick-grid.js'] }}"></script>
 <!-- Lufelnet Anniversary Modal -->
 <script>
     // ON/OFF: enabled 값을 true/false로 바꾸면 됩니다.
@@ -311,10 +275,9 @@ document.addEventListener('DOMContentLoaded', function () {
         imageSrc: '/assets/img/home/Texture-huigui-qiribg03.png'
     };
 </script>
-<script src="/apps/home/js/anniversary-modal.js?h={{ site.data.asset_versions.files['/apps/home/js/anniversary-modal.js'] }}"></script>
+<script defer src="/apps/home/js/anniversary-modal.js?h={{ site.data.asset_versions.files['/apps/home/js/anniversary-modal.js'] }}"></script>
 <!-- Account Service Notice Modal -->
 <!-- <script src="/apps/home/js/account-service-notice.js?h={{ site.data.asset_versions.files['/apps/home/js/account-service-notice.js'] }}"></script> -->
-<link rel="stylesheet" href="/apps/home/js/carousel.css?h={{ site.data.asset_versions.files['/apps/home/js/carousel.css'] }}">
 
 
 <script>
@@ -756,21 +719,6 @@ document.addEventListener('DOMContentLoaded', function () {
             await updateSEOContent();
             //console.log('🔄 페이지 로드 완료 후 언어 콘텐츠 최종 업데이트');
         }, 100);
-
-
-        // 광고 흰 박스 숨김
-        /*
-        setTimeout(() => {
-            document.querySelectorAll(".adsbygoogle").forEach(el => {
-                const status = el.getAttribute("data-ad-status");
-                const adslot = el.getAttribute("data-ad-slot");
-                //console.log("google status", status);
-                //console.log("google adslot", adslot);
-                if (status === "unfilled" || el.querySelector("iframe") === null) {
-                    el.style.display = "none";
-                }
-            });
-        }, 2000); */ // 광고 로딩 기다렸다가 2초 후 검사
     });
 
     // 유틸

@@ -73,6 +73,7 @@ window.I18N_PAGE_PULL_CALC_KR = {
     showSpoilers: 'Show Spoilers',
     confirmServerChangeReset: '서버 설정을 변경하면 현재 계획/목표가 초기화됩니다. 계속하시겠습니까?',
     plannerPlaceholderGlobalFirstAnniversaryUnit: '글로벌 1주년 캐릭터',
+    plannerPlaceholderGlobalOneHalfAnniversaryUnit: '??? 1.5?? ??? (???)',
     plannerPlaceholderUnconfirmed: '미확정 계획 슬롯',
 
     // 계획 관련

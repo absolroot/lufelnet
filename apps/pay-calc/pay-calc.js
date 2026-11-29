@@ -312,7 +312,7 @@ class PayCalculator {
             { value: pkg.destiny_future, icon: '미래의 운명' }
         ].filter(r => r.value)
          .map(r => `<span class="resource-mobile-item">
-                     <img src="/assets/img/pay/${r.icon}.png" alt="${r.icon}" class="resource-mobile-icon">
+                     <img ${ResponsiveImages.attributes(`/assets/img/pay/${r.icon}.png`, '14px')} alt="${r.icon}" class="resource-mobile-icon">
                      ${r.value}
                    </span>`)
          .join(' ');
@@ -321,7 +321,7 @@ class PayCalculator {
         const getResourceHtml = (value, icon) => {
             if (!value || value === '-') return '-';
             return `<div class="resource-with-icon">
-                <img src="/assets/img/pay/${icon}.png" alt="${icon}" class="resource-table-icon">
+                <img ${ResponsiveImages.attributes(`/assets/img/pay/${icon}.png`, '16px')} alt="${icon}" class="resource-table-icon">
                 <span>${value}</span>
             </div>`;
         };

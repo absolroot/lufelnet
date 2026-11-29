@@ -678,7 +678,7 @@
                     }
 
                     el.innerHTML = `
-                        <img src="${imgSrc}" alt="" onerror="this.style.display='none'">
+                        <img ${TierImages.attributes(imgSrc, '28px')} alt="" onerror="this.style.display='none'">
                         <span>${item.name}</span>
                     `;
 

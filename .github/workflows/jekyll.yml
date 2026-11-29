@@ -49,6 +49,26 @@ jobs:
     - name: Generate all SEO pages
       run: npm run seo:all:generate
 
+    - name: Restore responsive image variants
+      uses: actions/cache@v4
+      with:
+        path: |
+          assets/img/tier/32
+          assets/img/tier/64
+          assets/img/tier/96
+          assets/img/tier/144
+          assets/img/responsive
+          .cache/responsive-images.json
+        key: responsive-webp-${{ runner.os }}-${{ hashFiles('scripts/build/generate-responsive-images.mjs', 'package-lock.json') }}-${{ hashFiles('assets/img/tier/*.webp', 'assets/img/character-cards/*.*', 'assets/img/character-detail/*.png', 'assets/img/character-detail/innate/core.png', 'assets/img/etc/*.png', 'assets/img/pay/*.png', 'assets/img/stat-icon/*.png', 'assets/img/nav/*.png', 'assets/img/persona/*.*', 'apps/persona/persona_icon/*.png', 'assets/img/revelation/*.*', 'apps/synergy/friends/**/*.json', 'assets/img/synergy/*.png', 'assets/img/synergy/item/*.png', 'assets/img/synergy/place/*.png', 'assets/img/synergy/reward/*.png', 'assets/img/item-little-icon/item-huobi-*.png') }}
+        restore-keys: |
+          responsive-webp-${{ runner.os }}-${{ hashFiles('scripts/build/generate-responsive-images.mjs', 'package-lock.json') }}-
+
+    - name: Generate synergy and weapon indexes
+      run: npm run pages:index:generate
+
+    - name: Generate responsive image variants
+      run: npm run images:responsive:generate
+
     - name: Generate social share images
       run: npm run seo:images:generate
 

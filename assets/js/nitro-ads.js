@@ -142,8 +142,9 @@
     const MOBILE_BANNER_MEDIA_QUERY = '(max-width: 768px)';
     const isLocalDemo = LOCAL_HOSTNAMES.has(window.location.hostname);
     const initializedGlobalPlacements = new Set();
-    const managedSlotSelector = '[data-nitro-collapse-until-rendered="true"], [data-nitro-collapse-on-empty="true"]';
+    const managedSlotSelector = '[data-nitro-ad].nitro-ad-slot';
     const placementStates = new WeakMap();
+    const pendingSizeObservers = new WeakMap();
     let contentReady = Boolean(window.LufelPageLifecycle?.isReady?.());
 
     function hasVisibleCreative(slot) {
@@ -230,7 +231,7 @@
         const state = slot && placementStates.get(slot);
         if (!state || state.requestId !== (requestId || adInfo?.requestId) || type === 'blank' || isBlankCreative(adInfo)) return;
 
-        const height = getCreativeHeight(adInfo, type);
+        const height = getCreativeHeight(adInfo);
         if (!height) return;
         state.renderedHeight = height;
         if (state.status === 'filled' || (state.status === 'timeout' && late === true)) {
@@ -318,6 +319,21 @@
         }
     }
 
+    function waitForPlacementWidth(slot, container) {
+        if (pendingSizeObservers.has(slot)) return;
+        const observer = new ResizeObserver(() => {
+            if (slot.isConnected && window.__lufelNitroLoaderStatus !== 'blocked') {
+                createPlacement(slot);
+                return;
+            }
+            observer.disconnect();
+            pendingSizeObservers.delete(slot);
+        });
+        pendingSizeObservers.set(slot, observer);
+        observer.observe(slot);
+        if (container !== slot) observer.observe(container);
+    }
+
     function createPlacement(slot) {
         if (!slot.id || slot.dataset.nitroInitialized === 'true') return;
         const managed = slot.matches(managedSlotSelector);
@@ -346,19 +362,23 @@
                 sizes: preset.sizes.filter(([width, height]) => width <= 320 && height <= 50)
             };
         } else if (mobileSizes && window.matchMedia(MOBILE_BANNER_MEDIA_QUERY).matches) {
-            const availableWidth = Math.floor((slot.closest('.nitro-ad-container') || slot).getBoundingClientRect().width);
-            preset = {
-                ...preset,
-                sizes: mobileSizes.filter(([width]) => width <= availableWidth)
-            };
+            preset = { ...preset, sizes: mobileSizes };
         }
         if (fitToContainer || managed) {
-            const widthReference = managed ? slot : slot.closest('.nitro-ad-container') || slot;
-            const availableWidth = Math.floor(widthReference.getBoundingClientRect().width);
+            const container = slot.closest('.nitro-ad-container') || slot;
+            const availableWidth = Math.min(slot.clientWidth, container.clientWidth);
             const fittingSizes = preset.sizes.filter(([width]) => width <= availableWidth);
             if (!fittingSizes.length) {
-                if (managed) showPlacement(slot);
+                // Sections populated asynchronously can have zero width on the first pass.
+                waitForPlacementWidth(slot, container);
+                if (managed && availableWidth > 0) showPlacement(slot);
                 return;
+            }
+            const observer = pendingSizeObservers.get(slot);
+            if (observer) {
+                observer.disconnect();
+                pendingSizeObservers.delete(slot);
+                slot.removeAttribute('data-nitro-placement-empty');
             }
             preset = { ...preset, sizes: fittingSizes };
         }
@@ -384,23 +404,6 @@
         });
     }
 
-    function watchPlaceholder(slot) {
-        const container = slot.closest('.nitro-ad-container--with-placeholder');
-        if (!container || slot.matches(managedSlotSelector) || slot.dataset.nitroPlaceholderWatching === 'true') return;
-
-        const syncPlaceholder = () => {
-            // Nitro can create a Google query ID and a zero-height iframe for a
-            // no-fill auction. Keep the reserved space for a later refresh, but
-            // do not hide the placeholder until a real creative is visible.
-            container.classList.toggle('nitro-ad-container--has-content', hasVisibleCreative(slot));
-        };
-
-        slot.dataset.nitroPlaceholderWatching = 'true';
-        const observer = new MutationObserver(syncPlaceholder);
-        observer.observe(container, { childList: true, subtree: true, attributes: true });
-        syncPlaceholder();
-    }
-
     function createGlobalPlacement(placement) {
         if (!placement.id || initializedGlobalPlacements.has(placement.id)) return;
         if (placement.includedPaths && !placement.includedPaths.some((pattern) => pattern.test(window.location.pathname))) return;
@@ -416,19 +419,13 @@
     }
 
     function initializePlacements() {
-        document.querySelectorAll('[data-nitro-ad]').forEach((slot) => {
-            watchPlaceholder(slot);
-            createPlacement(slot);
-        });
+        document.querySelectorAll('[data-nitro-ad]').forEach(createPlacement);
         GLOBAL_PLACEMENTS.forEach(createGlobalPlacement);
     }
 
     function initializeContentReadyPlacements() {
         contentReady = true;
-        document.querySelectorAll('[data-nitro-ad][data-nitro-start-after="content-ready"]').forEach((slot) => {
-            watchPlaceholder(slot);
-            createPlacement(slot);
-        });
+        document.querySelectorAll('[data-nitro-ad][data-nitro-start-after="content-ready"]').forEach(createPlacement);
     }
 
     window.LufelNitroAds = window.LufelNitroAds || {};

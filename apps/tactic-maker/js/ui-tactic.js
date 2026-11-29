@@ -646,7 +646,7 @@ export class TacticUI {
                     : `${this.baseUrl}/assets/img/tier/${char.name}.webp`;
 
                 cellHeader.innerHTML = `
-                    <img src="${imgPath}" alt="${char.displayName}"
+                    <img ${TierImages.attributes(imgPath, '24px')} alt="${char.displayName}"
                          onerror="this.style.display='none'"
                          class="cell-char-img">
                     <span class="cell-char-name">${char.displayName}</span>
@@ -1126,7 +1126,7 @@ export class TacticUI {
             triggerText.textContent = selectedOpt.label;
             trigger.title = selectedOpt.title || selectedOpt.label || '';
             if (selectedOpt.image) {
-                triggerIcon.src = selectedOpt.image;
+                ResponsiveImages.set(triggerIcon, selectedOpt.image, selectedOpt.iconSize || '16px');
                 triggerIcon.style.display = 'block';
             } else {
                 triggerIcon.style.display = 'none';
@@ -1164,7 +1164,7 @@ export class TacticUI {
 
                 if (opt.image) {
                     const icon = document.createElement('img');
-                    icon.src = opt.image;
+                    ResponsiveImages.set(icon, opt.image, '20px');
                     icon.className = 'custom-option-icon';
                     icon.onerror = function () { this.style.display = 'none'; };
                     item.appendChild(icon);
@@ -1886,13 +1886,13 @@ export class TacticUI {
             const noteLabel = window.I18nService ? window.I18nService.t('noteAction', '메모') : '메모';
             const actorOptions = [
                 { label: noteLabel, value: '__NOTE__', image: '' },
-                { label: (window.I18nService ? window.I18nService.t('wonder') : '원더'), value: '원더', image: `${this.baseUrl}/assets/img/tier/원더.webp` }
+                { label: (window.I18nService ? window.I18nService.t('wonder') : '원더'), value: '원더', image: `${this.baseUrl}/assets/img/tier/원더.webp`, iconSize: '20px' }
             ];
             partyNames.forEach(n => {
                 // Localized name
                 const charData = (window.characterData || {})[n] || {};
                 const dispName = this.getCharacterDisplayName(n, charData);
-                actorOptions.push({ label: dispName, value: n, image: `${this.baseUrl}/assets/img/tier/${n}.webp` });
+                actorOptions.push({ label: dispName, value: n, image: `${this.baseUrl}/assets/img/tier/${n}.webp`, iconSize: '20px' });
             });
 
             const initialActor = action.character || (char?.name || '원더');
@@ -2180,7 +2180,7 @@ export class TacticUI {
                 actorWrap.className = 'action-actor';
                 if (actorImg) {
                     const img = document.createElement('img');
-                    img.src = actorImg;
+                    TierImages.set(img, actorImg, '16px');
                     img.className = 'action-actor-icon';
                     img.alt = actorName;
                     img.onerror = function () { this.style.display = 'none'; };
@@ -2199,7 +2199,7 @@ export class TacticUI {
                 const personaWrap = document.createElement('div');
                 personaWrap.className = 'action-persona wonder-persona-display';
                 const personaImg = document.createElement('img');
-                personaImg.src = `${this.baseUrl}/assets/img/persona/${action.wonderPersona}.webp`;
+                ResponsiveImages.set(personaImg, `${this.baseUrl}/assets/img/persona/${action.wonderPersona}.webp`, '24px');
                 personaImg.className = 'action-persona-icon';
                 personaImg.alt = action.wonderPersona;
                 personaImg.onerror = function () { this.style.display = 'none'; };
@@ -2561,7 +2561,7 @@ export class TacticUI {
 
             if (option.image) {
                 const icon = document.createElement('img');
-                icon.src = option.image;
+                TierImages.set(icon, option.image, '20px');
                 icon.alt = option.title || option.label || option.value;
                 icon.onerror = function () { this.style.display = 'none'; };
                 btn.appendChild(icon);
@@ -2860,7 +2860,7 @@ export class TacticUI {
         const isPersona = personas.some(p => p.name === value);
 
         if (isPersona) {
-            icon.src = `${this.baseUrl}/assets/img/persona/${value}.webp`;
+            ResponsiveImages.set(icon, `${this.baseUrl}/assets/img/persona/${value}.webp`, '24px');
             icon.style.display = 'block';
             // Get localized name if not provided
             if (!displayText) {
@@ -2901,7 +2901,7 @@ export class TacticUI {
                     : p.name;
                 html += `
                     <button type="button" class="target-dropdown-item" data-value="${p.name}">
-                        <img src="${this.baseUrl}/assets/img/persona/${p.name}.webp" onerror="this.style.display='none'">
+                        <img ${ResponsiveImages.attributes(`${this.baseUrl}/assets/img/persona/${p.name}.webp`, '24px')} onerror="this.style.display='none'">
                         <span>${dispName}</span>
                     </button>
                 `;

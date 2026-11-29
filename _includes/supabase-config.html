@@ -1,5 +1,8 @@
 <!-- Supabase 클라이언트 라이브러리 (버전 고정 & UMD 빌드) -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.48.0/dist/umd/supabase.min.js"></script>
+{% assign supabase_sdk_url = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.48.0/dist/umd/supabase.min.js' %}
+{% unless include.after_render %}
+<script src="{{ supabase_sdk_url }}"></script>
+{% endunless %}
 
 <!-- Supabase 초기화 -->
 <script>
@@ -48,26 +51,44 @@
       }
     }
 
-    const supaGlobal = window.supabase;
-    const createClient = supaGlobal && typeof supaGlobal.createClient === 'function'
-      ? supaGlobal.createClient
-      : null;
-
-    if (!createClient) {
-      console.error('[Supabase] createClient 를 찾을 수 없습니다. 전역 supabase 구조가 예상과 다릅니다.', supaGlobal);
-      return;
+    function initializeClient() {
+      if (typeof window.supabase?.from === 'function') return window.supabase;
+      if (typeof window.supabase?.createClient !== 'function') throw new Error('Supabase SDK unavailable');
+      window.supabase = window.supabase.createClient(supabaseUrl, supabaseKey, {
+        global: { fetch: fetchWithTacticCache },
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+      return window.supabase;
     }
 
-    const client = createClient(supabaseUrl, supabaseKey, {
-      global: { fetch: fetchWithTacticCache },
-      auth: {
-        persistSession: true,            // 세션을 브라우저 로컬스토리지에 저장
-        autoRefreshToken: true,          // 액세스 토큰 자동 갱신
-        detectSessionInUrl: true         // URL 해시에서 세션 토큰 자동 추출
-      }
-    });
+    {% if include.after_render %}
+    let pending;
+    function loadHomeSupabase(priority = 'auto') {
+      if (pending) return pending;
+      const available = typeof window.supabase?.from === 'function' || typeof window.supabase?.createClient === 'function';
+      const sdk = available ? Promise.resolve() : new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '{{ supabase_sdk_url }}';
+        script.fetchPriority = priority;
+        script.onload = resolve;
+        script.onerror = () => { script.remove(); reject(new Error('Supabase SDK failed to load')); };
+        document.head.appendChild(script);
+      });
+      pending = sdk.then(initializeClient).catch(error => {
+        pending = undefined;
+        throw error;
+      });
+      return pending;
+    }
 
-    // 전역에서 사용하는 supabase 를 "클라이언트 인스턴스"로 고정
-    window.supabase = client;
+    window.loadHomeSupabase = loadHomeSupabase;
+    if (/[#?&](?:access_token|code|error|error_description)=/.test(location.search + location.hash)) {
+      window.homeSupabaseAuthReady = loadHomeSupabase().then(client => client.auth.getSession()).catch(console.error);
+    } else {
+      window.LufelPageLifecycle.afterFirstRender(() => loadHomeSupabase('low').catch(() => {}));
+    }
+    {% else %}
+    try { initializeClient(); } catch (error) { console.error(error); }
+    {% endif %}
   })();
 </script>

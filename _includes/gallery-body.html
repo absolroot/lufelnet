@@ -94,7 +94,9 @@
       </div>
     </div>
 
-    <div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
+    <div id="gallery-grid"
+         data-illustrations-url="{{ site.baseurl }}/apps/gallery/gallery-tags.json?h={{ site.data.asset_versions.files['/apps/gallery/gallery-tags.json'] }}"
+         data-allout-url="{{ site.baseurl }}/apps/gallery/allout-manifest.json?h={{ site.data.asset_versions.files['/apps/gallery/allout-manifest.json'] }}" class="gallery-grid" aria-live="polite"></div>
     <div id="gallery-loader" hidden>
       <div class="gallery-spinner" aria-hidden="true"></div>
     </div>

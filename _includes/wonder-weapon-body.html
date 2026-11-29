@@ -1,11 +1,11 @@
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
+<script defer src="{{ site.baseurl }}/assets/js/gsap.min.js?h={{ site.data.asset_versions.files['/assets/js/gsap.min.js'] }}"></script>
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <script>
-  window.__WONDER_WEAPON_DATA_HASHES__ = Object.freeze({
-    '/data/kr/wonder/weapons.js': {{ site.data.asset_versions.files['/data/kr/wonder/weapons.js'] | jsonify }},
-    '/data/character_info.js': {{ site.data.asset_versions.files['/data/character_info.js'] | jsonify }}
-  });
+  window.wonderWeaponRecommendations = {{ site.data.wonder_weapon_recommendations | jsonify }};
 </script>
+<script defer src="{{ site.baseurl }}/data/kr/wonder/weapons.js?h={{ site.data.asset_versions.files['/data/kr/wonder/weapons.js'] }}"></script>
+<script defer src="{{ site.baseurl }}/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}"></script>
 {% if page.wonder_weapon_key %}
 <script>
   window.__WONDER_WEAPON_DEFAULT = {{ page.wonder_weapon_key | jsonify }};
@@ -28,6 +28,7 @@
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ wonder_alt_ko }}" />
 {% endif %}
 
+{% include walking-loader.html entrance=true %}
 <div class="main-wrapper">
   <!--
   <div id="language-notice" class="language-notice" style="display: none;">

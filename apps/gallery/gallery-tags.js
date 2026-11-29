@@ -4,8 +4,6 @@
   const BASE = typeof BASE_URL !== 'undefined' ? BASE_URL : '';
   const IMAGES_DIR = `${BASE}/assets/img/gallery`;
   const THUMBS_DIR = `${BASE}/assets/img/gallery/thumbs`;
-  const ILLUSTRATIONS_URL = `${BASE}/apps/gallery/gallery-tags.json?v=${Date.now()}`;
-  const ALL_OUT_URL = `${BASE}/apps/gallery/allout-manifest.json?v=${Date.now()}`;
   const PAGE_SIZE = 20;
 
   const gridEl = document.getElementById('gallery-grid');
@@ -21,7 +19,9 @@
   const tabPanel = document.getElementById('gallery-content');
 
   let activeTab = 'illustrations';
-  let lists = { illustrations: [], allout: [] };
+  const lists = { illustrations: [], allout: [] };
+  let alloutRequest;
+  let selectedTab = activeTab;
   let filteredList = [];
   let modalList = [];
   let modalIndex = -1;
@@ -338,8 +338,25 @@
     setupInfiniteScroll();
   }
 
-  function setActiveTab(nextTab) {
-    if (!lists[nextTab]) return;
+  function loadAllout() {
+    alloutRequest ||= fetchList(gridEl.dataset.alloutUrl, 'allout').catch(error => {
+      alloutRequest = null;
+      throw error;
+    });
+    return alloutRequest;
+  }
+
+  async function setActiveTab(nextTab) {
+    selectedTab = nextTab;
+    if (nextTab === 'allout') {
+      try {
+        lists.allout = await loadAllout();
+      } catch (error) {
+        if (selectedTab === nextTab) gridEl.textContent = t('loadError', '갤러리 데이터를 불러오지 못했습니다.');
+        return;
+      }
+      if (selectedTab !== nextTab) return;
+    }
     activeTab = nextTab;
     closeModal();
     categorySelect.value = '';
@@ -371,21 +388,20 @@
   }
 
   async function main() {
-    await waitForI18n();
-    applyI18n();
-    wireModal();
-    wireTabs();
     try {
-      const [illustrations, allout] = await Promise.all([
-        fetchList(ILLUSTRATIONS_URL, 'illustrations'),
-        fetchList(ALL_OUT_URL, 'allout')
+      const [illustrations] = await Promise.all([
+        fetchList(gridEl.dataset.illustrationsUrl, 'illustrations'), waitForI18n()
       ]);
-      lists = { illustrations, allout };
+      lists.illustrations = illustrations;
+      applyI18n();
+      wireModal();
+      wireTabs();
       [searchInput, categorySelect, tagSelect, sortSelect].forEach((element) => {
         element.addEventListener('input', update);
         element.addEventListener('change', update);
       });
       setActiveTab('illustrations');
+      window.LufelPageLifecycle?.afterFirstRender(() => loadAllout().catch(() => {}));
     } catch (error) {
       console.error(error);
       gridEl.textContent = t('loadError', '갤러리 데이터를 불러오지 못했습니다.');

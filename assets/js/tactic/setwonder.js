@@ -886,7 +886,7 @@ function renderPortalList(filter) {
       // 아이콘
       const img = document.createElement('img');
       img.className = 'revelation-icon';
-      img.src = `${BASE_URL}/assets/img/revelation/${n}.webp`;
+      ResponsiveImages.set(img, `${BASE_URL}/assets/img/revelation/${n}.webp`, '16px');
       img.alt = '';
       img.style.width = 'none';
       img.style.height = '24px';
@@ -975,7 +975,7 @@ function renderPortalList(filter) {
       // 아이콘
       const img = document.createElement('img');
       img.className = 'revelation-icon';
-      img.src = `${BASE_URL}/assets/img/revelation/${n}.webp`;
+      ResponsiveImages.set(img, `${BASE_URL}/assets/img/revelation/${n}.webp`, '16px');
       img.alt = '';
       img.style.width = 'none';
       img.style.height = '24px';

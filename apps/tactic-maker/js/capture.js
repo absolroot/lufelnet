@@ -85,11 +85,30 @@ export class CaptureUI {
         return `tactic_${Date.now()}.png`;
     }
 
+    static loadLibrary() {
+        if (window.htmlToImage) return Promise.resolve();
+        this.libraryRequest ||= new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js';
+            script.onload = resolve;
+            script.onerror = () => {
+                script.remove();
+                this.libraryRequest = null;
+                reject(new Error('Capture library load failed'));
+            };
+            document.head.appendChild(script);
+        });
+        return this.libraryRequest;
+    }
+
     async captureAndDownload() {
         if (this.isCapturing) return;
 
-        // Check if html-to-image is loaded
-        if (typeof htmlToImage === 'undefined') {
+        this.isCapturing = true;
+        try {
+            await CaptureUI.loadLibrary();
+        } catch {
+            this.isCapturing = false;
             const message = (window.I18nService && window.I18nService.t)
                 ? window.I18nService.t('captureLibraryMissing', '이미지 캡처 라이브러리를 불러오지 못했습니다. 페이지를 새로고침해주세요.')
                 : '이미지 캡처 라이브러리를 불러오지 못했습니다. 페이지를 새로고침해주세요.';
@@ -99,12 +118,12 @@ export class CaptureUI {
 
         const mainWrapper = document.querySelector('.main-wrapper.tactic-maker-page');
         if (!mainWrapper) {
+            this.isCapturing = false;
             console.error('[capture] .main-wrapper not found');
             return;
         }
 
         const loading = this.showLoading(window.I18nService?.t('capturing') || 'Capturing...');
-        this.isCapturing = true;
 
         // Store original states
         const wasEditMode = document.body.classList.contains('tactic-edit-mode');

@@ -410,7 +410,7 @@ class BuffCalculator {
         const iconCell = document.createElement('td');
         if (isFirstRow) {
             const icon = document.createElement('img');
-            icon.src = buff.skillIcon || '';
+            ResponsiveImages.set(icon, buff.skillIcon || '', '24px');
             icon.alt = buff.skillName;
             icon.className = 'skill-icon';
             iconCell.appendChild(icon);
@@ -629,7 +629,7 @@ class BuffCalculator {
         const iconCell = document.createElement('td');
         if (isFirstRow) {
             const icon = document.createElement('img');
-            icon.src = buff.skillIcon || '';
+            ResponsiveImages.set(icon, buff.skillIcon || '', '24px');
             icon.alt = buff.skillName;
             icon.className = 'skill-icon';
             iconCell.appendChild(icon);

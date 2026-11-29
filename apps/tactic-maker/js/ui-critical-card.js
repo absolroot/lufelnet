@@ -1380,7 +1380,7 @@ export class NeedStatCardUI {
             <div class="need-stat-row ${isChecked ? 'checked' : ''}" data-item-id="${itemId}" data-item-type="${item.type || ''}">
                 <img src="${this.baseUrl}/assets/img/ui/check-${isChecked ? 'on' : 'off'}.png" class="need-stat-check ${checkClass}">
                 <span class="need-stat-target-type" data-target="${target}">${target}</span>
-                ${skillIcon ? `<img src="${skillIcon}" class="need-stat-icon" onerror="this.style.display='none'">` : '<span class="need-stat-icon"></span>'}
+                ${skillIcon ? `<img ${ResponsiveImages.attributes(skillIcon, '18px')} class="need-stat-icon" onerror="this.style.display='none'">` : '<span class="need-stat-icon"></span>'}
                 <span class="need-stat-source">${sourceName}</span>
                 <span class="need-stat-name">${displayName}</span>
                 ${personaPerformanceHtml}
@@ -1527,7 +1527,7 @@ export class NeedStatCardUI {
             <div class="need-stat-row ${isChecked ? 'checked' : ''}" data-item-id="${itemId}" data-item-type="${item.type || ''}" data-category="${category}">
                 <img src="${this.baseUrl}/assets/img/ui/check-${isChecked ? 'on' : 'off'}.png" class="need-stat-check ${isChecked ? '' : 'check-off'}">
                 <span class="need-stat-target-type" data-target="${target}">${target}</span>
-                ${skillIcon ? `<img src="${skillIcon}" class="need-stat-icon" onerror="this.style.display='none'">` : '<span class="need-stat-icon"></span>'}
+                ${skillIcon ? `<img ${ResponsiveImages.attributes(skillIcon, '18px')} class="need-stat-icon" onerror="this.style.display='none'">` : '<span class="need-stat-icon"></span>'}
                 <span class="need-stat-source">${sourceName}</span>
                 <span class="need-stat-name">${displayName}</span>
                 ${personaPerformanceHtml}
@@ -2208,7 +2208,7 @@ export class NeedStatCardUI {
                     </div>
                     <div class="need-stat-rev-sum-row">
                         <div class="need-stat-rev-sum-field">
-                            <label class="need-stat-rev-sum-label"><img src="${this.baseUrl}/assets/img/nav/qishi.png" alt="" class="need-stat-rev-icon">${labelRevSum}</label>
+                            <label class="need-stat-rev-sum-label"><img ${ResponsiveImages.attributes(`${this.baseUrl}/assets/img/nav/qishi.png`, '14px')} alt="" class="need-stat-rev-icon">${labelRevSum}</label>
                             <input type="number" class="need-stat-rev-sum-input" data-stat="critical" value="${this.revelationSumCritical}" min="0" max="100" step="0.1">
                         </div>
                         <div class="need-stat-rev-sum-field">
@@ -2248,7 +2248,7 @@ export class NeedStatCardUI {
                     </div>
                     <div class="need-stat-rev-sum-row">
                         <div class="need-stat-rev-sum-field">
-                            <label class="need-stat-rev-sum-label"><img src="${this.baseUrl}/assets/img/nav/qishi.png" alt="" class="need-stat-rev-icon">${labelRevSum}</label>
+                            <label class="need-stat-rev-sum-label"><img ${ResponsiveImages.attributes(`${this.baseUrl}/assets/img/nav/qishi.png`, '14px')} alt="" class="need-stat-rev-icon">${labelRevSum}</label>
                             <input type="number" class="need-stat-rev-sum-input" data-stat="pierce" value="${this.revelationSumPierce}" min="0" max="100" step="0.1">
                         </div>
                         <div class="need-stat-rev-sum-field">

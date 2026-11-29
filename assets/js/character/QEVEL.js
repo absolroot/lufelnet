@@ -301,10 +301,10 @@
         function createIcon(src, alt, isElement = false) {
             if (isElement) {
                 // 속성 아이콘: 가로 14px, 16px x 16px 영역 가운데 정렬
-                return `<span style="display: inline-block; width: 16px; height: 16px; text-align: center; vertical-align: middle; margin-right: 4px; line-height: 16px;"><img src="${src}" alt="${alt}" style="width: 12px; height: auto; max-height: 16px; vertical-align: middle;" onerror="this.style.display='none';" /></span>`;
+                return `<span style="display: inline-block; width: 16px; height: 16px; text-align: center; vertical-align: middle; margin-right: 4px; line-height: 16px;"><img ${ResponsiveImages.attributes(src, '12px')} alt="${alt}" style="width: 12px; height: auto; max-height: 16px; vertical-align: middle;" onerror="this.style.display='none';" /></span>`;
             } else {
                 // 일반 아이콘: 가로 크기만 고정, 비율 유지
-                return `<img src="${src}" alt="${alt}" style="width: 16px; height: auto; vertical-align: middle; margin-right: 4px; display: inline-block;" onerror="this.style.display='none';" />`;
+                return `<img ${ResponsiveImages.attributes(src, '16px')} alt="${alt}" style="width: 16px; height: auto; vertical-align: middle; margin-right: 4px; display: inline-block;" onerror="this.style.display='none';" />`;
             }
         }
 

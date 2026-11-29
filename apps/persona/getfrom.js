@@ -393,7 +393,7 @@
       wrap.className = 'acq-item';
       const img = document.createElement('img');
       img.className = 'acq-icon';
-      img.src = `${BASE()}/apps/persona/persona_icon/${encodeURIComponent(name)}.png`;
+      ResponsiveImages.set(img, `${BASE()}/apps/persona/persona_icon/${encodeURIComponent(name)}.png`, '18px');
       img.alt = name;
       img.loading = 'lazy';
       img.onerror = () => { wrap.replaceChildren(document.createTextNode(getLocalizedName(name))); };
@@ -449,7 +449,7 @@
     wrap.className = 'acq-item';
     const img = document.createElement('img');
     img.className = 'acq-icon';
-    img.src = `${BASE()}/apps/persona/persona_icon/${encodeURIComponent(nameKr)}.png`;
+    ResponsiveImages.set(img, `${BASE()}/apps/persona/persona_icon/${encodeURIComponent(nameKr)}.png`, '18px');
     img.alt = nameKr;
     img.loading = 'lazy';
     img.onerror = () => { wrap.replaceChildren(document.createTextNode(getLocalizedName(nameKr))); };

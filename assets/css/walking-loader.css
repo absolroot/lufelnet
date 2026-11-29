@@ -1,0 +1,93 @@
+.tactic-loading-gif {
+    width: 120px;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.tactic-loading-progress-container {
+    /* Ten 18px segments separated by 2px gaps. */
+    width: 198px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 0;
+    overflow: hidden;
+    transform: skewX(-36deg);
+    mask-image: repeating-linear-gradient(to right, #000 0 18px, transparent 18px 20px);
+}
+
+.tactic-loading-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #d11f1f, #ff6b6b);
+    border-radius: 0;
+}
+
+.tactic-loading-percent {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+}
+
+@keyframes walking-loader-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes walking-loader-spin {
+    to { transform: rotate(360deg); }
+}
+.walking-loader {
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    pointer-events: none;
+}
+.walking-loader:not(.walking-loader-expanded) > [aria-hidden],
+.walking-loader:not(.walking-loader-expanded) > img {
+    display: none;
+}
+.walking-loader:not(.walking-loader-expanded)::before {
+    content: '';
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgb(255 255 255 / 16%);
+    border-top-color: #e12b32;
+    border-radius: 50%;
+    animation: walking-loader-spin 700ms linear infinite,
+        walking-loader-appear 1ms step-end 200ms backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+    .walking-loader:not(.walking-loader-expanded)::before { animation: none; }
+}
+.walking-loader-accessible {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+.walking-loader-entrance { display: none; }
+html[data-page-entrance="waiting"] .walking-loader-entrance {
+    display: grid;
+    position: fixed;
+    z-index: 1000;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+html[data-page-entrance="waiting"] body:has(.walking-loader)::after { content: none; }
+@media (prefers-reduced-motion: reduce) {
+    .walking-loader img { display: none; }
+}
+
+.walking-loader:has(progress:not([value])) .tactic-loading-percent,
+.walking-loader:has(progress:not([value])) .tactic-loading-progress-container { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    .walking-loader-expanded:has(progress:not([value]))::before {
+        content: '';
+        width: 24px;
+        height: 24px;
+        border: 2px solid rgb(255 255 255 / 16%);
+        border-top-color: #e12b32;
+        border-radius: 50%;
+    }
+}

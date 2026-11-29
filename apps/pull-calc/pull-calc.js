@@ -353,6 +353,8 @@ function applyServerDelayToData(isSea) {
     }
 }
 
+const DEFAULT_SCHEDULE_SCENARIO = '2weeks';
+
 class PullSimulator {
 
     constructor() {
@@ -379,7 +381,7 @@ class PullSimulator {
         };
 
         // Schedule scenario (4.0 이후 간격 및 보상 배율)
-        this.scheduleScenario = '3weeks'; // '3weeks' or '2weeks'
+        this.scheduleScenario = DEFAULT_SCHEDULE_SCENARIO;
 
         // SEA Server Mode (schedule +7 days)
         this.isSeaServer = false;
@@ -966,7 +968,7 @@ class PullSimulator {
         // Schedule scenario dropdown
         const scheduleScenarioEl = document.getElementById('inputScheduleScenario');
         if (scheduleScenarioEl) {
-            scheduleScenarioEl.value = this.scheduleScenario || '3weeks';
+            scheduleScenarioEl.value = this.scheduleScenario || DEFAULT_SCHEDULE_SCENARIO;
             scheduleScenarioEl.addEventListener('change', () => this.handleScheduleScenarioChange());
         }
 
@@ -1061,7 +1063,7 @@ class PullSimulator {
 
 
     handleScheduleScenarioChange() {
-        const newValue = document.getElementById('inputScheduleScenario')?.value || '3weeks';
+        const newValue = document.getElementById('inputScheduleScenario')?.value || DEFAULT_SCHEDULE_SCENARIO;
         this.scheduleScenario = newValue;
         this.saveData();
         this.buildSchedule();
@@ -1186,7 +1188,7 @@ class PullSimulator {
                             </label>
                             <select id="inputScheduleScenario" class="modal-input modal-input--auto">
                                 <option value="3weeks" id="option3Weeks">${t('scheduleScenario3Weeks')}</option>
-                                <option value="2weeks" id="option2Weeks">${t('scheduleScenario2Weeks')}</option>
+                                <option value="2weeks" id="option2Weeks" selected>${t('scheduleScenario2Weeks')}</option>
                             </select>
                         </div>
                     </div>
@@ -1239,7 +1241,7 @@ class PullSimulator {
         // Re-bind schedule scenario dropdown (it was re-created by innerHTML replacement)
         const scheduleScenarioEl = container.querySelector('#inputScheduleScenario');
         if (scheduleScenarioEl) {
-            scheduleScenarioEl.value = this.scheduleScenario || '3weeks';
+            scheduleScenarioEl.value = this.scheduleScenario || DEFAULT_SCHEDULE_SCENARIO;
             scheduleScenarioEl.addEventListener('change', () => this.handleScheduleScenarioChange());
         }
 
@@ -1604,10 +1606,10 @@ class PullSimulator {
 
         let metaHtml = '';
         if (position) {
-            metaHtml += `<img src="${BASE_URL}/assets/img/character-cards/직업_${position}.png" alt="${position}" onerror="this.style.display='none'">`;
+            metaHtml += `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/직업_${position}.png`, '16px')} alt="${position}" onerror="this.style.display='none'">`;
         }
         if (element) {
-            metaHtml += `<img src="${BASE_URL}/assets/img/character-cards/속성_${element}.png" alt="${element}" onerror="this.style.display='none'">`;
+            metaHtml += `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/속성_${element}.png`, '16px')} alt="${element}" onerror="this.style.display='none'">`;
         }
 
         let daysText = '';
@@ -1695,7 +1697,7 @@ class PullSimulator {
                         </span>
                     </div>
                     <div class="char-income-row">
-                        <img src="${BASE_URL}/assets/img/pay/정해진 운명.png" class="char-income-icon" alt="">
+                        <img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/pay/정해진 운명.png`, '16px')} class="char-income-icon" alt="">
                         <span>+${this.formatNumber(ticket)}</span>
                         <span class="tooltip-icon" data-tooltip="${ticketTooltipLines.join('<br>')}">
                             <svg width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1721,8 +1723,8 @@ class PullSimulator {
         const avatarHtml = isPlaceholder
             ? `<div class="char-avatar char-avatar-placeholder" aria-hidden="true">?</div>`
             : `<a class="character-detail-anchor char-avatar-link" data-character="${charName}" href="${detailHref}">
-                    <img class="char-avatar" src="${BASE_URL}/assets/img/tier/${charName}.webp" alt="${displayName}"
-                         onerror="this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'">
+                    <img class="char-avatar" ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${charName}.webp`, '(max-width: 1200px) 40px, 48px')} alt="${displayName}"
+                         onerror="this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'">
                 </a>`;
         const placeholderNoteHtml = isPlaceholder
             ? `<div class="char-placeholder-note">${this.getPlannerPlaceholderNote(release)}</div>`
@@ -2104,7 +2106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Initialize i18n first
     if (typeof initPageI18n === 'function') {
-        await initPageI18n('pull-calc');
+        await initPageI18n('pull-calc', { preloadLanguages: 'active-and-kr' });
     } else if (window.I18nService && typeof window.I18nService.init === 'function') {
         await window.I18nService.init('pull-calc');
     }

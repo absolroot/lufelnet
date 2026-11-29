@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         showPersonaDetailSkeleton(document.getElementById('personaDetailContent'));
         // 1. Initialize i18n
         if (typeof initPageI18n === 'function') {
-            await initPageI18n('persona');
+            await initPageI18n('persona', { preloadLanguages: 'active-and-kr' });
         }
 
         // 2. Load Core Modules
@@ -332,9 +332,11 @@ async function initializePageContent() {
             const imageContainer = document.createElement('div');
             imageContainer.className = 'image-container';
 
+            const cardSizes = '(max-width: 1440px) 80px, 90px';
+
             // Add card background with optimization
             const cardBg = document.createElement('img');
-            cardBg.src = `${window.SITE_BASEURL}/assets/img/persona/persona-card-${personaSource[personaName].element}.webp`;
+            ResponsiveImages.set(cardBg, `${window.SITE_BASEURL}/assets/img/persona/persona-card-${personaSource[personaName].element}.webp`, cardSizes);
             cardBg.alt = "card background";
             cardBg.className = 'card-background';
             cardBg.loading = index < 6 ? 'eager' : 'lazy';
@@ -343,7 +345,7 @@ async function initializePageContent() {
 
             // Persona image with optimized lazy loading
             const img = document.createElement('img');
-            img.src = `${window.SITE_BASEURL}/assets/img/persona/${personaName}.webp`;
+            ResponsiveImages.set(img, `${window.SITE_BASEURL}/assets/img/persona/${personaName}.webp`, ResponsiveImages.personaCardSizes(personaName, cardSizes));
             img.alt = personaName;
             img.className = 'persona-img';
             img.loading = index < 6 ? 'eager' : 'lazy';
@@ -352,7 +354,7 @@ async function initializePageContent() {
 
             // Add rarity cover
             const coverStar = document.createElement('img');
-            coverStar.src = `${window.SITE_BASEURL}/assets/img/persona/persona-cover-star${personaSource[personaName].star}.webp`;
+            ResponsiveImages.set(coverStar, `${window.SITE_BASEURL}/assets/img/persona/persona-cover-star${personaSource[personaName].star}.webp`, cardSizes);
             coverStar.alt = "rarity cover";
             coverStar.className = 'cover-star';
             coverStar.loading = index < 6 ? 'eager' : 'lazy';
@@ -457,6 +459,7 @@ async function initializePageContent() {
         wireCardInteractions();
 
         if (currentIndex === processed) {
+            window.LufelPageEntrance?.finish();
             triggerPersonaRoutingWhenReady();
             if (!window.hasInitialAutoSelected && containers.length > 0) {
                 const firstCard = containers[0];
@@ -591,10 +594,10 @@ async function initializePageContent() {
         const baseUrl = window.SITE_BASEURL || '';
         if (starCount >= 5) {
             // 5 stars = 5 gold stars
-            starHtml = Array(5).fill(`<img src="${baseUrl}/assets/img/character-detail/star5.png" alt="★" style="width:14px;height:14px;object-fit:contain;">`).join('');
+            starHtml = Array(5).fill(`<img ${ResponsiveImages.attributes(`${baseUrl}/assets/img/character-detail/star5.png`, '14px')} alt="★" style="width:14px;height:14px;object-fit:contain;">`).join('');
         } else {
             // < 5 stars = N silver stars
-            starHtml = Array(starCount).fill(`<img src="${baseUrl}/assets/img/character-detail/star4.png" alt="★" style="width:14px;height:14px;object-fit:contain;">`).join('');
+            starHtml = Array(starCount).fill(`<img ${ResponsiveImages.attributes(`${baseUrl}/assets/img/character-detail/star4.png`, '14px')} alt="★" style="width:14px;height:14px;object-fit:contain;">`).join('');
         }
 
         leftDiv.innerHTML = `
@@ -1378,18 +1381,21 @@ async function initializePageContent() {
         sortedPersonas = newSorted;
         if (!window.__personaInitialDetailPreloadStarted && typeof window.loadPersonaFile === 'function') {
             window.__personaInitialDetailPreloadStarted = true;
-            void window.loadPersonaFile(sortedPersonas[0]);
-            window.preloadPersonaFiles?.(sortedPersonas.slice(1, 6), false)
-                ?.catch(() => {})
-                ?.finally(() => window.startPersonaBackgroundPreload?.(sortedPersonas.slice(0, 6)));
+            const firstNames = sortedPersonas.slice(0, 6);
+            if (firstNames.length) void window.loadPersonaFile(firstNames[0]).catch(() => {});
+            window.LufelPageLifecycle?.afterFirstRender(async () => {
+                try {
+                    await window.preloadPersonaFiles?.(firstNames.slice(1), false);
+                } catch {
+                    // A missing file should not stop the remaining preload queue.
+                } finally {
+                    window.startPersonaBackgroundPreload?.(firstNames);
+                }
+            });
         }
         cardsContainer.innerHTML = ''; // Clear existing
         currentIndex = 0;
-        if ('requestIdleCallback' in window) {
-            requestIdleCallback(renderChunk, { timeout: 50 });
-        } else {
-            setTimeout(renderChunk, 0);
-        }
+        renderChunk();
     }
 
     // Initialize filtered count logic moved to end of render or handled within renderChunk updates? 

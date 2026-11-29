@@ -1,0 +1,16 @@
+{% case page.language %}
+{% when 'en' %}{% assign walking_label = 'Loading...' %}
+{% when 'jp' %}{% assign walking_label = '読み込み中...' %}
+{% when 'cn' %}{% assign walking_label = '加载中...' %}
+{% else %}{% assign walking_label = '로딩 중...' %}
+{% endcase %}
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/walking-loader.css?h={{ site.data.asset_versions.files['/assets/css/walking-loader.css'] }}">
+<script defer src="{{ site.baseurl }}/assets/js/walking-loader.js?h={{ site.data.asset_versions.files['/assets/js/walking-loader.js'] }}"></script>
+<div class="walking-loader{% if include.entrance %} walking-loader-entrance{% endif %}">
+    <img class="tactic-loading-gif" data-src="{{ site.baseurl }}/apps/tactic-maker/p5xkr_walk_960.gif" alt="" width="120">
+    <div class="tactic-loading-progress-container" aria-hidden="true">
+        <div class="tactic-loading-progress-bar"></div>
+    </div>
+    <div class="tactic-loading-percent" aria-hidden="true">0%</div>
+    <progress class="walking-loader-accessible" id="walking-progress" aria-label="{{ walking_label }}" max="1"></progress>
+</div>

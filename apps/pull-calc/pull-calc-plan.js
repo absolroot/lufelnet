@@ -160,7 +160,7 @@
         let scheduleScenario = this.scheduleScenario;
         if (!scheduleScenario) {
             const dropdown = document.getElementById('inputScheduleScenario');
-            scheduleScenario = dropdown ? dropdown.value : '3weeks';
+            scheduleScenario = dropdown?.value || DEFAULT_SCHEDULE_SCENARIO;
             // 드롭다운에서 가져온 값을 this.scheduleScenario에도 저장
             if (scheduleScenario) {
                 this.scheduleScenario = scheduleScenario;
@@ -570,18 +570,18 @@
             const position = charData.position || '';
             const element = charData.element || '';
             if (position) {
-                metaHtml += `<img src="${BASE_URL}/assets/img/character-cards/직업_${position}.png" alt="${position}" onerror="this.style.display='none'">`;
+                metaHtml += `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/직업_${position}.png`, '16px')} alt="${position}" onerror="this.style.display='none'">`;
             }
             if (element) {
-                metaHtml += `<img src="${BASE_URL}/assets/img/character-cards/속성_${element}.png" alt="${element}" onerror="this.style.display='none'">`;
+                metaHtml += `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/속성_${element}.png`, '16px')} alt="${element}" onerror="this.style.display='none'">`;
             }
             const isPlaceholder = this.isPlannerPlaceholderCharacter(target.name);
             const detailHref = isPlaceholder ? '#' : this.getCharacterDetailHref(target.name);
             const avatarHtml = isPlaceholder
                 ? `<div class="plan-item-avatar plan-item-avatar-placeholder" aria-hidden="true">?</div>`
                 : `<a class="character-detail-anchor plan-item-avatar-link" data-character="${target.name}" href="${detailHref}">
-                            <img class="plan-item-avatar" src="${BASE_URL}/assets/img/tier/${target.name}.webp" alt="${displayName}"
-                                 onerror="this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'">
+                            <img class="plan-item-avatar" ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${target.name}.webp`, '(max-width: 768px) 48px, 40px')} alt="${displayName}"
+                                 onerror="this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'">
                         </a>`;
 
             html += `
@@ -648,7 +648,7 @@
                                             <input type="number" data-index="${index}" data-field="extraEmber" value="${target.extraEmber || 0}" min="0">
                                         </div>
                                         <div class="plan-resource-input">
-                                            <img src="${BASE_URL}/assets/img/pay/정해진 운명.png" alt="">
+                                            <img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/pay/정해진 운명.png`, '16px')} alt="">
                                             <input type="number" data-index="${index}" data-field="extraTicket" value="${target.extraTicket || 0}" min="0">
                                         </div>
                                         <div class="plan-resource-input">
@@ -670,7 +670,7 @@
                                 <div class="status-column-label">${this.t('statusAvailable')}</div>
                                 <div class="status-column-values">
                                     <div class="status-column-value">
-                                        <img src="${BASE_URL}/assets/img/pay/정해진 운명.png" class="status-mini-icon">
+                                        <img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/pay/정해진 운명.png`, '(max-width: 768px) 14px, 16px')} class="status-mini-icon">
                                         <span>${walletBefore.ticket}</span>
                                     </div>
                                     <div class="status-column-value">
@@ -688,7 +688,7 @@
                                 <div class="status-column-label">${this.t('statusRequired')}</div>
                                 <div class="status-column-values">
                                     <div class="status-column-value">
-                                        <img src="${BASE_URL}/assets/img/pay/정해진 운명.png" class="status-mini-icon">
+                                        <img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/pay/정해진 운명.png`, '(max-width: 768px) 14px, 16px')} class="status-mini-icon">
                                         <span>${charTicketsNeeded}</span>
                                     </div>
                                     <div class="status-column-value">
@@ -704,7 +704,7 @@
                                 </div>
                                 <div class="status-column-values">
                                     <div class="status-column-value ${walletAfter.ticket < 0 ? 'negative' : ''}">
-                                        <img src="${BASE_URL}/assets/img/pay/정해진 운명.png" class="status-mini-icon">
+                                        <img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/pay/정해진 운명.png`, '(max-width: 768px) 14px, 16px')} class="status-mini-icon">
                                         <span>${walletAfter.ticket < 0 ? `(${Math.abs(walletAfter.ticket)})` : walletAfter.ticket}</span>
                                     </div>
                                     <div class="status-column-value ${walletAfter.weaponTicket < 0 ? 'negative' : ''}">

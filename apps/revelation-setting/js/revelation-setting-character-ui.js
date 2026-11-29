@@ -76,7 +76,7 @@
                 metaItems.push(`
                     <img
                         class="rs-character-meta-icon rs-character-meta-position"
-                        src="${d.escapeHtml(positionIcon)}"
+                        ${ResponsiveImages.attributes(positionIcon, '18px')}
                         alt="${d.escapeHtml(translatedPosition || position)}"
                         title="${d.escapeHtml(translatedPosition || position)}"
                     >
@@ -86,7 +86,7 @@
                 metaItems.push(`
                     <img
                         class="rs-character-meta-icon rs-character-meta-element"
-                        src="${d.escapeHtml(elementIcon)}"
+                        ${ResponsiveImages.attributes(elementIcon, '18px')}
                         alt="${d.escapeHtml(translatedElement || element)}"
                         title="${d.escapeHtml(translatedElement || element)}"
                     >
@@ -94,7 +94,7 @@
             }
             if (starIcon && rarity > 0) {
                 const stars = Array.from({ length: rarity }, () => `
-                    <img class="rs-character-meta-star" src="${d.escapeHtml(starIcon)}" alt="${safeStarLabel}">
+                    <img class="rs-character-meta-star" ${ResponsiveImages.attributes(starIcon, '14px')} alt="${safeStarLabel}">
                 `).join('');
                 metaItems.push(`<span class="rs-character-meta-stars" title="${d.escapeHtml(`${rarity}${d.t('common_star', 'Star')}`)}">${stars}</span>`);
             }
@@ -156,7 +156,7 @@
                 d.dom.elementFilters.innerHTML = available.elements.map((value) => `
                     <label class="rs-filter-chip">
                         <input type="checkbox" data-kind="element" value="${d.escapeHtml(value)}" ${d.state.characterFilters.elements.has(value) ? 'checked' : ''}>
-                        <img src="${d.escapeHtml(d.state.baseUrl)}/assets/img/character-cards/${encodeURIComponent(`속성_${value}`)}.png" alt="${d.escapeHtml(value)}">
+                        <img ${ResponsiveImages.attributes(`${d.state.baseUrl}/assets/img/character-cards/${encodeURIComponent(`속성_${value}`)}.png`, '20px')} alt="${d.escapeHtml(value)}">
                     </label>
                 `).join('');
             }
@@ -183,7 +183,7 @@
                 const chipHtml = available.positions.map((value) => `
                     <label class="rs-filter-chip">
                         <input type="checkbox" data-kind="position" value="${d.escapeHtml(value)}" ${d.state.characterFilters.positions.has(value) ? 'checked' : ''}>
-                        <img src="${d.escapeHtml(d.state.baseUrl)}/assets/img/character-cards/${encodeURIComponent(`직업_${value}`)}.png" alt="${d.escapeHtml(value)}">
+                        <img ${ResponsiveImages.attributes(`${d.state.baseUrl}/assets/img/character-cards/${encodeURIComponent(`직업_${value}`)}.png`, '20px')} alt="${d.escapeHtml(value)}">
                     </label>
                 `).join('');
 
@@ -316,7 +316,7 @@
 
                 button.addEventListener('click', async () => {
                     await d.handleCharacterSelection(name);
-                    d.setCharacterPanelOpen(false);
+                    if (d.state.selectedCharacter === name) d.setCharacterPanelOpen(false);
                 });
 
                 d.dom.characterList.appendChild(button);

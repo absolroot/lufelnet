@@ -58,7 +58,7 @@ function preloadHomeTacticPortraits(tactics) {
     const image = new Image();
     image.decoding = 'async';
     try { image.fetchPriority = 'high'; } catch (_) { image.setAttribute('fetchpriority', 'high'); }
-    image.src = getHomeTacticCharacterImageUrl(name);
+    TierImages.set(image, getHomeTacticCharacterImageUrl(name), 'clamp(38px, 12vw, 52px)');
   });
 }
 
@@ -92,7 +92,8 @@ async function fetchPublicHomeTactics(rawLang) {
     return tactics;
   }
 
-  const latestTactics = () => supabase.from('tactic_library_public')
+  const client = await window.loadHomeSupabase();
+  const latestTactics = () => client.from('tactic_library_public')
     .select('id,title,author,comment,created_at,url,party,likes')
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
@@ -301,7 +302,7 @@ function createHomePreviewFromParty(party) {
     charImg.loading = 'eager';
     charImg.decoding = 'async';
     charImg.setAttribute('fetchpriority', 'high');
-    charImg.src = getHomeTacticCharacterImageUrl(member.name);
+    TierImages.set(charImg, getHomeTacticCharacterImageUrl(member.name), 'clamp(38px, 12vw, 52px)');
     container.appendChild(charImg);
 
     const ritualLevel = parseInt(member.ritual);
@@ -337,7 +338,8 @@ window.homeHandleLike = async function (tacticId) {
       return;
     }
 
-    const { data: likeRow, error: likeError } = await supabase
+    const client = await window.loadHomeSupabase();
+    const { data: likeRow, error: likeError } = await client
       .from('tactic_likes')
       .select('id,likes,recent_like')
       .eq('tactic_id', String(tacticId))
@@ -355,10 +357,10 @@ window.homeHandleLike = async function (tacticId) {
     recent[ip] = new Date().toISOString();
 
     if (likeRow && likeRow.id) {
-      const { error: updateError } = await supabase.from('tactic_likes').update({ likes, recent_like: recent }).eq('id', likeRow.id);
+      const { error: updateError } = await client.from('tactic_likes').update({ likes, recent_like: recent }).eq('id', likeRow.id);
       if (updateError) throw updateError;
     } else {
-      const { error: insertError } = await supabase.from('tactic_likes').insert([{ tactic_id: String(tacticId), likes, recent_like: recent }]);
+      const { error: insertError } = await client.from('tactic_likes').insert([{ tactic_id: String(tacticId), likes, recent_like: recent }]);
       if (insertError) throw insertError;
     }
 

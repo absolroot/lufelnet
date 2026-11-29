@@ -98,57 +98,57 @@
                 <div class="filter-options">
                     <label>
                         <input type="checkbox" name="element" value="물리">
-                        <img src="{{ site.baseurl }}/assets/img/character-cards/속성_물리.png" alt="물리">
+                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_물리.png' sizes='20px' %} alt="물리">
                         <span></span>
                     </label>
                     <label>
                         <input type="checkbox" name="element" value="총격">
-                        <img src="{{ site.baseurl }}/assets/img/character-cards/속성_총격.png" alt="총격">
+                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_총격.png' sizes='20px' %} alt="총격">
                         <span></span>
                     </label>
                     <label>
                         <input type="checkbox" name="element" value="화염">
-                        <img src="{{ site.baseurl }}/assets/img/character-cards/속성_화염.png" alt="화염">
+                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_화염.png' sizes='20px' %} alt="화염">
                         <span></span>
                     </label>
                     <label>
                         <input type="checkbox" name="element" value="빙결">
-                        <img src="{{ site.baseurl }}/assets/img/character-cards/속성_빙결.png" alt="빙결">
+                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_빙결.png' sizes='20px' %} alt="빙결">
                         <span></span>
                     </label>
                     <label>
                         <input type="checkbox" name="element" value="전격">
-                        <img src="{{ site.baseurl }}/assets/img/character-cards/속성_전격.png" alt="전격">
+                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_전격.png' sizes='20px' %} alt="전격">
                         <span></span>
                     </label>
                     <label>
                         <input type="checkbox" name="element" value="질풍">
-                        <img src="{{ site.baseurl }}/assets/img/character-cards/속성_질풍.png" alt="질풍">
+                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_질풍.png' sizes='20px' %} alt="질풍">
                         <span></span>
                     </label>
                     <label>
                         <input type="checkbox" name="element" value="염동">
-                        <img src="{{ site.baseurl }}/assets/img/character-cards/속성_염동.png" alt="염동">
+                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_염동.png' sizes='20px' %} alt="염동">
                         <span></span>
                     </label>
                     <label>
                         <input type="checkbox" name="element" value="핵열">
-                        <img src="{{ site.baseurl }}/assets/img/character-cards/속성_핵열.png" alt="핵열">
+                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_핵열.png' sizes='20px' %} alt="핵열">
                         <span></span>
                     </label>
                     <label>
                         <input type="checkbox" name="element" value="축복">
-                        <img src="{{ site.baseurl }}/assets/img/character-cards/속성_축복.png" alt="축복">
+                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_축복.png' sizes='20px' %} alt="축복">
                         <span></span>
                     </label>
                     <label>
                         <input type="checkbox" name="element" value="주원">
-                        <img src="{{ site.baseurl }}/assets/img/character-cards/속성_주원.png" alt="주원">
+                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_주원.png' sizes='20px' %} alt="주원">
                         <span></span>
                     </label>
                     <label>
                         <input type="checkbox" name="element" value="만능">
-                        <img src="{{ site.baseurl }}/assets/img/character-cards/속성_만능.png" alt="만능">
+                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_만능.png' sizes='20px' %} alt="만능">
                         <span></span>
                     </label>
                 </div>
@@ -338,7 +338,7 @@
             // 중복 로딩 방지
             document.querySelectorAll('script[src*="/data/character_info.js"]').forEach(s => s.remove());
             const s = document.createElement('script');
-            s.src = '/data/character_info.js';
+            s.src = "{{ site.baseurl }}/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}";
             s.onload = () => resolve();
             s.onerror = () => reject(new Error('Failed to load /data/character_info.js'));
             document.head.appendChild(s);
@@ -517,8 +517,8 @@
         }
 
         const aliasFile = statIconAliasMap[i18nKey] || '';
-        const fallbackAttr = aliasFile ? ` data-icon-fallback="{{ site.baseurl }}/assets/img/stat-icon/${aliasFile}.png" onerror="if(this.dataset.iconFallback&&!this.dataset.iconFallbackTried){this.dataset.iconFallbackTried='1';this.src=this.dataset.iconFallback;}else{this.style.display='none';}"` : ` onerror="this.style.display='none';"`;
-        return `<span class="rev-stat-label"><img class="rev-stat-icon" src="{{ site.baseurl }}/assets/img/stat-icon/${iconFile}.png" alt="" loading="lazy" decoding="async"${fallbackAttr}><span class="${textClass}">${label}</span></span>`;
+        const fallbackAttr = aliasFile ? ` data-icon-fallback="{{ site.baseurl }}/assets/img/stat-icon/${aliasFile}.png" onerror="if(this.dataset.iconFallback&&!this.dataset.iconFallbackTried){this.dataset.iconFallbackTried='1';ResponsiveImages.set(this,this.dataset.iconFallback,'16px');}else{this.style.display='none';}"` : ` onerror="this.style.display='none';"`;
+        return `<span class="rev-stat-label"><img class="rev-stat-icon" ${ResponsiveImages.attributes(`{{ site.baseurl }}/assets/img/stat-icon/${iconFile}.png`, '16px')} alt="" loading="lazy" decoding="async"${fallbackAttr}><span class="${textClass}">${label}</span></span>`;
     }
 
     // Placeholder main stats ranges (fill exact values later from image)
@@ -711,12 +711,7 @@
             }
 
             // 데이터 로드
-            await loadLanguageData(currentLang);
-            // 캐릭터 데이터 로드
-            await loadCharacterData();
-            // 모든 캐릭터의 setting.js 로드
-            // Load external stats JSON (non-blocking for rest of page build)
-            await loadRevStatsData();
+            await Promise.all([loadLanguageData(currentLang), loadCharacterData(), loadRevStatsData()]);
 
             // 페이지 초기화
             await initializePageContent();
@@ -964,6 +959,17 @@
             return normalizeSearchText(searchParts.join(' '));
         }
 
+        function createCardImage(src, alt, className, sizes, eager) {
+            const image = document.createElement('img');
+            image.alt = alt;
+            image.className = className;
+            image.loading = eager ? 'eager' : 'lazy';
+            image.decoding = 'async';
+            image.addEventListener('load', () => image.classList.add('revelation-image-loaded'), { once: true });
+            ResponsiveImages.set(image, src, sizes);
+            return image;
+        }
+
         // Create card for each revelation
         allRevelations.forEach((revelation, index) => {
             const card = document.createElement('div');
@@ -1003,26 +1009,12 @@
             imgContainer.className = 'img-container';
 
             // Revelation image - use Korean name for file path
-            const img = document.createElement('img');
-            img.src = `{{ site.baseurl }}/assets/img/revelation/${koreanName}.webp`;
-            img.alt = revelation.name;
-            img.className = 'revelation-img';
-            img.loading = index < 4 ? 'eager' : 'lazy';
-            img.decoding = 'async';
+            const img = createCardImage(`{{ site.baseurl }}/assets/img/revelation/${koreanName}.webp`, revelation.name, 'revelation-img', '(max-width: 1200px) 60px, 90px', index < 4);
             if (index < 4) img.fetchPriority = 'high';
-
-            // Name image - use Korean name for file path
-            const nameImg = document.createElement('img');
-            nameImg.src = `{{ site.baseurl }}/assets/img/revelation/${koreanName}.png`;
-            nameImg.alt = revelation.name;
-            nameImg.className = 'name-img';
-            nameImg.loading = index < 4 ? 'eager' : 'lazy';
-            nameImg.decoding = 'async';
-
             imgContainer.appendChild(img);
 
-            if (currentLang == 'kr') {
-                imgContainer.appendChild(nameImg);
+            if (currentLang === 'kr') {
+                imgContainer.appendChild(createCardImage(`{{ site.baseurl }}/assets/img/revelation/${koreanName}.png`, revelation.name, 'name-img', '(max-width: 1200px) 27.2px, 36px', index < 4));
             }
 
             // Info container
@@ -1208,7 +1200,7 @@
 
                     const cimg = document.createElement('img');
                     cimg.className = 'character-img';
-                    cimg.src = `{{ site.baseurl }}/assets/img/tier/${u}.webp`;
+                    TierImages.set(cimg, `{{ site.baseurl }}/assets/img/tier/${u}.webp`, '32px');
                     cimg.alt = u;
                     cimg.loading = 'lazy';
                     cimg.onerror = function () { this.onerror = null; this.src = `{{ site.baseurl }}/assets/img/character-half/${u}.webp`; };
@@ -1220,7 +1212,7 @@
                     const ele = cdata && cdata.element ? cdata.element : '';
                     if (pos) {
                         const pi = document.createElement('img');
-                        pi.src = `{{ site.baseurl }}/assets/img/character-cards/직업_${pos}.png`;
+                        ResponsiveImages.set(pi, `{{ site.baseurl }}/assets/img/character-cards/직업_${pos}.png`, '16px');
                         pi.alt = pos;
                         pi.loading = 'lazy';
                         pi.className = 'char-icon';
@@ -1228,7 +1220,7 @@
                     }
                     if (ele) {
                         const ei = document.createElement('img');
-                        ei.src = `{{ site.baseurl }}/assets/img/character-cards/속성_${ele}.png`;
+                        ResponsiveImages.set(ei, `{{ site.baseurl }}/assets/img/character-cards/속성_${ele}.png`, '16px');
                         ei.alt = ele;
                         ei.loading = 'lazy';
                         ei.className = 'char-icon';

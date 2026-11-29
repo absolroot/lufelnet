@@ -4,83 +4,6 @@
   'use strict';
 
   const BASE_URL = (typeof window !== 'undefined' && window.BASE_URL) ? window.BASE_URL : '';
-  const APP_VERSION = (typeof window !== 'undefined' && window.APP_VERSION) ? window.APP_VERSION : Date.now().toString();
-
-  // No-op: do not delete data globals; they are provided by data files
-
-  // Load data files
-  async function loadDataFiles() {
-    return new Promise((resolve, reject) => {
-      // Remove any previous scripts to avoid duplication
-      document.querySelectorAll('script[src*="/data/kr/wonder/weapons.js"]').forEach(s => s.remove());
-      document.querySelectorAll('script[src*="/data/character_info.js"]').forEach(s => s.remove());
-
-      const scripts = [
-        '/data/kr/wonder/weapons.js',
-        '/data/character_info.js',
-      ];
-
-      let loaded = 0;
-      scripts.forEach(src => {
-        const s = document.createElement('script');
-        const hash = window.__WONDER_WEAPON_DATA_HASHES__?.[src];
-        s.src = `${BASE_URL}${src}${hash ? `?h=${encodeURIComponent(hash)}` : ''}`;
-        s.onload = () => {
-          loaded++;
-          if (loaded === scripts.length) {
-            resolve();
-          }
-        };
-        s.onerror = () => reject(new Error('Failed to load ' + src));
-        document.head.appendChild(s);
-      });
-    });
-  }
-
-  // Per-character party loader (new structure)
-  function loadScript(src) {
-    return new Promise((resolve, reject) => {
-      const exists = Array.from(document.scripts).some(s => s.src && s.src.includes(src));
-      if (exists) return resolve();
-      const s = document.createElement('script');
-      s.src = src;
-      s.onload = () => resolve();
-      s.onerror = () => reject(new Error('Failed to load ' + src));
-      document.head.appendChild(s);
-    });
-  }
-
-  async function loadJSON(src) {
-    const res = await fetch(src, { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return res.json();
-  }
-
-  async function loadPerCharacterParty(name) {
-    try {
-      window.recommendParty = window.recommendParty || {};
-      const folder = encodeURIComponent(name);
-      const base = `/data/characters/${folder}/party`;
-      // Try JS first
-      await loadScript(`${base}.js?v=${APP_VERSION}`);
-      if (window.recommendParty && window.recommendParty[name]) return;
-      // Fallback to JSON
-      const data = await loadJSON(`${base}.json?v=${APP_VERSION}`);
-      window.recommendParty[name] = data || {};
-    } catch (e) {
-      // Silent: some characters might not have party data
-    }
-  }
-
-  async function loadAllPartyData() {
-    window.recommendParty = window.recommendParty || {};
-    const list = (typeof characterList !== 'undefined' && characterList)
-      ? [...(characterList.mainParty || []), ...(characterList.supportParty || [])]
-      : [];
-    if (!list.length) return;
-    await Promise.all(list.map(loadPerCharacterParty));
-  }
-
   // i18n helper - uses global t() function from i18n-service
   function t(key, defaultValue = '') {
     if (typeof window.t === 'function') {
@@ -534,11 +457,9 @@
   }
 
   function isPriorityUser(koreanCharName, koreanWeaponName) {
-    if (typeof recommendParty === 'undefined') return false;
-    const cfg = recommendParty[koreanCharName];
-    if (!cfg || !Array.isArray(cfg.weapon)) return false;
+    const weapons = window.wonderWeaponRecommendations[koreanCharName] || [];
     const target = normWeaponName(koreanWeaponName);
-    return cfg.weapon.some(w => normWeaponName(w) === target && /!/.test(w));
+    return weapons.some(w => normWeaponName(w) === target && w.includes('!'));
   }
 
   // Sorting state
@@ -592,16 +513,10 @@
   }
 
   function findUsersOfWeapon(koreanName) {
-    const users = [];
-    if (typeof recommendParty === 'undefined') return users;
-
     const target = normWeaponName(koreanName);
-    Object.entries(recommendParty).forEach(([charName, cfg]) => {
-      if (!cfg || !Array.isArray(cfg.weapon)) return;
-      const has = cfg.weapon.some(w => normWeaponName(w) === target);
-      if (has) users.push(charName);
-    });
-    return users;
+    return Object.keys(window.wonderWeaponRecommendations).filter(name =>
+      window.wonderWeaponRecommendations[name].some(w => normWeaponName(w) === target)
+    );
   }
 
   // 탭 생성 함수
@@ -716,6 +631,7 @@
       });
 
       tabsContainer.appendChild(tab);
+      window.LufelPageEntrance?.revealImage(img);
 
       // 탭 생성 후 shard 아이콘 업데이트
       updateWeaponTabShardIcon(krName);
@@ -1061,12 +977,12 @@
 
         html += `
           <a href="${href}" class="character-link${isPriority ? ' priority' : ''}">
-            <img src="${BASE_URL}/assets/img/tier/${u}.webp" alt="${u}" class="character-img" loading="lazy" onerror="this.onerror=null; this.src='${BASE_URL}/assets/img/character-half/${u}.webp';">
+            <img ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${u}.webp`, '40px')} alt="${u}" class="character-img" loading="lazy" onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-half/${u}.webp';">
             <div class="character-info">
               <span class="character-name${isPriority ? ' priority' : ''}">${charLabel}</span>
               <span class="char-icons">
-                ${pos ? `<img src="${BASE_URL}/assets/img/character-cards/직업_${pos}.png" alt="${pos}" loading="lazy" class="char-icon">` : ''}
-                ${ele ? `<img src="${BASE_URL}/assets/img/character-cards/속성_${ele}.png" alt="${ele}" loading="lazy" class="char-icon">` : ''}
+                ${pos ? `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/직업_${pos}.png`, '18px')} alt="${pos}" loading="lazy" class="char-icon">` : ''}
+                ${ele ? `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/속성_${ele}.png`, '18px')} alt="${ele}" loading="lazy" class="char-icon">` : ''}
               </span>
             </div>
           </a>
@@ -1235,7 +1151,7 @@
         html += `
           <a href="${href}" class="dialog-choice">
             <div class="dialog-choice-content">
-              <img src="${BASE_URL}/assets/img/tier/${releaseVal}.webp" alt="${releaseVal}" class="character-img-small" loading="lazy" onerror="this.onerror=null; this.src='${BASE_URL}/assets/img/character-half/${releaseVal}.webp';">
+              <img ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${releaseVal}.webp`, '32px')} alt="${releaseVal}" class="character-img-small" loading="lazy" onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-half/${releaseVal}.webp';">
               <span>${charLabel}</span>
             </div>
           </a>
@@ -1276,7 +1192,7 @@
               <div class="stamp-release-name">${stampNameLabel}</div>
               <a href="${href}" class="dialog-choice">
                 <div class="dialog-choice-content">
-                  <img src="${BASE_URL}/assets/img/tier/${charName}.webp" alt="${charName}" class="character-img-small" loading="lazy" onerror="this.onerror=null; this.src='${BASE_URL}/assets/img/character-half/${charName}.webp';">
+                  <img ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${charName}.webp`, '32px')} alt="${charName}" class="character-img-small" loading="lazy" onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-half/${charName}.webp';">
                   <span>${charLabel}</span>
                 </div>
               </a>
@@ -1307,6 +1223,9 @@
     html += `</div></div>`; // section-content, detail-section 닫기
 
     detailContainer.innerHTML = html;
+    window.LufelPageEntrance?.revealImage(detailContainer.querySelector('.detail-header-image'));
+    const progress = document.getElementById('walking-progress');
+    progress.value = progress.max;
     window.LufelPageEntrance?.finish();
 
     // Collapsible 섹션 초기화 (라이브러리 사용)
@@ -1493,9 +1412,10 @@
       if (!isSeoDetailPage) {
         updateSEO();
       }
-      await loadDataFiles();
       updateStaticTexts();
-      await loadAllPartyData();
+      const progress = document.getElementById('walking-progress');
+      progress.max = 2;
+      progress.value = 1;
 
       // 필터 이벤트 핸들러
       document.querySelectorAll('.source-filter-btn').forEach(btn => {

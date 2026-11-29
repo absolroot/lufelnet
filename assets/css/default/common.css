@@ -298,6 +298,15 @@ body {
     margin-left: auto;
 }
 
+.header-container:has(> .nitro-ad-container--header [data-nitro-placement-empty]) {
+    position: relative;
+}
+
+.header-container > .nitro-ad-container--header:has([data-nitro-placement-empty]) {
+    position: absolute;
+    inset-inline-end: 0;
+}
+
 .header-container h1 {
     font-size: 28px;
     color: rgb(255, 255, 255, 0.9);
@@ -442,6 +451,10 @@ body {
     overflow: hidden;
 }
 
+.nitro-ad-container:has(.nitro-ad-slot[data-nitro-placement-empty]) {
+    margin-block: 0;
+}
+
 .nitro-ad-container--with-placeholder {
     position: relative;
 }
@@ -482,7 +495,6 @@ body {
     transform: translateX(-50%);
 }
 
-.nitro-ad-container--has-content .nitro-ad-placeholder,
 .nitro-ad-slot-frame:has([data-nitro-creative-visible], [data-nitro-placement-empty]) .nitro-ad-placeholder {
     display: none;
 }
@@ -504,7 +516,7 @@ body {
 }
 
 .nitro-ad-slot[data-nitro-collapse-until-rendered="true"],
-.nitro-ad-slot[data-nitro-collapse-on-empty="true"]:is([data-nitro-creative-visible], [data-nitro-placement-empty]) {
+.nitro-ad-slot:is([data-nitro-creative-visible], [data-nitro-placement-empty]) {
     min-height: 0 !important;
     height: var(--nitro-rendered-height, 0px) !important;
 }
@@ -1448,4 +1460,23 @@ body.nav-locked {
     body .persona-filter-options .persona-filter-label img,
     body .filter-item[data-checked],
     body .filter-item[data-checked] .filter-icon { transition: none; }
+}
+
+/* Shared loading indicators keep the size and positioning of inline controls. */
+body :is(.loading-spinner, .gallery-spinner, .sc-loading-spinner) {
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgb(255 255 255 / 16%);
+    border-top-color: #e12b32;
+    border-radius: 50%;
+    animation: lufel-spinner 700ms linear infinite;
+}
+body :is(.login-provider-spinner, .tactic-upload-spinner, .character-portrait-spinner) {
+    border-color: rgb(255 255 255 / 16%);
+    border-top-color: #e12b32;
+}
+@keyframes lufel-spinner { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+    body :is(.loading-spinner, .gallery-spinner, .sc-loading-spinner) { animation: none; }
 }

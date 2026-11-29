@@ -170,21 +170,6 @@
         return Math.floor(n);
     }
 
-    async function fetchCharactersData(url) {
-        try {
-            const res = await fetch(url);
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const text = await res.text();
-            const sandbox = {};
-            const win = (new Function('window', `${text}\n; return window;`))(sandbox);
-            const list = win.characterList || { mainParty: [], supportParty: [] };
-            const data = win.characterData || {};
-            return { characterList: list, characterData: data };
-        } catch (_) {
-            return null;
-        }
-    }
-
     function normalizeItems(items) {
         if (!Array.isArray(items)) return null;
         return items
@@ -359,7 +344,7 @@
             const imgWrap = document.createElement('div');
             imgWrap.className = 'character-card-img';
             const img = document.createElement('img');
-            img.src = `${window.BASE_URL || ''}/assets/img/tier/${encodeURIComponent(characterKey)}.webp`;
+            TierImages.set(img, `${window.BASE_URL || ''}/assets/img/tier/${encodeURIComponent(characterKey)}.webp`, '(max-width: 670px) 80px, 98px');
             img.alt = characterKey;
             img.draggable = false;
             imgWrap.appendChild(img);
@@ -395,10 +380,11 @@
         const staticAssetUrl = (path) => window.getHomeStaticAssetUrl
             ? window.getHomeStaticAssetUrl(path)
             : `${window.BASE_URL || ''}${path}`;
+        const readRoster = window.getHomeCharacterRoster || window.CharacterDataUtils.fetchCharacterScriptData;
         const [kr, glb] = await Promise.all([
-            fetchCharactersData(staticAssetUrl('/data/character_info.js')),
+            readRoster(staticAssetUrl('/data/character_info.js')),
             shouldUseGlbReleaseOrder(selectedRegion)
-                ? fetchCharactersData(staticAssetUrl('/data/character_info_glb.js'))
+                ? readRoster(staticAssetUrl('/data/character_info_glb.js'))
                 : Promise.resolve(null)
         ]);
 
@@ -431,7 +417,7 @@
             } catch (_) { }
 
             const globalRoster = (lang === 'en' || lang === 'jp') && !spoilerEnabled;
-            const roster = globalRoster ? (glb || await fetchCharactersData(staticAssetUrl('/data/character_info_glb.js'))) : kr;
+            const roster = globalRoster ? (glb || await readRoster(staticAssetUrl('/data/character_info_glb.js'))) : kr;
             if (!roster) return [];
 
             const { mainParty = [], supportParty = [] } = roster.characterList || {};

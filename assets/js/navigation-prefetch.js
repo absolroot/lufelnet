@@ -45,28 +45,43 @@
         return !url.search && /^\/(?:kr|en|jp|cn)\/(?:character|tier)\/$/.test(path) ? url : null;
     }
 
-    function warmCharacterResources(name, files) {
+    // Automatic downloads share a small queue so a navigation can use the network immediately.
+    const resourceQueue = [];
+    let activeResources = 0;
+    function drainResourceQueue() {
+        while (canPrefetch() && activeResources < 2 && resourceQueue.length) {
+            const url = resourceQueue.shift();
+            activeResources++;
+            fetch(url, { priority: 'low' }).then(async response => {
+                if (!response.ok) throw new Error('Character resource unavailable');
+                // fetch resolves at the headers. Hold the slot until the body reaches the cache.
+                await response.arrayBuffer();
+            }).catch(() => characterResources.delete(url)).finally(() => {
+                activeResources--;
+                drainResourceQueue();
+            });
+        }
+    }
+
+    function warmCharacterResources(name, files, intent = false) {
         const hashes = window.__CHARACTER_INITIAL_RESOURCE_HASHES;
         if (!hashes || !Object.hasOwn(hashes, name)) return;
+        const urls = [];
         for (const file of files || Object.keys(hashes[name])) {
             const hash = hashes[name][file];
             if (!hash) continue;
             const url = basePath + '/data/characters/' + encodeURIComponent(name) + '/' + file + '.js?h=' + hash;
-            if (characterResources.has(url)) continue;
-            characterResources.add(url);
-            if (file === 'party' || file === 'innate') {
-                fetch(url, { priority: 'low' }).then(response => {
-                    if (!response.ok) characterResources.delete(url);
-                }).catch(() => characterResources.delete(url));
-                continue;
+            if (characterResources.has(url)) {
+                const queued = intent ? resourceQueue.indexOf(url) : -1;
+                if (queued < 0) continue;
+                resourceQueue.splice(queued, 1);
             }
-            const hint = document.createElement('link');
-            hint.rel = 'prefetch';
-            hint.as = 'script';
-            hint.href = url;
-            hint.onerror = () => characterResources.delete(url);
-            document.head.appendChild(hint);
+            characterResources.add(url);
+            urls.push(url);
         }
+        if (intent) resourceQueue.unshift(...urls);
+        else resourceQueue.push(...urls);
+        drainResourceQueue();
     }
 
     function warmCharacter(name) {
@@ -74,7 +89,7 @@
         if (!index || !Object.hasOwn(index, name) || characters.has(name) || characters.size >= characterLimit) return false;
 
         characters.add(name);
-        warmCharacterResources(name, initialCharacterFiles);
+        warmCharacterResources(name, initialCharacterFiles, true);
         return true;
     }
 
@@ -137,7 +152,7 @@
                 for (const name of names.slice(0, latestCharacterCount)) {
                     const image = new Image();
                     image.fetchPriority = 'low';
-                    image.src = basePath + '/assets/img/character-cards/' + name + '.webp';
+                    ResponsiveImages.setRosterPortrait(image, basePath + '/assets/img/character-cards/' + name + '.webp');
                 }
             } catch (_) {
                 // The roster page loads its own images if prefetching fails.
@@ -220,7 +235,10 @@
 
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState !== 'visible') cancelIntent();
-        else drainPortraitQueue();
+        else {
+            drainResourceQueue();
+            drainPortraitQueue();
+        }
     });
 
     window.LufelNavigationPrefetch = { prepareHomePrefetch, prepareCharacterPrefetch, latestCharacterCount };

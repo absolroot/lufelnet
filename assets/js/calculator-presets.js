@@ -184,8 +184,8 @@
 
             dialog.querySelector('h2').textContent = name;
             const portrait = dialog.querySelector('.calculator-preset-heading img');
-            portrait.addEventListener('error', () => { portrait.src = fallbackPortrait; }, { once: true });
-            portrait.src = `${BASE_URL}/assets/img/tier/${encodeURIComponent(group)}.webp`;
+            portrait.addEventListener('error', () => { portrait.removeAttribute('srcset'); portrait.src = fallbackPortrait; }, { once: true });
+            TierImages.set(portrait, `${BASE_URL}/assets/img/tier/${encodeURIComponent(group)}.webp`, '40px');
             dialog.querySelector('.calculator-preset-modes').setAttribute('aria-label', labels.mode);
             dialog.querySelectorAll('[data-label]').forEach(el => { el.textContent = labels[el.dataset.label]; });
             dialog.querySelectorAll('[data-stat-label]').forEach(el => { el.textContent = statLabel; });

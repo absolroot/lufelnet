@@ -1,5 +1,5 @@
 // Capture utilities for tactic page
-// Requires html-to-image (loaded via CDN in apps/tactic/index.html)
+// Uses the shared html-to-image loader.
 (function(){
   function showLoading(text){
     const el = document.createElement('div');
@@ -141,7 +141,8 @@
           return true;
         }
       };
-      const dataUrl = await htmlToImage.toPng(mainWrapper, opts);
+      const library = await window.loadLufelCaptureLibrary();
+      const dataUrl = await library.toPng(mainWrapper, opts);
       loading.textContent = 'Downloading...';
       downloadDataUrl(dataUrl);
       loading.textContent = 'Done!';

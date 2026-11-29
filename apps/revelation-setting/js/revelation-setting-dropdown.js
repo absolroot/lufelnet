@@ -22,6 +22,7 @@
 
             host.innerHTML = '';
 
+            const iconSize = config.iconSize || '16px';
             const items = Array.isArray(config.items) ? config.items : [];
             const includeEmpty = !!config.includeEmptyOption;
             const disabled = !!config.disabled;
@@ -72,11 +73,12 @@
                 text.textContent = label || placeholder;
 
                 if (iconPath) {
-                    icon.src = iconPath;
+                    ResponsiveImages.set(icon, iconPath, iconSize);
                     icon.hidden = false;
                     icon.onerror = function onIconError() {
                         const fallback = derivePngFromWebp(this.src);
                         if (fallback && this.src !== fallback) {
+                            this.removeAttribute('srcset');
                             this.src = fallback;
                             return;
                         }
@@ -84,6 +86,8 @@
                     };
                 } else {
                     icon.hidden = true;
+                    icon.removeAttribute('srcset');
+                    icon.removeAttribute('sizes');
                     icon.removeAttribute('src');
                 }
             }
@@ -105,11 +109,12 @@
                 optionIcon.className = 'rs-dropdown-option-icon';
                 optionIcon.alt = '';
                 if (item.icon) {
-                    optionIcon.src = item.icon;
+                    ResponsiveImages.set(optionIcon, item.icon, iconSize);
                     optionIcon.hidden = false;
                     optionIcon.onerror = function onOptionIconError() {
                         const fallback = derivePngFromWebp(this.src);
                         if (fallback && this.src !== fallback) {
+                            this.removeAttribute('srcset');
                             this.src = fallback;
                             return;
                         }

@@ -729,13 +729,16 @@
         const classes = ['card', 'character-tile', 'character-tile--portrait', 'sc-share-card', owned ? 'is-owned' : 'is-unowned', selected ? 'is-selected' : '', opts.capture ? 'is-capture' : ''].filter(Boolean).join(' ');
         const displayName = getCardDisplayName(character);
         const imageLoading = opts.capture ? 'eager' : 'lazy';
+        const imageAttributes = (src, sizes) => opts.capture
+            ? `src="${escapeHtml(src)}"`
+            : ResponsiveImages.attributes(src, sizes);
         return `
             <button type="button" class="${classes}" data-character-key="${escapeHtml(character.key)}" aria-pressed="${selected ? 'true' : 'false'}">
                 <div class="position-container">
-                    <img src="${escapeHtml(getPositionIconSrc(character.rawPosition))}" alt="${escapeHtml(character.position)}" class="position-icon" loading="${imageLoading}">
+                    <img ${imageAttributes(getPositionIconSrc(character.rawPosition), '(max-width: 720px) 18.4px, (max-width: 1200px) 20.6px, 22.5px')} alt="${escapeHtml(character.position)}" class="position-icon" loading="${imageLoading}">
                 </div>
                 <img src="${escapeHtml(getCardImageSrc(character.key))}" alt="${escapeHtml(character.name)}" class="character-img loaded" loading="${imageLoading}" onerror="this.onerror=null;this.src='${escapeHtml(getCardFallbackSrc())}'">
-                <img src="${escapeHtml(getElementIconSrc(character.rawElement))}" alt="${escapeHtml(character.element)}" class="element-icon" loading="${imageLoading}">
+                <img ${imageAttributes(getElementIconSrc(character.rawElement), '(max-width: 720px) 10.8px, (max-width: 1200px) 12.1px, 13.2px')} alt="${escapeHtml(character.element)}" class="element-icon" loading="${imageLoading}">
                 ${renderCardStatus(entry)}
                 <span class="name-text"
                     data-persona3="${character.persona3 ? 'true' : 'false'}"
@@ -971,7 +974,6 @@
     function renderAll() {
         renderGrid();
         renderEditorPanel();
-        renderCaptureFrame();
     }
 
     function renderSelectionState() {
@@ -991,13 +993,6 @@
         }
 
         renderEditorPanel();
-
-        const captureGrid = dom.captureFrame ? dom.captureFrame.querySelector('.sc-capture-grid') : null;
-        if (captureGrid) {
-            patchCharacterCard(captureGrid, characterKey, { capture: true });
-        } else {
-            renderCaptureFrame();
-        }
     }
 
     function syncSpoilerControl() {

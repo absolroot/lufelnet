@@ -232,5 +232,10 @@
         showPreview: (mode) => { if (LOCAL_HOSTS.has(location.hostname)) { finish('blocked'); show(mode === 'mobile' ? 'mobile' : 'desktop'); } },
         resetForPreview: () => { if (LOCAL_HOSTS.has(location.hostname)) { try { localStorage.removeItem(STORAGE_KEY); } catch (_) { } removeUi(); } }
     });
-    init();
+    // A deferred script can run while other deferred scripts are still pending.
+    if (document.readyState === 'interactive' && document.currentScript?.defer) {
+        document.addEventListener('DOMContentLoaded', init, { once: true });
+    } else {
+        init();
+    }
 })();

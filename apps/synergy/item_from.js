@@ -346,7 +346,7 @@
             
             html += `
                 <div class="item-tree-node" style="margin-left: ${marginLeft}px;">
-                    ${iconPath ? `<img src="${iconPath}" alt="${node.name}" class="item-tree-icon" onerror="this.onerror=null; this.style.display='none';">` : ''}
+                    ${iconPath ? `<img ${SynergyImages.attributes(iconPath, '24px')} alt="${node.name}" class="item-tree-icon" onerror="this.onerror=null; this.style.display='none';">` : ''}
                     <div class="item-tree-info">
                         <div class="item-tree-header">
                             <span class="item-tree-name">${node.name}</span>

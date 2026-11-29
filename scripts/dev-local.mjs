@@ -199,10 +199,15 @@ function logDevError(message) {
 }
 
 async function refreshBuildAssets() {
+  const indexExitCode = await runOneShotCommand('page-indexes', process.execPath, ['scripts/build/generate-synergy-weapon-indexes.mjs']);
+  if (indexExitCode !== 0) throw new Error('Page index generation failed');
+  const imageExitCode = await runOneShotCommand('responsive-images', process.execPath, ['scripts/build/generate-responsive-images.mjs']);
+  if (imageExitCode !== 0) throw new Error('Responsive image generation failed');
   const social = await generateSocialImages();
   const assets = generateAssetVersions();
   const metadataPath = path.join(PROJECT_ROOT, '.jekyll-metadata');
-  const manifestMtime = Math.max(fs.statSync(assets.outputPath).mtimeMs, fs.statSync(social.outputPath).mtimeMs);
+  const imageWidthsPath = path.join(PROJECT_ROOT, '_data', 'responsive_images.json');
+  const manifestMtime = Math.max(...[assets.outputPath, social.outputPath, imageWidthsPath, ...['synergy_tabs.json', 'wonder_weapon_recommendations.json'].map(name => path.join(PROJECT_ROOT, '_data', name))].map(file => fs.statSync(file).mtimeMs));
   const metadataMtime = fs.existsSync(metadataPath) ? fs.statSync(metadataPath).mtimeMs : 0;
   if (manifestMtime > metadataMtime && fs.existsSync(metadataPath)) {
     fs.rmSync(metadataPath, { force: true });

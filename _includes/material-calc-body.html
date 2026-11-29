@@ -109,7 +109,7 @@
     <div class="filter-section" id="plannerFilterSection">
         <div class="filter-header" style="display:flex;align-items:center;gap:8px;">
             <button type="button" class="filter-toggle-btn" id="plannerFilterToggle" aria-expanded="false" aria-controls="plannerFilterContent">
-                <img src="{{ site.baseurl }}/assets/img/character-cards/filter.png" alt="필터" />
+                <img {% include responsive-image-attributes.html path='/assets/img/character-cards/filter.png' sizes='20px' %} alt="필터" />
                 <span data-i18n="filterLabel">-</span>
             </button>
             <div style="flex:1"></div>
@@ -139,7 +139,7 @@
                 </button>
             </label>
             <button class="filter-reset-btn" id="plannerFilterReset" style="display:none;">
-                <img src="{{ site.baseurl }}/assets/img/character-cards/reset.png" alt="초기화" />
+                <img {% include responsive-image-attributes.html path='/assets/img/character-cards/reset.png' sizes='22px' %} alt="초기화" />
             </button>
         </div>
 
@@ -149,46 +149,46 @@
                 <h3 data-i18n="filterGroupElement">-</h3>
                 <div class="filter-options">
                     <label><input type="checkbox" name="element" value="물리"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/속성_물리.png" alt="물리"><span></span></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_물리.png' sizes='22px' %} alt="물리"><span></span></label>
                     <label><input type="checkbox" name="element" value="총격"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/속성_총격.png" alt="총격"><span></span></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_총격.png' sizes='22px' %} alt="총격"><span></span></label>
                     <label><input type="checkbox" name="element" value="화염"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/속성_화염.png" alt="화염"><span></span></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_화염.png' sizes='22px' %} alt="화염"><span></span></label>
                     <label><input type="checkbox" name="element" value="빙결"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/속성_빙결.png" alt="빙결"><span></span></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_빙결.png' sizes='22px' %} alt="빙결"><span></span></label>
                     <label><input type="checkbox" name="element" value="전격"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/속성_전격.png" alt="전격"><span></span></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_전격.png' sizes='22px' %} alt="전격"><span></span></label>
                     <label><input type="checkbox" name="element" value="질풍"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/속성_질풍.png" alt="질풍"><span></span></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_질풍.png' sizes='22px' %} alt="질풍"><span></span></label>
                     <label><input type="checkbox" name="element" value="염동"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/속성_염동.png" alt="염동"><span></span></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_염동.png' sizes='22px' %} alt="염동"><span></span></label>
                     <label><input type="checkbox" name="element" value="핵열"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/속성_핵열.png" alt="핵열"><span></span></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_핵열.png' sizes='22px' %} alt="핵열"><span></span></label>
                     <label><input type="checkbox" name="element" value="축복"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/속성_축복.png" alt="축복"><span></span></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_축복.png' sizes='22px' %} alt="축복"><span></span></label>
                     <label><input type="checkbox" name="element" value="주원"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/속성_주원.png" alt="주원"><span></span></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_주원.png' sizes='16px' %} alt="주원"><span></span></label>
                     <label><input type="checkbox" name="element" value="만능"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/속성_만능.png" alt="만능"><span></span></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/속성_만능.png' sizes='22px' %} alt="만능"><span></span></label>
                 </div>
             </div>
             <div class="filter-group">
                 <h3 data-i18n="filterGroupPosition">-</h3>
                 <div class="filter-options">
                     <label><input type="checkbox" name="position" value="지배"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/직업_지배.png" alt="지배"></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/직업_지배.png' sizes='22px' %} alt="지배"></label>
                     <label><input type="checkbox" name="position" value="반항"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/직업_반항.png" alt="반항"></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/직업_반항.png' sizes='22px' %} alt="반항"></label>
                     <label><input type="checkbox" name="position" value="우월"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/직업_우월.png" alt="우월"></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/직업_우월.png' sizes='22px' %} alt="우월"></label>
                     <label><input type="checkbox" name="position" value="굴복"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/직업_굴복.png" alt="굴복"></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/직업_굴복.png' sizes='22px' %} alt="굴복"></label>
                     <label><input type="checkbox" name="position" value="방위"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/직업_방위.png" alt="방위"></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/직업_방위.png' sizes='22px' %} alt="방위"></label>
                     <label><input type="checkbox" name="position" value="구원"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/직업_구원.png" alt="구원"></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/직업_구원.png' sizes='22px' %} alt="구원"></label>
                     <label><input type="checkbox" name="position" value="해명"><img
-                            src="{{ site.baseurl }}/assets/img/character-cards/직업_해명.png" alt="해명"></label>
+                            {% include responsive-image-attributes.html path='/assets/img/character-cards/직업_해명.png' sizes='22px' %} alt="해명"></label>
                 </div>
             </div>
             <div class="filter-group">
@@ -197,20 +197,20 @@
                     <label>
                         <input type="checkbox" name="rarity" value="5" hidden>
                         <div class="star-container">
-                            <img src="{{ site.baseurl }}/assets/img/character-detail/star5.png" alt="★">
-                            <img src="{{ site.baseurl }}/assets/img/character-detail/star5.png" alt="★">
-                            <img src="{{ site.baseurl }}/assets/img/character-detail/star5.png" alt="★">
-                            <img src="{{ site.baseurl }}/assets/img/character-detail/star5.png" alt="★">
-                            <img src="{{ site.baseurl }}/assets/img/character-detail/star5.png" alt="★">
+                            <img {% include responsive-image-attributes.html path='/assets/img/character-detail/star5.png' sizes='12px' %} alt="★">
+                            <img {% include responsive-image-attributes.html path='/assets/img/character-detail/star5.png' sizes='12px' %} alt="★">
+                            <img {% include responsive-image-attributes.html path='/assets/img/character-detail/star5.png' sizes='12px' %} alt="★">
+                            <img {% include responsive-image-attributes.html path='/assets/img/character-detail/star5.png' sizes='12px' %} alt="★">
+                            <img {% include responsive-image-attributes.html path='/assets/img/character-detail/star5.png' sizes='12px' %} alt="★">
                         </div>
                     </label>
                     <label>
                         <input type="checkbox" name="rarity" value="4" hidden>
                         <div class="star-container">
-                            <img src="{{ site.baseurl }}/assets/img/character-detail/star4.png" alt="★">
-                            <img src="{{ site.baseurl }}/assets/img/character-detail/star4.png" alt="★">
-                            <img src="{{ site.baseurl }}/assets/img/character-detail/star4.png" alt="★">
-                            <img src="{{ site.baseurl }}/assets/img/character-detail/star4.png" alt="★">
+                            <img {% include responsive-image-attributes.html path='/assets/img/character-detail/star4.png' sizes='12px' %} alt="★">
+                            <img {% include responsive-image-attributes.html path='/assets/img/character-detail/star4.png' sizes='12px' %} alt="★">
+                            <img {% include responsive-image-attributes.html path='/assets/img/character-detail/star4.png' sizes='12px' %} alt="★">
+                            <img {% include responsive-image-attributes.html path='/assets/img/character-detail/star4.png' sizes='12px' %} alt="★">
                         </div>
                     </label>
                 </div>

@@ -14,7 +14,7 @@
     params.delete('lang');
     params.delete('v');
     var remainingRoot = params.toString();
-    history.replaceState(null, '', '/' + lang + '/' + (remainingRoot ? '?' + remainingRoot : ''));
+    history.replaceState(null, '', '/' + lang + '/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     return;
   }
 
@@ -25,7 +25,7 @@
     params.delete('v');
     var remaining = params.toString();
     if (before !== remaining) {
-      history.replaceState(null, '', path + (remaining ? '?' + remaining : ''));
+      history.replaceState(null, '', path + (remaining ? '?' + remaining : '') + location.hash);
     }
     return;
   }
@@ -34,7 +34,7 @@
   if (path === '/' && params.has('v')) {
     params.delete('v');
     var remainingBase = params.toString();
-    history.replaceState(null, '', '/' + (remainingBase ? '?' + remainingBase : ''));
+    history.replaceState(null, '', '/' + (remainingBase ? '?' + remainingBase : '') + location.hash);
   }
 })();
 </script>
@@ -65,6 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
         .finally(() => window.LufelPageEntrance?.finish());
 }, { once: true });
 </script>
+<script defer src="{{ site.baseurl }}/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}"></script>
 <script defer src="/apps/home/js/home-section-state.js?h={{ site.data.asset_versions.files['/apps/home/js/home-section-state.js'] }}"></script>
 <script defer src="/apps/home/tactic-posts-home.js?h={{ site.data.asset_versions.files['/apps/home/tactic-posts-home.js'] }}"></script>
 {% include character-initial-resource-hashes.html %}
@@ -78,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] | default: page.alternate_urls.first[1] }}" />
 {% endif %}
 
-{% include supabase-config.html %}
+{% include supabase-config.html after_render=true %}
 
 <style>
     .header-container .language-selector-container {
@@ -274,8 +275,15 @@ document.addEventListener('DOMContentLoaded', function () {
         endAt: '2026-03-05T23:59:59+09:00',
         imageSrc: '/assets/img/home/Texture-huigui-qiribg03.png'
     };
+    (() => {
+        const config = window.HOME_ANNIVERSARY_MODAL_CONFIG;
+        const now = Date.now();
+        if (!config.enabled || now < Date.parse(config.startAt) || now > Date.parse(config.endAt)) return;
+        const script = document.createElement('script');
+        script.src = "{{ site.baseurl }}/apps/home/js/anniversary-modal.js?h={{ site.data.asset_versions.files['/apps/home/js/anniversary-modal.js'] }}";
+        document.addEventListener('DOMContentLoaded', () => document.head.appendChild(script), { once: true });
+    })();
 </script>
-<script defer src="/apps/home/js/anniversary-modal.js?h={{ site.data.asset_versions.files['/apps/home/js/anniversary-modal.js'] }}"></script>
 <!-- Account Service Notice Modal -->
 <!-- <script src="/apps/home/js/account-service-notice.js?h={{ site.data.asset_versions.files['/apps/home/js/account-service-notice.js'] }}"></script> -->
 
@@ -535,6 +543,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // path 기반 언어 페이지에서는 IP 감지 스킵
         if (/^\/(kr|en|jp|cn)\/$/.test(window.location.pathname)) return;
 
+        if (window.homeSupabaseAuthReady) await window.homeSupabaseAuthReady;
         const hasLanguagePreference = localStorage.getItem('preferredLanguage');
         const hasLanguageDetected = localStorage.getItem('languageDetected');
         const urlParams = new URLSearchParams(window.location.search);
@@ -599,7 +608,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     params.delete('lang');
                     params.delete('v');
                     const query = params.toString();
-                    window.location.replace(`/${detectedLang}/${query ? `?${query}` : ''}`);
+                    window.location.replace(`/${detectedLang}/${query ? `?${query}` : ''}${location.hash}`);
                     return;
                 }
 
@@ -626,7 +635,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     params.delete('lang');
                     params.delete('v');
                     const query = params.toString();
-                    window.location.replace(`/${fallbackLang}/${query ? `?${query}` : ''}`);
+                    window.location.replace(`/${fallbackLang}/${query ? `?${query}` : ''}${location.hash}`);
                 }
             }
         }
@@ -694,10 +703,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         // 홈 택틱 미리보기: tactic-posts-home.js의 공용 함수로 일원화
-        const currentLangFromUrl = detectHomeRawLang();
-        if (typeof window.loadHomeTacticsFromSupabase === 'function') {
-            window.loadHomeTacticsFromSupabase(currentLangFromUrl);
-        }
+        const loadTactics = () => window.loadHomeTacticsFromSupabase?.(detectHomeRawLang());
+        if (window.HomeSectionState) window.HomeSectionState.prepareSection('tactics', loadTactics);
+        else loadTactics();
 
         // 클릭 이벤트 감지하여 언어 선택기 닫기
         document.addEventListener('click', (e) => {

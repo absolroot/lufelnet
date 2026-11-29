@@ -63,7 +63,7 @@
     }
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+  <script defer src="{{ site.baseurl }}/assets/js/capture-library.js?h={{ site.data.asset_versions.files['/assets/js/capture-library.js'] }}"></script>
 
     <div class="main-wrapper">
       <!-- navigation path -->
@@ -1351,7 +1351,7 @@
               item.className = 'rev-option';
               if (val) {
                 const img = document.createElement('img');
-                img.src = `${BASE}/assets/img/revelation/${val}.webp`;
+                ResponsiveImages.set(img, `${BASE}/assets/img/revelation/${val}.webp`, '20px');
                 img.alt = '';
                 img.onerror = function(){ this.style.display = 'none'; };
                 item.appendChild(img);
@@ -1380,7 +1380,7 @@
             disp.innerHTML = '';
             if (current) {
               const img = document.createElement('img');
-              img.src = `${BASE}/assets/img/revelation/${current}.webp`;
+              ResponsiveImages.set(img, `${BASE}/assets/img/revelation/${current}.webp`, '20px');
               img.alt = '';
               img.onerror = function(){ this.style.display = 'none'; };
               disp.appendChild(img);

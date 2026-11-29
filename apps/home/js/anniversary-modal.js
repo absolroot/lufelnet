@@ -314,9 +314,12 @@
         showModal(config, rawLang);
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
+    function start() {
         init().catch(function (error) {
             console.warn('[home-anniversary-modal] failed to initialize:', error);
         });
-    });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+    else start();
 })();

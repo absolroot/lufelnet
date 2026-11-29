@@ -233,7 +233,7 @@ function renderTurns() {
   // (B) 각 턴 내부 액션 리스트의 드래그앤드롭
   const actionLists = document.querySelectorAll(".actions");
   actionLists.forEach(list => {
-      if (!isLocked) {  // 잠금 상태가 아닐 때만 Sortable 활성화
+      if (!isLocked && typeof Sortable !== 'undefined') {  // 잠금 상태가 아닐 때만 Sortable 활성화
           Sortable.create(list, {
               animation: 150,
               group: 'actions',

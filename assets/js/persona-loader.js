@@ -37,17 +37,19 @@
 
   function schedule(immediate) {
     const state = window.__personaLoaderState;
-    if (!state || state.cancelled || state.idleHandle) return;
+    if (!state || state.cancelled) return;
     const run = () => {
-      state.idleHandle = null;
-      while (!state.cancelled && state.active < state.concurrency && state.queue.length) {
+      while (!state.cancelled && state.queue.length) {
+        // Keep a slot available for a user selection while background requests are active.
+        const limit = state.concurrency + (state.queue[0].priority ? 1 : 0);
+        if (state.active >= limit) break;
         const item = state.queue.shift();
         if (state.loaded.has(item.name)) {
           item.resolve(window.personaFiles[item.name]);
           continue;
         }
         state.active += 1;
-        loadScript(item.name)
+        loadScript(item.name, item.priority)
           .then(item.resolve, item.reject)
           .finally(() => {
             state.active -= 1;
@@ -57,16 +59,15 @@
       }
     };
     if (immediate) {
-      state.idleHandle = -1;
-      Promise.resolve().then(run);
-    } else if ('requestIdleCallback' in window) {
-      state.idleHandle = window.requestIdleCallback(run, { timeout: 500 });
-    } else {
-      state.idleHandle = window.setTimeout(run, 50);
+      run();
+    } else if (!state.idleHandle && state.queue.length) {
+      const idle = () => { state.idleHandle = null; run(); };
+      state.idleHandle = window.requestIdleCallback
+        ? window.requestIdleCallback(idle, { timeout: 500 }) : window.setTimeout(idle, 50);
     }
   }
 
-  function loadScript(name) {
+  function loadScript(name, priority) {
     const state = window.__personaLoaderState;
     if (state.loaded.has(name) && window.personaFiles[name]) return Promise.resolve(window.personaFiles[name]);
     if (state.pending.has(name)) return state.pending.get(name);
@@ -76,6 +77,7 @@
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.async = true;
+      script.fetchPriority = priority ? 'high' : 'low';
       script.src = `${getBaseUrl()}/${metadata.__path}/${encodeURIComponent(name)}.js?h=${metadata.__hash || ''}`;
       script.onload = () => {
         state.loaded.add(name);
@@ -98,7 +100,7 @@
     if (state.loaded.has(name) && window.personaFiles[name]) return Promise.resolve(window.personaFiles[name]);
     if (state.pending.has(name)) return state.pending.get(name);
     return new Promise((resolve, reject) => {
-      const item = { name, resolve, reject };
+      const item = { name, priority, resolve, reject };
       if (priority) state.queue.unshift(item);
       else state.queue.push(item);
       schedule(priority);

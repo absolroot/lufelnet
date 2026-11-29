@@ -87,7 +87,7 @@
             <div class="card-header"><h2>엠버 1개당</h2></div>
             <div class="total-value" id="pricePerAmberExcludeFuture">0원</div>
             <div class="total-description">
-                <img src="/assets/img/pay/미래의 운명.png" alt="미래의 운명" class="description-icon">
+                <img {% include responsive-image-attributes.html path='/assets/img/pay/미래의 운명.png' sizes='16px' %} alt="미래의 운명" class="description-icon">
                 미래의 운명 제외
             </div>
         </div>
@@ -107,7 +107,7 @@
                     <span class="resource-unit">개</span>
                 </div>
                 <div class="resource-item">
-                    <img src="/assets/img/pay/정해진 운명.png" alt="정해진 운명">
+                    <img {% include responsive-image-attributes.html path='/assets/img/pay/정해진 운명.png' sizes='(max-width: 720px) 17px, 21px' %} alt="정해진 운명">
                     <input type="number" id="baseDestiny" class="resource-input" min="0" step="1" value="0">
                     <span class="resource-unit">개</span>
                 </div>
@@ -117,7 +117,7 @@
                     <span class="resource-unit">개</span>
                 </div>
                 <div class="resource-item">
-                    <img src="/assets/img/pay/미래의 운명.png" alt="미래의 운명">
+                    <img {% include responsive-image-attributes.html path='/assets/img/pay/미래의 운명.png' sizes='(max-width: 720px) 17px, 21px' %} alt="미래의 운명">
                     <input type="number" id="baseFutureDestiny" class="resource-input" min="0" step="1" value="0">
                     <span class="resource-unit">개</span>
                 </div>
@@ -142,7 +142,7 @@
                     <span id="gainedAmber">0개</span>
                 </div>
                 <div class="resource-item">
-                    <img src="/assets/img/pay/정해진 운명.png" alt="정해진 운명">
+                    <img {% include responsive-image-attributes.html path='/assets/img/pay/정해진 운명.png' sizes='(max-width: 720px) 17px, 21px' %} alt="정해진 운명">
                     <span id="gainedDestiny">0개</span>
                 </div>
                 <div class="resource-item">
@@ -150,7 +150,7 @@
                     <span id="gainedDestinyCoins">0개</span>
                 </div>
                 <div class="resource-item">
-                    <img src="/assets/img/pay/미래의 운명.png" alt="미래의 운명">
+                    <img {% include responsive-image-attributes.html path='/assets/img/pay/미래의 운명.png' sizes='(max-width: 720px) 17px, 21px' %} alt="미래의 운명">
                     <span id="gainedFutureDestiny">0개</span>
                 </div>
             </div>
@@ -163,7 +163,7 @@
                 <div class="all-convert-controls">
                     <label class="convert-checkbox">
                         <img src="/assets/img/ui/check-off.png" class="checkbox-img" id="destinyAllCheckImg">
-                        <img src="/assets/img/pay/정해진 운명.png" alt="정해진 운명" class="convert-icon">
+                        <img {% include responsive-image-attributes.html path='/assets/img/pay/정해진 운명.png' sizes='16px' %} alt="정해진 운명" class="convert-icon">
                         <span>ALL</span>
                         <input type="checkbox" id="destinyAllCheckbox">
                     </label>
@@ -185,7 +185,7 @@
                     <span id="totalAmber">0개</span>
                 </div>
                 <div class="resource-item">
-                    <img src="/assets/img/pay/정해진 운명.png" alt="정해진 운명">
+                    <img {% include responsive-image-attributes.html path='/assets/img/pay/정해진 운명.png' sizes='(max-width: 720px) 17px, 21px' %} alt="정해진 운명">
                     <span id="totalDestiny">0개</span>
                 </div>
                 <div class="resource-item">
@@ -193,7 +193,7 @@
                     <span id="totalDestinyCoins">0개</span>
                 </div>
                 <div class="resource-item">
-                    <img src="/assets/img/pay/미래의 운명.png" alt="미래의 운명">
+                    <img {% include responsive-image-attributes.html path='/assets/img/pay/미래의 운명.png' sizes='(max-width: 720px) 17px, 21px' %} alt="미래의 운명">
                     <span id="totalFutureDestiny">0개</span>
                 </div>
                 <div class="resource-item">
@@ -220,7 +220,7 @@
                 <span id="expectedLimitedChar">0회</span>
                 <span class="expectation-separator"> / </span>
                 <span class="expectation-currency">
-                    <img src="/assets/img/pay/정해진 운명.png" alt="정해진 운명" class="expectation-icon">
+                    <img {% include responsive-image-attributes.html path='/assets/img/pay/정해진 운명.png' sizes='18px' %} alt="정해진 운명" class="expectation-icon">
                     <span id="expectedLimitedCharDestiny">0개</span>
                 </span> 
             </div>
@@ -296,9 +296,9 @@
                             <th>가격</th>
                             <th><img src="/assets/img/pay/이계 수정.png" alt="이계 수정" class="resource-icon"></th>
                             <th><img src="/assets/img/pay/이계 엠버.png" alt="이계 앰버" class="resource-icon"></th>
-                            <th><img src="/assets/img/pay/정해진 운명.png" alt="정해진 운명" class="resource-icon"></th>
+                            <th><img {% include responsive-image-attributes.html path='/assets/img/pay/정해진 운명.png' sizes='24px' %} alt="정해진 운명" class="resource-icon"></th>
                             <th><img src="/assets/img/pay/정해진 코인.png" alt="정해진 코인" class="resource-icon"></th>
-                            <th><img src="/assets/img/pay/미래의 운명.png" alt="미래의 운명" class="resource-icon"></th>
+                            <th><img {% include responsive-image-attributes.html path='/assets/img/pay/미래의 운명.png' sizes='24px' %} alt="미래의 운명" class="resource-icon"></th>
                             <th>수량</th>
                             <th>할인</th>
                             <th>메모</th>
@@ -322,9 +322,9 @@
                             <th>가격</th>
                             <th><img src="/assets/img/pay/이계 수정.png" alt="이계 수정" class="resource-icon"></th>
                             <th><img src="/assets/img/pay/이계 엠버.png" alt="이계 앰버" class="resource-icon"></th>
-                            <th><img src="/assets/img/pay/정해진 운명.png" alt="정해진 운명" class="resource-icon"></th>
+                            <th><img {% include responsive-image-attributes.html path='/assets/img/pay/정해진 운명.png' sizes='24px' %} alt="정해진 운명" class="resource-icon"></th>
                             <th><img src="/assets/img/pay/정해진 코인.png" alt="정해진 코인" class="resource-icon"></th>
-                            <th><img src="/assets/img/pay/미래의 운명.png" alt="미래의 운명" class="resource-icon"></th>
+                            <th><img {% include responsive-image-attributes.html path='/assets/img/pay/미래의 운명.png' sizes='24px' %} alt="미래의 운명" class="resource-icon"></th>
                             <th>수량</th>
                             <th>할인</th>
                             <th>메모</th>

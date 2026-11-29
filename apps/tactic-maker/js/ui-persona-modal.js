@@ -480,11 +480,11 @@ export class PersonaModal extends EventEmitter {
             cardItem.innerHTML = `
                 <div class="persona-card-section">
                     <div class="card" data-element="${element}" data-position="${persona.position}" data-rarity="${persona.star}">
-                        <img src="${bgImg}" class="card-background" loading="lazy" onerror="this.style.display='none'">
+                        <img ${ResponsiveImages.attributes(bgImg, '(max-width: 480px) 60px, (max-width: 768px) 70px, 90px')} class="card-background" loading="lazy" onerror="this.style.display='none'">
                         <div class="image-container">
-                            <img src="${pImg}" class="persona-img" loading="lazy" onerror="this.style.display='none'">
+                            <img ${ResponsiveImages.attributes(pImg, ResponsiveImages.personaCardSizes(personaName, '(max-width: 480px) 60px, (max-width: 768px) 70px, 90px'))} class="persona-img" loading="lazy" onerror="this.style.display='none'">
                         </div>
-                        <img src="${coverStar}" class="cover-star" loading="lazy" onerror="this.style.display='none'">
+                        <img ${ResponsiveImages.attributes(coverStar, '(max-width: 480px) 60px, (max-width: 768px) 70px, 90px')} class="cover-star" loading="lazy" onerror="this.style.display='none'">
                         <div class="position-container">
                             <img src="${posIcon}" alt="${persona.position}" class="position-icon" loading="lazy" onerror="this.style.display='none'">
                         </div>

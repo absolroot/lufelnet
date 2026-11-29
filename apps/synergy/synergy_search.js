@@ -3,8 +3,6 @@
 (function () {
     'use strict';
 
-    const BASE_URL = (typeof window !== 'undefined' && window.BASE_URL) ? window.BASE_URL : '';
-    const APP_VERSION = (typeof window !== 'undefined' && window.APP_VERSION) ? window.APP_VERSION : Date.now().toString();
 
     // 필터 상태 변수
     let currentTimeFilter = 'all';
@@ -119,13 +117,7 @@
     // 언어 파일 존재 여부 확인
     async function hasLanguageFile(characterName, lang) {
         if ((window.isKrLikeLanguage && window.isKrLikeLanguage(lang)) || lang === 'kr') return true; // KR-like languages always true
-        try {
-            const fileName = encodeURIComponent(characterName);
-            const response = await fetch(`${BASE_URL}/apps/synergy/friends/${lang}/${fileName}.json?v=${APP_VERSION}`, { method: 'HEAD' });
-            return response.ok;
-        } catch (e) {
-            return false;
-        }
+        return !!window.synergyTabLocales[lang]?.[characterName];
     }
 
     // 언어 필터링

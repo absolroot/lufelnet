@@ -558,6 +558,8 @@
     border-radius: 0;
     padding: 10px;
     cursor: pointer;
+    user-select: none;
+    caret-color: transparent;
     transition: all 0.2s;
     display: flex;
     flex-direction: column;

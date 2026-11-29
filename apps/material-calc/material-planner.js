@@ -332,7 +332,7 @@
             const meta = STATE.characterData?.[name] || {};
             const wrap = document.createElement('div'); wrap.style.display = 'flex'; wrap.style.flexDirection = 'column'; wrap.style.alignItems = 'center'; wrap.style.cursor = 'pointer';
             const img = document.createElement('img');
-            img.src = `${BASE_URL}/assets/img/tier/${name}.webp`;
+            TierImages.set(img, `${BASE_URL}/assets/img/tier/${name}.webp`, 'auto, 80px');
             img.alt = name; img.title = name;
             const label = document.createElement('div');
             label.style.marginTop = '4px'; label.style.fontSize = '11px'; label.style.opacity = '0.9'; label.style.textAlign = 'center';
@@ -382,7 +382,7 @@
         if (prevAvatar) prevAvatar.remove();
 
         const avatar = document.createElement('img');
-        avatar.src = `${BASE_URL}/assets/img/tier/${name}.webp`;
+        TierImages.set(avatar, `${BASE_URL}/assets/img/tier/${name}.webp`, '24px');
         avatar.alt = name; avatar.className = 'setup-avatar';
         // 가장 앞에 추가
         modalHeader.insertBefore(avatar, modalHeader.firstChild);
@@ -885,18 +885,27 @@
         return COSTS;
     }
 
-    async function ensureMaterialInfo() {
-        if (MATERIAL_INFO_DATA) return MATERIAL_INFO_DATA;
+    let materialInfoRequest;
+
+    function ensureMaterialInfo() {
+        if (MATERIAL_INFO_DATA) return Promise.resolve(MATERIAL_INFO_DATA);
+        materialInfoRequest ||= readMaterialInfo().finally(() => { materialInfoRequest = null; });
+        return materialInfoRequest;
+    }
+
+    async function readMaterialInfo() {
         try {
             const baseUrl = `${BASE_URL}/apps/material-calc/data`;
-            const text = await fetch(`${baseUrl}/material_info.js?h=${encodeURIComponent(window.materialInfoHash || '')}`).then(r => r.text());
+            const response = await fetch(`${baseUrl}/material_info.js?h=${encodeURIComponent(window.materialInfoHash || '')}`);
+            if (!response.ok) return {};
+            const text = await response.text();
             const box = {};
             new Function('out', `${text}; out.INFO = MATERIAL_INFO;`)(box);
             MATERIAL_INFO_DATA = box.INFO || {};
+            return MATERIAL_INFO_DATA;
         } catch (_) {
-            MATERIAL_INFO_DATA = {};
+            return {};
         }
-        return MATERIAL_INFO_DATA;
     }
 
     function materialInfoFor(key, fallbackLabel) {
@@ -1358,7 +1367,7 @@
 
             // 좌측 아바타
             const avatar = document.createElement('img');
-            avatar.src = p.image; avatar.alt = displayName; avatar.className = 'plan-avatar';
+            TierImages.set(avatar, p.image, '38px'); avatar.alt = displayName; avatar.className = 'plan-avatar';
             title.appendChild(avatar);
             // 우측 2행 박스
             const right = document.createElement('div'); right.className = 'plan-title-right';
@@ -1371,11 +1380,11 @@
             nameRow.appendChild(includeWrap);
             const metaRow = document.createElement('div'); metaRow.className = 'meta-row';
             // 속성, 직업 아이콘
-            try { if (cd?.element) { const elI = document.createElement('img'); elI.src = `${BASE_URL}/assets/img/character-cards/속성_${cd.element}.png`; elI.alt = cd.element; elI.className = 'meta-icon'; metaRow.appendChild(elI); } } catch (_) { }
-            try { if (cd?.position) { const poI = document.createElement('img'); poI.src = `${BASE_URL}/assets/img/character-cards/직업_${cd.position}.png`; poI.alt = cd.position; poI.className = 'meta-icon'; metaRow.appendChild(poI); } } catch (_) { }
+            try { if (cd?.element) { const elI = document.createElement('img'); ResponsiveImages.set(elI, `${BASE_URL}/assets/img/character-cards/속성_${cd.element}.png`, '16px'); elI.alt = cd.element; elI.className = 'meta-icon'; metaRow.appendChild(elI); } } catch (_) { }
+            try { if (cd?.position) { const poI = document.createElement('img'); ResponsiveImages.set(poI, `${BASE_URL}/assets/img/character-cards/직업_${cd.position}.png`, '16px'); poI.alt = cd.position; poI.className = 'meta-icon'; metaRow.appendChild(poI); } } catch (_) { }
             // 별 아이콘
             const starWrap = document.createElement('span'); starWrap.className = 'star-wrap';
-            for (let i = 0; i < starCount; i++) { const s = document.createElement('img'); s.src = starImg; s.alt = 'star'; s.style.width = '14px'; s.style.height = '14px'; s.style.objectFit = 'contain'; starWrap.appendChild(s); }
+            for (let i = 0; i < starCount; i++) { const s = document.createElement('img'); ResponsiveImages.set(s, starImg, '14px'); s.alt = 'star'; s.style.width = '14px'; s.style.height = '14px'; s.style.objectFit = 'contain'; starWrap.appendChild(s); }
             metaRow.appendChild(starWrap);
             right.appendChild(nameRow); right.appendChild(metaRow);
             title.appendChild(right);
@@ -1619,8 +1628,7 @@
         }
 
         // 데이터 로드
-        await loadCharacterData();
-        await ensureCosts();
+        await Promise.all([loadCharacterData(), ensureCosts()]);
 
         updateHelpText();
         applyStaticUiLocalization();
@@ -1742,6 +1750,7 @@
         renderSummary();
         renderPlans();
         window.LufelPageEntrance?.finish();
+        window.LufelPageLifecycle?.afterFirstRender(ensureMaterialInfo);
 
         // plan 길이가 0이고 ,인벤토리의 모든 값이 0인 경우 캐릭터 선택 모달 띄우기
         if (STATE.plans.length === 0 && Object.values(STATE.inventory).every(v => v === 0)) {
@@ -1929,7 +1938,7 @@
         // 헤더: 선택한 재료의 큰 아이콘 + 이름/설명 (가능하면)
         if (focusKey) {
             const header = document.createElement('div'); header.className = 'inv-header';
-            const icon = document.createElement('img'); icon.className = 'inv-header-icon'; icon.src = MATERIAL_ICONS[focusKey] || MATERIAL_ICONS.money; icon.alt = focusKey;
+            const icon = document.createElement('img'); icon.className = 'inv-header-icon'; ResponsiveImages.set(icon, MATERIAL_ICONS[focusKey] || MATERIAL_ICONS.money, '48px'); icon.alt = focusKey;
             const textBox = document.createElement('div'); textBox.className = 'inv-header-text';
             const firstRow = rows.find(r => r.key === focusKey) || rows[0];
             const info = materialInfoFor(focusKey, firstRow?.label || focusKey);
@@ -1941,7 +1950,7 @@
         }
         rows.forEach(r => {
             const row = document.createElement('div'); row.className = 'row inv-row';
-            const img = document.createElement('img'); img.src = r.icon; img.alt = r.label; img.style.width = '28px'; img.style.height = '28px';
+            const img = document.createElement('img'); ResponsiveImages.set(img, r.icon, '28px'); img.alt = r.label; img.style.width = '28px'; img.style.height = '28px';
             const lab = document.createElement('label'); lab.textContent = r.label; lab.style.minWidth = '80px';
             const input = document.createElement('input'); input.type = 'number'; input.min = '0'; input.step = '1'; input.value = String(STATE.inventory[r.key] || 0); input.dataset.key = r.key;
             row.appendChild(img); row.appendChild(lab); row.appendChild(document.createTextNode(': ')); row.appendChild(input);
@@ -2305,7 +2314,7 @@
             el.className = 'order-item';
             el.dataset.id = plan.id;
             const num = document.createElement('div'); num.className = 'order-num'; num.textContent = String(idx + 1);
-            const img = document.createElement('img'); img.src = plan.image; img.alt = plan.name; img.className = 'order-avatar';
+            const img = document.createElement('img'); TierImages.set(img, plan.image, '30px'); img.alt = plan.name; img.className = 'order-avatar';
             const label = document.createElement('div'); label.className = 'order-label';
             label.textContent = (STATE.lang === 'en' && STATE.characterData?.[plan.name]?.name_en) ? STATE.characterData[plan.name].name_en
                 : (STATE.lang === 'jp' && STATE.characterData?.[plan.name]?.name_jp) ? STATE.characterData[plan.name].name_jp

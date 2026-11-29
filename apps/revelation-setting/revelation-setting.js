@@ -569,7 +569,7 @@
         return [];
     }
 
-    async function loadCharacterSetting(characterName) {
+    async function loadCharacterSetting(characterName, priority = 'auto') {
         const name = String(characterName || '').trim();
         if (!name) return false;
 
@@ -586,13 +586,14 @@
             const script = document.createElement('script');
             script.src = src;
             script.async = true;
+            script.fetchPriority = priority;
             script.onload = () => resolve(!!(window.characterSetting && window.characterSetting[name]));
             script.onerror = () => resolve(false);
             document.head.appendChild(script);
         });
 
         settingPromiseCache.set(name, promise);
-        return promise;
+        try { return await promise; } finally { settingPromiseCache.delete(name); }
     }
 
     function getMainRevelationOptions() {
@@ -891,7 +892,10 @@
         }
 
         await loadCharacterSetting(name);
+        applyLoadedRevelation(name);
+    }
 
+    function applyLoadedRevelation(name) {
         const setting = (window.characterSetting || {})[name] || {};
         const cData = (window.characterData || {})[name] || {};
 
@@ -1536,6 +1540,7 @@
 
         buildCustomDropdown({
             host: dom.mainRevHost,
+            iconSize: '20px',
             items: options,
             value: state.mainRev,
             placeholder: t('placeholder_select_main_revelation', '주 계시를 선택하세요'),
@@ -1567,6 +1572,7 @@
 
         buildCustomDropdown({
             host: dom.subRevHost,
+            iconSize: '20px',
             items: options,
             value: state.subRev,
             placeholder: t('placeholder_select_sub_revelation', '서브 계시를 선택하세요'),
@@ -2071,7 +2077,7 @@
         const iconPath = getStatIconPath(optionLabel);
         if (iconPath) {
             const icon = document.createElement('img');
-            icon.src = iconPath;
+            ResponsiveImages.set(icon, iconPath, '16px');
             icon.alt = '';
             icon.onerror = function onMainStatIconError() {
                 this.hidden = true;
@@ -2104,7 +2110,7 @@
         const primaryIconPath = getStatIconPath(primaryOption);
         if (primaryIconPath) {
             const icon = document.createElement('img');
-            icon.src = primaryIconPath;
+            ResponsiveImages.set(icon, primaryIconPath, '16px');
             icon.alt = '';
             icon.onerror = function onMainPairIconError() {
                 this.hidden = true;
@@ -2115,7 +2121,7 @@
         const secondaryIconPath = getStatIconPath(secondaryOption);
         if (secondaryIconPath) {
             const icon = document.createElement('img');
-            icon.src = secondaryIconPath;
+            ResponsiveImages.set(icon, secondaryIconPath, '16px');
             icon.alt = '';
             icon.onerror = function onMainPairIconError() {
                 this.hidden = true;
@@ -2503,8 +2509,8 @@
                         return `
                             <div class="rs-preview-main-option rs-preview-main-option-combined">
                                 <span class="rs-preview-main-combined-label">
-                                    ${attackIcon ? `<img src="${escapeHtml(attackIcon)}" alt="">` : ''}
-                                    ${defenseIcon ? `<img src="${escapeHtml(defenseIcon)}" alt="">` : ''}
+                                    ${attackIcon ? `<img ${ResponsiveImages.attributes(attackIcon, '14px')} alt="">` : ''}
+                                    ${defenseIcon ? `<img ${ResponsiveImages.attributes(defenseIcon, '14px')} alt="">` : ''}
                                     <span>${escapeHtml(attackLabel)} / ${escapeHtml(defenseLabel)}</span>
                                 </span>
                                 <span class="rs-preview-sub-value">${escapeHtml(attackValue)} / ${escapeHtml(defenseValue)}</span>
@@ -2518,7 +2524,7 @@
                         return `
                             <div class="rs-preview-main-option">
                                 <span class="rs-preview-sub-option">
-                                    ${icon ? `<img src="${escapeHtml(icon)}" alt="">` : ''}
+                                    ${icon ? `<img ${ResponsiveImages.attributes(icon, '14px')} alt="">` : ''}
                                     <span>${escapeHtml(optionLabel)}</span>
                                 </span>
                                 <span class="rs-preview-sub-value">${escapeHtml(value)}</span>
@@ -2545,7 +2551,7 @@
                 return `
                     <div class="rs-preview-sub-item">
                         <span class="rs-preview-sub-option">
-                            ${optionIcon ? `<img src="${escapeHtml(optionIcon)}" alt="">` : ''}
+                            ${optionIcon ? `<img ${ResponsiveImages.attributes(optionIcon, '14px')} alt="">` : ''}
                             <span>${escapeHtml(optionLabel)}</span>
                         </span>
                         ${upgradeBadgeHtml}
@@ -3026,7 +3032,9 @@
         await controller.handleShareClick();
     }
 
+    let selectionVersion = 0;
     async function handleCharacterSelection(characterName) {
+        const version = ++selectionVersion;
         const selected = String(characterName || '').trim();
         state.selectedCharacter = selected;
         clearError();
@@ -3055,6 +3063,7 @@
         try {
             await loadCharacterSetting(selected);
         } catch (_) { }
+        if (version !== selectionVersion) return;
         updateMinimumStatsTargetSet(selected);
 
         const modifiedBeforeSelect = hasCharacterModifiedSetting(selected);
@@ -3062,7 +3071,7 @@
 
         try {
             if (!restored) {
-                await applyAutoRevelation(selected);
+                applyLoadedRevelation(selected);
             }
         } catch (error) {
             console.error('[revelation-setting] auto revelation failed:', error);
@@ -3272,16 +3281,15 @@
 
             await initI18n();
             applyShareTabs();
-            await initSeo();
-
-            await loadStatsData();
             const tierController = getTierEstimatorController();
-            if (tierController && typeof tierController.load === 'function') {
-                await tierController.load();
-            }
-            await loadRevelationData();
-            await loadCharacterNames();
-            await loadGlobalPresetMap();
+            await Promise.all([
+                initSeo(),
+                loadStatsData(),
+                tierController.load?.(),
+                loadRevelationData(),
+                loadCharacterNames(),
+                loadGlobalPresetMap()
+            ]);
 
             ensureSlotDefaults();
             bindGlobalEvents();
@@ -3299,6 +3307,9 @@
             applySharedReadonlyUi();
             setCharacterPanelOpen(sharedLoaded ? false : !state.selectedCharacter);
             clearError();
+            if (!isSharedReadonlyMode()) window.LufelPageLifecycle?.afterFirstRender(async () => {
+                for (const name of state.characterList) await loadCharacterSetting(name, 'low');
+            });
         } catch (error) {
             console.error('[revelation-setting] init failed:', error);
             showError(t('msg_load_error_general', '데이터를 불러오는 중 오류가 발생했습니다. 페이지를 새로고침해주세요.'));

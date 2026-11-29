@@ -904,7 +904,7 @@ class CriticalCalc {
         skillIconCell.className = 'skill-icon-column';
         if (data.skillIcon) {
             const skillIcon = document.createElement('img');
-            skillIcon.src = this.transformIconSrcForLang(data.skillIcon);
+            ResponsiveImages.set(skillIcon, this.transformIconSrcForLang(data.skillIcon), '24px');
             skillIcon.loading = 'lazy';
             skillIcon.decoding = 'async';
             skillIcon.width = 24;

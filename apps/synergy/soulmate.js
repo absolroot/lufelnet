@@ -94,37 +94,12 @@
     async function getFriendLoverDialog(characterName) {
         try {
             const currentLanguage = getCurrentLanguage();
-            const BASE_URL = window.BASE_URL || '';
-            const APP_VERSION = window.APP_VERSION || Date.now().toString();
-            
-            // 현재 언어의 데이터 파일 로드
-            const fileName = encodeURIComponent(characterName);
-            let response = await fetch(`${BASE_URL}/apps/synergy/friends/${currentLanguage}/${fileName}.json?v=${APP_VERSION}`);
-            let data = null;
-            
-            if (response.ok) {
-                const jsonData = await response.json();
-                // synergy.js와 동일한 파싱 로직: jsonData.data || jsonData
-                data = jsonData.data || jsonData;
-            }
-            
-            // friend_lover_dialog 확인
-            if (data && data.friend_lover_dialog && Array.isArray(data.friend_lover_dialog) && data.friend_lover_dialog.length === 2) {
-                return data.friend_lover_dialog;
-            }
-            
-            // 현재 언어 파일이 없거나 friend_lover_dialog가 없으면 한국어로 폴백
+            const local = await window.readSynergyFile(characterName, currentLanguage);
+            if (local?.friend_lover_dialog?.length === 2) return local.friend_lover_dialog;
             if (currentLanguage !== 'kr') {
-                const krResponse = await fetch(`${BASE_URL}/apps/synergy/friends/kr/${fileName}.json?v=${APP_VERSION}`);
-                if (krResponse.ok) {
-                    const krJsonData = await krResponse.json();
-                    const krData = krJsonData.data || krJsonData;
-                    if (krData && krData.friend_lover_dialog && Array.isArray(krData.friend_lover_dialog) && krData.friend_lover_dialog.length === 2) {
-                        return krData.friend_lover_dialog;
-                    }
-                }
+                const fallback = await window.readSynergyFile(characterName, 'kr');
+                if (fallback?.friend_lover_dialog?.length === 2) return fallback.friend_lover_dialog;
             }
-            
             return null;
         } catch (e) {
             console.error('Failed to load friend_lover_dialog:', e);
@@ -167,7 +142,7 @@
                     <div class="dialog-choice-number">${choiceNumber}.</div>
                     <div class="dialog-choice-content">${dialog.content.replace(/\n/g, '<br>')}</div>
                     <div class="dialog-choice-reward soulmate-reward">
-                        <img src="${iconPath}" alt="${label}" class="soulmate-icon" onerror="this.onerror=null; this.style.display='none';">
+                        <img ${SynergyImages.attributes(iconPath, '20px')} alt="${label}" class="soulmate-icon" onerror="this.onerror=null; this.style.display='none';">
                     </div>
                 </div>
             `;
@@ -190,11 +165,11 @@
             <div class="soulmate-notice">${text.notice}</div>
             <div class="soulmate-indicator">
                 <div class="soulmate-block soulmate-block-left">
-                    <img src="${BASE_URL}/assets/img/synergy/dushi-jiangli-coop-GF.png" alt="${text.soulmate}" class="soulmate-icon" onerror="this.onerror=null; this.style.display='none';">
+                    <img ${SynergyImages.attributes(`${BASE_URL}/assets/img/synergy/dushi-jiangli-coop-GF.png`, '20px')} alt="${text.soulmate}" class="soulmate-icon" onerror="this.onerror=null; this.style.display='none';">
                     <span class="soulmate-text">${text.soulmate}</span>
                 </div>
                 <div class="soulmate-block soulmate-block-right">
-                    <img src="${BASE_URL}/assets/img/synergy/dushi-jiangli-coop-BF.png" alt="${text.friend}" class="soulmate-icon" onerror="this.onerror=null; this.style.display='none';">
+                    <img ${SynergyImages.attributes(`${BASE_URL}/assets/img/synergy/dushi-jiangli-coop-BF.png`, '20px')} alt="${text.friend}" class="soulmate-icon" onerror="this.onerror=null; this.style.display='none';">
                     <span class="soulmate-text">${text.friend}</span>
                 </div>
             </div>

@@ -1299,7 +1299,7 @@
         try {
             if (character.element) {
                 const elementIcons = document.querySelector('.element-icons');
-                if (elementIcons) elementIcons.innerHTML = `<img src="{{ site.baseurl }}/assets/img/character-cards/속성_${character.element}.png" alt="${character.element}">`;
+                if (elementIcons) elementIcons.innerHTML = `<img ${ResponsiveImages.attributes(`{{ site.baseurl }}/assets/img/character-cards/속성_${character.element}.png`, character.element === '주원' ? '34px' : '40px')} alt="${character.element}">`;
             }
         } catch (e) { console.warn('[SAFE:element-icon]', e); }
 
@@ -1307,7 +1307,7 @@
         try {
             if (character.position) {
                 const positionIcon = document.querySelector('.position-icon');
-                if (positionIcon) positionIcon.innerHTML = `<img src="{{ site.baseurl }}/assets/img/character-cards/직업_${character.position}.png" alt="${character.position}">`;
+                if (positionIcon) positionIcon.innerHTML = `<img ${ResponsiveImages.attributes(`{{ site.baseurl }}/assets/img/character-cards/직업_${character.position}.png`, '40px')} alt="${character.position}">`;
             }
         } catch (e) { console.warn('[SAFE:position-icon]', e); }
 
@@ -1318,7 +1318,7 @@
                 character.resistances.forEach(res => {
                     const icon = document.createElement('div');
                     icon.className = `resistance-icon ${res.type}`;
-                    icon.innerHTML = `<img src="{{ site.baseurl }}/assets/img/character-cards/속성_${res.element}.png" alt="${res.element}">`;
+                    icon.innerHTML = `<img ${ResponsiveImages.attributes(`{{ site.baseurl }}/assets/img/character-cards/속성_${res.element}.png`, '24px')} alt="${res.element}">`;
                     resistanceIcons.appendChild(icon);
                 });
             }
@@ -2247,7 +2247,7 @@
                 weaponStars.className = 'weapon-stars';
                 for (let i = 0; i < weapon.stars; i++) {
                     const star = document.createElement('img');
-                    star.src = `{{ site.baseurl }}/assets/img/character-detail/star${weapon.stars}.png`;
+                    ResponsiveImages.set(star, `{{ site.baseurl }}/assets/img/character-detail/star${weapon.stars}.png`, '12px');
                     star.alt = '★';
                     weaponStars.appendChild(star);
                 }
@@ -3001,10 +3001,11 @@
                     };
 
                     const img = document.createElement('img');
-                    img.src = `/assets/img/persona/${personaName}.webp`;
+                    ResponsiveImages.set(img, `/assets/img/persona/${personaName}.webp`, '(max-width: 1200px) 50px, 60px');
                     img.alt = personaName;
                     img.onerror = function () {
                         this.onerror = null;
+                        this.removeAttribute('srcset');
                         this.src = '/assets/img/placeholder.png';
                     };
 
@@ -3255,7 +3256,7 @@
                 imgWrap.className = 'friend-image-wrapper';
 
                 const img = document.createElement('img');
-                img.src = `/assets/img/tier/${friend.name}.webp`;
+                TierImages.set(img, `/assets/img/tier/${friend.name}.webp`, '40px');
                 img.alt = friend.name;
                 img.onerror = function () { this.style.display = 'none'; };
                 imgWrap.appendChild(img);
@@ -3295,7 +3296,7 @@
                         if (friendChar.element) {
                             const elemIcon = document.createElement('img');
                             elemIcon.className = 'friend-element-icon';
-                            elemIcon.src = `{{ site.baseurl }}/assets/img/character-cards/속성_${friendChar.element}.png`;
+                            ResponsiveImages.set(elemIcon, `{{ site.baseurl }}/assets/img/character-cards/속성_${friendChar.element}.png`, '16px');
                             elemIcon.alt = friendChar.element;
                             elemIcon.loading = 'lazy';
                             nameRow.appendChild(elemIcon);
@@ -3304,7 +3305,7 @@
                         if (friendChar.position) {
                             const roleIcon = document.createElement('img');
                             roleIcon.className = 'friend-role-icon';
-                            roleIcon.src = `{{ site.baseurl }}/assets/img/character-cards/직업_${friendChar.position}.png`;
+                            ResponsiveImages.set(roleIcon, `{{ site.baseurl }}/assets/img/character-cards/직업_${friendChar.position}.png`, '16px');
                             roleIcon.alt = friendChar.position;
                             roleIcon.loading = 'lazy';
                             nameRow.appendChild(roleIcon);
@@ -3415,7 +3416,7 @@
         const roleName = getCharacterI18nText(`positions.${roleKeys[role]}`, role);
         const icon = document.createElement('img');
         icon.className = 'party-role-icon';
-        icon.src = `{{ site.baseurl }}/assets/img/character-cards/직업_${role}.png`;
+        ResponsiveImages.set(icon, `{{ site.baseurl }}/assets/img/character-cards/직업_${role}.png`, container.classList.contains('sub-member-badge') ? '12px' : '19px');
         icon.alt = roleName;
         icon.title = roleName;
         container.appendChild(icon);
@@ -3508,7 +3509,7 @@
                             link.href = buildCharacterDetailUrl(memberName);
 
                             const img = document.createElement('img');
-                            img.src = `/assets/img/tier/${memberName}.webp`;
+                            TierImages.set(img, `/assets/img/tier/${memberName}.webp`, '(max-width: 1200px) 45px, 50px');
                             img.alt = memberName;
                             img.onerror = function () { this.style.display = 'none'; };
                             link.className = 'party-portrait';
@@ -3523,7 +3524,7 @@
                             subBadge.title = getLocalizedCharacterName(nextMemberName);
 
                             const subImg = document.createElement('img');
-                            subImg.src = `/assets/img/tier/${nextMemberName}.webp`;
+                            TierImages.set(subImg, `/assets/img/tier/${nextMemberName}.webp`, '(max-width: 1200px) 22px, 26px');
                             subImg.alt = nextMemberName;
                             subBadge.appendChild(subImg);
                             appendPartyRoleIcon(subBadge, nextMember);
@@ -3568,7 +3569,7 @@
                     link.href = buildCharacterDetailUrl(memberName);
 
                     const img = document.createElement('img');
-                    img.src = `/assets/img/tier/${memberName}.webp`;
+                    TierImages.set(img, `/assets/img/tier/${memberName}.webp`, '(max-width: 1200px) 45px, 50px');
                     img.alt = memberName;
                     img.onerror = function () { this.style.display = 'none'; };
 

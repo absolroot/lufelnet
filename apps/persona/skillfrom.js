@@ -357,7 +357,7 @@
           const iconPath = `${siteBase}/apps/persona/persona_icon/${iconName}`;
           const isKrOnly = isKrOnlySource(sourceKr, sourceEn);
           const krOnlyBadge = (isKrOnly && currentLang !== 'kr' && currentLang !== 'cn') ? `<span class="kr-only-badge">(${krOnlyBadgeText})</span>` : '';
-          return `<div class="skill-source-item"><img class="source-icon" src="${iconPath}" alt="" onerror="this.style.display='none'" /><span class="source-label">${display}</span>${krOnlyBadge}</div>`;
+          return `<div class="skill-source-item"><img class="source-icon" ${ResponsiveImages.attributes(iconPath, '28px')} alt="" onerror="this.style.display='none'" /><span class="source-label">${display}</span>${krOnlyBadge}</div>`;
         }).join('')}</div>`;
       }
 

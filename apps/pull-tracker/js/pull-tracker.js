@@ -1720,7 +1720,7 @@
             const ts = Date.now();
             const first = `${base}/assets/img/tier/${found}.webp?v=${ts}`;
             const fallback = `${base}/assets/img/character-half/${found}.webp?v=${ts}`;
-            img.src = first;
+            TierImages.set(img, first, '18px');
             img.alt = found;
             img.loading = 'lazy';
             img.style.width = '18px';
@@ -1735,7 +1735,7 @@
             img.onerror = function () {
                 if (!triedFallback) {
                     triedFallback = true;
-                    this.src = fallback;
+                    this.removeAttribute('srcset'); this.src = fallback;
                 } else {
                     this.onerror = null;
                     this.style.display = 'none';

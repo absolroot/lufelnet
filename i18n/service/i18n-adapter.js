@@ -163,6 +163,19 @@
         // Remove loading state to prevent FOUC (Flash of Untranslated Content)
         document.documentElement.classList.remove('i18n-loading');
 
+        if (options.preloadLanguages === 'active-and-kr') {
+            window.LufelPageLifecycle?.afterFirstRender(async () => {
+                for (const lang of ['en', 'jp', 'cn']) {
+                    if (preloadLanguages.includes(lang)) continue;
+                    await Promise.all([
+                        i18nService.loadCommonTranslations(lang),
+                        pageName && i18nService.loadPageTranslations(pageName, lang)
+                    ]);
+                    window.I18N[lang] = buildI18NObject(i18nService, lang, pageName);
+                    window.MUST_READ_CONTENT[lang] = buildMustReadContent(i18nService, lang, pageName);
+                }
+            });
+        }
         return true;
     };
 

@@ -459,7 +459,7 @@
                 if (!icon) {
                     const img = document.createElement('img');
                     const baseUrl = (typeof BASE_URL !== 'undefined') ? BASE_URL : (typeof window !== 'undefined' && window.SITE_BASEURL) ? window.SITE_BASEURL : '';
-                    img.src = `${baseUrl}/assets/img/character-cards/직업_해명.png`;
+                    ResponsiveImages.set(img, `${baseUrl}/assets/img/character-cards/직업_해명.png`, '18px');
                     img.alt = '해명';
                     img.className = 'input-label-icon';
                     explanationPowerLabel.insertBefore(img, explanationPowerLabel.firstChild);
@@ -495,7 +495,8 @@
                 if (!icon) {
                     const img = document.createElement('img');
                     const baseUrl = (typeof BASE_URL !== 'undefined') ? BASE_URL : (typeof window !== 'undefined' && window.SITE_BASEURL) ? window.SITE_BASEURL : '';
-                    img.src = `${baseUrl}/assets/img/nav/qishi.png`;
+                    const sizes = this.isCriticalCalcPage() ? '(max-width: 1200px) 16px, 18px' : '18px';
+                    ResponsiveImages.set(img, `${baseUrl}/assets/img/nav/qishi.png`, sizes);
                     img.alt = '계시';
                     img.className = 'input-label-icon';
                     revelationSumLabel.insertBefore(img, revelationSumLabel.firstChild);

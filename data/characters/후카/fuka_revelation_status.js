@@ -275,7 +275,7 @@
 
     var wrap = createElement('div', 'fuka-rs-revelation');
     var img = document.createElement('img');
-    img.src = BASE + '/assets/img/revelation/' + krName + '.webp';
+    ResponsiveImages.set(img, BASE + '/assets/img/revelation/' + krName + '.webp', '34px');
     img.alt = translated;
     img.className = 'fuka-rs-revelation-icon';
     wrap.appendChild(img);

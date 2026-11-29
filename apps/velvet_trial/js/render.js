@@ -587,7 +587,7 @@ const VelvetTrialRenderer = (function () {
 
     const thumbSrc = resolveRecommendationImageUrl(item, type);
     if (thumbSrc) {
-      thumb.src = thumbSrc;
+      ResponsiveImages.set(thumb, thumbSrc, '24px');
       thumb.onerror = function () {
         thumb.style.display = 'none';
         thumbFallback.classList.add('show');
@@ -654,7 +654,7 @@ const VelvetTrialRenderer = (function () {
       if (roleKr) {
         const roleIcon = document.createElement('img');
         roleIcon.className = 'vt-rec-roster-meta-icon';
-        roleIcon.src = buildRoleIconUrl(roleKr);
+        ResponsiveImages.set(roleIcon, buildRoleIconUrl(roleKr), '14px');
         roleIcon.alt = roleKr;
         roleIcon.loading = 'lazy';
         roleIcon.onerror = function () { this.style.display = 'none'; };

@@ -260,22 +260,22 @@
          * @returns {Promise<void>}
          */
         _loadScript(src) {
-            return new Promise((resolve, reject) => {
-                // 이미 로드된 스크립트인지 확인
-                // 파일명만 체크하면 common/kr.js 때문에 pages/revelation/kr.js가 로드되지 않음
-                // 따라서 경로가 포함되어 있는지 확인 (src*="...")
-                const existing = document.querySelector(`script[src*="${src}"]`);
-                if (existing) {
-                    resolve();
-                    return;
-                }
+            this._pendingScripts ||= new Map();
+            if (this._pendingScripts.has(src)) return this._pendingScripts.get(src);
+            if (document.querySelector(`script[src*="${src}"]`)) return Promise.resolve();
 
-                const script = document.createElement('script');
+            const script = document.createElement('script');
+            const loading = new Promise((resolve, reject) => {
                 script.src = src;
                 script.onload = resolve;
-                script.onerror = () => reject(new Error(`Failed to load script: ${src}`));
-                document.head.appendChild(script);
-            });
+                script.onerror = () => {
+                    script.remove();
+                    reject(new Error(`Failed to load script: ${src}`));
+                };
+            }).finally(() => this._pendingScripts.delete(src));
+            this._pendingScripts.set(src, loading);
+            document.head.appendChild(script);
+            return loading;
         }
 
         /**

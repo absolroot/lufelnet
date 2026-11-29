@@ -286,7 +286,8 @@
             img.className = 'quick-icon';
             img.alt = key;
             img.loading = 'lazy';
-            img.src = iconMap[key] || `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/home.png`;
+            const iconSrc = iconMap[key] || `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/home.png`;
+            ResponsiveImages.set(img, iconSrc, '(max-width: 768px) 40px, 48px');
             // schedule 아이콘 스케일 0.9 적용
             if (key === 'schedule') {
                 img.style.transform = 'scale(0.9)';

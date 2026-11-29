@@ -341,27 +341,17 @@
 
     async function loadDataFiles() {
         if (typeof window.fetch !== 'function') return;
-        try {
-            const tierResponse = await window.fetch('/apps/tier/kr_tier.json');
-            if (tierResponse.ok) {
-                const data = await tierResponse.json();
-                tierLookups.kr = buildTierLookup(data);
-            }
-        } catch (_) { }
-
-        try {
-            const guideResponse = await window.fetch(APP_BASE + '/guide.json');
-            if (guideResponse.ok) {
-                guideData = await guideResponse.json();
-            }
-        } catch (_) { }
-
-        try {
-            const qaResponse = await window.fetch(APP_BASE + '/qa.json');
-            if (qaResponse.ok) {
-                qaData = await qaResponse.json();
-            }
-        } catch (_) { }
+        async function loadJson(url, apply) {
+            try {
+                const response = await window.fetch(url);
+                if (response.ok) apply(await response.json());
+            } catch (_) { }
+        }
+        await Promise.all([
+            loadJson('/apps/tier/kr_tier.json', data => { tierLookups.kr = buildTierLookup(data); }),
+            loadJson(APP_BASE + '/guide.json', data => { guideData = data; }),
+            loadJson(APP_BASE + '/qa.json', data => { qaData = data; })
+        ]);
     }
 
     function getTierInfo(name) {
@@ -612,8 +602,8 @@
                                     <div class="sa-guide-heading">
                                         <h4 style="margin:0;">${escapeHtml(getShortName(character) || g.name)}</h4>
                                         <div class="sa-guide-subtext">
-                                            <img src="${getElementIcon(character.element || '')}" alt="${escapeHtml(character.element || '')}" class="sa-guide-tiny-icon">
-                                            <img src="${getPositionIcon(character.position || '')}" alt="${escapeHtml(character.position || '')}" class="sa-guide-tiny-icon">
+                                            <img ${ResponsiveImages.attributes(getElementIcon(character.element || ''), '24px')} alt="${escapeHtml(character.element || '')}" class="sa-guide-tiny-icon">
+                                            <img ${ResponsiveImages.attributes(getPositionIcon(character.position || ''), '24px')} alt="${escapeHtml(character.position || '')}" class="sa-guide-tiny-icon">
                                             <span class="sa-guide-job-desc">${escapeHtml(getRoleDescription(character))}</span>
                                         </div>
                                     </div>
@@ -684,11 +674,11 @@
             return `
                         <a class="sa-candidate-pill" href="${getCharacterLink(character)}" style="${guideMatch ? `border-color: ${guideMatch.rank === 1 ? 'var(--sa-gold-strong)' : 'rgba(255,255,255,0.4)'};` : ''}">
                             <div class="sa-candidate-pill-icons">
-                                <img src="${getElementIcon(character.element || '')}" alt="${escapeHtml(character.element || '')}" title="${escapeHtml(character.element || '')}" onerror="this.style.display='none'">
-                                <img src="${getPositionIcon(character.position || '')}" alt="${escapeHtml(character.position || '')}" title="${escapeHtml(character.position || '')}" onerror="this.style.display='none'">
+                                <img ${ResponsiveImages.attributes(getElementIcon(character.element || ''), '22px')} alt="${escapeHtml(character.element || '')}" title="${escapeHtml(character.element || '')}" onerror="this.style.display='none'">
+                                <img ${ResponsiveImages.attributes(getPositionIcon(character.position || ''), '22px')} alt="${escapeHtml(character.position || '')}" title="${escapeHtml(character.position || '')}" onerror="this.style.display='none'">
                             </div>
                             ${getRankHtml(guideMatch)}
-                            <img class="sa-candidate-pill-art" src="${getCharacterImage(character, 'tier')}" data-fallback="${getCharacterImage(character, 'half')}" loading="lazy" alt="">
+                            <img class="sa-candidate-pill-art" ${TierImages.attributes(getCharacterImage(character, 'tier'), 'auto, 96px')} data-fallback="${getCharacterImage(character, 'half')}" loading="lazy" alt="">
                             <div class="sa-candidate-pill-name">${escapeHtml(getShortName(character))}</div>
                             <div class="sa-candidate-pill-desc">
                                 <span style="display:block; margin-bottom:2px;">${escapeHtml(getRoleDescription(character))}</span>
@@ -735,6 +725,7 @@
             img.addEventListener('error', function handleImageError() {
                 const nextSrc = this.getAttribute('data-fallback');
                 if (nextSrc && this.src !== nextSrc) {
+                    this.removeAttribute('srcset');
                     this.src = nextSrc;
                     return;
                 }

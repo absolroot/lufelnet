@@ -277,7 +277,12 @@
     }catch(e){ try{ console.error(e); }catch(_){} }
   };
 
-  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+  function start() {
+    if (window.HomeSectionState) window.HomeSectionState.prepareSection('bosses', init);
+    else init();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
 })();
 
 

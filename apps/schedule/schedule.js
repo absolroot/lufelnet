@@ -1088,10 +1088,10 @@
                     <a ${characterDetailAttributes(charName)} class="limit-transition-character-link" onclick="event.stopPropagation();" title="${displayName}">
                         <img
                             class="limit-transition-character-icon"
-                            src="${BASE_URL}/assets/img/tier/${charName}.webp"
+                            ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${charName}.webp`, '20px')}
                             alt="${displayName}"
                             title="${displayName}"
-                            onerror="this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'"
+                            onerror="this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'"
                         />
                     </a>
                 `;
@@ -1152,16 +1152,16 @@
             <${tag} class="character-item${disabledClass}"${linkAttrs} title="${displayName}">
                 <img 
                     class="character-avatar" 
-                    src="${BASE_URL}/assets/img/tier/${charName}.webp" 
+                    ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${charName}.webp`, '48px')}
                     alt="${displayName}"
-                    onerror="this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'"
+                    onerror="this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'"
                 />
                 <div class="character-info">
                     <span class="character-name">${displayName}</span>
                     ${codenameHtml}
                     <div class="character-meta">
-                        ${position ? `<img class="position-icon" src="${getPositionIcon(position)}" alt="${positionLabelAttr}" title="${positionLabelAttr}">` : ''}
-                        ${element ? `<img class="element-icon" src="${getElementIcon(element)}" alt="${elementLabelAttr}" title="${elementLabelAttr}">` : ''}
+                        ${position ? `<img class="position-icon" ${ResponsiveImages.attributes(getPositionIcon(position), '14px')} alt="${positionLabelAttr}" title="${positionLabelAttr}">` : ''}
+                        ${element ? `<img class="element-icon" ${ResponsiveImages.attributes(getElementIcon(element), '14px')} alt="${elementLabelAttr}" title="${elementLabelAttr}">` : ''}
                         ${starHtml}
                     </div>
                 </div>
@@ -1178,7 +1178,7 @@
 
         return `
             <div class="revelation-item ${extraClass} ${tooltipClass}" ${tooltipAttr}>
-                <img class="revelation-icon" src="${BASE_URL}/assets/img/revelation/${koreanName}.webp" alt="${localizedName}" title="${localizedName}" onerror="this.src='${BASE_URL}/assets/img/placeholder.png';">
+                <img class="revelation-icon" ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/revelation/${koreanName}.webp`, extraClass === 'rev-set-item' ? '20px' : '24px')} alt="${localizedName}" title="${localizedName}" onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/placeholder.png';">
                 <span class="revelation-name">${localizedName}</span>
             </div>
         `;
@@ -1324,7 +1324,7 @@
                     firstCharName ||= charName;
 
                     // 뱃지 전체가 링크이므로 내부는 이미지 태그만 반환 (a 태그 제거)
-                    return `<img class="gold-ticket-character-icon" src="${BASE_URL}/assets/img/tier/${charName}.webp" alt="${codename}" title="${codename}" onerror="this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'">`;
+                    return `<img class="gold-ticket-character-icon" ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${charName}.webp`, '20px')} alt="${codename}" title="${codename}" onerror="this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'">`;
                 }
                 return '';
             }).filter(icon => icon).join('');
@@ -1435,8 +1435,8 @@
 
                 return `
                     <a ${characterDetailAttributes(charName)} class="mindscape-core-item" style="cursor: pointer;" onclick="event.stopPropagation();">
-                        <img class="mindscape-core-icon" src="${BASE_URL}/assets/img/character-detail/innate/core.png" alt="${t('coreLabel')}" title="${t('coreLabel')}">
-                        <img class="mindscape-core-character-icon" src="${BASE_URL}/assets/img/tier/${charName}.webp" alt="${displayName}" title="${displayName}" onerror="this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'">
+                        <img class="mindscape-core-icon" ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-detail/innate/core.png`, '20px')} alt="${t('coreLabel')}" title="${t('coreLabel')}">
+                        <img class="mindscape-core-character-icon" ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${charName}.webp`, '20px')} alt="${displayName}" title="${displayName}" onerror="this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'">
                         <span class="mindscape-core-label">LV100</span>
                     </a>
                 `;
@@ -1457,7 +1457,7 @@
                 const displayName = getCharacterName(charName);
                 return `
                     <a ${characterDetailAttributes(charName)} class="mindscape-sync-character-link" onclick="event.stopPropagation();" title="${displayName}">
-                        <img class="mindscape-sync-character-icon" src="${BASE_URL}/assets/img/tier/${charName}.webp" alt="${displayName}" title="${displayName}" onerror="this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'">
+                        <img class="mindscape-sync-character-icon" ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${charName}.webp`, '20px')} alt="${displayName}" title="${displayName}" onerror="this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-cards/card_skeleton.webp'">
                         <span class="mindscape-sync-character-name">${displayName}</span>
                     </a>
                 `;
@@ -1517,9 +1517,9 @@
                 // 이미지 처리
                 const imgElement = `
                     <img 
-                        src="${BASE_URL}/assets/img/persona/${cleanPersonaName}.webp" 
+                        ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/persona/${cleanPersonaName}.webp`, '(max-width: 768px) 40px, 48px')}
                         alt="${localizedName}"
-                        onerror="this.onerror=null; this.src='${BASE_URL}/assets/img/placeholder.png';"
+                        onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/placeholder.png';"
                     />
                 `;
 
@@ -1702,7 +1702,7 @@
                 <div class="banner-item current-info">
                     <div class="banner-label">${t('currentBanner')}</div>
                     <div class="banner-character">
-                        <img class="banner-char-avatar" src="${charImgSrc}" alt="${charNames}" onerror="this.style.display='none'">
+                        <img class="banner-char-avatar" ${TierImages.attributes(charImgSrc, '40px')} alt="${charNames}" onerror="this.style.display='none'">
                         <span class="banner-char-name">${charNames}</span>
                     </div>
                 </div>
@@ -1721,7 +1721,7 @@
                 <div class="banner-item next-release">
                     <div class="banner-label">${t('nextRelease')}</div>
                     <div class="banner-character">
-                        <img class="banner-char-avatar" src="${nextCharImgSrc}" alt="${nextCharNames}" onerror="this.style.display='none'">
+                        <img class="banner-char-avatar" ${TierImages.attributes(nextCharImgSrc, '40px')} alt="${nextCharNames}" onerror="this.style.display='none'">
                         <span class="banner-char-name">${nextCharNames}</span>
                     </div>
                     <div class="banner-countdown">${diffDays} ${t('daysLeft')}</div>

@@ -348,12 +348,11 @@ window.initHomeGuides = function () {
     loadHomeGuides(currentLang);
 };
 
-// Hook into DOMContentLoaded or call immediately if defer loaded
 document.addEventListener('DOMContentLoaded', async () => {
     await waitHomeGuideI18nReady();
-    // We'll let index.html script block call this to coordinate with other loads if needed, 
-    // or just run it here.
-    window.initHomeGuides();
+    syncHomeGuidesVisibility(detectHomeGuideRawLang());
+    if (window.HomeSectionState) window.HomeSectionState.prepareSection('guides', window.initHomeGuides);
+    else window.initHomeGuides();
 });
 
 // Update on language change event if exists

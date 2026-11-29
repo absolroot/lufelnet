@@ -693,7 +693,7 @@ class TacticsViewer {
 
                 const charImg = document.createElement('img');
                 charImg.className = 'character-img';
-                charImg.src = `${BASE_URL}/assets/img/tier/${member.name}.webp`;
+                TierImages.set(charImg, `${BASE_URL}/assets/img/tier/${member.name}.webp`, 'clamp(38px, 12vw, 52px)');
 
                 // 언어별 번역된 이름 사용 (window.characterData는 이미 병합되어 name 필드에 올바른 언어가 들어있음)
                 const ch = charData[member.name];
@@ -912,7 +912,7 @@ class TacticsViewer {
         const fragment = document.createDocumentFragment();
         uniqueNames.forEach(name => {
             const img = document.createElement('img');
-            img.src = `${BASE_URL}/assets/img/tier/${name}.webp`;
+            TierImages.set(img, `${BASE_URL}/assets/img/tier/${name}.webp`, 'auto, 50px');
             // 언어에 따른 타이틀/대체 텍스트 (병합된 데이터의 name 필드 사용)
             const ch = charData?.[name];
             // 병합된 데이터의 name 필드 사용 (이미 언어별로 설정됨)

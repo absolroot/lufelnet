@@ -20,23 +20,6 @@
         return String(fromState || fromWindow || fromGlobalConst || '').replace(/\/+$/, '');
     }
 
-    async function ensureHtmlToImage() {
-        if (window.htmlToImage) return;
-        await new Promise((resolve, reject) => {
-            const script = document.createElement('script');
-            script.src = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js';
-            script.onload = resolve;
-            script.onerror = () => {
-                const fallbackScript = document.createElement('script');
-                fallbackScript.src = 'https://unpkg.com/html-to-image@1.11.11/dist/html-to-image.js';
-                fallbackScript.onload = resolve;
-                fallbackScript.onerror = reject;
-                document.head.appendChild(fallbackScript);
-            };
-            document.head.appendChild(script);
-        });
-    }
-
     function loadImageAsCanvas(src) {
         return new Promise((resolve) => {
             const img = new Image();
@@ -109,7 +92,7 @@
         }
 
         async function captureToCanvas(captureNode) {
-            await ensureHtmlToImage();
+            await window.loadLufelCaptureLibrary();
             if (!window.htmlToImage || typeof window.htmlToImage.toPng !== 'function') {
                 throw new Error('Capture library missing');
             }

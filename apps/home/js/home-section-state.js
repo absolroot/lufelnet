@@ -1,6 +1,33 @@
 (function () {
   'use strict';
 
+  // The carousel may replace the global roster when a different region is selected.
+  const rosters = new Map();
+  if (window.characterData && window.characterList) {
+    rosters.set(window.getHomeStaticAssetUrl('/data/character_info.js'), Promise.resolve({
+      characterData: window.characterData,
+      characterList: window.characterList
+    }));
+  }
+
+  window.getHomeCharacterRoster = function (url) {
+    if (!rosters.has(url)) {
+      const request = fetch(url).then(async response => {
+        if (!response.ok) throw new Error('Character roster HTTP ' + response.status);
+        const source = await response.text();
+        const roster = {};
+        new Function('window', source)(roster);
+        if (!roster.characterData || !roster.characterList) throw new Error('Invalid character roster');
+        return roster;
+      }).catch(() => {
+        rosters.delete(url);
+        return null;
+      });
+      rosters.set(url, request);
+    }
+    return rosters.get(url);
+  };
+
   const RETRY_DELAY_MS = 2000;
   const RETRY_LIMIT = 1;
   const staggerSelectors = {
@@ -24,6 +51,28 @@
 
   function rootFor(id) {
     return document.querySelector(`[data-home-section="${id}"]`);
+  }
+
+  function prepareSection(id, task) {
+    const root = rootFor(id);
+    const lifecycle = window.LufelPageLifecycle;
+    if (!root || !lifecycle?.afterFirstRender || !window.IntersectionObserver) {
+      task();
+      return;
+    }
+    // Scrolling to a section can start it before the background pass.
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      observer.disconnect();
+      task();
+    };
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) start();
+    }, { rootMargin: '120px' });
+    observer.observe(root);
+    lifecycle.afterFirstRender(start);
   }
 
   function clearStatus(root) {
@@ -139,5 +188,5 @@
     return execute(0);
   }
 
-  window.HomeSectionState = { run, setState };
+  window.HomeSectionState = { run, setState, prepareSection };
 })();

@@ -692,7 +692,7 @@ export class PartyUI {
             elWrap.innerHTML = ELEMENTS.map(v => `
                 <label class="roster-filter-chip">
                     <input type="checkbox" data-kind="element" value="${v}">
-                    <img src="${this.baseUrl}/assets/img/character-cards/속성_${v}.png" alt="${v}" onerror="this.style.display='none'">
+                    <img ${ResponsiveImages.attributes(`${this.baseUrl}/assets/img/character-cards/속성_${v}.png`, '20px')} alt="${v}" onerror="this.style.display='none'">
                 </label>
             `).join('');
         }
@@ -702,7 +702,7 @@ export class PartyUI {
             posWrap.innerHTML = POSITIONS.map(v => `
                 <label class="roster-filter-chip">
                     <input type="checkbox" data-kind="position" value="${v}">
-                    <img src="${this.baseUrl}/assets/img/character-cards/직업_${v}.png" alt="${v}" onerror="this.style.display='none'">
+                    <img ${ResponsiveImages.attributes(`${this.baseUrl}/assets/img/character-cards/직업_${v}.png`, '20px')} alt="${v}" onerror="this.style.display='none'">
                 </label>
             `).join('');
             // Re-append reset button after adding filter chips
@@ -894,11 +894,11 @@ export class PartyUI {
             const attrIconSrc = element ? `${this.baseUrl}/assets/img/character-cards/속성_${element}.png` : '';
 
             div.innerHTML = `
-                <img class="roster-thumb" loading="lazy" decoding="async" src="${imgPath}" alt="${displayName}" onerror="this.src='${this.baseUrl}/assets/img/tier/${name}.webp'">
+                <img class="roster-thumb" loading="lazy" decoding="async" ${TierImages.attributes(imgPath, '24px')} alt="${displayName}" onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='${this.baseUrl}/assets/img/tier/${name}.webp'">
                 <div class="roster-meta">
                     <div class="roster-name">${displayName}</div>
                     <div class="roster-sub">
-                        ${attrIconSrc ? `<img class="meta-icon" src="${attrIconSrc}" alt="${element}" onerror="this.style.display='none'">` : ''}
+                        ${attrIconSrc ? `<img class="meta-icon" ${ResponsiveImages.attributes(attrIconSrc, '14px')} alt="${element}" onerror="this.style.display='none'">` : ''}
                         <span>${spanParts.map(p => {
                 const elName = DataLoader.getElementName(p);
                 return elName !== p ? elName : DataLoader.getJobName(p);
@@ -1065,8 +1065,8 @@ export class PartyUI {
         slotContent.innerHTML = `
             <div class="slot-char-info">
                 <a href="${this.baseUrl}/character.html?name=${encodeURIComponent(data.name)}" target="_blank" class="slot-char-link">
-                    <img src="${imgPath}" class="slot-char-img"
-                         onerror="this.src='${this.baseUrl}/assets/img/tier/${data.name}.webp'">
+                    <img ${TierImages.attributes(imgPath, '42px')} class="slot-char-img"
+                         onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='${this.baseUrl}/assets/img/tier/${data.name}.webp'">
                 </a>
                 <div class="slot-char-details">
                     <div class="slot-char-name">
@@ -1074,9 +1074,9 @@ export class PartyUI {
                         <span class="preset-icons"></span>
                     </div>
                     <div class="slot-char-sub">
-                        ${attrIcon ? `<img src="${attrIcon}" class="meta-icon" title="${DataLoader.getElementName(element)}" onerror="this.style.display='none'">` : ''}
+                        ${attrIcon ? `<img ${ResponsiveImages.attributes(attrIcon, '16px')} class="meta-icon" title="${DataLoader.getElementName(element)}" onerror="this.style.display='none'">` : ''}
                         ${element ? `<span class="slot-meta-text slot-meta-element">${DataLoader.getElementName(element)}</span>` : ''}
-                        ${posIcon ? `<img src="${posIcon}" class="meta-icon" title="${DataLoader.getJobName(position)}" onerror="this.style.display='none'">` : ''}
+                        ${posIcon ? `<img ${ResponsiveImages.attributes(posIcon, '16px')} class="meta-icon" title="${DataLoader.getJobName(position)}" onerror="this.style.display='none'">` : ''}
                         ${position && !isJandC ? `<span class="slot-meta-text slot-meta-position">${DataLoader.getJobName(position)}</span>` : ''}
 
                         ${isJandC ? (() => {
@@ -1084,7 +1084,7 @@ export class PartyUI {
                 const roleIcon = `${this.baseUrl}/assets/img/character-cards/직업_${activeRole}.png`;
                 return `
                                 <button type="button" class="jnc-role-btn btn-role-change" title="${getTacticMakerText('roleChangeTooltip', '직업 변경')}">
-                                    <img src="${roleIcon}" class="role-icon-img" alt="${activeRole}">
+                                    <img ${ResponsiveImages.attributes(roleIcon, '18px')} class="role-icon-img" alt="${activeRole}">
                                     <span class="role-change-hint">↻</span>
                                 </button>
                             `;
@@ -1217,7 +1217,7 @@ export class PartyUI {
             const isActive = currentRole === pos;
             return `
                 <div class="role-option-item ${isActive ? 'active' : ''}" data-role="${pos}" onclick="void(0)">
-                    <img src="${this.baseUrl}/assets/img/character-cards/직업_${pos}.png" alt="${pos}">
+                    <img ${ResponsiveImages.attributes(`${this.baseUrl}/assets/img/character-cards/직업_${pos}.png`, '24px')} alt="${pos}">
                     <span>${DataLoader.getJobName(pos)}</span>
                 </div>
             `;
@@ -1698,7 +1698,7 @@ export class PartyUI {
         if (isWeapon) {
             img.src = `${this.baseUrl}/assets/img/wonder-weapon/${encoded}.webp`;
         } else {
-            img.src = `${this.baseUrl}/assets/img/revelation/${encoded}.webp`;
+            ResponsiveImages.set(img, `${this.baseUrl}/assets/img/revelation/${encoded}.webp`, '20px');
         }
         img.onerror = function () { this.style.display = 'none'; };
         return img;

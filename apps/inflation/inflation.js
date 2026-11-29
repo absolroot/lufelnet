@@ -702,7 +702,7 @@
 
     return `
       <div class="${classes}" title="${escapeHtml(displayName)}">
-        <img src="${characterImageUrl(name)}" alt="" loading="lazy" onerror="this.style.display='none'">
+        <img ${TierImages.attributes(characterImageUrl(name), '52px')} alt="" loading="lazy" onerror="this.style.display='none'">
         <span>${escapeHtml(displayName)}</span>
       </div>
     `;
@@ -712,7 +712,7 @@
     if (!type) return '';
     return `
       <img class="inflation-position-icon"
-        src="${baseUrl()}/assets/img/character-cards/직업_${encodeURIComponent(type)}.png"
+        ${ResponsiveImages.attributes(`${baseUrl()}/assets/img/character-cards/직업_${encodeURIComponent(type)}.png`, '18px')}
         alt="${escapeHtml(getPositionLabel(type))}"
         onerror="this.style.display='none'">
     `;
@@ -1128,7 +1128,7 @@
       <div class="${classes}">
         <input type="hidden" ${attr}="${escapeHtml(field)}" value="${escapeHtml(value || '')}" ${disabled ? 'disabled' : ''}>
         <button type="button" class="inflation-edit-character-trigger" data-edit-action="open-character-picker" ${disabled ? 'disabled' : ''}>
-          ${value ? renderEditCharacterImage(value) : '<span class="inflation-edit-character-empty">+</span>'}
+          ${value ? renderEditCharacterImage(value, '43px') : '<span class="inflation-edit-character-empty">+</span>'}
           <span>${escapeHtml(displayName)}</span>
         </button>
         ${value && !disabled ? `<button type="button" class="inflation-edit-character-clear" data-edit-action="clear-character" aria-label="${escapeHtml(t('editClearCharacter', 'Clear character'))}">x</button>` : ''}
@@ -1136,11 +1136,11 @@
     `;
   }
 
-  function renderEditCharacterImage(name) {
+  function renderEditCharacterImage(name, sizes) {
     if (!hasEditCharacterImage(name)) {
       return `<span class="inflation-edit-character-empty">${escapeHtml(getCharacterInitial(name))}</span>`;
     }
-    return `<img src="${characterImageUrl(name)}" alt="" loading="lazy" onerror="this.style.display='none'">`;
+    return `<img ${TierImages.attributes(characterImageUrl(name), sizes)} alt="" loading="lazy" onerror="this.style.display='none'">`;
   }
 
   function hasEditCharacterImage(name) {
@@ -1327,7 +1327,7 @@
           data-edit-action="select-character"
           data-character-key="${escapeHtml(key)}"
           data-search="${escapeHtml(getCharacterSearchText(key))}">
-          ${renderEditCharacterImage(key)}
+          ${renderEditCharacterImage(key, '52px')}
           <span>${escapeHtml(displayName)}</span>
         </button>
       `;

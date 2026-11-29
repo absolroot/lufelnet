@@ -1341,11 +1341,8 @@ export class ImportExport {
         // Hide loading overlay
         const loadingOverlay = document.getElementById('tacticLoadingOverlay');
         if (loadingOverlay) {
-            loadingOverlay.classList.add('hidden');
+            loadingOverlay.remove();
             window.revealTacticMakerIntro?.();
-            setTimeout(() => {
-                loadingOverlay.remove();
-            }, 300);
         }
     }
 }

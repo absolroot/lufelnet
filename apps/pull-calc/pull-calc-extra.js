@@ -226,7 +226,7 @@
             wrap.className = 'extra-income-resource';
 
             const img = document.createElement('img');
-            img.src = iconPath;
+            ResponsiveImages.set(img, iconPath, '18px');
             img.alt = '';
             img.className = 'extra-income-icon';
 

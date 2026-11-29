@@ -1,3 +1,13 @@
+{% assign calc_scripts = 'critical-data.js,boss.js,defense-data.js,defense-mutually-exclusive-rules.js' | split: ',' %}
+{% for file in calc_scripts %}
+{% assign calc_path = '/data/kr/calc/' | append: file %}
+<link rel="preload" as="script" href="{{ site.baseurl }}{{ calc_path }}?h={{ site.data.asset_versions.files[calc_path] }}">
+{% endfor %}
+{% assign translation_lang = page.language | default: 'kr' %}
+{% assign translation_path = '/i18n/pages/tactic-maker/' | append: translation_lang | append: '.js' %}
+{% if site.data.asset_versions.files[translation_path] %}
+<script defer src="{{ site.baseurl }}{{ translation_path }}?h={{ site.data.asset_versions.files[translation_path] }}"></script>
+{% endif %}
 <script>
 (function () {
     window.__DISABLE_SW_AUTO_RELOAD__ = true;
@@ -72,11 +82,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
 <div class="main-wrapper tactic-maker-page">
     <!-- Loading Overlay -->
     <div class="tactic-loading-overlay" id="tacticLoadingOverlay">
-        <img src="{{ site.baseurl }}/apps/tactic-maker/p5xkr_walk_960.gif" alt="Loading" class="tactic-loading-gif">
-        <div class="tactic-loading-progress-container">
-            <div class="tactic-loading-progress-bar" id="tacticLoadingBar"></div>
-        </div>
-        <div class="tactic-loading-percent" id="tacticLoadingPercent">0%</div>
+        {% include walking-loader.html %}
     </div>
 
     <div class="navigation-path">
@@ -354,8 +360,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
     </div>
 </div>
 
-<!-- html-to-image for capture -->
-<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+
 
 <!-- Data Scripts (Persona) -->
 <script src="{{ site.baseurl }}/data/persona/index.js?h={{ site.data.asset_versions.files['/data/persona/index.js'] }}"></script>
@@ -367,10 +372,10 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
 <!-- Scripts -->
 <script>
     window.__TACTIC_CALC_ASSET_HASHES__ = {
-        'critical-data.js': '{{ site.data.asset_versions.files['/data/kr/calc/critical-data.js'] }}',
-        'boss.js': '{{ site.data.asset_versions.files['/data/kr/calc/boss.js'] }}',
-        'defense-data.js': '{{ site.data.asset_versions.files['/data/kr/calc/defense-data.js'] }}',
-        'defense-mutually-exclusive-rules.js': '{{ site.data.asset_versions.files['/data/kr/calc/defense-mutually-exclusive-rules.js'] }}'
+        {% for file in calc_scripts %}
+        {% assign calc_path = '/data/kr/calc/' | append: file %}
+        '{{ file }}': '{{ site.data.asset_versions.files[calc_path] }}'{% unless forloop.last %},{% endunless %}
+        {% endfor %}
     };
 </script>
 <script type="importmap">

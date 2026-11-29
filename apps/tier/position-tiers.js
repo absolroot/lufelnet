@@ -232,7 +232,7 @@ const renderCharacterEnhancementIcons = (img) => {
 
   if (hasCore) {
     const coreIcon = document.createElement('img');
-    coreIcon.src = `${BASE_URL}/assets/img/character-detail/innate/core.png`;
+    ResponsiveImages.set(coreIcon, `${BASE_URL}/assets/img/character-detail/innate/core.png`, '(max-width: 1200px) 22px, 18px');
     coreIcon.className = 'character-core-icon';
     coreIcon.alt = 'Core';
     wrapper.appendChild(coreIcon);
@@ -1171,7 +1171,7 @@ const initPositionTiers = () => {
     positionHeader.className = `position-header ${position.id}`;
     positionHeader.innerHTML = `
       <div class="position-icon">
-        <img src="${position.icon}" alt="${position.name}" />
+        <img ${ResponsiveImages.attributes(position.icon, '(max-width: 1200px) 12px, 24px')} alt="${position.name}" />
       </div>
       <div>${position.name}</div>
     `;
@@ -1258,7 +1258,7 @@ const loadCharacterImages = () => {
       return;
     }
     const img = document.createElement('img');
-    img.src = `${BASE_URL}/assets/img/tier/${character}.webp`;
+    TierImages.set(img, `${BASE_URL}/assets/img/tier/${character}.webp`, '(max-width: 1200px) 54px, 73px');
     img.alt = character;
     img.draggable = true;
     img.dataset.element = window.characterData[character].element;
@@ -1308,7 +1308,7 @@ const ensurePoolHasCharacters = (characterNames) => {
       if (exists) return;
       if (!window.characterData || !window.characterData[name]) return;
       const img = document.createElement('img');
-      img.src = `${BASE_URL}/assets/img/tier/${name}.webp`;
+      TierImages.set(img, `${BASE_URL}/assets/img/tier/${name}.webp`, '(max-width: 1200px) 54px, 73px');
       img.alt = name;
       img.draggable = true;
       img.dataset.element = window.characterData[name].element;
@@ -1725,44 +1725,31 @@ const initFilters = () => {
 };
 
 // 파일에서 티어 데이터를 가져오는 함수 (단순 JSON)
-const loadTierDataFromFile = async (useKROverride = false) => {
-  try {
-    // 현재 언어에 따라 파일 선택
-    const currentLang = typeof LanguageRouter !== 'undefined' ? LanguageRouter.getCurrentLanguage() : 'kr';
-    const isKrLike = (typeof window !== 'undefined' && typeof window.isKrLikeLanguage === 'function')
-      ? window.isKrLikeLanguage(currentLang)
-      : (currentLang === 'kr' || currentLang === 'cn');
-    const fileName = (useKROverride || isKrLike) ? 'kr_tier.json' : 'global_tier.json';
-    const filePath = `${BASE_URL}/apps/tier/${fileName}`;
-
-    //console.log('Loading tier data from file:', filePath);
-
-    const response = await fetch(filePath);
-    if (!response.ok) {
-      //console.log('Tier file not found:', filePath);
-      return null;
-    }
-
-    const jsonData = await response.text();
-    if (!jsonData.trim()) {
-      //console.log('Tier file is empty');
-      return null;
-    }
-
-    // 단순히 JSON 파싱
-    const tierData = JSON.parse(jsonData);
-
-    //console.log('Tier data loaded from file:', tierData);
-    return tierData;
-  } catch (error) {
-    //console.error('Failed to load tier data from file:', error);
-    return null;
+const tierFileRequests = new Map();
+const loadTierDataFromFile = (useKROverride = false, priority = 'auto') => {
+  const lang = typeof LanguageRouter !== 'undefined' ? LanguageRouter.getCurrentLanguage() : 'kr';
+  const isKrLike = window.isKrLikeLanguage?.(lang) ?? (lang === 'kr' || lang === 'cn');
+  const file = useKROverride || isKrLike ? 'kr_tier.json' : 'global_tier.json';
+  if (!tierFileRequests.has(file)) {
+    const request = fetch(`${BASE_URL}/apps/tier/${file}`, { priority })
+      .then(response => {
+        if (!response.ok) throw new Error('Tier file unavailable');
+        return response.json();
+      })
+      .catch(() => {
+        tierFileRequests.delete(file);
+        return null;
+      });
+    tierFileRequests.set(file, request);
   }
+  return tierFileRequests.get(file);
 };
 
+let tierSelectionVersion = 0;
 // 티어 소스 전환 API (전역 노출)
 // source: 'global' | 'kr' | 'kr_spoiler'
 window.setTierSource = async (source) => {
+  const version = ++tierSelectionVersion;
   try {
     const src = source || 'global';
     forceUseKRTierInGlobal = (src !== 'global');
@@ -1778,36 +1765,34 @@ window.setTierSource = async (source) => {
       const override = (src === 'kr_spoiler') ? 'kr' : undefined;
       await window.loadCharacterDataForTierSource(override);
     }
+    const tierData = await loadTierDataFromFile(src !== 'global');
+    if (version !== tierSelectionVersion || !tierData) return;
     // 기존 티어를 초기 상태로 재구성하여 깔끔히 교체
     // 1) 모든 포지션 셀 초기화 및 카드 풀 초기화 후 재구성
     document.querySelectorAll('.position-cell').forEach(cell => { cell.innerHTML = ''; });
     cardsContainer.innerHTML = '';
     loadCharacterImages();
     initDraggables();
-    // 2) 파일에서 원하는 소스로 재로딩
-    const tierData = await loadTierDataFromFile(forceUseKRTierInGlobal);
-    if (tierData) {
-      // 캐릭터 이미지들이 준비되었다고 가정하고 바로 적용
-      loadTierDataFromURL(tierData);
-      // 안전장치: 티어 데이터에 포함된 이름이 풀에 없으면 보강 생성
-      try {
-        if (src === 'kr_spoiler') {
-          const names = [];
-          tierData.forEach(t => {
-            Object.values(t.positions || {}).forEach(list => {
-              (list || []).forEach(cd => {
-                const n = typeof cd === 'string' ? cd : cd?.name; if (n) names.push(n);
-              });
+    // 캐릭터 이미지들이 준비되었다고 가정하고 바로 적용
+    loadTierDataFromURL(tierData);
+    // 안전장치: 티어 데이터에 포함된 이름이 풀에 없으면 보강 생성
+    try {
+      if (src === 'kr_spoiler') {
+        const names = [];
+        tierData.forEach(t => {
+          Object.values(t.positions || {}).forEach(list => {
+            (list || []).forEach(cd => {
+              const n = typeof cd === 'string' ? cd : cd?.name; if (n) names.push(n);
             });
           });
-          ensurePoolHasCharacters(Array.from(new Set(names)));
-        }
-      } catch (_) { }
-    }
+        });
+        ensurePoolHasCharacters(Array.from(new Set(names)));
+      }
+    } catch (_) { }
   } catch (e) {
     console.error('Failed to switch tier source:', e);
   } finally {
-    isTierDataLoading = false;
+    if (version === tierSelectionVersion) isTierDataLoading = false;
   }
 };
 
@@ -1936,7 +1921,7 @@ const loadTierDataFromURL = (tierData) => {
                 // 3) 전혀 없는 경우 새로 생성
                 const data = window.characterData[charName];
                 const img = document.createElement('img');
-                img.src = `${BASE_URL}/assets/img/tier/${charName}.webp`;
+                TierImages.set(img, `${BASE_URL}/assets/img/tier/${charName}.webp`, '(max-width: 1200px) 54px, 73px');
                 img.alt = charName;
                 img.draggable = true;
                 img.dataset.element = data.element;
@@ -1955,7 +1940,7 @@ const loadTierDataFromURL = (tierData) => {
             if (!charImage && window.characterData && window.characterData[charName]) {
               const data = window.characterData[charName];
               const img = document.createElement('img');
-              img.src = `${BASE_URL}/assets/img/tier/${charName}.webp`;
+              TierImages.set(img, `${BASE_URL}/assets/img/tier/${charName}.webp`, '(max-width: 1200px) 54px, 73px');
               img.alt = charName;
               img.draggable = true;
               img.dataset.element = data.element;
@@ -2024,7 +2009,7 @@ const loadTierDataFromURL = (tierData) => {
 };
 
 // 포지션별 티어 메이커 초기화 함수 (전역에서 접근 가능하도록)
-window.initPositionTierMaker = () => {
+window.initPositionTierMaker = async () => {
   console.log('Initializing position tier maker...');
 
   // URL/경로 기반 모드 확인 및 제목 설정
@@ -2079,27 +2064,12 @@ window.initPositionTierMaker = () => {
 
   if (shouldLoadList) {
     // 티어 데이터 로드 (URL 파라미터 우선, 없으면 파일에서)
-    const loadTierData = async () => {
-      // 먼저 URL 파라미터 확인
-      let tierData = getTierDataFromURL();
-
-      if (tierData) {
-        //console.log('Loading tier data from URL...');
-      } else {
-        // URL에 없으면 파일에서 로드
-        //console.log('No URL data, trying to load from file...');
-        tierData = await loadTierDataFromFile(forceUseKRTierInGlobal);
-      }
-
-      if (tierData) {
-        // 캐릭터 이미지들이 로드된 후에 티어 데이터를 로드
-        setTimeout(() => {
-          loadTierDataFromURL(tierData);
-        }, 500);
-      }
-    };
-
-    loadTierData();
+    const tierData = getTierDataFromURL() || await loadTierDataFromFile(forceUseKRTierInGlobal);
+    if (tierData) loadTierDataFromURL(tierData);
+    const lang = window.LanguageRouter?.getCurrentLanguage();
+    if (lang === 'en' || lang === 'jp') {
+      window.LufelPageLifecycle?.afterFirstRender(() => loadTierDataFromFile(true, 'low'));
+    }
   } else {
     console.log('list=false parameter detected, skipping tier data loading');
   }

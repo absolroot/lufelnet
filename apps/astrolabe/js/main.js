@@ -3,6 +3,12 @@
   let countdownTimer = null;
   let endTimeUTC = null;
 
+  function updateImageProgress(completed, total) {
+    const bar = document.getElementById('walking-progress');
+    bar.max = total;
+    bar.value = completed;
+  }
+
   async function init() {
     // Initialize i18n
     await AstrolabeI18n.init();
@@ -30,7 +36,7 @@
       const nodes = AstrolabeDataLoader.getNodes(data);
 
       // Preload images
-      const imageCache = await AstrolabeDataLoader.preloadImages(nodes);
+      const imageCache = await AstrolabeDataLoader.preloadImages(nodes, updateImageProgress);
 
       // Initialize detail panel (Must be before auto-open logic)
       const detailPanel = document.getElementById('node-detail-panel');
@@ -77,6 +83,15 @@
 
       // Set up region selector
       setupRegionSelector(region);
+      window.LufelPageLifecycle?.afterFirstRender(async () => {
+        for (const next of AstrolabeConfig.REGIONS) {
+          if (next === region) continue;
+          try {
+            const data = await AstrolabeDataLoader.loadData(next, 'low');
+            await AstrolabeDataLoader.preloadImages(AstrolabeDataLoader.getNodes(data), null, 'low');
+          } catch { /* A later selection can retry a failed preload. */ }
+        }
+      });
 
     } catch (e) {
       console.error('Failed to initialize astrolabe:', e);
@@ -170,8 +185,10 @@
     const selector = document.getElementById('region-selector');
     if (!selector) return;
 
+    let selection = 0;
     selector.value = currentRegion;
     selector.addEventListener('change', async (e) => {
+      const token = ++selection;
       const newRegion = e.target.value;
 
       // Update URL
@@ -181,6 +198,7 @@
 
       // Keep current UI language. Server change is data-region switch only.
       await updateUIText();
+      if (token !== selection) return;
       if (typeof AstrolabeNodeDetail !== 'undefined' && AstrolabeNodeDetail.refresh) {
         AstrolabeNodeDetail.refresh();
       }
@@ -200,6 +218,7 @@
         localStorage.setItem('carousel_region', newRegion);
       } catch (_) { }
 
+      document.getElementById('walking-progress').removeAttribute('value');
       // Reload data
       const loadingEl = document.getElementById('astrolabe-loading');
       if (loadingEl) loadingEl.style.display = 'flex';
@@ -207,7 +226,11 @@
       try {
         const data = await AstrolabeDataLoader.loadData(newRegion);
         const nodes = AstrolabeDataLoader.getNodes(data);
-        const imageCache = await AstrolabeDataLoader.preloadImages(nodes);
+        if (token !== selection) return;
+        const imageCache = await AstrolabeDataLoader.preloadImages(nodes, (count, total) => {
+          if (token === selection) updateImageProgress(count, total);
+        });
+        if (token !== selection) return;
 
         AstrolabeCanvasRenderer.setData(nodes, imageCache);
 
@@ -216,7 +239,7 @@
       } catch (e) {
         console.error('Failed to load region data:', e);
       } finally {
-        if (loadingEl) loadingEl.style.display = 'none';
+        if (token === selection && loadingEl) loadingEl.style.display = 'none';
       }
     });
   }

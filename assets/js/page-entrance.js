@@ -4,6 +4,7 @@
     const staggeredContent = new WeakSet();
     const observedStaggerParts = new WeakSet();
     const staggerEffects = new WeakMap();
+    const pendingImageReveals = new Set();
     let completed = false;
     let finishing = false;
     let timer;
@@ -161,6 +162,27 @@
         ], { duration: 420, easing });
     }
 
+    function revealImage(image) {
+        if (!image) return;
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const reveal = () => {
+            if (motion.matches || !image.isConnected || !image.naturalWidth) return;
+            window.gsap?.fromTo(image, { opacity: 0, y: 18 }, {
+                opacity: 1,
+                y: 0,
+                duration: 0.52,
+                ease: 'expo.out',
+                clearProps: 'opacity,transform'
+            });
+        };
+        const onLoad = () => {
+            if (completed) reveal();
+            else pendingImageReveals.add(reveal);
+        };
+        if (image.complete && image.naturalWidth) onLoad();
+        else image.addEventListener('load', onLoad, { once: true });
+    }
+
     function stagger(part) {
         const selector = part.dataset.pageEntranceStagger;
         if (!completed || !selector || !part.animate || observedStaggerParts.has(part)) return;
@@ -204,7 +226,10 @@
             parts = document.querySelectorAll('.page-entrance-part');
         } finally {
             root.removeAttribute('data-page-entrance');
+            document.dispatchEvent(new Event('lufel:entrance-visible'));
         }
+        pendingImageReveals.forEach(reveal => reveal());
+        pendingImageReveals.clear();
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         let observer;
         if ('IntersectionObserver' in window) {
@@ -231,27 +256,7 @@
     function finish() {
         if (completed || finishing) return false;
         finishing = true;
-        prepareParts();
-        const images = Array.from(document.querySelectorAll('.page-entrance-part img'))
-            .filter(image => {
-                const rect = image.getBoundingClientRect();
-                return image.getClientRects().length && rect.top < window.innerHeight && rect.bottom > 0 && !image.complete;
-            });
-        const ready = images.map(image => new Promise(resolve => {
-            let timeout;
-            const done = () => {
-                clearTimeout(timeout);
-                image.removeEventListener('load', done);
-                image.removeEventListener('error', done);
-                resolve();
-            };
-            image.addEventListener('load', done, { once: true });
-            image.addEventListener('error', done, { once: true });
-            timeout = setTimeout(done, 700);
-            if (image.complete) done();
-        }));
-        if (ready.length) Promise.all(ready).then(show);
-        else show();
+        show();
         return true;
     }
 
@@ -260,7 +265,8 @@
         finish,
         stagger,
         setStaggerEffect,
-        setCardStaggerEffect
+        setCardStaggerEffect,
+        revealImage
     };
     timer = setTimeout(show, 3500);
 })();

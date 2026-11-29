@@ -1145,7 +1145,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // 별 이미지 추가
             for (let i = 0; i < starCount; i++) {
                 const star = document.createElement('img');
-                star.src = `${BASE_URL}/assets/img/character-detail/${starType}`;
+                ResponsiveImages.set(star, `${BASE_URL}/assets/img/character-detail/${starType}`, '20px');
                 star.alt = '★';
                 star.style.width = '20px';
                 star.style.height = '20px';

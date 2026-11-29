@@ -445,7 +445,7 @@ export class WonderUI extends EventEmitter {
             <div class="wonder-persona-card wonder-slot-card" id="wonderSlotInGrid">
                 <div class="ws-header">
                     <div class="ws-char-info">
-                        <img src="${wonderImg}" class="ws-char-img">
+                        <img ${TierImages.attributes(wonderImg, '42px')} class="ws-char-img">
                         <div class="ws-char-details">
                             <div class="ws-char-name">
                                 ${this.getWonderDisplayName()}
@@ -859,11 +859,11 @@ export class WonderUI extends EventEmitter {
             // wp-img: No tier label, no position icon - cleaner look
             cardContent = `
                 <div class="card">
-                    <img src="${bgImg}" class="card-background" loading="lazy" onerror="this.style.display='none'">
+                    <img ${ResponsiveImages.attributes(bgImg, '64px')} class="card-background" loading="lazy" onerror="this.style.display='none'">
                     <div class="image-container">
-                        <img src="${pImg}" class="persona-img" loading="lazy" onerror="this.style.display='none'">
+                        <img ${ResponsiveImages.attributes(pImg, ResponsiveImages.personaCardSizes(pName, '64px'))} class="persona-img" loading="lazy" onerror="this.style.display='none'">
                     </div>
-                    <img src="${coverStar}" class="cover-star" loading="lazy" onerror="this.style.display='none'">
+                    <img ${ResponsiveImages.attributes(coverStar, '64px')} class="cover-star" loading="lazy" onerror="this.style.display='none'">
                     <img src="${elIcon}" alt="${element}" class="element-icon" loading="lazy" onerror="this.style.display='none'">
                 </div>
             `;

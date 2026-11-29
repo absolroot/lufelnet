@@ -36,7 +36,6 @@
     deferredMediaTimer: null,
   };
   let releaseOrderCharacterData = null;
-  let releaseOrderDataSource = null;
 
   // Utilities
   function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
@@ -79,112 +78,10 @@
     } catch (_) { }
   }
 
-  async function fetchCharactersData(url) {
-    try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`Failed to load character data: ${url}`);
-      const text = await res.text();
-      const sandbox = {};
-      const win = (new Function('window', `${text}\n; return window;`))(sandbox);
-      return {
-        characterList: win.characterList || { mainParty: [], supportParty: [] },
-        characterData: win.characterData || {},
-      };
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function mergeCharacterData(baseData, priorityData) {
-    const merged = { ...(baseData || {}) };
-    Object.keys(priorityData || {}).forEach(key => {
-      merged[key] = { ...(baseData && baseData[key] ? baseData[key] : {}), ...(priorityData[key] || {}) };
-    });
-    return merged;
-  }
-
-  function shouldUseGlbReleaseOrder(region) {
-    return GLB_RELEASE_ORDER_REGIONS.has(String(region || '').toLowerCase());
-  }
-
-  async function ensureReleaseOrderCharacterDataLoaded(region) {
-    const source = shouldUseGlbReleaseOrder(region) ? 'glb' : 'base';
-    if (releaseOrderDataSource === source && releaseOrderCharacterData) return;
-
-    const basePath = window.getHomeStaticAssetUrl
-      ? window.getHomeStaticAssetUrl('/data/character_info.js')
-      : `${BASE}/data/character_info.js`;
-    const glbPath = window.getHomeStaticAssetUrl
-      ? window.getHomeStaticAssetUrl('/data/character_info_glb.js')
-      : `${BASE}/data/character_info_glb.js`;
-
-    let dataBox = null;
-    if (source === 'glb') {
-      dataBox = await fetchCharactersData(glbPath);
-      if (!dataBox || !dataBox.characterData || Object.keys(dataBox.characterData).length === 0) {
-        dataBox = await fetchCharactersData(basePath);
-        releaseOrderDataSource = 'base';
-      } else {
-        releaseOrderDataSource = 'glb';
-      }
-    } else {
-      dataBox = (window.characterData && Object.keys(window.characterData).length)
-        ? { characterList: window.characterList, characterData: window.characterData }
-        : await fetchCharactersData(basePath);
-      releaseOrderDataSource = 'base';
-    }
-
-    releaseOrderCharacterData = (dataBox && dataBox.characterData) ? dataBox.characterData : {};
-  }
-
-  async function ensureHomeCharacterDataLoaded(rawLang) {
-    if (!GLB_PRIORITY_LANGS.has(rawLang)) return;
-    if (!window.__HOME_CAROUSEL_BASE_CHARACTER_DATA__) {
-      window.__HOME_CAROUSEL_BASE_CHARACTER_DATA__ = window.characterData || {};
-    }
-    const version = APP_VER || Date.now();
-
-    if (window.CharacterDataUtils && typeof window.CharacterDataUtils.prepareCharacterData === 'function') {
-      const prepared = await window.CharacterDataUtils.prepareCharacterData({
-        lang: rawLang,
-        spoilerEnabled: false,
-        version
-      });
-
-      if (prepared && prepared.characterData) {
-        if (!Object.keys(window.__HOME_CAROUSEL_BASE_CHARACTER_DATA__ || {}).length) {
-          const baseUrl = window.getHomeStaticAssetUrl
-            ? window.getHomeStaticAssetUrl('/data/character_info.js')
-            : `${BASE}/data/character_info.js`;
-          const baseData = await fetchCharactersData(baseUrl);
-          if (baseData && baseData.characterData) {
-            window.__HOME_CAROUSEL_BASE_CHARACTER_DATA__ = baseData.characterData;
-          }
-        }
-        window.characterData = prepared.characterData;
-        window.characterList = prepared.characterList || window.characterList;
-        return;
-      }
-    }
-
-    const [kr, glb] = await Promise.all([
-      fetchCharactersData(window.getHomeStaticAssetUrl
-        ? window.getHomeStaticAssetUrl('/data/character_info.js')
-        : `${BASE}/data/character_info.js`),
-      fetchCharactersData(window.getHomeStaticAssetUrl
-        ? window.getHomeStaticAssetUrl('/data/character_info_glb.js')
-        : `${BASE}/data/character_info_glb.js`),
-    ]);
-
-    const krCharacterData = (kr && kr.characterData) ? kr.characterData : (window.characterData || {});
-    window.__HOME_CAROUSEL_BASE_CHARACTER_DATA__ = krCharacterData;
-    const glbCharacterData = (glb && glb.characterData) ? glb.characterData : null;
-    if (!glbCharacterData) return;
-
-    window.characterData = mergeCharacterData(krCharacterData, glbCharacterData);
-    if (glb && glb.characterList) {
-      window.characterList = glb.characterList;
-    }
+  function readRoster(path) {
+    const url = window.getHomeStaticAssetUrl ? window.getHomeStaticAssetUrl(path) : BASE + path;
+    if (window.getHomeCharacterRoster) return window.getHomeCharacterRoster(url);
+    return window.CharacterDataUtils?.fetchCharacterScriptData(url);
   }
 
   function loadRegion() {
@@ -470,6 +367,7 @@
     link.id = LCP_PRELOAD_LINK_ID;
     link.rel = 'preload';
     link.as = 'image';
+    link.fetchPriority = 'high';
     link.href = href;
     if (!existing) document.head.appendChild(link);
   }
@@ -1558,13 +1456,54 @@
     });
   }
 
-  async function prepareSlideCharacters(region) {
-    await waitHomeI18nReady();
-    updateLcpPreload(null);
-    const rawLang = detectLang();
-    await ensureHomeCharacterDataLoaded(rawLang);
-    await ensureReleaseOrderCharacterDataLoaded(region);
-    return rawLang;
+  async function prepareSlideCharacters(region, rawLang) {
+    const localizeRoster = GLB_PRIORITY_LANGS.has(rawLang);
+    const globalOrder = GLB_RELEASE_ORDER_REGIONS.has(region);
+    const [base, global] = await Promise.all([
+      readRoster('/data/character_info.js'),
+      (localizeRoster || globalOrder) ? readRoster('/data/character_info_glb.js') : null,
+      waitHomeI18nReady(),
+    ]);
+    const baseData = base?.characterData || window.characterData || {};
+    const globalData = global?.characterData;
+    releaseOrderCharacterData = globalOrder && globalData && Object.keys(globalData).length ? globalData : baseData;
+    if (!localizeRoster) return;
+    window.__HOME_CAROUSEL_BASE_CHARACTER_DATA__ = baseData;
+    if (window.CharacterDataUtils) {
+      window.characterData = window.CharacterDataUtils.mergeCharacterData({
+        krData: baseData, langData: globalData || {}, lang: rawLang,
+      });
+      window.characterList = global?.characterList || { mainParty: [], supportParty: [] };
+    } else if (globalData) {
+      const merged = { ...baseData };
+      for (const [key, value] of Object.entries(globalData)) {
+        merged[key] = { ...baseData[key], ...value };
+      }
+      window.characterData = merged;
+      window.characterList = global.characterList;
+    }
+  }
+
+  function insertCustomSlides(slides, customSlides, aprilFoolsSlide) {
+    const withOrder = customSlides.filter(slide => Number.isFinite(slide.order));
+    withOrder.sort((a, b) => a.order - b.order);
+    for (const slide of withOrder) {
+      slides.splice(Math.max(0, Math.min(slide.order, slides.length)), 0, slide);
+    }
+    slides.unshift(...customSlides.filter(slide => !Number.isFinite(slide.order)));
+    if (aprilFoolsSlide) slides.unshift(aprilFoolsSlide);
+  }
+
+  async function prepareCustomSlides(region, rawLang) {
+    const [raw, preview] = await Promise.all([fetchCustomSlides(), fetchCarouselStudioPreview()]);
+    const customSlides = mapCustomSlides(preview ? [preview, ...raw] : raw, region);
+    const aprilFoolsSlide = window.LufelAprilFools?.getHomeCarouselSlide(rawLang, region);
+    // A custom slide inserted before the first gacha banner can start loading
+    // while the region's gacha and character data are still being prepared.
+    const candidates = [null];
+    insertCustomSlides(candidates, customSlides, aprilFoolsSlide);
+    if (candidates[0]) updateLcpPreload(getLcpCandidateImageUrl(candidates[0]));
+    return { customSlides, aprilFoolsSlide };
   }
 
   async function loadSlides() {
@@ -1572,12 +1511,12 @@
     if (!root) return;
     window.LufelNitroAds?.recordDebugTiming?.('home-carousel-start', { source: state.region });
 
+    const rawLang = detectLang();
     try {
-      const [data, customRaw, studioPreview, rawLang] = await Promise.all([
+      const [data, { customSlides, aprilFoolsSlide }] = await Promise.all([
         fetchGacha(state.region),
-        fetchCustomSlides(),
-        fetchCarouselStudioPreview(),
-        prepareSlideCharacters(state.region),
+        prepareCustomSlides(state.region, rawLang),
+        prepareSlideCharacters(state.region, rawLang),
       ]);
       characterIndex = buildCharacterReverseIndex();
       const thief = (data && data.data && data.data.thief) ? data.data.thief : [];
@@ -1628,25 +1567,7 @@
         return a.__origIndex - b.__origIndex;
       });
 
-      // Merge custom slides by order
-      const customSlides = mapCustomSlides(studioPreview ? [studioPreview, ...(customRaw || [])] : customRaw, state.region);
-      const withOrder = customSlides.filter(s => Number.isFinite(s.order));
-      const withoutOrder = customSlides.filter(s => !Number.isFinite(s.order));
-      withOrder.sort((a, b) => a.order - b.order);
-      withOrder.forEach(s => {
-        const idx = Math.max(0, Math.min(s.order, slides.length));
-        slides.splice(idx, 0, s);
-      });
-      for (let i = withoutOrder.length - 1; i >= 0; i--) {
-        slides.unshift(withoutOrder[i]);
-      }
-
-      const aprilFoolsSlide = (window.LufelAprilFools && typeof window.LufelAprilFools.getHomeCarouselSlide === 'function')
-        ? window.LufelAprilFools.getHomeCarouselSlide(rawLang, state.region)
-        : null;
-      if (aprilFoolsSlide) {
-        slides.unshift(aprilFoolsSlide);
-      }
+      insertCustomSlides(slides, customSlides, aprilFoolsSlide);
 
       // If no slides available, show maintenance slide
       if (slides.length === 0) {
@@ -1674,13 +1595,14 @@
       render(root);
       window.LufelNitroAds?.recordDebugTiming?.('home-carousel-ready', { source: state.region });
     } catch (err) {
+      updateLcpPreload(null);
+      if (window.HomeSectionState) throw err;
       await waitHomeI18nReady();
       root.innerHTML = '';
       const errEl = document.createElement('div');
       errEl.style.cssText = 'padding: 12px 8px; color: #f88;';
       errEl.textContent = t('carousel_error', '캐러셀 데이터를 불러오지 못했습니다.', rawLang);
       root.appendChild(errEl);
-      updateLcpPreload(null);
       // eslint-disable-next-line no-console
       try { console.error(err); } catch (_) { }
     }

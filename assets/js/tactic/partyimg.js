@@ -160,13 +160,13 @@
 
           const mainRevImg = document.createElement("img");
           mainRevImg.className = "revelation-img main-rev";
-          mainRevImg.src = `${BASE_URL}/assets/img/revelation/${mainRev}.webp`;
+          ResponsiveImages.set(mainRevImg, `${BASE_URL}/assets/img/revelation/${mainRev}.webp`, '40px');
           mainRevImg.alt = mainRev;
           revelationsContainer.appendChild(mainRevImg);
 
           const subRevImg = document.createElement("img");
           subRevImg.className = "revelation-img sub-rev";
-          subRevImg.src = `${BASE_URL}/assets/img/revelation/${subRev}.webp`;
+          ResponsiveImages.set(subRevImg, `${BASE_URL}/assets/img/revelation/${subRev}.webp`, '40px');
           subRevImg.alt = subRev;
           revelationsContainer.appendChild(subRevImg);
 

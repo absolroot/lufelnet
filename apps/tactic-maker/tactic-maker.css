@@ -34,34 +34,6 @@
     pointer-events: none;
 }
 
-.tactic-loading-gif {
-    width: 120px;
-    height: auto;
-    image-rendering: pixelated;
-}
-
-.tactic-loading-progress-container {
-    width: 200px;
-    height: 6px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 0;
-    overflow: hidden;
-}
-
-.tactic-loading-progress-bar {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent-color), #ff6b6b);
-    border-radius: 0;
-    transition: width 0.1s ease-out;
-}
-
-.tactic-loading-percent {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.7);
-    font-weight: 500;
-}
-
 body {
     background-color: var(--bg-dark);
     color: var(--text-primary);

@@ -18,6 +18,7 @@ window.revealTacticMakerIntro = (() => {
     return () => {
         if (revealed) return;
         revealed = true;
+        window.LufelPageLifecycle?.afterFirstRender(() => CaptureUI.loadLibrary().catch(() => {}));
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const animate = element => element.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }],
             { duration: 420, easing: 'cubic-bezier(.16, 1, .3, 1)' });
@@ -43,43 +44,10 @@ class TacticMakerApp {
     }
 
     updateLoadingProgress(targetPercent) {
-        const bar = document.getElementById('tacticLoadingBar');
-        const text = document.getElementById('tacticLoadingPercent');
-        if (!bar && !text) return;
-
-        const currentPercent = this._currentLoadingPercent || 0;
-        const target = Math.round(targetPercent);
-        
-        // Cancel any existing animation
-        if (this._loadingAnimationId) {
-            cancelAnimationFrame(this._loadingAnimationId);
-        }
-
-        // Animate from current to target
-        const duration = 300; // ms
-        const startTime = performance.now();
-        const startValue = currentPercent;
-
-        const animate = (now) => {
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            
-            // Ease out cubic
-            const eased = 1 - Math.pow(1 - progress, 3);
-            const current = Math.round(startValue + (target - startValue) * eased);
-
-            if (bar) bar.style.width = `${current}%`;
-            if (text) text.textContent = `${current}%`;
-
-            if (progress < 1) {
-                this._loadingAnimationId = requestAnimationFrame(animate);
-            } else {
-                this._currentLoadingPercent = target;
-                this._loadingAnimationId = null;
-            }
-        };
-
-        this._loadingAnimationId = requestAnimationFrame(animate);
+        const progress = document.getElementById('walking-progress');
+        if (!progress) return;
+        progress.max = 100;
+        progress.value = targetPercent;
     }
 
     async init() {
@@ -87,21 +55,12 @@ class TacticMakerApp {
 
         this.updateLoadingProgress(5);
 
-        // Initialize Internationalization
-        await I18nService.init('tactic-maker');
-        I18nService.updateDOM();
-        this.updateLoadingProgress(15);
-
-        // Wait for data to be ready (with progress callback)
-        await DataLoader.ensureData((progress) => this.updateLoadingProgress(progress));
+        await Promise.all([
+            I18nService.init('tactic-maker').then(() => I18nService.updateDOM()),
+            DataLoader.ensureData(percent => this.updateLoadingProgress(percent))
+        ]);
         this.updateLoadingProgress(40);
-
-        // Load revelation translations for non-Korean languages
-        await DataLoader.loadRevelationMapping();
-        this.updateLoadingProgress(45);
-
-        // Load language-specific character list for spoiler filtering
-        await DataLoader.loadLangCharacterList();
+        await Promise.all([DataLoader.loadRevelationMapping(), DataLoader.loadLangCharacterList()]);
         this.updateLoadingProgress(50);
 
         // Initialize Store
@@ -167,14 +126,8 @@ class TacticMakerApp {
         if (!this.importExport.isSharedDataLoad) {
             const loadingOverlay = document.getElementById('tacticLoadingOverlay');
             if (loadingOverlay) {
-                setTimeout(() => {
-                    loadingOverlay.classList.add('hidden');
-                    window.revealTacticMakerIntro?.();
-                    // Remove from DOM after transition
-                    setTimeout(() => {
-                        loadingOverlay.remove();
-                    }, 300);
-                }, 200);
+                loadingOverlay.remove();
+                window.revealTacticMakerIntro?.();
             }
         }
 

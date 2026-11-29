@@ -65,7 +65,7 @@
     border: 1px solid #333;
     background: var(--card-background);
     color: #ccc;
-    border-radius: 6px;
+    border-radius: 0;
     cursor: pointer;
     font-size: 14px;
     transition: all 0.2s ease;

@@ -19,7 +19,7 @@
   </script>
   {% endif %}
   {% if page.preload_character_skeleton %}
-  <link rel="preload" as="image" href="{{ site.baseurl }}/assets/img/character-cards/card_skeleton.webp" fetchpriority="high">
+  <link rel="preload" as="image" {% include responsive-image-attributes.html path='/assets/img/character-cards/card_skeleton.webp' sizes='min(40vw, 160px)' preload=true %} fetchpriority="high">
   {% endif %}
 
 
@@ -206,6 +206,21 @@
           scheduleReady(`release:${key}`);
           return removed;
         },
+        afterFirstRender(task) {
+          const schedule = () => {
+            requestAnimationFrame(() => {
+              if (window.requestIdleCallback) window.requestIdleCallback(task, { timeout: 1200 });
+              else setTimeout(task, 0);
+            });
+          };
+          const afterLoad = () => {
+            if (document.documentElement.hasAttribute('data-page-entrance')) {
+              document.addEventListener('lufel:entrance-visible', schedule, { once: true });
+            } else schedule();
+          };
+          if (document.readyState === 'complete') afterLoad();
+          else window.addEventListener('load', afterLoad, { once: true });
+        },
         isReady() {
           return ready;
         }
@@ -385,14 +400,15 @@
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/allowlist-guide.css?h={{ site.data.asset_versions.files['/assets/css/default/allowlist-guide.css'] }}">
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/nav.css?h={{ site.data.asset_versions.files['/assets/css/default/nav.css'] }}">
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/version-update.css?h={{ site.data.asset_versions.files['/assets/css/default/version-update.css'] }}">
+  <script src="{{ site.baseurl }}/assets/js/responsive-images.js?h={{ site.data.asset_versions.files['/assets/js/responsive-images.js'] }}"></script>
   <script src="{{ site.baseurl }}/assets/js/language-router.js?h={{ site.data.asset_versions.files['/assets/js/language-router.js'] }}"></script>
   <script src="{{ site.baseurl }}/i18n/service/i18n-service.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-service.js'] }}"></script>
   <script src="{{ site.baseurl }}/i18n/service/i18n-compat.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-compat.js'] }}"></script>
-  <script src="{{ site.baseurl }}/assets/js/character/character-data-utils.js?h={{ site.data.asset_versions.files['/assets/js/character/character-data-utils.js'] }}"></script>
+  <script defer src="{{ site.baseurl }}/assets/js/character/character-data-utils.js?h={{ site.data.asset_versions.files['/assets/js/character/character-data-utils.js'] }}"></script>
   <!-- <script src="{{ site.baseurl }}/assets/js/april-fools.js?h={{ site.data.asset_versions.files['/assets/js/april-fools.js'] }}&af=20260331-7"></script> -->
   <script src="{{ site.baseurl }}/assets/js/nav.js?h={{ site.data.asset_versions.files['/assets/js/nav.js'] }}"></script>
-  <script src="{{ site.baseurl }}/assets/js/disclosure-motion.js?h={{ site.data.asset_versions.files['/assets/js/disclosure-motion.js'] }}"></script>
-  <script src="{{ site.baseurl }}/assets/js/allowlist-guide.js?h={{ site.data.asset_versions.files['/assets/js/allowlist-guide.js'] }}"></script>
+  <script defer src="{{ site.baseurl }}/assets/js/disclosure-motion.js?h={{ site.data.asset_versions.files['/assets/js/disclosure-motion.js'] }}"></script>
+  <script defer src="{{ site.baseurl }}/assets/js/allowlist-guide.js?h={{ site.data.asset_versions.files['/assets/js/allowlist-guide.js'] }}"></script>
   <script defer src="{{ site.baseurl }}/assets/js/top_button.js?h={{ site.data.asset_versions.files['/assets/js/top_button.js'] }}"></script>
   <script src="{{ site.baseurl }}/assets/js/seo/context-resolver.js?h={{ site.data.asset_versions.files['/assets/js/seo/context-resolver.js'] }}"></script>
   <script src="{{ site.baseurl }}/assets/js/seo/url-normalizer.js?h={{ site.data.asset_versions.files['/assets/js/seo/url-normalizer.js'] }}"></script>
@@ -414,7 +430,7 @@
       {% endfor %}
     };
   </script>
-  <script src="{{ site.baseurl }}/assets/js/config-tooltips.js?h={{ site.data.asset_versions.files['/assets/js/config-tooltips.js'] }}"></script>
+  <script defer src="{{ site.baseurl }}/assets/js/config-tooltips.js?h={{ site.data.asset_versions.files['/assets/js/config-tooltips.js'] }}"></script>
   {% endif %}
   {% for js_file in page.custom_js %}
   {% capture js_asset_path %}/assets/js/{{ js_file }}.js{% endcapture %}
@@ -471,6 +487,11 @@
     <div id="nav-container"></div>
 
     <!-- 메인 콘텐츠 -->
+    {% if content contains '/assets/js/page-entrance.js' %}
+      {% unless content contains 'id="walking-progress"' or page.url contains '/maps/' %}
+        {% include walking-loader.html entrance=true %}
+      {% endunless %}
+    {% endif %}
     {{ content }}
 
     <!-- 푸터 
@@ -487,7 +508,7 @@
     {% assign ad_mode = page.ad_mode | default: 'page-end' %}
     {% if ad_mode == 'page-end' %}
     <div class="page-end-ad-region">
-      {% include nitro-ad.html id="page-end-incontent" format="incontent" class="nitro-ad-container--page-end" lazy=true placeholder=true start_after="content-ready" collapse_on_empty=true %}
+      {% include nitro-ad.html id="page-end-incontent" format="incontent" class="nitro-ad-container--page-end" lazy=true placeholder=true start_after="content-ready" %}
     </div>
     {% endif %}
     <div class="footer-container">
@@ -540,6 +561,8 @@
     }
 
     if ('serviceWorker' in navigator && !isLocalhost) {
+      let activeController = navigator.serviceWorker.controller;
+
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('{{ site.baseurl }}/sw.js?h={{ site.data.asset_versions.files['/sw.js'] }}')
           .then((registration) => {
@@ -572,6 +595,11 @@
 
       // Service Worker 업데이트 확인
       navigator.serviceWorker.addEventListener('controllerchange', () => {
+        const previousController = activeController;
+        activeController = navigator.serviceWorker.controller;
+        // The first claim enables caching without replacing an active worker.
+        if (!previousController || !activeController || previousController === activeController) return;
+
         const shouldSuppressReload = !!window.__DISABLE_SW_AUTO_RELOAD__
           || !!document.querySelector('.tactic-maker-page');
 

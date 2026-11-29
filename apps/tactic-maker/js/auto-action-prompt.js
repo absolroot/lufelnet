@@ -288,7 +288,7 @@ export class AutoActionPrompt {
 
         wrapper.innerHTML = `
             <div class="cell-char-header elucidator-temp-header">
-                <img src="${imgPath}" alt="${displayName}"
+                <img ${TierImages.attributes(imgPath, '24px')} alt="${displayName}"
                      onerror="this.style.display='none'"
                      class="cell-char-img">
                 <span class="cell-char-name">${displayName}</span>

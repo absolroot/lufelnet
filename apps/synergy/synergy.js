@@ -7,7 +7,7 @@
     const APP_VERSION = (typeof window !== 'undefined' && window.APP_VERSION) ? window.APP_VERSION : Date.now().toString();
 
     let characterList = {};
-    let characterData = {};
+    const detailsByLanguage = new Map();
     let mapNameTranslations = {};
     let currentLanguage = 'kr';
     let selectedCharacter = null;
@@ -270,7 +270,7 @@
         for (const currency of CURRENCY_MAPPING) {
             const keywords = getI18nValuesAllLanguages(currency.keywordKey, []);
             if (keywords.some(keyword => moneyName.includes(keyword) || moneyName === keyword)) {
-                return `<img src="${BASE_URL}/assets/img/item-little-icon/${currency.icon}" alt="${moneyName}" class="money-icon" style="height: 16px; width: auto; vertical-align: middle;" onerror="this.onerror=null; this.style.display='none';">`;
+                return `<img ${SynergyImages.attributes(`${BASE_URL}/assets/img/item-little-icon/${currency.icon}`)} alt="${moneyName}" class="money-icon" style="height: 16px; width: auto; vertical-align: middle;" onerror="this.onerror=null; this.style.display='none';">`;
             }
         }
         return '';
@@ -386,78 +386,62 @@
     window.translateResetType = translateResetType;
 
     // 개별 캐릭터 데이터 로드
-    async function loadCharacterData(characterName) {
-        const cacheKey = `${characterName}_${currentLanguage}`;
-        if (characterData[cacheKey]) {
-            return characterData[cacheKey];
+    function loadCharacterData(characterName, priority = 'auto') {
+        const lang = currentLanguage;
+        const key = lang + '/' + characterName;
+        if (!detailsByLanguage.has(key)) {
+            const request = readCharacterDetail(characterName, lang, priority).catch(error => {
+                detailsByLanguage.delete(key);
+                if (priority !== 'low') console.error('Error loading synergy detail:', error);
+                return null;
+            });
+            detailsByLanguage.set(key, request);
         }
+        return detailsByLanguage.get(key);
+    }
 
-        try {
-            // CN pages should prefer CN synergy data and only fall back to KR when missing.
-            const lang = currentLanguage;
-            const fileName = encodeURIComponent(characterName);
-            const charMeta = characterList[characterName] || {};
-            const fallbackLang = charMeta.cybercoop ? 'cn' : 'kr';
-            let response = await fetch(`${BASE_URL}/apps/synergy/friends/${lang}/${fileName}.json?v=${APP_VERSION}`);
-            let data = null;
-            let krData = null;
-
-            if (response.ok) {
-                const jsonData = await response.json();
-                data = jsonData.data || jsonData;
-            }
-
-            // mapName이 없으면 kr 데이터를 폴백으로 로드
-            if (lang !== 'kr' && (!data || !hasMapName(data))) {
-                const krResponse = await fetch(`${BASE_URL}/apps/synergy/friends/${fallbackLang}/${fileName}.json?v=${APP_VERSION}`);
-                if (krResponse.ok) {
-                    const krJsonData = await krResponse.json();
-                    krData = krJsonData.data || krJsonData;
-                    // kr 데이터의 mapName을 현재 데이터에 병합
-                    if (data && krData) {
-                        mergeMapNames(data, krData);
-                    } else if (krData) {
-                        data = krData;
-                        hasKrFallback = true; // 한국어 폴백 사용
-                    }
+    const filesByLocale = new Map();
+    function readSynergyFile(name, locale, priority = 'auto') {
+        if (!window.synergyTabLocales[locale]?.[name]) return Promise.resolve(null);
+        const path = BASE_URL + '/apps/synergy/friends/' + locale + '/' + encodeURIComponent(name) + '.json?v=' + APP_VERSION;
+        if (!filesByLocale.has(path)) {
+            const request = fetch(path, { priority }).then(async response => {
+                if (response.status === 404) {
+                    filesByLocale.delete(path);
+                    return null;
                 }
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const json = await response.json();
+                return json.data || json;
+            }).catch(error => {
+                filesByLocale.delete(path);
+                throw error;
+            });
+            filesByLocale.set(path, request);
+        }
+        return filesByLocale.get(path);
+    }
+    window.readSynergyFile = readSynergyFile;
+
+    async function readCharacterDetail(name, lang, priority) {
+        const fallback = characterList[name]?.cybercoop ? 'cn' : 'kr';
+        const local = await readSynergyFile(name, lang, priority);
+        const secondary = lang !== fallback ? await readSynergyFile(name, fallback, priority) : null;
+        const data = local || secondary;
+        if (!data) throw new Error('Missing synergy detail: ' + name);
+        if (local && secondary) {
+            if (!hasMapName(local)) mergeMapNames(local, secondary);
+            mergeKrFallbackDialogs(local, secondary, lang);
+        }
+        normalizeCybercoopData(data);
+        return { data, usedFallback: !local };
+    }
+
+    async function warmCharacterDetails() {
+        for (const name of Object.keys(characterList)) {
+            if (!characterList[name].inactive && name !== selectedCharacter) {
+                await loadCharacterData(name, 'low');
             }
-
-            if (!data) {
-                // 언어별 파일이 없으면 kr로 폴백
-                if (lang !== fallbackLang) {
-                    const krResponse = await fetch(`${BASE_URL}/apps/synergy/friends/${fallbackLang}/${fileName}.json?v=${APP_VERSION}`);
-                    if (krResponse.ok) {
-                        const krJsonData = await krResponse.json();
-                        data = krJsonData.data || krJsonData;
-                        hasKrFallback = true; // 한국어 폴백 사용
-                    }
-                }
-                if (!data) return null;
-            }
-
-            // en/jp인 경우 kr 데이터를 로드하여 병합
-            if (lang !== 'kr' && data) {
-                if (!krData) {
-                    const krResponse = await fetch(`${BASE_URL}/apps/synergy/friends/${fallbackLang}/${fileName}.json?v=${APP_VERSION}`);
-                    if (krResponse.ok) {
-                        const krJsonData = await krResponse.json();
-                        krData = krJsonData.data || krJsonData;
-                    }
-                }
-
-                // kr 데이터가 있으면 dialog 병합
-                if (krData) {
-                    mergeKrFallbackDialogs(data, krData, lang);
-                }
-            }
-
-            normalizeCybercoopData(data);
-            characterData[cacheKey] = data;
-            return characterData[cacheKey];
-        } catch (error) {
-            console.error(`Error loading data for ${characterName}:`, error);
-            return null;
         }
     }
 
@@ -677,99 +661,10 @@
 
         tabsContainer.innerHTML = '';
 
-        // 먼저 각 캐릭터의 time 값을 가져오기
-        const characterTimeMap = {};
-        const timePromises = Object.keys(characterList).map(async (characterName) => {
-            const char = characterList[characterName];
-            let characterTime = null;
-
-            try {
-                const fileName = encodeURIComponent(characterName);
-                // 현재 언어 파일에서 time 가져오기
-                const response = await fetch(`${BASE_URL}/apps/synergy/friends/${currentLanguage}/${fileName}.json?v=${APP_VERSION}`);
-                if (response.ok) {
-                    const jsonData = await response.json();
-                    const data = jsonData.data || jsonData;
-                    if (data.time) {
-                        characterTime = data.time;
-                    }
-                } else if (currentLanguage !== 'kr') {
-                    // 현재 언어 파일이 없으면 kr로 폴백
-                    const krResponse = await fetch(`${BASE_URL}/apps/synergy/friends/kr/${fileName}.json?v=${APP_VERSION}`);
-                    if (krResponse.ok) {
-                        const krJsonData = await krResponse.json();
-                        const krData = krJsonData.data || krJsonData;
-                        if (krData.time) {
-                            characterTime = krData.time;
-                        }
-                    }
-                }
-            } catch (e) {
-                // 에러 발생 시 무시
-            }
-
-            // 캐릭터 JSON 파일의 time이 없으면 friend_num.json의 time/appear로 폴백
-            characterTimeMap[characterName] = char.cybercoop ? 'Cyber' : (characterTime || char.time || char.appear || null);
-        });
-
-        await Promise.all(timePromises);
-
-        // 각 캐릭터의 이름 정보 수집 (검색용)
-        const characterNamesMap = {};
-        const namePromises = Object.keys(characterList).map(async (characterName) => {
-            const char = characterList[characterName];
-            let nameEn = null;
-            let nameJp = null;
-            let displayName = characterName;
-
-            // friend_num.json에서 가져오기
-            if (char) {
-                if (char.name_en) nameEn = char.name_en;
-                if (char.name_jp) nameJp = char.name_jp;
-            }
-
-            // characters.js에서 가져오기
-            if (window.characterData && window.characterData[characterName]) {
-                const charData = window.characterData[characterName];
-                if (!nameEn && charData.name_en) nameEn = charData.name_en;
-                if (!nameJp && charData.name_jp) nameJp = charData.name_jp;
-            }
-
-            // JSON 파일에서 가져오기 (현재 언어)
-            try {
-                const fileName = encodeURIComponent(characterName);
-                const response = await fetch(`${BASE_URL}/apps/synergy/friends/${currentLanguage}/${fileName}.json?v=${APP_VERSION}`);
-                if (response.ok) {
-                    const jsonData = await response.json();
-                    const data = jsonData.data || jsonData;
-                    if (data.name) {
-                        displayName = data.name;
-                    }
-                } else if (currentLanguage !== 'kr') {
-                    const krResponse = await fetch(`${BASE_URL}/apps/synergy/friends/kr/${fileName}.json?v=${APP_VERSION}`);
-                    if (krResponse.ok) {
-                        const krJsonData = await krResponse.json();
-                        const krData = krJsonData.data || krJsonData;
-                        if (krData.name && !displayName) {
-                            displayName = krData.name;
-                        }
-                    }
-                }
-            } catch (e) {
-                // 에러 무시
-            }
-
-            characterNamesMap[characterName] = {
-                nameEn: nameEn,
-                nameJp: nameJp,
-                displayName: displayName
-            };
-        });
-
-        await Promise.all(namePromises);
-
-        // 처음 로드 시에는 모든 캐릭터를 생성 (필터링 없이)
-        // 필터는 나중에 applyFilters()로 적용
+        const localized = window.synergyTabLocales[currentLanguage] || {};
+        const progress = document.getElementById('walking-progress');
+        progress.max = 2;
+        progress.value = 1;
         const allCharacters = Object.keys(characterList).filter(name => {
             const char = characterList[name];
             // inactive만 제외
@@ -795,86 +690,15 @@
         const wasFirstLoad = !selectedCharacter;
         const previousSelected = selectedCharacter;
 
-        // 각 캐릭터의 JSON을 로드해서 name 가져오기
-        const characterNamesPromises = sortedCharacters.map(async (characterName) => {
+        sortedCharacters.forEach((characterName, index) => {
             const char = characterList[characterName];
-            let displayName = characterName;
-            let nameAlreadySet = false; // 이름이 이미 설정되었는지 추적
-
-            // friend_num.json에 name_en, name_jp가 있는 경우 예외처리 (최우선)
-            if (char) {
-                if (currentLanguage === 'en' && char.name_en) {
-                    displayName = char.name_en;
-                    nameAlreadySet = true;
-                } else if (currentLanguage === 'jp' && char.name_jp) {
-                    displayName = char.name_jp;
-                    nameAlreadySet = true;
-                }
-            }
-
-            // friend_num.json에 없으면 characters.js에서 name_en, name_jp 사용
-            if (!nameAlreadySet && window.characterData && window.characterData[characterName]) {
-                const charData = window.characterData[characterName];
-                if (currentLanguage === 'en' && charData.name_en) {
-                    displayName = charData.name_en;
-                    nameAlreadySet = true;
-                } else if (currentLanguage === 'jp' && charData.name_jp) {
-                    displayName = charData.name_jp;
-                    nameAlreadySet = true;
-                }
-            }
-
-            let characterTime = null;
-
-            try {
-                const fileName = encodeURIComponent(characterName);
-                // 이름이 아직 설정되지 않았으면 JSON 파일에서 가져오기
-                if (!nameAlreadySet) {
-                    const response = await fetch(`${BASE_URL}/apps/synergy/friends/${currentLanguage}/${fileName}.json?v=${APP_VERSION}`);
-                    if (response.ok) {
-                        const jsonData = await response.json();
-                        const data = jsonData.data || jsonData;
-                        if (data.name) {
-                            displayName = data.name;
-                        }
-                        if (data.time) {
-                            characterTime = data.time;
-                        }
-                    } else if (currentLanguage !== 'kr') {
-                        // 현재 언어 파일이 없으면 kr로 폴백 (하지만 name은 가져오지 않음, friend_num.json 우선)
-                        const krResponse = await fetch(`${BASE_URL}/apps/synergy/friends/kr/${fileName}.json?v=${APP_VERSION}`);
-                        if (krResponse.ok) {
-                            const krJsonData = await krResponse.json();
-                            const krData = krJsonData.data || krJsonData;
-                            // name은 가져오지 않음 (friend_num.json의 name_en/name_jp 우선)
-                            if (krData.time) {
-                                characterTime = krData.time;
-                            }
-                        }
-                    }
-                } else {
-                    // 이름은 이미 설정되었으니 time만 JSON에서 가져오기
-                    const response = await fetch(`${BASE_URL}/apps/synergy/friends/${currentLanguage}/${fileName}.json?v=${APP_VERSION}`);
-                    if (response.ok) {
-                        const jsonData = await response.json();
-                        const data = jsonData.data || jsonData;
-                        if (data.time) {
-                            characterTime = data.time;
-                        }
-                    } else if (currentLanguage !== 'kr') {
-                        const krResponse = await fetch(`${BASE_URL}/apps/synergy/friends/kr/${fileName}.json?v=${APP_VERSION}`);
-                        if (krResponse.ok) {
-                            const krJsonData = await krResponse.json();
-                            const krData = krJsonData.data || krJsonData;
-                            if (krData.time) {
-                                characterTime = krData.time;
-                            }
-                        }
-                    }
-                }
-            } catch (e) {
-                // 에러 발생 시 기본 이름 사용
-            }
+            const local = localized[characterName];
+            const detail = window.characterData?.[characterName] || {};
+            const nameEn = char.name_en || detail.name_en || '';
+            const nameJp = char.name_jp || detail.name_jp || '';
+            const preferred = currentLanguage === 'en' ? nameEn : currentLanguage === 'jp' ? nameJp : '';
+            let displayName = preferred || local?.name || characterName;
+            const characterTime = (local || window.synergyTabLocales.kr[characterName])?.time;
 
             // 영어일 경우 띄어쓰기 기준 앞 단어만 표시
             if (currentLanguage === 'en' && displayName.includes(' ')) {
@@ -886,12 +710,6 @@
                 displayName = parts[parts.length - 1];
             }
 
-            return { characterName, displayName, char, characterTime };
-        });
-
-        const characterNamesData = await Promise.all(characterNamesPromises);
-
-        characterNamesData.forEach(({ characterName, displayName, char, characterTime }, index) => {
             const tab = document.createElement('div');
             tab.className = 'character-tab';
             tab.dataset.character = characterName;
@@ -901,14 +719,12 @@
             const timeValue = char.cybercoop ? 'Cyber' : (characterTime || char.time || char.appear || '');
             tab.dataset.characterTime = timeValue;
             tab.dataset.characterNameKr = characterName;
-            // characterNamesMap에서 이름 정보 가져오기
-            const nameInfo = characterNamesMap[characterName] || {};
-            tab.dataset.characterNameEn = nameInfo.nameEn || '';
-            tab.dataset.characterNameJp = nameInfo.nameJp || '';
+            tab.dataset.characterNameEn = nameEn;
+            tab.dataset.characterNameJp = nameJp;
             tab.dataset.displayName = displayName;
 
             // 언어 파일 존재 여부 저장 (나중에 사용)
-            tab.dataset.hasLanguageFile = 'pending'; // 나중에 확인
+            tab.dataset.hasLanguageFile = String(isKrLikeLanguage(currentLanguage) || !!local);
 
             if (index === 0 && wasFirstLoad) {
                 tab.classList.add('active');
@@ -948,22 +764,8 @@
             });
 
             tabsContainer.appendChild(tab);
+            window.LufelPageEntrance?.revealImage(tab.querySelector('.character-tab-image'));
         });
-
-        // 언어 파일 존재 여부 확인 (비동기, 필터링에 사용)
-        const languageCheckPromises = sortedCharacters.map(async (characterName) => {
-            const tab = document.querySelector(`.character-tab[data-character="${characterName}"]`);
-            if (!tab) return;
-
-            const currentLanguage = getCurrentLanguage();
-            if (currentLanguage === 'kr') {
-                tab.dataset.hasLanguageFile = 'true';
-            } else {
-                const hasFile = await window.synergySearch?.hasLanguageFile(characterName, currentLanguage) || false;
-                tab.dataset.hasLanguageFile = hasFile ? 'true' : 'false';
-            }
-        });
-        await Promise.all(languageCheckPromises);
 
         const typeSwitch = document.querySelector('.synergy-type-switch');
         if (typeSwitch) {
@@ -980,32 +782,9 @@
 
         // 첫 번째 탭이 있고, 이전에 선택된 캐릭터가 없거나 필터링으로 사라진 경우 자동 선택
         const visibleTabs = Array.from(document.querySelectorAll('.character-tab:not([style*="display: none"])'));
-        if (visibleTabs.length > 0) {
-            if (wasFirstLoad || !previousSelected) {
-                const firstTab = visibleTabs[0];
-                const firstCharacter = firstTab.dataset.character;
-                // 탭이 모두 DOM에 추가된 후에 데이터 로드 (여러 단계로 확실하게)
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
-                        selectCharacter(firstCharacter, true); // forceLoad = true로 강제 로드
-                    });
-                });
-            } else if (previousSelected) {
-                const previousTab = document.querySelector(`.character-tab[data-character="${previousSelected}"]`);
-                if (previousTab && (!previousTab.style.display || previousTab.style.display !== 'none')) {
-                    // 이전에 선택된 캐릭터가 여전히 보이면 다시 렌더링
-                    requestAnimationFrame(() => {
-                        selectCharacter(previousSelected, true);
-                    });
-                } else {
-                    // 이전 선택이 필터링으로 사라졌으면 첫 번째로
-                    const firstTab = visibleTabs[0];
-                    const firstCharacter = firstTab.dataset.character;
-                    requestAnimationFrame(() => {
-                        selectCharacter(firstCharacter, true);
-                    });
-                }
-            }
+        if (visibleTabs.length) {
+            const initial = visibleTabs.find(tab => tab.dataset.character === previousSelected) || visibleTabs[0];
+            await selectCharacter(initial.dataset.character, true);
         }
     }
 
@@ -1179,16 +958,19 @@
         const loadingText = t('msgLoading');
         setSynergyDetailContent(`<div style="padding: 40px; text-align: center; color: rgba(255,255,255,0.5);">${loadingText}</div>`);
 
-        const data = await loadCharacterData(characterName);
+        const detail = await loadCharacterData(characterName);
         if (selectedCharacter !== characterName) return;
-        if (!data) {
+        if (!detail) {
             const errorText = t('msgLoadError');
             setSynergyDetailContent(`<div style="padding: 40px; text-align: center; color: rgba(255,255,255,0.5);">${errorText}</div>`);
             syncSynergyEventsAd(false);
             return;
         }
 
-        renderCharacterDetail(characterName, data);
+        hasKrFallback = detail.usedFallback;
+        renderCharacterDetail(characterName, detail.data);
+        const progress = document.getElementById('walking-progress');
+        progress.value = progress.max;
         window.LufelPageEntrance?.finish();
 
         // 모바일에서 detail까지 자동 스크롤 (초기 로드가 아닐 때만, 즉 사용자 클릭 시에만)
@@ -1218,28 +1000,9 @@
         let displayCharName = characterName;
 
         if (currentLanguage !== 'kr') {
-            try {
-                const fileName = encodeURIComponent(characterName);
-                // 현재 언어에 맞는 파일 로드
-                const response = await fetch(`${BASE_URL}/apps/synergy/friends/${currentLanguage}/${fileName}.json?v=${APP_VERSION}`);
-                if (response.ok) {
-                    const jsonData = await response.json();
-                    const data = jsonData.data || jsonData;
-                    if (data.name) {
-                        displayCharName = data.name;
-                    }
-                } else if (currentLanguage === 'jp') {
-                    // 일본어 파일이 없을 경우 영어 파일 시도
-                    const enResponse = await fetch(`${BASE_URL}/apps/synergy/friends/en/${fileName}.json?v=${APP_VERSION}`);
-                    if (enResponse.ok) {
-                        const enJson = await enResponse.json();
-                        const enData = enJson.data || enJson;
-                        if (enData.name) displayCharName = enData.name;
-                    }
-                }
-            } catch (e) {
-                // 에러 발생 시 기본 이름(kr) 사용
-            }
+            const local = window.synergyTabLocales[currentLanguage]?.[characterName];
+            const fallback = currentLanguage === 'jp' && !local ? window.synergyTabLocales.en[characterName] : null;
+            displayCharName = local?.name || fallback?.name || characterName;
         }
 
         if (selectedCharacter !== characterName) return;
@@ -1355,12 +1118,12 @@
         }
         if (canRomance !== undefined) {
             if (characterName === '메로페') {
-                romanceIcons = `<img src="${BASE_URL}/assets/img/synergy/dushi-jiangli-coop-MLP.png" alt="romance" class="romance-icon" onerror="this.onerror=null; this.style.display='none';">`;
+                romanceIcons = `<img ${SynergyImages.attributes(`${BASE_URL}/assets/img/synergy/dushi-jiangli-coop-MLP.png`, '24px')} alt="romance" class="romance-icon" onerror="this.onerror=null; this.style.display='none';">`;
             } else if (canRomance === true) {
-                romanceIcons = `<img src="${BASE_URL}/assets/img/synergy/dushi-jiangli-coop-GF.png" alt="romance" class="romance-icon" onerror="this.onerror=null; this.style.display='none';">
-                                <img src="${BASE_URL}/assets/img/synergy/dushi-jiangli-coop-BF.png" alt="romance" class="romance-icon" onerror="this.onerror=null; this.style.display='none';">`;
+                romanceIcons = `<img ${SynergyImages.attributes(`${BASE_URL}/assets/img/synergy/dushi-jiangli-coop-GF.png`, '24px')} alt="romance" class="romance-icon" onerror="this.onerror=null; this.style.display='none';">
+                                <img ${SynergyImages.attributes(`${BASE_URL}/assets/img/synergy/dushi-jiangli-coop-BF.png`, '24px')} alt="romance" class="romance-icon" onerror="this.onerror=null; this.style.display='none';">`;
             } else {
-                romanceIcons = `<img src="${BASE_URL}/assets/img/synergy/dushi-jiangli-coop-BF.png" alt="romance" class="romance-icon" onerror="this.onerror=null; this.style.display='none';">`;
+                romanceIcons = `<img ${SynergyImages.attributes(`${BASE_URL}/assets/img/synergy/dushi-jiangli-coop-BF.png`, '24px')} alt="romance" class="romance-icon" onerror="this.onerror=null; this.style.display='none';">`;
             }
         }
 
@@ -1465,7 +1228,7 @@
                     const total = t('aranAlbumRewardTotal').replace('{each}', String(each)).replace('{total}', String(each * pictures.length));
                     const cells = milestones.map(value => {
                         const fragment = t('aranAlbumFragmentCount').replace('{count}', String(value));
-                        return `<div class="synergy-album-reward"><span>${escapeHtml(fragment)}</span><strong><img src="${BASE_URL}/assets/img/pay/이계 엠버.png" alt="${escapeHtml(t('aranAlbumCurrency'))}" width="18" height="18">${reward.amount}</strong></div>`;
+                        return `<div class="synergy-album-reward"><span>${escapeHtml(fragment)}</span><strong><img ${SynergyImages.attributes(`${BASE_URL}/assets/img/pay/이계 엠버.png`, '18px')} alt="${escapeHtml(t('aranAlbumCurrency'))}" width="18" height="18">${reward.amount}</strong></div>`;
                     }).join('');
                     rewardHtml = `<div class="synergy-album-rewards">
                         <div class="synergy-album-rewards-heading">
@@ -1509,7 +1272,7 @@
             for (const statData of statIcons) {
                 const altText = getI18nText(statData.key, '');
                 const searchTexts = getI18nValuesAllLanguages(statData.key, altText ? [altText] : []);
-                const iconHtml = `<img src="${BASE_URL}/assets/img/synergy/${statData.icon}" alt="${altText}" title="${altText}" class="unlock-stat-icon" onerror="this.onerror=null; this.style.display='none';">`;
+                const iconHtml = `<img ${SynergyImages.attributes(`${BASE_URL}/assets/img/synergy/${statData.icon}`)} alt="${altText}" title="${altText}" class="unlock-stat-icon" onerror="this.onerror=null; this.style.display='none';">`;
 
                 searchTexts.forEach(searchText => {
                     const escapedText = searchText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1649,7 +1412,7 @@
                 let nameHtml = award.name;
                 if (award.icon) {
                     const iconSrc = `${BASE_URL}/assets/img/synergy/reward/${award.icon}`;
-                    nameHtml = `<img src="${iconSrc}" alt="${award.name}" class="award-icon" onerror="this.onerror=null; this.style.display='none';">${award.name}`;
+                    nameHtml = `<img ${SynergyImages.attributes(iconSrc, '32px')} alt="${award.name}" class="award-icon" onerror="this.onerror=null; this.style.display='none';">${award.name}`;
                 }
 
                 return `
@@ -1797,7 +1560,7 @@
                 // destination 이미지 가져오기
                 const destinationImage = getMapImage(visit.destination);
                 const destinationImageHtml = destinationImage ?
-                    `<img src="${destinationImage}" alt="${destinationText}" class="visit-destination-image" onerror="this.onerror=null; this.style.display='none';">` : '';
+                    `<img ${SynergyImages.attributes(destinationImage)} alt="${destinationText}" class="visit-destination-image" onerror="this.onerror=null; this.style.display='none';">` : '';
                 const choiceGroups = getRenderableChoiceGroups(visit.good_answers);
                 const hasChoices = choiceGroups.length > 0;
 
@@ -2165,7 +1928,7 @@
                     // 계산된 가격인 경우 현금 아이콘 사용
                     if (calculatedPrice !== null && calculatedPrice > 0) {
                         const cashAlt = getI18nText('moneyCash');
-                        const cashIcon = `<img src="${BASE_URL}/assets/img/item-little-icon/item-huobi-22.png" alt="${cashAlt}" class="money-icon" style="height: 16px; width: auto; vertical-align: middle;" onerror="this.onerror=null; this.style.display='none';">`;
+                        const cashIcon = `<img ${SynergyImages.attributes(`${BASE_URL}/assets/img/item-little-icon/item-huobi-22.png`)} alt="${cashAlt}" class="money-icon" style="height: 16px; width: auto; vertical-align: middle;" onerror="this.onerror=null; this.style.display='none';">`;
                         priceText = `${cashIcon} ${Math.round(displayPrice).toLocaleString()}`;
                     } else if (moneyIcon) {
                         priceText = `${moneyIcon} ${displayPrice.toLocaleString()}`;
@@ -2189,7 +1952,7 @@
                         // "도겐자카 루우나 LV.1" 같은 형식에서 LV 부분만 추출
                         const lvMatch = shop.reducePriceCond.match(/LV\.?\s*\d+/i);
                         const lvText = lvMatch ? lvMatch[0] : shop.reducePriceCond;
-                        discountTooltipHtml = `<span class="item-condition-wrapper"><img src="${BASE_URL}/assets/img/synergy/item-500218.png" alt="할인 조건" class="item-condition-icon" onerror="this.onerror=null; this.style.display='none';">${lvText}</span>`;
+                        discountTooltipHtml = `<span class="item-condition-wrapper"><img ${SynergyImages.attributes(`${BASE_URL}/assets/img/synergy/item-500218.png`)} alt="할인 조건" class="item-condition-icon" onerror="this.onerror=null; this.style.display='none';">${lvText}</span>`;
                     }
                 }
 
@@ -2276,7 +2039,7 @@
                 const resetTypeText = translateResetType(shop.resetType);
 
                 // 아이템 이미지
-                const itemImage = item.image ? `<img src="${BASE_URL}/assets/img/synergy/item/${item.image}" alt="${item.name}" class="item-image" onerror="this.onerror=null; this.style.display='none';">` : '';
+                const itemImage = item.image ? `<img ${SynergyImages.attributes(`${BASE_URL}/assets/img/synergy/item/${item.image}`, '(max-width: 768px) 30px, 40px')} alt="${item.name}" class="item-image" onerror="this.onerror=null; this.style.display='none';">` : '';
 
                 // 모바일용 이름 셀 (이름 + 가격 · 획득처)
                 const itemNameMobileHtml = `
@@ -2338,6 +2101,7 @@
             ? html.slice(adMarkerIndex + SYNERGY_EVENTS_AD_MARKER.length)
             : '';
         setSynergyDetailContent(beforeAdHtml, afterAdHtml);
+        window.LufelPageEntrance?.revealImage(detailContainer.querySelector('.detail-header-image'));
         syncSynergyEventsAd(hasEventsAd);
 
         setupAlbumGallery(detailContainer);
@@ -2740,6 +2504,7 @@
 
         // 탭 생성
         await createTabs();
+        window.LufelPageLifecycle?.afterFirstRender(warmCharacterDetails);
         window.addEventListener('popstate', () => {
             const path = window.location.pathname.match(/\/synergy\/([^/?#]+)/);
             const slug = new URLSearchParams(window.location.search).get('character') || (path && path[1]);

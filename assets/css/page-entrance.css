@@ -8,7 +8,7 @@ html[data-page-entrance="waiting"] .main-wrapper {
     pointer-events: none;
 }
 
-html[data-page-entrance="waiting"] body:has(.main-wrapper)::after {
+html[data-page-entrance="waiting"] body:has(.main-wrapper):not(:has(.walking-loader))::after {
     content: '';
     position: fixed;
     left: 50%;
@@ -29,7 +29,8 @@ html[data-page-entrance="waiting"] body:has(.main-wrapper)::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html[data-page-entrance="waiting"] body:has(.main-wrapper)::after {
+    html[data-page-entrance="waiting"] body:has(.main-wrapper):not(:has(.walking-loader))::after {
         animation: none;
     }
 }
+

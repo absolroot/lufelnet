@@ -266,7 +266,7 @@ class Navigation {
                         <div class="nav-section-items">
                             ${visibleItems.map(item => `
                                 <a href="${BASE_URL}${item.url}" class="nav-section-item" data-nav="${item.key}">
-                                    <img src="${BASE_URL}/assets/img/nav/${item.icon}" alt="" class="nav-item-icon" />
+                                    <img fetchpriority="low" ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/nav/${item.icon}`, '22px')} alt="" class="nav-item-icon" />
                                     <span>${texts[item.textKey] || (item.key === 'pullTracker' ? pullTrackerFallbackText : item.textKey)}</span>
                                 </a>
                             `).join('')}

@@ -1192,7 +1192,7 @@ function enhanceRevSelectSimple(select) {
     const text = current ? getRevDisplayText(current) : '-';
     if (current) {
       const img = document.createElement('img');
-      img.src = `${BASE}/assets/img/revelation/${current}.webp`;
+      ResponsiveImages.set(img, `${BASE}/assets/img/revelation/${current}.webp`, '20px');
       img.alt = '';
       img.onerror = function () { this.style.display = 'none'; };
       display.appendChild(img);

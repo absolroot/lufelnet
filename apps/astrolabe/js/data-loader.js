@@ -1,25 +1,25 @@
 // Astrolabe Data Loader
 const AstrolabeDataLoader = (function() {
-  let cachedData = null;
-  let currentRegion = null;
+  const regions = new Map();
+  const imageRequests = new Map();
 
-  async function loadData(region) {
-    if (cachedData && currentRegion === region) {
-      return cachedData;
-    }
-
-    const url = AstrolabeConfig.getDataUrl(region);
-    try {
-      const res = await fetch(url, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`Failed to load data: ${res.status}`);
-      const json = await res.json();
-      cachedData = json;
-      currentRegion = region;
-      return json;
-    } catch (e) {
-      console.error('Failed to load astrolabe data:', e);
-      throw e;
-    }
+  function loadData(region, priority = 'auto') {
+    const existing = regions.get(region);
+    if (existing && Date.now() < existing.expires) return existing.request;
+    const entry = { expires: Infinity };
+    entry.request = fetch(AstrolabeConfig.getDataUrl(region), { cache: 'no-cache', priority })
+      .then(response => {
+        if (!response.ok) throw new Error(`Failed to load data: ${response.status}`);
+        return response.json();
+      }).then(data => {
+        entry.expires = Date.now() + 60000;
+        return data;
+      }).catch(error => {
+        regions.delete(region);
+        throw error;
+      });
+    regions.set(region, entry);
+    return entry.request;
   }
 
   function parseRegionLocalToUTC(tsStr, region) {
@@ -47,7 +47,7 @@ const AstrolabeDataLoader = (function() {
   }
 
   // Preload all node images
-  async function preloadImages(nodes) {
+  async function preloadImages(nodes, onProgress, priority = 'auto') {
     const imageNames = new Set();
 
     // Collect unique image names
@@ -58,12 +58,25 @@ const AstrolabeDataLoader = (function() {
     // Add pin image
     imageNames.add('tianerong-xingpan-now.png');
 
+    let completed = 0;
+    onProgress?.(0, imageNames.size);
     const promises = Array.from(imageNames).map(name => {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve({ name, img, success: true });
-        img.onerror = () => resolve({ name, img: null, success: false });
-        img.src = AstrolabeConfig.getImgUrl(name);
+      if (!imageRequests.has(name)) {
+        const request = new Promise(resolve => {
+          const img = new Image();
+          img.fetchPriority = priority;
+          img.onload = () => resolve({ name, img, success: true });
+          img.onerror = () => {
+            imageRequests.delete(name);
+            resolve({ name, img: null, success: false });
+          };
+          img.src = AstrolabeConfig.getImgUrl(name);
+        });
+        imageRequests.set(name, request);
+      }
+      return imageRequests.get(name).then(result => {
+        onProgress?.(++completed, imageNames.size);
+        return result;
       });
     });
 

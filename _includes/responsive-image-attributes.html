@@ -1,0 +1,11 @@
+{%- assign ri_key = include.path | remove_first: '/' | remove_first: 'assets/img/' -%}
+{%- assign ri_widths = site.data.responsive_images[ri_key] -%}
+{%- assign ri_encoded = ri_key | url_encode | replace: '+', '%20' | replace: '%2F', '/' -%}
+{%- assign ri_original = include.path | url_encode | replace: '+', '%20' | replace: '%2F', '/' -%}
+{%- assign ri_folder = ri_key | split: '/' | first -%}
+{%- assign ri_extension = ri_key | split: '.' | last -%}
+{%- if include.preload -%}href{%- else -%}src{%- endif -%}="{{ site.baseurl }}{{ include.path | escape }}"
+{%- if ri_widths.size > 1 %} {% if include.preload %}imagesizes{% else %}sizes{% endif %}="{{ include.sizes | escape }}" {% if include.preload %}imagesrcset{% else %}srcset{% endif %}="
+{%- for ri_width in ri_widths -%}
+{{ site.baseurl }}{% if forloop.last %}{{ ri_original }}{% elsif ri_folder == 'tier' %}/assets/img/tier/{{ ri_width }}/{{ ri_encoded | remove_first: 'tier/' }}{% else %}/assets/img/responsive/{{ ri_width }}/{{ ri_encoded }}{% unless ri_extension == 'webp' %}.webp{% endunless %}{% endif %} {{ ri_width }}w{% unless forloop.last %}, {% endunless %}
+{%- endfor -%}"{% endif -%}

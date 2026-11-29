@@ -63,6 +63,26 @@
     border-radius: 8px;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    .img-container > :is(.revelation-img, .name-img):not(.revelation-image-loaded) {
+        opacity: 0;
+    }
+
+    .img-container > .revelation-image-loaded {
+        animation: revelation-image-enter 240ms ease-out both;
+    }
+}
+
+@keyframes revelation-image-enter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
 @media (max-width: 1200px) {
     .revelation-img {
         width: 60px;

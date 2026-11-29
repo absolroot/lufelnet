@@ -510,6 +510,22 @@ body {
     display: none;
 }
 
+/* Keep the footer placeholder attached to the container while its height animates. */
+.nitro-ad-container--page-end .nitro-ad-slot-frame {
+    position: static;
+}
+
+.nitro-ad-container--page-end .nitro-ad-slot-frame:has([data-nitro-placement-empty]) .nitro-ad-placeholder {
+    display: flex;
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .nitro-ad-container--page-end .nitro-ad-placeholder {
+        transition: opacity 560ms ease-in-out;
+    }
+}
+
 .nitro-ad-slot {
     width: 100%;
     margin: 0 auto;
@@ -527,9 +543,15 @@ body {
 }
 
 .nitro-ad-slot[data-nitro-collapse-until-rendered="true"],
-.nitro-ad-slot:is([data-nitro-placement-sized], [data-nitro-placement-empty]) {
+.nitro-ad-slot[data-nitro-placement-empty] {
     min-height: 0 !important;
     height: var(--nitro-rendered-height, 0px) !important;
+}
+
+/* A creative can render taller than its reported auction size. */
+.nitro-ad-slot[data-nitro-placement-sized] {
+    min-height: var(--nitro-rendered-height, 0px) !important;
+    height: auto !important;
 }
 
 @media (width > 768px) {

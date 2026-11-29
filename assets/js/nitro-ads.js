@@ -150,14 +150,31 @@
     const RESIZE_DURATION = 560;
     const EMPTY_RESULT_DELAY = 240;
     const TIMEOUT_RESULT_DELAY = 1200;
+    const renderedSizeObserver = new ResizeObserver((entries) => {
+        for (const { target: slot } of entries) {
+            if (slot.hasAttribute('data-nitro-placement-sized')) reserveRenderedHeight(slot);
+        }
+    });
     let contentReady = Boolean(window.LufelPageLifecycle?.isReady?.());
+
+    function reserveRenderedHeight(slot) {
+        // Include creative content that extends below Nitro's inner wrapper.
+        const renderedHeight = slot.scrollHeight;
+        const reservedHeight = Number.parseFloat(slot.style.getPropertyValue('--nitro-rendered-height'));
+        if (renderedHeight > reservedHeight) {
+            slot.style.setProperty('--nitro-rendered-height', `${renderedHeight}px`);
+        }
+    }
 
     function showPlacement(slot, state, height = 0) {
         window.clearTimeout(state?.emptyResultTimer);
         const target = height + 'px';
         const wasEmpty = slot.hasAttribute('data-nitro-placement-empty');
         if (slot.style.getPropertyValue('--nitro-rendered-height') === target &&
-            slot.hasAttribute(height ? 'data-nitro-placement-sized' : 'data-nitro-placement-empty')) return;
+            slot.hasAttribute(height ? 'data-nitro-placement-sized' : 'data-nitro-placement-empty')) {
+            if (height > 0) reserveRenderedHeight(slot);
+            return;
+        }
 
         const container = slot.closest('.nitro-ad-container');
         const previousHeight = container?.getBoundingClientRect().height;
@@ -167,6 +184,12 @@
         slot.style.setProperty('--nitro-rendered-height', target);
         slot.toggleAttribute('data-nitro-placement-sized', height > 0);
         slot.toggleAttribute('data-nitro-placement-empty', height === 0);
+        if (height > 0) {
+            reserveRenderedHeight(slot);
+            renderedSizeObserver.observe(slot);
+        } else {
+            renderedSizeObserver.unobserve(slot);
+        }
         if (!container || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         const nextHeight = container.getBoundingClientRect().height;

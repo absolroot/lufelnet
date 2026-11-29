@@ -1,0 +1,30 @@
+  <!-- Google Consent Mode: full measurement outside regulated regions, denied defaults where Nitro CMP applies. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 2000,
+      region: [
+        'AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR',
+        'GB', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV', 'MT',
+        'NL', 'NO', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK'
+      ]
+    });
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted'
+    });
+
+    // Honor browser-level Global Privacy Control before the advertising script initializes.
+    if (navigator.globalPrivacyControl === true) {
+      document.cookie = 'CCPAOPTOUT=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
+    }
+  </script>

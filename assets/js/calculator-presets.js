@@ -1,5 +1,6 @@
 (() => {
     const groups = { 'J&C': 'jc', '코토네': 'kotone', '미쿠': 'miku' };
+    const skillEffectAmpKey = 'calcSkillEffectAmpStateV1';
     const storagePrefix = 'calculatorCharacterPresetV1:';
     const legacyKeys = {
         critical: 'jc_desire_crit',
@@ -79,6 +80,33 @@
     }
 
     class CalculatorPresets {
+        static getDefaultSkillEffectAmpState() {
+            return { enabled: false, value: 17 };
+        }
+
+        static normalizeSkillEffectAmpState(rawState) {
+            const parsedValue = parseFloat(rawState && rawState.value);
+            return {
+                enabled: !!(rawState && rawState.enabled),
+                value: Number.isFinite(parsedValue) ? Math.max(0, parsedValue) : this.getDefaultSkillEffectAmpState().value
+            };
+        }
+
+        static loadSkillEffectAmpState() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(skillEffectAmpKey) || 'null');
+                return this.normalizeSkillEffectAmpState(saved);
+            } catch (_) {
+                return this.getDefaultSkillEffectAmpState();
+            }
+        }
+
+        static saveSkillEffectAmpState(state) {
+            try {
+                localStorage.setItem(skillEffectAmpKey, JSON.stringify(this.normalizeSkillEffectAmpState(state)));
+            } catch (_) {}
+        }
+
         constructor({ getLang, onChange }) {
             this.getLang = getLang;
             this.onChange = onChange;

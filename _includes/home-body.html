@@ -39,10 +39,19 @@
 })();
 </script>
 <script>
+// An uncached navigation starts its icons after the home styles have loaded.
+(() => {
+    if (typeof Navigation === 'undefined') return;
+    const navUrl = "{{ site.baseurl }}/assets/js/nav.js?h={{ site.data.asset_versions.files['/assets/js/nav.js'] }}";
+    const entry = performance.getEntriesByName(new URL(navUrl, location.href).href, 'resource')[0];
+    if (entry?.transferSize === 0 && entry.decodedBodySize > 0) {
+        Navigation.load('home');
+    }
+})();
 window.__HOME_STATIC_ASSET_HASHES__ = Object.freeze({
   '/apps/home/js/custom-slides.json': {{ site.data.asset_versions.files['/apps/home/js/custom-slides.json'] | jsonify }},
   '/apps/home/js/affix_name.json': {{ site.data.asset_versions.files['/apps/home/js/affix_name.json'] | jsonify }},
-  '/apps/guides/data/guides-list.json': {{ site.data.asset_versions.files['/apps/guides/data/guides-list.json'] | jsonify }},
+  '/apps/guides/data/home-guides.json': {{ site.data.asset_versions.files['/apps/guides/data/home-guides.json'] | jsonify }},
   '/data/character_info.js': {{ site.data.asset_versions.files['/data/character_info.js'] | jsonify }},
   '/data/character_info_glb.js': {{ site.data.asset_versions.files['/data/character_info_glb.js'] | jsonify }}
 });
@@ -259,6 +268,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- Tooltip (for affix hover) -->
 <script defer src="{{ site.baseurl }}/assets/js/tooltip.js?h={{ site.data.asset_versions.files['/assets/js/tooltip.js'] }}"></script>
 <!-- Bosses JS -->
+{% include element-sprite-positions.html %}
 <script defer src="/apps/home/js/bosses.js?h={{ site.data.asset_versions.files['/apps/home/js/bosses.js'] }}"></script>
 <!-- SOS JS -->
 <script defer src="/apps/home/js/sos.js?h={{ site.data.asset_versions.files['/apps/home/js/sos.js'] }}"></script>
@@ -642,7 +652,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
-        Navigation.load('home');
+        if (typeof Navigation !== 'undefined') {
+            if (document.querySelector('#nav-container .main-nav')) Navigation.updateFooterTranslation();
+            else Navigation.load('home');
+        }
         VersionChecker.check();
 
         // 첫 방문자 언어 감지 (홈페이지에서만)

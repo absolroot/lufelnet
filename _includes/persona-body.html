@@ -107,6 +107,17 @@ window.LufelPageLifecycle?.hold('persona-list');
     <link rel="stylesheet" href="{{ site.baseurl }}/apps/persona/persona-img.css?h={{ site.data.asset_versions.files['/apps/persona/persona-img.css'] }}">
 
     <!-- 페르소나 순서 및 로더 -->
+    <script>
+      if (new URLSearchParams(location.search).get('search')) {
+        const search = document.createElement('link');
+        search.rel = 'preload';
+        search.as = 'fetch';
+        search.crossOrigin = 'anonymous';
+        search.fetchPriority = 'high';
+        search.href = "{{ site.baseurl }}/data/persona/search.json?h={{ site.data.asset_versions.files['/data/persona/search.json'] }}";
+        document.head.appendChild(search);
+      }
+    </script>
     <script src="{{ site.baseurl }}/data/persona/index.js?h={{ site.data.asset_versions.files['/data/persona/index.js'] }}"></script>
     <script src="{{ site.baseurl }}/data/persona/order.js?h={{ site.data.asset_versions.files['/data/persona/order.js'] }}"></script>
     <script src="{{ site.baseurl }}/data/persona/nonorder.js?h={{ site.data.asset_versions.files['/data/persona/nonorder.js'] }}"></script>
@@ -459,7 +470,7 @@ window.LufelPageLifecycle?.hold('persona-list');
 <script>window.SITE_BASEURL = '{{ site.baseurl }}';</script>
 <script defer src="{{ site.baseurl }}/apps/persona/persona-list.js?h={{ site.data.asset_versions.files['/apps/persona/persona-list.js'] }}"></script>
 <script defer src="{{ site.baseurl }}/apps/persona/skillfrom.js?h={{ site.data.asset_versions.files['/apps/persona/skillfrom.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/apps/persona/persona-search.js?h={{ site.data.asset_versions.files['/apps/persona/persona-search.js'] }}"></script>
+<script defer src="{{ site.baseurl }}/apps/persona/persona-search.js?h={{ site.data.asset_versions.files['/apps/persona/persona-search.js'] }}" data-search-src="{{ site.baseurl }}/data/persona/search.json?h={{ site.data.asset_versions.files['/data/persona/search.json'] }}"></script>
 
 <!-- i18n 서비스 -->
 <script defer src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>

@@ -48,12 +48,10 @@
 <script defer src="{{ site.baseurl }}/assets/js/calculator-interactions.js?h={{ site.data.asset_versions.files['/assets/js/calculator-interactions.js'] }}"></script>
 {% include calculator-presets.html %}
 <script src="/apps/critical-calc/critical-calc.js?h={{ site.data.asset_versions.files['/apps/critical-calc/critical-calc.js'] }}"></script>
-<script src="{{ site.baseurl }}/data/persona/index.js?h={{ site.data.asset_versions.files['/data/persona/index.js'] }}"></script>
-<script src="{{ site.baseurl }}/assets/js/persona-loader.js?h={{ site.data.asset_versions.files['/assets/js/persona-loader.js'] }}"></script>
+<script defer src="{{ site.baseurl }}/data/persona/index.js?h={{ site.data.asset_versions.files['/data/persona/index.js'] }}"></script>
+<script defer src="{{ site.baseurl }}/assets/js/persona-loader.js?h={{ site.data.asset_versions.files['/assets/js/persona-loader.js'] }}"></script>
 <script>
-  if (typeof ensurePersonaFilesLoaded === 'function') {
-    ensurePersonaFilesLoaded();
-  }
+  document.addEventListener('DOMContentLoaded', () => window.ensurePersonaFilesLoaded?.(), { once: true });
 </script>
 
 {% if page.alternate_urls %}

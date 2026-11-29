@@ -2630,6 +2630,17 @@
         });
     }
 
+    let tierRequest;
+    function prepareTierStats() {
+        if (!tierRequest) {
+            tierRequest = Promise.resolve(getTierEstimatorController().load?.()).then(ready => {
+                if (ready && state.selectedCharacter) renderStatsSummary();
+                return ready;
+            });
+        }
+        return tierRequest;
+    }
+
     function renderStatsSummary() {
         if (!dom.statsSummary) return;
         if (!state.selectedCharacter) {
@@ -2642,6 +2653,7 @@
             return;
         }
 
+        prepareTierStats();
         var totals = {};
         var mainTotals = {};
         var subTotals = {};
@@ -3281,11 +3293,11 @@
 
             await initI18n();
             applyShareTabs();
-            const tierController = getTierEstimatorController();
+            const shared = new URLSearchParams(location.search).has(SHARE_QUERY_KEY);
             await Promise.all([
                 initSeo(),
                 loadStatsData(),
-                tierController.load?.(),
+                shared ? prepareTierStats() : null,
                 loadRevelationData(),
                 loadCharacterNames(),
                 loadGlobalPresetMap()
@@ -3307,6 +3319,7 @@
             applySharedReadonlyUi();
             setCharacterPanelOpen(sharedLoaded ? false : !state.selectedCharacter);
             clearError();
+            if (!shared) requestAnimationFrame(() => requestAnimationFrame(prepareTierStats));
             if (!isSharedReadonlyMode()) window.LufelPageLifecycle?.afterFirstRender(async () => {
                 for (const name of state.characterList) await loadCharacterSetting(name, 'low');
             });

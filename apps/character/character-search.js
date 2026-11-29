@@ -242,16 +242,6 @@
         return String(value || '').toLowerCase().replace(/\s+/g, '');
     }
 
-    function buildSearchQueries(value) {
-        const base = String(value || '').normalize('NFKC').toLowerCase().trim();
-        if (!base) return [];
-        const queries = [base];
-        if (base.includes('oracle')) {
-            queries.push(base.replace(/oracle/g, 'navi'));
-        }
-        return Array.from(new Set(queries));
-    }
-
     function getDisplayCodename(charData, lang) {
         if (!charData) return '';
         if (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function') {
@@ -447,7 +437,7 @@
     }
 
     function filterBySearch(searchValue) {
-        const queries = buildSearchQueries(searchValue);
+        const queries = buildCharacterSearchQueries(searchValue);
         const cards = getCachedCards();
 
         if (queries.length === 0) {
@@ -482,7 +472,7 @@
         const dropdown = document.getElementById('searchDropdown');
         if (!dropdown) return;
 
-        const queries = buildSearchQueries(searchValue);
+        const queries = buildCharacterSearchQueries(searchValue);
         dropdown.innerHTML = '';
 
         if (queries.length === 0) {

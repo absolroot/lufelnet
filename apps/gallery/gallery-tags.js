@@ -401,7 +401,7 @@
         element.addEventListener('change', update);
       });
       setActiveTab('illustrations');
-      window.LufelPageLifecycle?.afterFirstRender(() => loadAllout().catch(() => {}));
+      requestAnimationFrame(() => requestAnimationFrame(() => loadAllout().catch(() => {})));
     } catch (error) {
       console.error(error);
       gridEl.textContent = t('loadError', '갤러리 데이터를 불러오지 못했습니다.');

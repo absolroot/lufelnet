@@ -96,6 +96,7 @@ const representativeAssets = [
   '/assets/css/default/common.css',
   '/assets/js/version-runtime.js',
   '/data/character_info.js',
+  '/data/character-resource-hashes.json',
   '/sw.js'
 ];
 
@@ -105,6 +106,18 @@ for (const assetPath of representativeAssets) {
     contentHash(readAsset(assetPath), assetPath),
     `${assetPath} must use its own file content hash`
   );
+}
+
+const slugNames = Object.keys(JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, '_data/character_slugs.json'), 'utf8')));
+const characterIndex = JSON.parse(readAsset('/data/character-resource-hashes.json'));
+assert.deepEqual(Object.keys(characterIndex).sort(), slugNames.sort());
+for (const name of slugNames) {
+  const expected = {};
+  for (const resource of ['setting', 'base_stats', 'review', 'operation', 'party', 'skill', 'ritual', 'weapon', 'innate']) {
+    const hash = manifest.files[`/data/characters/${name}/${resource}.js`];
+    if (hash) expected[resource] = hash;
+  }
+  assert.deepEqual(characterIndex[name], expected, `Incorrect prefetch resources for ${name}`);
 }
 
 const cssPath = '/assets/css/default/common.css';

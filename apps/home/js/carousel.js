@@ -10,7 +10,7 @@
 
 (function () {
   const ROOT_ID = 'home-carousel-root';
-  const REGIONS = ['cn', 'tw', 'sea', 'kr', 'en', 'jp'];
+  const { regions: REGIONS, loadRegion, getGacha } = window.HomeCarouselData;
   const REGION_BASE_UTC = { cn: 8, tw: 8, sea: 8, kr: 9, en: 9, jp: 9 };
   const FIRST_SLIDE_INTERVAL_MS = 5000;
   const SLIDE_INTERVAL_MS = 6000;
@@ -20,7 +20,6 @@
   const DEFERRED_MEDIA_DELAY_MS = 2500;
 
   const BASE = (typeof window !== 'undefined' && (window.BASE_URL || window.SITE_BASEURL)) || '';
-  const APP_VER = (typeof window !== 'undefined' && (window.APP_VERSION || '')) || '';
   const GLB_PRIORITY_LANGS = new Set(['en', 'jp', 'sea']);
   const GLB_RELEASE_ORDER_REGIONS = new Set(['en', 'jp', 'sea']);
 
@@ -55,12 +54,6 @@
     return opts;
   }
 
-  function mapLangToRegion(lang) {
-    if (!lang) return null;
-    const l = String(lang).toLowerCase();
-    return REGIONS.includes(l) ? l : null;
-  }
-
   function t(key, fallback, rawLang) {
     if (window.HomeI18n && typeof window.HomeI18n.t === 'function') {
       return window.HomeI18n.t(key, fallback, rawLang);
@@ -82,39 +75,6 @@
     const url = window.getHomeStaticAssetUrl ? window.getHomeStaticAssetUrl(path) : BASE + path;
     if (window.getHomeCharacterRoster) return window.getHomeCharacterRoster(url);
     return window.CharacterDataUtils?.fetchCharacterScriptData(url);
-  }
-
-  function loadRegion() {
-    // 1) Saved selection (highest priority)
-    try {
-      const saved = localStorage.getItem('carousel_region');
-      if (saved && REGIONS.includes(saved)) return saved;
-    } catch (_) { }
-
-    // 2) Language-based mapping (URL lang -> LanguageRouter -> preferredLanguage)
-    try {
-      const urlLang = new URLSearchParams(window.location.search).get('lang');
-      const candidates = [];
-      if (urlLang) candidates.push(urlLang);
-      if (typeof LanguageRouter !== 'undefined' && LanguageRouter.getCurrentLanguage) {
-        candidates.push((LanguageRouter.getCurrentLanguage() || '').toLowerCase());
-      }
-      try {
-        const pref = localStorage.getItem('preferredLanguage');
-        if (pref) candidates.push(pref);
-      } catch (_) { }
-
-      for (const cand of candidates) {
-        const reg = mapLangToRegion(cand);
-        if (reg) {
-          try { localStorage.setItem('carousel_region', reg); } catch (_) { }
-          return reg;
-        }
-      }
-    } catch (_) { }
-
-    // 3) Fallback
-    return 'kr';
   }
 
   function saveRegion(region) {
@@ -343,6 +303,11 @@
       if (img.decode) await img.decode().catch(() => {});
       bg.dataset.mediaState = 'ready';
     }, { once: true });
+    const sources = window.ResponsiveImages?.bannerSources?.(slide.customBgImage, slide.customBgScale);
+    if (sources) {
+      img.sizes = sources.sizes;
+      img.srcset = sources.srcset;
+    }
     img.src = slide.customBgImage;
     bg.appendChild(img);
     if (isMobileBg) {
@@ -352,7 +317,8 @@
     }
   }
 
-  function updateLcpPreload(url) {
+  function updateLcpPreload(slide) {
+    const url = getLcpCandidateImageUrl(slide);
     if (!document || !document.head) return;
     const existing = document.getElementById(LCP_PRELOAD_LINK_ID);
     if (!url) {
@@ -361,15 +327,22 @@
     }
 
     const href = String(url);
-    if (existing && existing.getAttribute('href') === href) return;
+    const sources = slide.kind === 'custom' && !slide.customImage
+      ? window.ResponsiveImages?.bannerSources?.(url, slide.customBgScale) : null;
+    if (existing?.getAttribute('href') === href && existing.imageSizes === (sources?.sizes || '')) return;
 
-    const link = existing || document.createElement('link');
+    const link = document.createElement('link');
     link.id = LCP_PRELOAD_LINK_ID;
     link.rel = 'preload';
     link.as = 'image';
     link.fetchPriority = 'high';
+    if (sources) {
+      link.imageSizes = sources.sizes;
+      link.imageSrcset = sources.srcset;
+    }
     link.href = href;
-    if (!existing) document.head.appendChild(link);
+    if (existing) existing.replaceWith(link);
+    else document.head.appendChild(link);
   }
 
   function getCharacterTopKey(name) {
@@ -535,13 +508,6 @@
   }
 
   // Data
-  async function fetchGacha(region) {
-    const url = `${BASE}/data/external/gacha/${region}.json${APP_VER ? `?v=${APP_VER}` : ''}`;
-    const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`Failed to load gacha: ${region}`);
-    return await res.json();
-  }
-
   async function fetchCustomSlides() {
     try {
       const url = window.getHomeStaticAssetUrl
@@ -1283,9 +1249,8 @@
     track.addEventListener('touchend', () => { if (!isDown) return; isDown = false; if (Math.abs(deltaX) > threshold) { if (deltaX > 0) prevSlide(); else nextSlide(); } });
   }
 
-  function render(root) {
+  function mountStage(root) {
     window.LufelCarouselMotion?.cancel();
-    root.innerHTML = '';
     injectStyles(root);
     const container = document.createElement('div');
     container.className = 'carousel-container';
@@ -1296,13 +1261,25 @@
     const track = document.createElement('div');
     track.className = 'carousel-track';
 
-    state.slides.forEach((s, idx) => {
-      const slideEl = buildSlideElement(s, idx);
-      track.appendChild(slideEl);
-    });
-
     viewport.appendChild(track);
+    viewport.addEventListener('mouseenter', () => { state.hover = true; });
+    viewport.addEventListener('mouseleave', () => { state.hover = false; });
+    container.appendChild(viewport);
+    const placeholder = root.querySelector('.home-carousel-skeleton-toolbar')?.cloneNode(true);
+    if (placeholder) {
+      placeholder.setAttribute('aria-hidden', 'true');
+      container.appendChild(placeholder);
+    }
+    root.replaceChildren(container);
+    return { container, track, placeholder };
+  }
 
+  function render(root, stage) {
+    const { container, track, placeholder } = stage || mountStage(root);
+    // Keep the first slide connected so focus, video playback and image decoding survive.
+    for (let index = track.childElementCount; index < state.slides.length; index++) {
+      track.appendChild(buildSlideElement(state.slides[index], index));
+    }
     const nav = document.createElement('div');
     nav.className = 'carousel-nav';
     const rawLang = detectLang();
@@ -1321,17 +1298,13 @@
 
     const dots = buildDots(state.slides.length);
 
-    viewport.addEventListener('mouseenter', () => { state.hover = true; });
-    viewport.addEventListener('mouseleave', () => { state.hover = false; });
-
-    container.appendChild(viewport);
+    placeholder?.remove();
     container.appendChild(nav);
     // toolbar at bottom
     const toolbar = buildToolbar(state.region, state.utcOffsetMin);
     container.appendChild(toolbar);
     toolbar.prepend(dots);
     // Toolbar moved to bottom
-    root.appendChild(container);
     activateDeferredMedia(root, state.currentIndex);
     scheduleDeferredMedia(root);
 
@@ -1391,7 +1364,7 @@
   function goTo(i, direction = i - state.currentIndex) {
     const previous = state.currentIndex;
     state.currentIndex = clamp(i, 0, Math.max(0, state.slides.length - 1));
-    updateLcpPreload(getLcpCandidateImageUrl(state.slides[state.currentIndex]));
+    updateLcpPreload(state.slides[state.currentIndex]);
     const root = document.getElementById(ROOT_ID);
     if (!root) return;
     activateDeferredMedia(root, state.currentIndex);
@@ -1498,11 +1471,6 @@
     const [raw, preview] = await Promise.all([fetchCustomSlides(), fetchCarouselStudioPreview()]);
     const customSlides = mapCustomSlides(preview ? [preview, ...raw] : raw, region);
     const aprilFoolsSlide = window.LufelAprilFools?.getHomeCarouselSlide(rawLang, region);
-    // A custom slide inserted before the first gacha banner can start loading
-    // while the region's gacha and character data are still being prepared.
-    const candidates = [null];
-    insertCustomSlides(candidates, customSlides, aprilFoolsSlide);
-    if (candidates[0]) updateLcpPreload(getLcpCandidateImageUrl(candidates[0]));
     return { customSlides, aprilFoolsSlide };
   }
 
@@ -1512,10 +1480,31 @@
     window.LufelNitroAds?.recordDebugTiming?.('home-carousel-start', { source: state.region });
 
     const rawLang = detectLang();
+    let stage;
+    const loadingContent = root.firstElementChild;
+    let loadPending = true;
     try {
+      const custom = prepareCustomSlides(state.region, rawLang).then(result => {
+        if (!loadPending) return result;
+        // A sentinel represents the first gacha slide. Only render a slide
+        // that precedes it regardless of how many gacha slides arrive later.
+        const candidates = [null];
+        insertCustomSlides(candidates, result.customSlides, result.aprilFoolsSlide);
+        const first = candidates[0];
+        if (first) {
+          updateLcpPreload(first);
+          state.slides = [first];
+          state.currentIndex = 0;
+          stage = mountStage(root);
+          stage.track.appendChild(buildSlideElement(first, 0));
+          updateTrackPosition(stage.track);
+          refreshTimeDisplays();
+        }
+        return result;
+      });
       const [data, { customSlides, aprilFoolsSlide }] = await Promise.all([
-        fetchGacha(state.region),
-        prepareCustomSlides(state.region, rawLang),
+        getGacha(state.region),
+        custom,
         prepareSlideCharacters(state.region, rawLang),
       ]);
       characterIndex = buildCharacterReverseIndex();
@@ -1591,10 +1580,17 @@
 
       state.slides = slides;
       state.currentIndex = 0;
-      updateLcpPreload(getLcpCandidateImageUrl(state.slides[state.currentIndex]));
-      render(root);
+      updateLcpPreload(state.slides[state.currentIndex]);
+      render(root, stage);
       window.LufelNitroAds?.recordDebugTiming?.('home-carousel-ready', { source: state.region });
     } catch (err) {
+      loadPending = false;
+      if (stage) {
+        if (loadingContent) root.replaceChildren(loadingContent);
+        else root.replaceChildren();
+        state.slides = [];
+        state.hover = false;
+      }
       updateLcpPreload(null);
       if (window.HomeSectionState) throw err;
       await waitHomeI18nReady();

@@ -161,10 +161,7 @@
             return guidesListPromise;
         }
 
-        const basePath = hasGuides() && typeof Guides.basePath === 'string'
-            ? Guides.basePath
-            : '/apps/guides/data';
-        const url = `${basePath}/guides-list.json?v=${Date.now()}`;
+        const url = hasGuides() ? Guides.dataUrl('home-guides.json') : '/apps/guides/data/home-guides.json';
 
         guidesListPromise = fetch(url)
             .then((response) => {

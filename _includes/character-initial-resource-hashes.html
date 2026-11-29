@@ -1,3 +1,5 @@
+{% if include.detail %}
+{%- comment -%}Detail data is needed synchronously, including the legacy /character.html?name= entry.{%- endcomment -%}
 {%- assign initial_resource_files = 'setting,base_stats,review,operation,party,skill,ritual,weapon,innate' | split: ',' %}
 <script>
   window.__CHARACTER_INITIAL_RESOURCE_HASHES = {
@@ -15,3 +17,8 @@
     {%- endfor -%}
   };
 </script>
+{% else %}
+<script>
+  window.__CHARACTER_RESOURCE_INDEX_URL = "{{ site.baseurl }}/data/character-resource-hashes.json?h={{ site.data.asset_versions.files['/data/character-resource-hashes.json'] }}";
+</script>
+{% endif %}

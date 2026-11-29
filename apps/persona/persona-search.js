@@ -10,6 +10,33 @@
     let searchDebounceTimer;
     let suppressDropdown = false;
     let lastConfirmedSearchValue = '';
+    const searchSource = document.currentScript.dataset.searchSrc;
+    let skillText;
+    let indexedSkills;
+    let searchRequest;
+    let pendingQuery = '';
+
+    function loadSearchData(priority) {
+        if (!searchSource || skillText || searchRequest) return;
+        searchRequest = fetch(searchSource, { priority }).then(async response => {
+            if (!response.ok) throw new Error('Persona search HTTP ' + response.status);
+            const { strings, skillsByPersona } = await response.json();
+            skillText = Object.fromEntries(Object.entries(skillsByPersona).map(([name, ids]) =>
+                [name, ids.map(id => strings[id]).join(' ')]
+            ));
+            buildMapping();
+            if (pendingQuery) filterBySearch(pendingQuery);
+        }).catch(() => {
+            // A later keystroke, Enter or reconnection can retry the same query.
+        }).finally(() => {
+            searchRequest = null;
+            document.getElementById('personaSearch')?.removeAttribute('aria-busy');
+        });
+    }
+
+    if (new URLSearchParams(location.search).get('search')) loadSearchData('high');
+    window.addEventListener('online', () => loadSearchData(pendingQuery ? 'high' : 'low'));
+    window.preparePersonaSearchData = () => loadSearchData('low');
 
     // Initialize on DOMContentLoaded
     // Initialize on DOMContentLoaded - REMOVED to prevent overwriting i18n
@@ -39,9 +66,12 @@
     }
 
     function buildMapping() {
-        nameSource = (typeof window !== 'undefined' && window.personaIndex)
+        const source = (typeof window !== 'undefined' && window.personaIndex)
             ? window.personaIndex
             : ((typeof window !== 'undefined' && window.personaFiles) ? window.personaFiles : {});
+        if (source === window.personaIndex && source === nameSource && indexedSkills === skillText) return;
+        nameSource = source;
+        indexedSkills = skillText;
         personaNameMapping = {}; // Reset
         searchIndex = {}; // Reset index
 
@@ -61,7 +91,7 @@
             searchText += (persona.name_en || '') + ' ';
             searchText += (persona.name_jp || '') + ' ';
             searchText += (persona.name_cn || '') + ' ';
-            searchText += (persona.searchText || '') + ' ';
+            searchText += (skillText?.[koreanName] || persona.searchText || '') + ' ';
 
             // Unique Skill
             if (persona.uniqueSkill) {
@@ -137,6 +167,7 @@
 
         if (clearBtn) {
             clearBtn.addEventListener('click', () => {
+                clearTimeout(searchDebounceTimer);
                 searchInput.value = '';
                 updateClearBtn();
                 searchInput.focus();
@@ -169,6 +200,8 @@
 
     function handleSearchInput(e, searchInput, dropdown) {
         const searchValue = e ? e.target.value.toLowerCase() : '';
+        pendingQuery = searchValue.trim();
+        if (pendingQuery && !skillText) loadSearchData('high');
         if (searchValue !== lastConfirmedSearchValue) suppressDropdown = false;
 
         if (suppressDropdown) {
@@ -217,6 +250,7 @@
                     div.className = 'dropdown-item';
                     div.textContent = displayName;
                     div.addEventListener('click', () => {
+                        clearTimeout(searchDebounceTimer);
                         searchInput.value = displayName;
                         dropdown.style.display = 'none';
                         filterBySearch(displayName.toLowerCase()); // Search by the selected display name (or key)
@@ -237,6 +271,19 @@
         // Logic to filter .persona-detail-container elements
         const containers = document.querySelectorAll('.persona-detail-container');
         searchValue = searchValue.trim().toLowerCase();
+        pendingQuery = searchValue;
+        if (searchValue && searchSource && !skillText) {
+            document.getElementById('personaSearch')?.setAttribute('aria-busy', 'true');
+            loadSearchData('high');
+            // Show name matches immediately. Wait for complete skill data
+            // before an unmatched term may hide the entire list.
+            if (!Object.values(searchIndex).some(text => text.includes(searchValue))) {
+                if (!document.querySelector('.hidden-by-search')) return;
+                searchValue = '';
+            }
+        } else {
+            document.getElementById('personaSearch')?.removeAttribute('aria-busy');
+        }
 
         containers.forEach(container => {
             const name = container.dataset.name;
@@ -284,4 +331,6 @@
         window.filterBySearch(val);
     }
 
+    initSearch();
+    window.handleSearchParam?.();
 })();

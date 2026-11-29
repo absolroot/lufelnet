@@ -106,6 +106,12 @@ function isSpoilerEnabled() {
     }
 }
 
+// The layout loads the base roster before this script. Keep its original
+// references when a spoiler or language selection replaces the globals.
+const libraryBaseRoster = window.characterData && window.characterList
+    ? { characterData: window.characterData, characterList: window.characterList }
+    : null;
+
 async function ensureCharacterDataLoaded() {
     const lang = getCurrentLanguage();
     let forceKR = false;
@@ -113,7 +119,7 @@ async function ensureCharacterDataLoaded() {
     const spoilerEnabled = isSpoilerEnabled();
 
     // 1) KR 데이터 로드
-    const kr = await fetchCharactersData(`/data/character_info.js?v=${APP_VERSION}`);
+    const kr = libraryBaseRoster || await fetchCharactersData(`/data/character_info.js?v=${APP_VERSION}`);
     if (!kr) return false;
 
     const krCharacterData = kr.characterData || {};

@@ -168,10 +168,7 @@ export class DataLoader {
                             attempts
                         });*/
 
-                        // Load critical data and wait for it
-                        this.loadCriticalData().then(() => {
-                            resolve();
-                        });
+                        resolve();
                         return;
                     }
 

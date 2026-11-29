@@ -163,10 +163,10 @@
             try {
                 if (kind === 'weapon') {
                     const source = (typeof matchWeapons !== 'undefined') ? matchWeapons : (window.matchWeapons || (window.weapons && window.weapons.matchWeapons));
-                    return tryGet(source, nameKr);
+                    return tryGet(source, nameKr) || tryGet(window.defenseWonderNames?.weapon, nameKr);
                 } else if (kind === 'skill') {
                     const source = (typeof personaSkillList !== 'undefined') ? personaSkillList : (window.personaSkillList || (window.skills && window.skills.personaSkillList));
-                    return tryGet(source, nameKr);
+                    return tryGet(source, nameKr) || tryGet(window.defenseWonderNames?.skill, nameKr);
                 } else if (kind === 'persona') {
                     // Persona details are lazy-loaded. Use the always-present index first
                     // when a detail script has not yet been requested for this Persona.

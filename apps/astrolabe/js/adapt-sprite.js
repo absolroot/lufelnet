@@ -2,20 +2,6 @@
 const AstrolabeAdaptSprite = (function () {
   const BASE = AstrolabeConfig.BASE;
 
-  // Element sprite offsets (borrowed from cha_detail.js)
-  function elementOffsetPx(krName) {
-    const map = {
-      '물리': 15, '총격': 43, '화염': 75, '빙결': 100, '전격': 124,
-      '질풍': 149, '염동': 175, '핵열': 205, '축복': 235, '주원': 263
-    };
-    return map[krName] || 0;
-  }
-
-  const elementNameMap = {
-    Phys: '물리', Gun: '총격', Fire: '화염', Ice: '빙결', Electric: '전격',
-    Wind: '질풍', Psychokinesis: '염동', Nuclear: '핵열', Bless: '축복', Curse: '주원'
-  };
-
   const ADAPT_KEYS = ['Weak', 'Resistant', 'Nullify', 'Absorb', 'Reflect'];
 
   function buildAdaptSprite(adapt) {
@@ -54,8 +40,8 @@ const AstrolabeAdaptSprite = (function () {
       const text = labelInfo.text;
 
       (list || []).forEach(enName => {
-        const kr = elementNameMap[enName] || enName;
-        const x = elementOffsetPx(kr);
+        const kr = ElementSpritePositions.names[enName] || enName;
+        const x = ElementSpritePositions.offset(kr) ?? 0;
         const mark = document.createElement('span');
         mark.className = `el-mark ${labelInfo.cls || ''}`;
         mark.textContent = text;
@@ -92,7 +78,7 @@ const AstrolabeAdaptSprite = (function () {
   return {
     buildAdaptSprite,
     hasAdaptData,
-    elementNameMap,
+    elementNameMap: ElementSpritePositions.names,
     ADAPT_KEYS
   };
 })();

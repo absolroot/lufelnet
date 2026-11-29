@@ -117,12 +117,17 @@ const VelvetTrialRenderer = (function () {
     selectionChangeHandler = typeof handler === 'function' ? handler : null;
   }
 
-  function setRecommendations(rawRecommendationData) {
+  let recommendationChapter;
+
+  function setRecommendations(rawRecommendationData, chapterSn) {
+    recommendationChapter = chapterSn;
     recommendationData = normalizeRecommendationData(rawRecommendationData);
     recommendationIndex = buildRecommendationIndex(recommendationData);
     if (currentData) {
-      renderChapter();
-      emitSelectionChange('recommendation');
+      const chapter = getActiveChapter();
+      const level = getActiveLevel(chapter);
+      const card = contentRootEl.querySelector('.vt-level-card');
+      if (card && level && chapter.sn === recommendationChapter && !card.dataset.hasRecommendations) addRecommendations(card, chapter, level);
     }
   }
 
@@ -458,6 +463,12 @@ const VelvetTrialRenderer = (function () {
 
     card.appendChild(phasesWrap);
 
+    if (chapter.sn === recommendationChapter) addRecommendations(card, chapter, level);
+    return card;
+  }
+
+  function addRecommendations(card, chapter, level) {
+    card.dataset.hasRecommendations = '1';
     const partyExSection = buildLevelPartyExamplesSection(chapter, level);
     if (partyExSection) card.appendChild(partyExSection);
 
@@ -465,8 +476,6 @@ const VelvetTrialRenderer = (function () {
       ? buildTagRosterSection(chapter, level)
       : buildLevelRecommendationSection(chapter, level);
     if (levelRec) card.appendChild(levelRec);
-
-    return card;
   }
 
   function getChapterReleaseNote(chapter) {

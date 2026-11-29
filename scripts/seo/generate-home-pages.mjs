@@ -7,7 +7,7 @@
  *
  * Source priority:
  *   1. SEO meta: i18n/pages/home/seo-meta.json
- *   2. Image: /assets/img/home/SEO.png (shared across all languages)
+ *   2. Image: /assets/img/home/share-home.png (shared across all languages)
  *
  * Usage:
  *   node scripts/seo/generate-home-pages.mjs
@@ -24,7 +24,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 
 const OUTPUT_DIR = path.join(ROOT, 'pages', 'home');
 const LANGS = ['kr', 'en', 'jp', 'cn'];
-const IMAGE_PATH = '/assets/img/home/SEO.png';
+const IMAGE_PATH = '/assets/img/home/share-home.png';
 
 const seoMetaPath = path.join(ROOT, 'i18n', 'pages', 'home', 'seo-meta.json');
 

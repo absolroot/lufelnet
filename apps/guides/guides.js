@@ -10,6 +10,41 @@ const Guides = {
     categories: [],
     activeCategory: 'all',
     searchQuery: '',
+    searchText: new Map(),
+    searchRequests: new Map(),
+
+    async readData(file) {
+        const response = await fetch(this.dataUrl(file));
+        if (!response.ok) throw new Error(`Failed to load ${file}: ${response.status}`);
+        return response.json();
+    },
+
+    fullList() {
+        this.fullListRequest ||= this.readData('guides-list.json').catch(error => {
+            this.fullListRequest = null;
+            throw error;
+        });
+        return this.fullListRequest;
+    },
+
+    loadSearchData(lang = this.currentLang) {
+        if (!this.searchRequests.has(lang)) {
+            const load = this.readData(`search-${lang}.json`).catch(async () => {
+                const rows = await this.fullList();
+                return Object.fromEntries(rows.map(row => [row.id, row.searchContent?.[lang] || row.searchContent?.kr || '']));
+            }).then(text => this.searchText.set(lang, text)).catch(error => {
+                this.searchRequests.delete(lang);
+                throw error;
+            });
+            this.searchRequests.set(lang, load);
+        }
+        return this.searchRequests.get(lang);
+    },
+
+    dataUrl(file) {
+        const hash = window.guideAssetHashes?.[file];
+        return `${this.basePath}/${file}${hash ? '?h=' + hash : ''}`;
+    },
     isComposing: false,
     currentView: 'list',
     currentGuideId: null,
@@ -214,7 +249,7 @@ const Guides = {
      */
     async loadCategories() {
         try {
-            const response = await fetch(`${this.basePath}/categories.json?v=${Date.now()}`);
+            const response = await fetch(this.dataUrl('categories.json'));
             if (response.ok) {
                 this.categories = await response.json();
             }
@@ -243,14 +278,14 @@ const Guides = {
         container.innerHTML = `<div class="guides-loading">${this.getI18nText('loadingGuides', 'Loading guides...')}</div>`;
 
         try {
-            await this.loadCategories();
-
-            const response = await fetch(`${this.basePath}/guides-list.json?v=${Date.now()}`);
-            if (!response.ok) throw new Error('Failed to load guides list');
-
-            this.list = await response.json();
+            this.searchQuery = new URLSearchParams(location.search).get('q') || this.searchQuery;
+            const loadCards = async () => {
+                this.list = await this.readData('home-guides.json').catch(() => this.fullList());
+            };
+            await Promise.all([this.loadCategories(), loadCards(), this.searchQuery ? this.loadSearchData() : null]);
             this.currentPage = 1; // Reset pagination on initial load
             this.renderList();
+            requestAnimationFrame(() => requestAnimationFrame(() => this.loadSearchData().catch(() => {})));
         } catch (error) {
             console.error('Error loading guides:', error);
             container.innerHTML = `
@@ -282,7 +317,7 @@ const Guides = {
             <div class="guides-search">
                 <input type="text" data-lufel-search class="guides-search-input" id="guides-search-input"
                        placeholder="${searchPlaceholder}"
-                       value="${this.searchQuery}">
+                       value="">
             </div>
             <div class="guides-category-tabs" id="guides-category-tabs">
                 <button class="guides-tab${this.activeCategory === 'all' ? ' active' : ''}" data-cat="all">
@@ -296,17 +331,21 @@ const Guides = {
             </div>
         `;
 
-        const filtered = this.getFilteredList(lang);
-
         html += '<div class="guides-results"></div>'; // Empty container, populated below
 
         container.innerHTML = html;
 
         // Render the grid and pagination elements inside guides-results
-        this.renderGridAndPagination(container.querySelector('.guides-results'), filtered, lang);
+        this.updateFilteredList();
 
         const searchInput = document.getElementById('guides-search-input');
         if (searchInput) {
+            searchInput.value = this.searchQuery;
+            searchInput.addEventListener('keydown', event => {
+                if (event.key === 'Enter' && !event.isComposing && this.searchQuery && !this.searchText.has(this.currentLang)) {
+                    this.updateFilteredList();
+                }
+            });
             searchInput.addEventListener('compositionstart', () => {
                 this.isComposing = true;
             });
@@ -341,11 +380,32 @@ const Guides = {
         if (!container) return;
 
         const lang = this.currentLang;
-        const filtered = this.getFilteredList(lang);
         const gridContainer = container.querySelector('.guides-results');
         if (!gridContainer) return;
 
-        this.renderGridAndPagination(gridContainer, filtered, lang);
+        if (this.searchQuery && !this.searchText.has(lang)) {
+            if (gridContainer.getAttribute('aria-busy') === 'true') return;
+            if (!gridContainer.children.length) gridContainer.textContent = this.getI18nText('loadingGuides', 'Loading guides...');
+            gridContainer.setAttribute('aria-busy', 'true');
+            this.loadSearchData(lang).then(() => {
+                gridContainer.removeAttribute('aria-busy');
+                this.updateFilteredList();
+            }).catch(error => {
+                gridContainer.removeAttribute('aria-busy');
+                console.warn('Guide search unavailable:', error);
+                if (this.searchQuery && !this.searchText.has(lang)) {
+                    const retry = document.createElement('button');
+                    retry.type = 'button';
+                    retry.className = 'guides-page-btn';
+                    retry.textContent = this.getI18nText('searchRetry', 'Search unavailable. Try again');
+                    retry.addEventListener('click', () => this.updateFilteredList(), { once: true });
+                    gridContainer.replaceChildren(retry);
+                }
+            });
+            return;
+        }
+        gridContainer.removeAttribute('aria-busy');
+        this.renderGridAndPagination(gridContainer, this.getFilteredList(lang), lang);
     },
 
     /**
@@ -490,7 +550,7 @@ const Guides = {
             const query = this.searchQuery.toLowerCase();
             filtered = filtered.filter((guide) => {
                 const title = (guide.titles?.[lang] || guide.titles?.kr || '').toLowerCase();
-                const searchContent = (guide.searchContent?.[lang] || guide.searchContent?.kr || '').toLowerCase();
+                const searchContent = (this.searchText.get(lang)?.[guide.id] || '').toLowerCase();
                 return title.includes(query) || searchContent.includes(query);
             });
         }

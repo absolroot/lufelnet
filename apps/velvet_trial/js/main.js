@@ -183,7 +183,33 @@
     }
   }
 
+  let activeRecommendationChapter;
+  async function prepareSelectedChapter(chapterSn) {
+    if (activeRecommendationChapter === chapterSn) return;
+    activeRecommendationChapter = chapterSn;
+    const chapters = currentData.chapters;
+    const index = chapters.findIndex(chapter => Number(chapter.sn) === chapterSn);
+    if (index < 0) return;
+    try {
+      const recommendations = await VelvetTrialDataLoader.loadRecommendations(chapters[index]);
+      if (activeRecommendationChapter !== chapterSn) return;
+      VelvetTrialRenderer.setRecommendations(recommendations, chapters[index].sn);
+      const prepareAdjacent = async () => {
+        for (let gap = 1; gap < chapters.length && activeRecommendationChapter === chapterSn; gap++) {
+          for (const adjacent of [chapters[index + gap], chapters[index - gap]]) {
+            if (adjacent) await VelvetTrialDataLoader.loadRecommendations(adjacent);
+          }
+        }
+      };
+      requestAnimationFrame(() => requestAnimationFrame(() => prepareAdjacent().catch(console.warn)));
+    } catch (error) {
+      if (activeRecommendationChapter === chapterSn) activeRecommendationChapter = null;
+      console.warn('Could not load chapter recommendations:', error);
+    }
+  }
+
   function onRendererSelectionChange(selection, meta) {
+    prepareSelectedChapter(selection.chapterSn);
     const source = String(meta?.source || '');
     const historyMode = source === 'user' ? 'push' : 'replace';
     syncUrlToSelection(selection, historyMode);
@@ -212,11 +238,9 @@
 
     const lang = VelvetTrialI18n.getLang();
     const data = await VelvetTrialDataLoader.load(lang);
-    const recommendations = await VelvetTrialDataLoader.loadRecommendations(data);
 
     currentData = data;
 
-    VelvetTrialRenderer.setRecommendations(recommendations);
     VelvetTrialRenderer.render(data, { source: 'boot-render' });
     applyRouteSelection('boot-route');
 

@@ -214,7 +214,7 @@
                 : `${BASE_URL}/data/${primaryLang}/characters/characters.js?v=${APP_VERSION}`);
         const krUrl = `${BASE_URL}/data/character_info.js?v=${APP_VERSION}`;
 
-        async function evalCharacters(text) {
+        function evalCharacters(text) {
             if (!text) return { characterList: { mainParty: [], supportParty: [] }, characterData: {} };
             // window.characterList / window.characterData 패턴을 샌드박스에서 평가
             const sandbox = {};
@@ -240,13 +240,9 @@
             }
         }
 
-        const [primaryText, krText] = await Promise.all([
-            fetch(primaryUrl).then(r => r.ok ? r.text() : '').catch(() => ''),
-            fetch(krUrl).then(r => r.ok ? r.text() : '').catch(() => '')
-        ]);
-
-        const tmp = await evalCharacters(primaryText);
-        const krBox = await evalCharacters(krText);
+        const readRoster = url => fetch(url).then(r => r.ok ? r.text() : '').catch(() => '').then(evalCharacters);
+        const primary = readRoster(primaryUrl);
+        const [tmp, krBox] = await Promise.all([primary, primaryUrl === krUrl ? primary : readRoster(krUrl)]);
 
         STATE.characterList = tmp.characterList || { mainParty: [], supportParty: [] };
 

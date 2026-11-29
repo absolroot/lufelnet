@@ -73,6 +73,7 @@
     let isDragging = false;
     let lastMousePos = { x: 0, y: 0 };
     let mapsListData = null;
+    let mapRequest = 0;
     let currentMapFileName = null; // 현재 로드된 맵 파일명
     let mapVersions = []; // 사용 가능한 맵 버전 목록
     let currentMapVersion = 0; // 현재 선택된 버전
@@ -629,16 +630,17 @@
             };
         },
 
-        async loadTiles(tiles) {
+        async loadTiles(tiles, request) {
             const loadingText = document.getElementById('loading-text');
             const total = tiles.length;
             let loaded = 0;
             const isMementosMap = currentMapFileName && currentMapFileName.includes('mementos');
             const self = this;
 
-            const promises = tiles.map(async (tile, tileIndex) => {
+            const loadTile = async (tile, tileIndex) => {
                 try {
                     const texture = await this.loadTexture(`${TILE_PATH}${tile.image}`);
+                    if (request !== mapRequest) return;
                     const sprite = new PIXI.Sprite(texture);
 
                     const ratio = tile.ratio || 1;
@@ -780,10 +782,12 @@
                         }
                     });
 
+                    sprite.zIndex = tileIndex;
+                    tilesContainer.sortableChildren = true;
                     tilesContainer.addChild(sprite);
 
                     loaded++;
-                    if (loadingText && window.MapsI18n) {
+                    if (!background && loadingText && window.MapsI18n) {
                         const lang = getCurrentLanguage();
                         const text = window.MapsI18n.getText(lang, 'loadingTiles');
                         loadingText.textContent = `${text} (${loaded}/${total})`;
@@ -793,9 +797,50 @@
                     console.warn(`타일 로드 실패: ${tile.image}`, error);
                     return null;
                 }
-            });
+            };
 
-            await Promise.all(promises);
+            // Use rotated screen-space bounds; unknown tiles are always treated as visible.
+            const entries = tiles.map((tile, index) => {
+                const family = tile.image.toLowerCase().replace(/\d+/g, '#').split('_').slice(0, 2).join('_');
+                const edge = (window.mapTileBounds?.[family] || 0) * (tile.ratio || 1);
+                const [x, y] = tile.position;
+                const [px, py] = tile.rotate_pivot || [0.5, 0.5];
+                const side = !edge ? 0 : isMementosMap && tile.rotate_pivot
+                    ? Math.ceil(edge * 2 * Math.max(Math.abs(px), Math.abs(1 - px), Math.abs(py), Math.abs(1 - py)) * Math.SQRT2) + 2
+                    : Math.ceil(edge);
+                return { index, tile, side, corners: [[x, y], [x + side, y], [x, y + side], [x + side, y + side]] };
+            });
+            function distance(entry) {
+                if (!entry.side) return 0;
+                const points = entry.corners.map(([x, y]) => mapContainer.toGlobal({ x, y }));
+                const xs = points.map(point => point.x), ys = points.map(point => point.y);
+                const dx = Math.max(0, Math.min(...xs) - window.innerWidth, -Math.max(...xs));
+                const dy = Math.max(0, Math.min(...ys) - window.innerHeight, -Math.max(...ys));
+                return dx * dx + dy * dy;
+            }
+
+            let background = false;
+            const pending = [];
+            await Promise.all(entries.map(entry => {
+                if (!distance(entry)) return loadTile(entry.tile, entry.index);
+                pending.push(entry);
+            }));
+            background = true;
+            // Re-evaluate the camera between requests so panning promotes newly visible tiles.
+            let lastCamera;
+            const warm = async () => {
+                while (request === mapRequest && pending.length) {
+                    const camera = [mapContainer.x, mapContainer.y, mapContainer.scale.x, window.innerWidth, window.innerHeight].join(',');
+                    if (camera !== lastCamera) {
+                        lastCamera = camera;
+                        pending.forEach(entry => { entry.distance = distance(entry); });
+                        pending.sort((a, b) => a.distance - b.distance || a.index - b.index);
+                    }
+                    const entry = pending.shift();
+                    await loadTile(entry.tile, entry.index);
+                }
+            };
+            for (let worker = 0; worker < 4; worker++) void warm();
         },
 
         // 비대화형 아이콘 목록
@@ -839,7 +884,7 @@
 
         // 오브젝트 로드 및 배치
         // mapRotationDeg: 맵 회전 각도 (도 단위, 반시계 방향), 오브젝트는 역회전하여 원래 방향 유지
-        async loadObjects(objects, mapRotationDeg = 0) {
+        async loadObjects(objects, mapRotationDeg = 0, request = mapRequest) {
             const loadingText = document.getElementById('loading-text');
             const total = objects.length;
             let loaded = 0;
@@ -848,6 +893,7 @@
             const promises = objects.map(async (obj, objIndex) => {
                 try {
                     const texture = await this.loadTexture(`${ICON_PATH}${obj.image}`);
+                    if (request !== mapRequest) return;
                     const sprite = new PIXI.Sprite(texture);
                     const portraitColor = this.getPortraitColor(obj.image);
                     if (portraitColor !== null) sprite.tint = portraitColor;
@@ -1212,6 +1258,7 @@
         // 맵 데이터 로드 (내부용 - 버전 전환 시에도 사용)
         // fallbackArray: kr 파일 배열 (폴백용, 옵션)
         async loadMapInternal(mapFileName, fileArray, versionIndex, fallbackArray = null) {
+            const request = ++mapRequest;
             try {
                 const loadingEl = document.getElementById('loading');
                 const loadingText = document.getElementById('loading-text');
@@ -1253,6 +1300,7 @@
                 }
 
                 const data = await response.json();
+                if (request !== mapRequest) return;
 
                 // 맵 예외 처리 적용 (MapExceptionHandling)
                 if (window.MapExceptionHandling && window.MapExceptionHandling.applyExceptions) {
@@ -1307,7 +1355,10 @@
                     const lang = getCurrentLanguage();
                     loadingText.textContent = window.MapsI18n.getText(lang, 'loadingTiles');
                 }
-                await this.loadTiles(data.tiles);
+                const finalMapSize = rotatedMapSize || data.map_size;
+                if (!currentMapId || !this.restoreMapPosition(currentMapId)) this.centerMap(finalMapSize);
+                await this.loadTiles(data.tiles, request);
+                if (request !== mapRequest) return;
 
                 if (window.MapsI18n) {
                     const lang = getCurrentLanguage();
@@ -1324,14 +1375,8 @@
                 }
 
                 // 맵 회전 정보를 오브젝트 로드에 전달 (오브젝트는 역회전하여 원래 방향 유지)
-                await this.loadObjects(allObjects, mapRotation);
-
-                // 저장된 위치가 있으면 복원, 없으면 중앙 정렬
-                // 회전된 맵 크기 사용
-                const finalMapSize = rotatedMapSize || data.map_size;
-                if (!currentMapId || !this.restoreMapPosition(currentMapId)) {
-                    this.centerMap(finalMapSize);
-                }
+                await this.loadObjects(allObjects, mapRotation, request);
+                if (request !== mapRequest) return;
 
                 if (window.ObjectFilterPanel) {
                     // objectSprites에서 null이 아닌 유효한 스프라이트만 필터링
@@ -1366,6 +1411,7 @@
                 loadingEl.style.display = 'none';
                 window.LufelPageEntrance?.finish();
             } catch (error) {
+                if (request !== mapRequest) return;
                 console.error('맵 로드 실패:', error);
                 const loadingText = document.getElementById('loading-text');
                 if (loadingText) {

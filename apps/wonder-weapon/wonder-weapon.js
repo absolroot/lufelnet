@@ -1395,9 +1395,12 @@
       stripVersionParamFromVisibleUrl();
 
       // i18n 초기화
-      if (typeof window.initPageI18n === 'function') {
-        await window.initPageI18n('wonder-weapon');
-      }
+      const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+      motion.addEventListener('change', event => { if (event.matches) window.loadLufelGSAP?.(); });
+      await Promise.all([
+        window.initPageI18n?.('wonder-weapon'),
+        motion.matches ? window.loadLufelGSAP?.() : null
+      ]);
 
       if (typeof Navigation !== 'undefined') {
         Navigation.load('wonderweapon', 1);

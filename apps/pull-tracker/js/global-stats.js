@@ -339,7 +339,9 @@
     return card;
   }
 
+  let listRequest = 0;
   async function renderThreeLists(region){
+    const request = ++listRequest;
     if (!threeListsWrap) return;
     try {
       // source selector from active tab
@@ -353,6 +355,8 @@
       else json = await fetchCharacters(region);
       //console.log('json: ',json)
 
+      await ensureWeaponsLoaded();
+      if (request !== listRequest || region !== regionEl.value) return;
       const ag = aggregateCharacters(json);
       threeListsWrap.innerHTML = '';
       const tLimited = tr('global.list.titles.limited', '5★ Limited List');
@@ -362,6 +366,7 @@
       threeListsWrap.appendChild(createListCard(tStandard, ag.standard, 'character', 10));
       threeListsWrap.appendChild(createListCard(tWeapon, ag.weapon, 'weapon', 10));
     } catch(_) {
+      if (request !== listRequest || region !== regionEl.value) return;
       threeListsWrap.innerHTML = `<div class="rank-card">${tr('global.status.loadFailed', 'Load failed')}</div>`;
     }
   }
@@ -584,6 +589,10 @@
   
   async function refreshPity(){
     const request = beginChartLoad(pityCanvas);
+    pityDataCache = null;
+    pityRenderCache = null;
+    pityCanvas.getContext('2d')?.clearRect(0, 0, pityCanvas.width, pityCanvas.height);
+    pityTipEl.style.display = 'none';
     try {
       const region = regionEl?regionEl.value:'KR';
       const data = await fetchPity(region);
@@ -869,26 +878,34 @@
     canvas.animate?.([{ opacity: 0.35 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
   }
 
-  async function refreshAll(){
+  function refreshAll(){
+    const region = regionEl.value;
     const request = beginChartLoad(chartCanvas);
-    try {
-      const region = regionEl ? regionEl.value : 'KR';
-      const [summary, daily] = await Promise.all([ fetchSummary(region), fetchDaily(region, 30) ]);
-      if (request !== chartRequests.get(chartCanvas)) return;
+    const current = () => request === chartRequests.get(chartCanvas);
+    const initialListRequest = ++listRequest;
+    threeListsWrap?.replaceChildren();
+    infoWrap?.replaceChildren();
+    cardsWrap?.replaceChildren();
+    chartCanvas.getContext('2d')?.clearRect(0, 0, chartCanvas.width, chartCanvas.height);
+    dailyRenderCache = null;
+    dailyTipEl.style.display = 'none';
+
+    fetchSummary(region).then(summary => {
+      if (!current()) return;
       renderInfoCards(summary);
+      renderCards(summary);
+      if (initialListRequest === listRequest) renderThreeLists(region);
+    }).catch(() => {
+      if (current() && cardsWrap) cardsWrap.innerHTML = `<div class="global-card">${tr('global.status.loadFailed', 'Load failed')}</div>`;
+    }).finally(() => {
+      if (current()) window.LufelPageEntrance?.finish();
+    });
+
+    fetchDaily(region, 30).then(daily => {
+      if (!current()) return;
       drawDailyChart(daily);
       revealChart(chartCanvas);
-      finishChartLoad(chartCanvas, request);
-      renderCards(summary);
-      await ensureWeaponsLoaded();
-      await renderThreeLists(region);
-    } catch(err){
-      if (cardsWrap) cardsWrap.innerHTML = `<div class="global-card">${tr('global.status.loadFailed', 'Load failed')}</div>`;
-      try { console.error('[global-stats]', err); } catch(_) {}
-    } finally {
-      finishChartLoad(chartCanvas, request);
-      window.LufelPageEntrance?.finish();
-    }
+    }).catch(() => {}).finally(() => finishChartLoad(chartCanvas, request));
   }
 
   if (tabsWrap) renderTabs();

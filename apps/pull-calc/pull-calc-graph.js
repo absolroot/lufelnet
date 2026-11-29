@@ -214,9 +214,29 @@
         }
     };
 
-    // Register the plugin
-    if (typeof Chart !== 'undefined') {
-        Chart.register(characterImagePlugin);
+    const chartSource = document.currentScript?.dataset.chartSrc;
+    let chartReady;
+    function prepareChart() {
+        if (!chartReady) {
+            chartReady = new Promise((resolve, reject) => {
+                if (window.Chart) return resolve();
+                const script = document.createElement('script');
+                script.src = chartSource;
+                script.onload = resolve;
+                script.onerror = () => {
+                    script.remove();
+                    reject(new Error('Chart.js unavailable'));
+                };
+                document.head.appendChild(script);
+            }).then(() => {
+                window.Chart.register(characterImagePlugin);
+                return true;
+            }).catch(() => {
+                chartReady = null;
+                return false;
+            });
+        }
+        return chartReady;
     }
 
     /**
@@ -442,8 +462,10 @@
             console.log('[Graph] No balanceHistory, hiding chart');
             if (emptyEl) emptyEl.style.display = 'flex';
             if (this.chart) { this.chart.destroy(); this.chart = null; }
+            requestAnimationFrame(() => setTimeout(prepareChart, 0));
             return;
         }
+        if (chartSource) prepareChart();
 
         //console.log('[Graph] Rendering chart with', this.balanceHistory.length, 'data points');
 
@@ -490,9 +512,11 @@
                     };
                     fallback.src = `${BASE_URL}/assets/img/character-cards/card_skeleton.webp`;
                 };
-                TierImages.set(img, this.isPlannerPlaceholderCharacter(charName)
+                const src = this.isPlannerPlaceholderCharacter(charName)
                     ? `${BASE_URL}/assets/img/character-cards/card_skeleton.webp`
-                    : `${BASE_URL}/assets/img/tier/${charName}.webp`, '24px');
+                    : `${BASE_URL}/assets/img/tier/${charName}.webp`;
+                if (typeof TierImages !== 'undefined') TierImages.set(img, src, '24px');
+                else img.src = src;
             });
         };
 
@@ -584,7 +608,9 @@
     /**
      * Create chart with character image pins using single dataset with gradient
      */
-    PullSimulator.prototype.createChartWithImages = function (ctx, labels, allData, imageCache, BASE_URL) {
+    PullSimulator.prototype.createChartWithImages = async function (ctx, labels, allData, imageCache, BASE_URL) {
+        const renderId = this.chartRenderId;
+        if (!await prepareChart() || this.chartRenderId !== renderId) return;
         const balanceHistory = this.balanceHistory; // Capture for closure
         const self = this; // Capture this for callbacks
 

@@ -1073,3 +1073,48 @@ details[open]>summary::before {
     flex-basis: 100%;
   }
 }
+
+/* + 버튼 및 드롭다운 */
+.me-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: auto;
+    position: relative;
+}
+.me-add-btn:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+.me-add-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    background: #252525;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 100;
+    min-width: 120px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.me-add-dropdown-item {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.me-add-dropdown-item:hover { background: rgba(255,255,255,0.08); }
+.me-add-dropdown-item.five { color: #8fd9ff; }
+.me-add-dropdown-item.four { color: #ffc17c; }

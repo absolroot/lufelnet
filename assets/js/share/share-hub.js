@@ -40,6 +40,10 @@
       return normalizeLang(global.LanguageRouter.getCurrentLanguage());
     }
 
+    var browserLang = String(global.navigator?.language || '').toLowerCase();
+    if (browserLang.startsWith('ja')) return 'jp';
+    if (browserLang.startsWith('zh')) return 'cn';
+    if (browserLang.startsWith('en')) return 'en';
     return 'kr';
   }
 

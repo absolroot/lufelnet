@@ -248,32 +248,19 @@ class DefenseCalc {
     }
 
     getDefaultSkillEffectAmpState() {
-        return { enabled: false, value: 17 };
+        return CalculatorPresets.getDefaultSkillEffectAmpState();
     }
 
     normalizeSkillEffectAmpState(rawState) {
-        const fallback = this.getDefaultSkillEffectAmpState();
-        const parsedValue = parseFloat(rawState && rawState.value);
-
-        return {
-            enabled: !!(rawState && rawState.enabled),
-            value: isFinite(parsedValue) ? Math.max(0, parsedValue) : fallback.value
-        };
+        return CalculatorPresets.normalizeSkillEffectAmpState(rawState);
     }
 
     loadSkillEffectAmpState() {
-        try {
-            const saved = JSON.parse(localStorage.getItem('calcSkillEffectAmpStateV1') || 'null');
-            return this.normalizeSkillEffectAmpState(saved);
-        } catch (_) {
-            return this.getDefaultSkillEffectAmpState();
-        }
+        return CalculatorPresets.loadSkillEffectAmpState();
     }
 
     saveSkillEffectAmpState() {
-        try {
-            localStorage.setItem('calcSkillEffectAmpStateV1', JSON.stringify(this.normalizeSkillEffectAmpState(this.skillEffectAmpState)));
-        } catch (_) { }
+        CalculatorPresets.saveSkillEffectAmpState(this.skillEffectAmpState);
     }
 
     loadKotoneCopyState() {
@@ -288,21 +275,11 @@ class DefenseCalc {
     }
 
     setItemBaseValue(item, value) {
-        if (!item) return 0;
-        const safeValue = isFinite(Number(value)) ? Number(value) : 0;
-        item.__baseValue = safeValue;
-        item.value = safeValue;
-        return safeValue;
+        return window.CalculatorItemValues.setItemBaseValue(item, value);
     }
 
     getBaseItemValue(item) {
-        if (!item) return 0;
-
-        const baseValue = Number(item.__baseValue);
-        if (isFinite(baseValue)) return baseValue;
-
-        const rawValue = Number(item.value);
-        return isFinite(rawValue) ? rawValue : 0;
+        return window.CalculatorItemValues.getBaseItemValue(item);
     }
 
     getKotoneCopyCandidates() {
@@ -342,8 +319,7 @@ class DefenseCalc {
     }
 
     formatDisplayValue(value) {
-        const safeValue = isFinite(Number(value)) ? Number(value) : 0;
-        return `${safeValue.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1')}%`;
+        return window.CalculatorItemValues.formatDisplayValue(value);
     }
 
     renderItemValue(item, valueCell = item && item.__valueCell) {

@@ -466,51 +466,6 @@
     font-size: 13px;
 }
 
-/* + 버튼 및 드롭다운 */
-.me-add-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    border: 1px solid rgba(255,255,255,0.2);
-    background: transparent;
-    color: rgba(255,255,255,0.7);
-    font-size: 16px;
-    cursor: pointer;
-    margin-left: auto;
-    position: relative;
-}
-.me-add-btn:hover {
-    background: rgba(255,255,255,0.1);
-    color: #fff;
-}
-
-.me-add-dropdown {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    margin-top: 4px;
-    background: #252525;
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 8px;
-    overflow: hidden;
-    z-index: 100;
-    min-width: 120px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-}
-.me-add-dropdown-item {
-    padding: 10px 14px;
-    font-size: 13px;
-    color: #fff;
-    cursor: pointer;
-    white-space: nowrap;
-}
-.me-add-dropdown-item:hover { background: rgba(255,255,255,0.08); }
-.me-add-dropdown-item.five { color: #8fd9ff; }
-.me-add-dropdown-item.four { color: #ffc17c; }
-
 /* 히스토리 패널 */
 .me-history-panel {
     background: #1a1a1a;
@@ -574,7 +529,6 @@
     // 모달 생성
     // ─────────────────────────────────────────────────────────────
     let currentModal = null;
-    let currentDropdown = null;
 
     function closeModal() {
         if (currentModal) {
@@ -582,23 +536,6 @@
             currentModal = null;
         }
     }
-
-    function closeDropdown() {
-        if (currentDropdown) {
-            currentDropdown.remove();
-            currentDropdown = null;
-        }
-    }
-
-    // 클릭 외부 감지로 드롭다운 닫기
-    document.addEventListener('click', (e) => {
-        if (currentDropdown && !currentDropdown.contains(e.target)) {
-            const btn = currentDropdown._triggerBtn;
-            if (!btn || !btn.contains(e.target)) {
-                closeDropdown();
-            }
-        }
-    });
 
     // ─────────────────────────────────────────────────────────────
     // 캐릭터/무기 선택기 컴포넌트
@@ -1215,48 +1152,6 @@
     // ─────────────────────────────────────────────────────────────
     // + 버튼 드롭다운
     // ─────────────────────────────────────────────────────────────
-    function createAddButton(panelKey, onAdd) {
-        ensureStyles(); // 스타일 보장
-        const btn = document.createElement('button');
-        btn.className = 'me-add-btn';
-        btn.innerHTML = '+';
-        btn.title = t('addRecord');
-
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            closeDropdown();
-
-            const dropdown = document.createElement('div');
-            dropdown.className = 'me-add-dropdown';
-            dropdown._triggerBtn = btn;
-
-            const item5 = document.createElement('div');
-            item5.className = 'me-add-dropdown-item five';
-            item5.textContent = t('get5Star');
-            item5.addEventListener('click', (ev) => {
-                ev.stopPropagation();
-                closeDropdown();
-                if (onAdd) onAdd(5);
-            });
-
-            const item4 = document.createElement('div');
-            item4.className = 'me-add-dropdown-item four';
-            item4.textContent = t('get4Star');
-            item4.addEventListener('click', (ev) => {
-                ev.stopPropagation();
-                closeDropdown();
-                if (onAdd) onAdd(4);
-            });
-
-            dropdown.appendChild(item5);
-            dropdown.appendChild(item4);
-            btn.appendChild(dropdown);
-            currentDropdown = dropdown;
-        });
-
-        return btn;
-    }
-
     // ─────────────────────────────────────────────────────────────
     // 보정 모달 (총 뽑기/진행 중 조정)
     // ─────────────────────────────────────────────────────────────
@@ -1541,34 +1436,18 @@
     }
 
     // 수정 아이콘 생성 (연필 아이콘)
-    function createEditIcon(onClick) {
-        const icon = document.createElement('span');
-        icon.className = 'me-edit-icon';
-        icon.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.5 1.5l3 3-9 9H2.5v-3l9-9z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-        icon.style.cssText = 'display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; cursor:pointer; opacity:0.5; transition:opacity 0.15s; margin-left:6px; vertical-align:middle;';
-        icon.addEventListener('mouseenter', () => { icon.style.opacity = '1'; });
-        icon.addEventListener('mouseleave', () => { icon.style.opacity = '0.5'; });
-        icon.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (onClick) onClick();
-        });
-        return icon;
-    }
-
     // ─────────────────────────────────────────────────────────────
     // 전역 노출
     // ─────────────────────────────────────────────────────────────
-    window.ManualEditor = {
+    Object.assign(window.ManualEditor, {
         openAddModal,
         openEditModal,
         openHistoryPanel,
         openAdjustModal,
-        createAddButton,
-        createEditIcon,
         isManualRecord,
         generateManualGachaId,
         MAX_PITY
-    };
+    });
 
 })();
 

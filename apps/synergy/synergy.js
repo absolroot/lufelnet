@@ -2432,7 +2432,7 @@
 
         // i18n 초기화
         if (typeof window.initPageI18n === 'function') {
-            await window.initPageI18n('synergy');
+            await window.initPageI18n('synergy', { preloadLanguages: 'active-and-kr' });
         }
 
         currentLanguage = (typeof window.I18nService !== 'undefined')

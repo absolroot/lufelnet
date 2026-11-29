@@ -25,6 +25,7 @@
     let activePortraits = 0;
     let homePrefetchScheduled = false;
     let homePrefetch;
+    let characterIndexRequest;
 
     function canPrefetch() {
         const connection = navigator.connection;
@@ -63,8 +64,23 @@
         }
     }
 
-    function warmCharacterResources(name, files, intent = false) {
-        const hashes = window.__CHARACTER_INITIAL_RESOURCE_HASHES;
+    function readCharacterIndex() {
+        if (window.__CHARACTER_INITIAL_RESOURCE_HASHES) return window.__CHARACTER_INITIAL_RESOURCE_HASHES;
+        const url = window.__CHARACTER_RESOURCE_INDEX_URL;
+        if (!url) return null;
+        if (!characterIndexRequest) {
+            characterIndexRequest = fetch(url, { priority: 'low' }).then(response => {
+                if (!response.ok) throw new Error('Character resource index unavailable');
+                return response.json();
+            }).catch(() => {
+                characterIndexRequest = undefined;
+                return null;
+            });
+        }
+        return characterIndexRequest;
+    }
+
+    function warmCharacterResources(hashes, name, files, intent = false) {
         if (!hashes || !Object.hasOwn(hashes, name)) return;
         const urls = [];
         for (const file of files || Object.keys(hashes[name])) {
@@ -84,29 +100,29 @@
         drainResourceQueue();
     }
 
-    function warmCharacter(name) {
-        const index = window.__CHARACTER_INITIAL_RESOURCE_HASHES;
-        if (!index || !Object.hasOwn(index, name) || characters.has(name) || characters.size >= characterLimit) return false;
+    async function warmCharacter(name) {
+        const index = await readCharacterIndex();
+        if (!canPrefetch() || !index || !Object.hasOwn(index, name) || characters.has(name) || characters.size >= characterLimit) return;
 
         characters.add(name);
-        warmCharacterResources(name, initialCharacterFiles, true);
-        return true;
+        warmCharacterResources(index, name, initialCharacterFiles, true);
     }
 
-    function prefetchCharacters(names) {
-        if (!canPrefetch()) return;
-        const hashes = window.__CHARACTER_INITIAL_RESOURCE_HASHES;
-        const selection = [...new Set(names)].filter(name => hashes && Object.hasOwn(hashes, name));
-        selection.forEach(name => warmCharacterResources(name));
+    function prefetchCharacters(names, hashes) {
+        if (!canPrefetch() || !hashes) return;
+        const selection = [...new Set(names)].filter(name => Object.hasOwn(hashes, name));
+        selection.forEach(name => warmCharacterResources(hashes, name));
         portraitQueue = selection.filter(name => !portraits.has(name));
         drainPortraitQueue();
     }
 
     function prepareCharacterPrefetch(readNames) {
-        const run = () => {
-            if (pendingSelection !== run) return;
+        const run = async () => {
+            if (pendingSelection !== run || !canPrefetch()) return;
+            const hashes = await readCharacterIndex();
+            if (pendingSelection !== run || !canPrefetch()) return;
             pendingSelection = undefined;
-            if (canPrefetch()) prefetchCharacters(readNames());
+            prefetchCharacters(readNames(), hashes);
         };
         pendingSelection = run;
         if (document.readyState === 'complete') setTimeout(run, 0);
@@ -148,7 +164,9 @@
             try {
                 const names = await homePrefetch();
                 if (!canPrefetch()) return;
-                prefetchCharacters(names.slice(0, latestCharacterCount));
+                const hashes = await readCharacterIndex();
+                if (!canPrefetch()) return;
+                prefetchCharacters(names.slice(0, latestCharacterCount), hashes);
                 for (const name of names.slice(0, latestCharacterCount)) {
                     const image = new Image();
                     image.fetchPriority = 'low';

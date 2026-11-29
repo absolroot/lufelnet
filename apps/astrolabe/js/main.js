@@ -9,6 +9,17 @@
     bar.value = completed;
   }
 
+  async function showNodes(nodes, progress) {
+    AstrolabeCanvasRenderer.setData(nodes);
+    const visible = AstrolabeCanvasRenderer.visibleNodes();
+    const images = await AstrolabeDataLoader.preloadImages(visible, progress, 'high');
+    AstrolabeCanvasRenderer.addImages(nodes, images);
+    const remaining = Object.fromEntries(Object.entries(nodes).filter(([id]) => !visible[id]));
+    const prepare = () => AstrolabeDataLoader.preloadImages(remaining, null, 'low')
+      .then(images => AstrolabeCanvasRenderer.addImages(nodes, images));
+    requestAnimationFrame(() => requestAnimationFrame(prepare));
+  }
+
   async function init() {
     // Initialize i18n
     await AstrolabeI18n.init();
@@ -35,8 +46,6 @@
       const data = await AstrolabeDataLoader.loadData(region);
       const nodes = AstrolabeDataLoader.getNodes(data);
 
-      // Preload images
-      const imageCache = await AstrolabeDataLoader.preloadImages(nodes, updateImageProgress);
 
       // Initialize detail panel (Must be before auto-open logic)
       const detailPanel = document.getElementById('node-detail-panel');
@@ -48,7 +57,7 @@
       const canvas = document.getElementById('astrolabe-canvas');
       if (canvas) {
         AstrolabeCanvasRenderer.init(canvas);
-        AstrolabeCanvasRenderer.setData(nodes, imageCache);
+        await showNodes(nodes, updateImageProgress);
 
         // Auto-select the first node for visual effect
         const firstNodeId = Object.keys(nodes)[0];
@@ -227,12 +236,11 @@
         const data = await AstrolabeDataLoader.loadData(newRegion);
         const nodes = AstrolabeDataLoader.getNodes(data);
         if (token !== selection) return;
-        const imageCache = await AstrolabeDataLoader.preloadImages(nodes, (count, total) => {
+        await showNodes(nodes, (count, total) => {
           if (token === selection) updateImageProgress(count, total);
         });
         if (token !== selection) return;
 
-        AstrolabeCanvasRenderer.setData(nodes, imageCache);
 
         endTimeUTC = AstrolabeDataLoader.getEndTime(data, newRegion);
         updateCountdown();

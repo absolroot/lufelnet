@@ -19,21 +19,11 @@
         return String(fromState || fromWindow || '').replace(/\/+$/, '');
     }
 
-    function loadImage(src) {
-        return new Promise((resolve) => {
-            const img = new Image();
-            img.crossOrigin = 'anonymous';
-            img.onload = () => resolve(img);
-            img.onerror = () => resolve(null);
-            img.src = src;
-        });
-    }
-
     async function loadImageCached(src) {
         const key = String(src || '').trim();
         if (!key) return null;
         if (!captureImageCache.has(key)) {
-            captureImageCache.set(key, loadImage(key).catch(() => null));
+            captureImageCache.set(key, window.loadLufelCaptureImage(key).catch(() => null));
         }
         return captureImageCache.get(key);
     }
@@ -420,7 +410,7 @@
                 }
             }
 
-            const captureImage = await loadImage(dataUrl);
+            const captureImage = await window.loadLufelCaptureImage(dataUrl);
             if (!captureImage) {
                 throw new Error('Failed to render capture image');
             }
@@ -451,7 +441,7 @@
             }
 
             const baseUrl = resolveBaseUrl(d.state.baseUrl);
-            const logo = await loadImage(`${baseUrl}/assets/img/logo/lufel.webp`);
+            const logo = await window.loadLufelCaptureImage(`${baseUrl}/assets/img/logo/lufel.webp`);
             ctx.fillStyle = 'rgba(255,255,255,0.38)';
             ctx.font = `500 ${12 * pixelRatio}px "Noto Sans", sans-serif`;
             const label = 'lufel.net';

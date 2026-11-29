@@ -639,16 +639,6 @@
         return character.name;
     }
 
-    function buildSearchQueries(value) {
-        const base = String(value || '').normalize('NFKC').toLowerCase().trim();
-        if (!base) return [];
-        const queries = [base];
-        if (base.includes('oracle')) {
-            queries.push(base.replace(/oracle/g, 'navi'));
-        }
-        return Array.from(new Set(queries));
-    }
-
     function hideSearchDropdown() {
         if (!dom.searchDropdown) return;
         dom.searchDropdown.style.display = 'none';
@@ -657,7 +647,7 @@
 
     function renderSearchDropdown(searchValue) {
         if (!dom.searchDropdown) return;
-        const queries = buildSearchQueries(searchValue);
+        const queries = buildCharacterSearchQueries(searchValue);
         dom.searchDropdown.innerHTML = '';
 
         if (!queries.length) {

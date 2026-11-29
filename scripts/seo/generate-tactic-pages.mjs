@@ -30,16 +30,16 @@ const PAGE_MODES = [
     fileName: 'index.html',
     customCss: '[tactic]',
     customJs: '[tooltip, tactic/share, tactic/library-loader, tactic/import, tactic/export, tactic/setwonder, tactic/setparty, tactic/partyimg, tactic/createAction, tactic/renderTurns, tactic/updateAuto, tactic/findPattern, tactic/capture]',
-    customData: '[/data/character_info.js, tooltip.js, tactic/pattern.js, revelations/revelations.js, wonder/weapons.js, wonder/skills.js]',
+    customData: '[/data/character_info.js, tooltip.js, tactic/pattern.js, revelations/revelations.js]',
     permalink: (lang) => `/${lang}/tactic/`
   },
   {
     key: 'upload',
     include: 'tactic-upload-body.html',
     fileName: 'tactic-upload.html',
-    customCss: '[tactic, tactic-share]',
+    customCss: '[tactic-upload]',
     customJs: '[tooltip, tactic-preview]',
-    customData: '[tooltip.js, /data/character_info.js, revelations/revelations.js, tactic/pattern.js, wonder/weapons.js, wonder/skills.js]',
+    customData: '[tooltip.js, /data/character_info.js]',
     permalink: (lang) => `/${lang}/tactic/tactic-upload.html`
   },
   {
@@ -48,7 +48,7 @@ const PAGE_MODES = [
     fileName: 'library.html',
     customCss: '[tactic, tactic-share]',
     customJs: '[tooltip, character/spoiler-state, tactic-preview]',
-    customData: '[tooltip.js, /data/character_info.js, revelations/revelations.js, tactic/pattern.js, wonder/weapons.js, wonder/skills.js]',
+    customData: '[tooltip.js, /data/character_info.js]',
     permalink: (lang) => `/${lang}/tactic/library/`
   }
 ];

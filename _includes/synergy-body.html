@@ -20,11 +20,12 @@ window.synergyTabLocales = {{ site.data.synergy_tabs | jsonify }};
     <script src="{{ site.baseurl }}/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}"></script>
 
     <!-- i18n 서비스 -->
-    <script src="{{ site.baseurl }}/i18n/service/i18n-service.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-service.js'] }}"></script>
     <script src="{{ site.baseurl }}/i18n/pages/synergy/kr.js?h={{ site.data.asset_versions.files['/i18n/pages/synergy/kr.js'] }}"></script>
-    <script src="{{ site.baseurl }}/i18n/pages/synergy/en.js?h={{ site.data.asset_versions.files['/i18n/pages/synergy/en.js'] }}"></script>
-    <script src="{{ site.baseurl }}/i18n/pages/synergy/jp.js?h={{ site.data.asset_versions.files['/i18n/pages/synergy/jp.js'] }}"></script>
-    <script src="{{ site.baseurl }}/i18n/pages/synergy/cn.js?h={{ site.data.asset_versions.files['/i18n/pages/synergy/cn.js'] }}"></script>
+    {% assign synergy_lang = page.language | default: 'kr' %}
+    {% if synergy_lang != 'kr' %}
+    {% assign synergy_i18n = '/i18n/pages/synergy/' | append: synergy_lang | append: '.js' %}
+    <script defer src="{{ site.baseurl }}{{ synergy_i18n }}?h={{ site.data.asset_versions.files[synergy_i18n] }}"></script>
+    {% endif %}
     <script defer src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>
 
     <div class="navigation-path page-entrance-part">
@@ -98,5 +99,5 @@ window.synergyTabLocales = {{ site.data.synergy_tabs | jsonify }};
 <script src="{{ site.baseurl }}/apps/synergy/synergy_search.js?h={{ site.data.asset_versions.files['/apps/synergy/synergy_search.js'] }}"></script>
 <script src="{{ site.baseurl }}/apps/synergy/item_from.js?h={{ site.data.asset_versions.files['/apps/synergy/item_from.js'] }}"></script>
 <script src="{{ site.baseurl }}/apps/synergy/synergy.js?h={{ site.data.asset_versions.files['/apps/synergy/synergy.js'] }}"></script>
-<script src="{{ site.baseurl }}/apps/synergy/discount_tooltip.js?h={{ site.data.asset_versions.files['/apps/synergy/discount_tooltip.js'] }}"></script>
-<script src="{{ site.baseurl }}/apps/synergy/soulmate.js?h={{ site.data.asset_versions.files['/apps/synergy/soulmate.js'] }}"></script>
+<script defer fetchpriority="low" src="{{ site.baseurl }}/apps/synergy/discount_tooltip.js?h={{ site.data.asset_versions.files['/apps/synergy/discount_tooltip.js'] }}"></script>
+<script defer fetchpriority="low" src="{{ site.baseurl }}/apps/synergy/soulmate.js?h={{ site.data.asset_versions.files['/apps/synergy/soulmate.js'] }}"></script>

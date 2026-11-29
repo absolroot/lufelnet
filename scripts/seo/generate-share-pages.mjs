@@ -47,7 +47,7 @@ function ensureSeoMetaShape(meta) {
 function renderPage({ lang, title, description }) {
   return [
     '---',
-    'layout: default',
+    'layout: share-redirect',
     `title: ${yamlQuote(title)}`,
     `description: ${yamlQuote(description)}`,
     `image: ${yamlQuote(IMAGE_PATH)}`,

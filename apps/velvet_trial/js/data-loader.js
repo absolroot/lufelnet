@@ -183,17 +183,22 @@ const VelvetTrialDataLoader = (function () {
     return json;
   }
 
-  async function loadRecommendations(trialData) {
-    const key = '__recommendations__';
-    if (cache.has(key)) {
-      return cache.get(key);
+  function loadRecommendations(chapter) {
+    const key = 'recommendations:' + chapter.sn;
+    if (!cache.has(key)) cache.set(key, buildRecommendations(chapter).catch(error => {
+      cache.delete(key);
+      throw error;
+    }));
+    return cache.get(key);
+  }
+
+  async function buildRecommendations(chapter) {
+    const chapters = [chapter];
+    const baseKey = '__recommend_base__';
+    if (!cache.has(baseKey)) {
+      cache.set(baseKey, fetchJson(VelvetTrialConfig.getRecommendBaseUrl(), { optional: true })
+        .then(value => value || {}).catch(error => { cache.delete(baseKey); throw error; }));
     }
-
-    const normalizedTrialData = trialData && typeof trialData === 'object' && Array.isArray(trialData.chapters)
-      ? trialData
-      : await load('kr');
-
-    const chapters = Array.isArray(normalizedTrialData?.chapters) ? normalizedTrialData.chapters : [];
 
     const uniqueChapterSns = Array.from(new Set(
       chapters
@@ -204,7 +209,7 @@ const VelvetTrialDataLoader = (function () {
 
     const [characterData, baseJson, exclusionFiles, partyExampleFiles, thiefTags] = await Promise.all([
       ensureCharacterInfoLoaded(),
-      fetchJson(VelvetTrialConfig.getRecommendBaseUrl(), { optional: true }).then((r) => r || {}),
+      cache.get(baseKey),
       Promise.all(uniqueChapterSns.map((sn) =>
         fetchJson(VelvetTrialConfig.getRecommendExclusionsUrl(sn), { optional: true })
       )),
@@ -248,7 +253,6 @@ const VelvetTrialDataLoader = (function () {
       thiefTags
     };
 
-    cache.set(key, payload);
     return payload;
   }
 

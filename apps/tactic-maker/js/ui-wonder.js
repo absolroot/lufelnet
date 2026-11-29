@@ -663,8 +663,6 @@ export class WonderUI extends EventEmitter {
                 });
             };
 
-            buildMenu();
-
             if (button) {
                 button.setAttribute('aria-expanded', 'false');
                 button.onclick = (e) => {

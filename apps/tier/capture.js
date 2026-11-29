@@ -8,17 +8,6 @@
     return fallback || key;
   };
 
-  async function ensureHtmlToImage(){
-    if (window.htmlToImage) return;
-    await new Promise((resolve, reject)=>{
-      const s = document.createElement('script');
-      s.src = 'https://unpkg.com/html-to-image@1.11.11/dist/html-to-image.js';
-      s.onload = resolve;
-      s.onerror = reject;
-      document.head.appendChild(s);
-    });
-  }
-
   async function capturePositionTiers(){
     const el = document.querySelector('.position-tiers-container');
     if (!el || isCapturing) return;
@@ -29,7 +18,7 @@
 
     isCapturing = true;
     try {
-      await ensureHtmlToImage();
+      const htmlToImage = await window.loadLufelCaptureLibrary('high');
 
       // Exclude the mobile ad before html-to-image measures the board.
       adSlots.forEach(slot => { slot.style.display = 'none'; });
@@ -227,6 +216,7 @@
     }
 
     const captureBtn = createCaptureButton();
+    window.LufelPageLifecycle?.afterFirstRender(() => window.loadLufelCaptureLibrary('low').catch(() => {}));
     const exportBtn = createExportButton();
     const importBtn = createImportButton();
 

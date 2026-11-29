@@ -90,7 +90,7 @@ function renderPage({ lang, title, description }) {
 function renderRedirectPage({ permalink, language, requestedTab, noticeOnFallback }) {
   return [
     '---',
-    'layout: default',
+    'layout: share-redirect',
     `language: ${language}`,
     `permalink: ${permalink}`,
     `share_requested_tab: ${requestedTab}`,

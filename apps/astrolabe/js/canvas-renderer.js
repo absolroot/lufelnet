@@ -8,6 +8,8 @@ const AstrolabeCanvasRenderer = (function () {
   let logicalHeight = 0;
   let nodes = {};
   let imageCache = {};
+  let requestedVisible = new Set();
+  let imageFrame = 0;
   let selectedNodeId = null;
 
   // View state
@@ -159,10 +161,25 @@ const AstrolabeCanvasRenderer = (function () {
     viewState.offsetY = logicalHeight / 2 - centerY * viewState.zoom;
   }
 
-  function setData(nodeData, images) {
+  function setData(nodeData, images = {}) {
     nodes = nodeData;
     imageCache = images;
+    requestedVisible = new Set();
     centerView();
+    render();
+  }
+
+  function visibleNodes() {
+    return Object.fromEntries(Object.entries(nodes).filter(([id]) => {
+      const b = nodeBounds[id];
+      return b && b.x + b.width >= -40 && b.y + b.height >= -40 &&
+        b.x <= logicalWidth + 40 && b.y <= logicalHeight + 40;
+    }));
+  }
+
+  function addImages(nodeData, images) {
+    if (nodeData !== nodes) return;
+    Object.assign(imageCache, images);
     render();
   }
 
@@ -411,6 +428,17 @@ const AstrolabeCanvasRenderer = (function () {
       width: size,
       height: size
     };
+
+    if (!img && !requestedVisible.has(imgName) && screen.x + size >= 0 && screen.y + size >= 0 &&
+        screen.x - size <= logicalWidth && screen.y - size <= logicalHeight) {
+      requestedVisible.add(imgName);
+      const destination = imageCache;
+      AstrolabeDataLoader.loadImage(imgName, 'high').then(image => {
+        if (!image || destination !== imageCache) return;
+        destination[imgName] = image;
+        if (!imageFrame) imageFrame = requestAnimationFrame(() => { imageFrame = 0; render(); });
+      });
+    }
 
     // Draw glow behind node
     const bgRadius = size * 0.8; // Wide ambient glow
@@ -991,6 +1019,8 @@ const AstrolabeCanvasRenderer = (function () {
   return {
     init,
     setData,
+    visibleNodes,
+    addImages,
     setSelectedNode,
     getSelectedNode,
     clearSelection,

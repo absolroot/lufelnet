@@ -1,6 +1,6 @@
 /**
  * Home Page Guides Loader
- * Fetches latest guides from /apps/guides/data/guides-list.json and renders them.
+ * Fetches the guide card index and renders recent and pinned guides.
  */
 
 const HOME_GUIDE_RAW_LANGS = ['kr', 'en', 'jp', 'cn', 'tw', 'sea'];
@@ -125,8 +125,8 @@ async function loadHomeGuidesOnce(currentLang) {
         // Fetch guides data
         const baseUrl = window.SITE_BASEURL || '';
         const guidesUrl = window.getHomeStaticAssetUrl
-            ? window.getHomeStaticAssetUrl('/apps/guides/data/guides-list.json')
-            : `${baseUrl}/apps/guides/data/guides-list.json`;
+            ? window.getHomeStaticAssetUrl('/apps/guides/data/home-guides.json')
+            : `${baseUrl}/apps/guides/data/home-guides.json`;
         const response = await fetch(guidesUrl);
         if (!response.ok) throw new Error('Failed to load guides list');
 

@@ -50,6 +50,12 @@
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <link rel="stylesheet" href="/apps/guides/guides.css?h={{ site.data.asset_versions.files['/apps/guides/guides.css'] }}">
+{% assign guide_card_files = 'categories.json,home-guides.json,guides-list.json,search-kr.json,search-en.json,search-jp.json,search-cn.json' | split: ',' %}
+<script>
+window.guideAssetHashes = {
+{% for name in guide_card_files %}{% assign key = '/apps/guides/data/' | append: name %}{{ name | jsonify }}: {{ site.data.asset_versions.files[key] | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}
+};
+</script>
 <script defer src="/apps/guides/guides.js?h={{ site.data.asset_versions.files['/apps/guides/guides.js'] }}"></script>
 
 <!-- main contents -->

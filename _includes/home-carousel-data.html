@@ -1,0 +1,78 @@
+<link rel="preload" as="fetch" crossorigin="anonymous" href="{{ site.baseurl }}/apps/home/js/custom-slides.json?h={{ site.data.asset_versions.files['/apps/home/js/custom-slides.json'] }}">
+<script>
+(() => {
+  const REGIONS = ['cn', 'tw', 'sea', 'kr', 'en', 'jp'];
+  const BASE = window.BASE_URL || window.SITE_BASEURL || {{ site.baseurl | default: '' | jsonify }};
+  const APP_VER = window.APP_VERSION || '';
+
+  function mapLangToRegion(lang) {
+    if (!lang) return null;
+    const l = String(lang).toLowerCase();
+    return REGIONS.includes(l) ? l : null;
+  }
+
+  function loadRegion() {
+    // 1) Saved selection (highest priority)
+    try {
+      const saved = localStorage.getItem('carousel_region');
+      if (saved && REGIONS.includes(saved)) return saved;
+    } catch (_) { }
+
+    // 2) Language-based mapping (URL lang -> LanguageRouter -> preferredLanguage)
+    try {
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      const candidates = [];
+      if (urlLang) candidates.push(urlLang);
+      if (typeof LanguageRouter !== 'undefined' && LanguageRouter.getCurrentLanguage) {
+        candidates.push((LanguageRouter.getCurrentLanguage() || '').toLowerCase());
+      }
+      try {
+        const pref = localStorage.getItem('preferredLanguage');
+        if (pref) candidates.push(pref);
+      } catch (_) { }
+
+      for (const cand of candidates) {
+        const reg = mapLangToRegion(cand);
+        if (reg) {
+          try { localStorage.setItem('carousel_region', reg); } catch (_) { }
+          return reg;
+        }
+      }
+    } catch (_) { }
+
+    // 3) Fallback
+    return 'kr';
+  }
+
+  async function fetchGacha(region) {
+    const url = `${BASE}/data/external/gacha/${region}.json${APP_VER ? `?v=${APP_VER}` : ''}`;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`Failed to load gacha: ${region}`);
+    return await res.json();
+  }
+
+  // A returning visitor's saved server is enough to start the fresh request before the body scripts run.
+  let firstRegion;
+  let firstRequest;
+  try {
+    const saved = localStorage.getItem('carousel_region');
+    const versionScript = new URL("{{ site.baseurl }}/assets/js/version.js?h={{ site.data.asset_versions.files['/assets/js/version.js'] }}", location.href);
+    const entry = performance.getEntriesByName(versionScript.href, 'resource')[0];
+    if (REGIONS.includes(saved) && entry?.transferSize === 0 && entry.decodedBodySize > 0) {
+      firstRegion = saved;
+      firstRequest = fetchGacha(saved);
+      firstRequest.catch(() => {}); // The renderer handles the rejection and offers a fresh retry.
+    }
+  } catch (_) { /* Storage or resource timing may be unavailable. */ }
+
+  function getGacha(region) {
+    if (firstRequest && region === firstRegion) {
+      const request = firstRequest;
+      firstRequest = null;
+      return request;
+    }
+    return fetchGacha(region);
+  }
+  window.HomeCarouselData = { regions: REGIONS, loadRegion, getGacha };
+})();
+</script>

@@ -12,7 +12,9 @@ const ROOT = path.resolve(path.dirname(SCRIPT_PATH), '../..');
 const MANIFEST_PATH = path.join(ROOT, '_data/social_images.json');
 const OUTPUT_DIR = '/social-preview';
 const DEFAULT_SOURCE = '/assets/img/home/SEO.png';
-const WORDMARK_PATH = path.join(ROOT, 'assets/img/logo/lufelnet_text.png');
+const HOME_PREVIEW_SOURCE = '/assets/img/home/share-home.png';
+const LOGO_MARK_PATH = path.join(ROOT, 'assets/img/logo/lufel.webp');
+const WORDMARK_PATH = path.join(ROOT, 'assets/img/logo/lufelnet.png');
 const WIDTH = 1200;
 const HEIGHT = 630;
 const GUIDE_PREFIX = '/apps/guides/data/assets/';
@@ -82,7 +84,35 @@ async function centeredLayer(pipeline, maxWidth, maxHeight, centerY) {
   };
 }
 
+async function renderLogo(mark, wordmark) {
+  const markSize = 140;
+  const gap = 30;
+  const wordmarkWidth = 400;
+  const [markImage, { data: wordmarkImage, info }] = await Promise.all([
+    sharp(mark).resize(markSize, markSize).png().toBuffer(),
+    sharp(wordmark).negate({ alpha: false }).resize({ width: wordmarkWidth })
+      .png().toBuffer({ resolveWithObject: true })
+  ]);
+
+  return sharp({
+    create: {
+      width: markSize + gap + wordmarkWidth,
+      height: markSize,
+      channels: 4,
+      background: 'transparent'
+    }
+  }).composite([
+    { input: markImage, left: 0, top: 0 },
+    { input: wordmarkImage, left: markSize + gap, top: Math.round((markSize - info.height) / 2) }
+  ]).png().toBuffer();
+}
+
 async function renderCard(source, input, design) {
+  if (source === HOME_PREVIEW_SOURCE) {
+    return sharp(input).autoOrient().resize(WIDTH, HEIGHT)
+      .jpeg({ quality: 88, mozjpeg: true }).toBuffer();
+  }
+
   const layers = [];
   const isGuide = source.startsWith(GUIDE_PREFIX);
   if (source === DEFAULT_SOURCE) {
@@ -117,16 +147,19 @@ export async function generateSocialImages() {
   const sources = collectSources();
   const previousJson = fs.existsSync(MANIFEST_PATH) ? fs.readFileSync(MANIFEST_PATH, 'utf8') : '';
   const previous = previousJson ? JSON.parse(previousJson).files : {};
+  const mark = fs.readFileSync(LOGO_MARK_PATH);
   const wordmark = fs.readFileSync(WORDMARK_PATH);
   const recipeHash = hash(
     fs.readFileSync(SCRIPT_PATH, 'utf8').replace(/\r\n/g, '\n'),
+    mark,
     wordmark,
     JSON.stringify(sharp.versions)
   );
+  const logo = await renderLogo(mark, wordmark);
   const design = {
     background: backdrop(),
-    brand: centeredLayer(sharp(wordmark), 570, 190, HEIGHT / 2),
-    signature: centeredLayer(sharp(wordmark), 172, 54, 558)
+    brand: centeredLayer(sharp(logo), 570, 190, HEIGHT / 2),
+    signature: centeredLayer(sharp(logo), 172, 54, 558)
   };
   const outputPath = path.join(ROOT, OUTPUT_DIR);
   fs.mkdirSync(outputPath, { recursive: true });

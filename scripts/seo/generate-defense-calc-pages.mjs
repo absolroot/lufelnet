@@ -67,7 +67,7 @@ function renderDefenseCalcPage({ lang, title, description }) {
     'layout: default',
     'custom_css: []',
     'custom_js: [tooltip, character/spoiler-state, character/character-list, defense/defense-i18n]',
-    'custom_data: [tooltip.js, calc/boss.js, calc/defense-data.js, wonder/weapons.js, wonder/skills.js,',
+    'custom_data: [tooltip.js, calc/boss.js, calc/defense-data.js,',
     '  /data/character_info.js]',
     `title: ${yamlQuote(title)}`,
     `description: ${yamlQuote(description)}`,

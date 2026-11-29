@@ -1,0 +1,11 @@
+<script>
+    function buildCharacterSearchQueries(value) {
+        const base = String(value || '').normalize('NFKC').toLowerCase().trim();
+        if (!base) return [];
+        const queries = [base];
+        if (base.includes('oracle')) {
+            queries.push(base.replace(/oracle/g, 'navi'));
+        }
+        return Array.from(new Set(queries));
+    }
+</script>

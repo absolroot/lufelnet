@@ -23,8 +23,8 @@
         params.delete(helper.NOTICE_PARAM);
     }
 
-    var targetUrl = helper.appendParams(resolved.url, params);
-    var currentUrl = window.location.pathname + window.location.search;
+    var targetUrl = helper.appendParams(resolved.url, params) + window.location.hash;
+    var currentUrl = window.location.pathname + window.location.search + window.location.hash;
     if (currentUrl !== targetUrl) {
         window.location.replace(targetUrl);
     }

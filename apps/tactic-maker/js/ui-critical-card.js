@@ -494,21 +494,11 @@ export class NeedStatCardUI {
     }
 
     setItemBaseValue(item, value) {
-        if (!item) return 0;
-        const safeValue = isFinite(Number(value)) ? Number(value) : 0;
-        item.__baseValue = safeValue;
-        item.value = safeValue;
-        return safeValue;
+        return window.CalculatorItemValues.setItemBaseValue(item, value);
     }
 
     getBaseItemValue(item) {
-        if (!item) return 0;
-
-        const baseValue = Number(item.__baseValue);
-        if (isFinite(baseValue)) return baseValue;
-
-        const rawValue = Number(item.value);
-        return isFinite(rawValue) ? rawValue : 0;
+        return window.CalculatorItemValues.getBaseItemValue(item);
     }
 
     setItemFormulaSourceValue(item, value) {
@@ -637,8 +627,7 @@ export class NeedStatCardUI {
     }
 
     formatDisplayValue(value) {
-        const safeValue = isFinite(Number(value)) ? Number(value) : 0;
-        return `${safeValue.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1')}%`;
+        return window.CalculatorItemValues.formatDisplayValue(value);
     }
 
     getItemRowSelector(itemId, category = null) {

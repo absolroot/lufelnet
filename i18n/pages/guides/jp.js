@@ -1,4 +1,5 @@
 window.I18N_PAGE_GUIDES_JP = {
+    "searchRetry": "検索データを読み込めませんでした。再試行",
     navCurrent: '攻略記事',
     pageTitle: '攻略記事',
     pageDescription: 'ゲーム内では教えてくれない攻略情報とヒントを提供します。',

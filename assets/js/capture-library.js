@@ -21,6 +21,19 @@
     return pending;
   }
 
+  function loadCaptureImage(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  window.loadLufelCaptureImage = loadCaptureImage;
   window.loadLufelCaptureLibrary = loadCaptureLibrary;
-  window.LufelPageLifecycle?.afterFirstRender(() => loadCaptureLibrary('low').catch(() => {}));
+  if (!document.currentScript?.hasAttribute('data-manual-warmup')) {
+    window.LufelPageLifecycle?.afterFirstRender(() => loadCaptureLibrary('low').catch(() => {}));
+  }
 })();

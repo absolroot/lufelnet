@@ -129,7 +129,7 @@
       <div class="step-row">
         <div class="content guide-card" data-step="4">
           <p class="guide-text" id="m1s4">Select your region, run "Try Find URL", then copy the URL.</p>
-          <img src="{{ site.baseurl }}/apps/pull-tracker/program.png" alt="Program Screenshot" class="guide-image">
+          <img src="{{ site.baseurl }}/apps/pull-tracker/program.png" alt="Program Screenshot" class="guide-image" width="946" height="579" loading="lazy" decoding="async" fetchpriority="low">
         </div>
       </div>
 
@@ -371,6 +371,7 @@
   .guide-image {
     display: block;
     width: min(100%, 500px);
+    height: auto;
     max-height: 220px;
     margin-top: 8px;
     object-fit: contain;
@@ -769,5 +770,9 @@
     setOSTab('win');
     setTab(1);
     window.LufelPageEntrance?.finish();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const screenshot = document.querySelector('.guide-image');
+      if (screenshot) screenshot.loading = 'eager';
+    }));
   });
 </script>

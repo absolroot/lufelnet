@@ -5,10 +5,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { generateMapTileBounds } from './generate-map-tile-bounds.mjs';
+import { generateHomeGuideIndex } from './generate-home-guide-index.mjs';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(SCRIPT_PATH), '..', '..');
 const OUTPUT_PATH = path.join(PROJECT_ROOT, '_data', 'asset_versions.json');
+const CHARACTER_INDEX_PATH = '/data/character-resource-hashes.json';
+const CHARACTER_RESOURCES = ['setting', 'base_stats', 'review', 'operation', 'party', 'skill', 'ritual', 'weapon', 'innate'];
 const HASH_LENGTH = 16;
 const TEXT_EXTENSIONS = new Set(['.css', '.csv', '.js', '.json', '.md', '.mjs', '.txt']);
 
@@ -85,7 +89,7 @@ function hashFile(file) {
     .slice(0, HASH_LENGTH);
 }
 
-function buildManifest() {
+function buildManifest(check) {
   const filesByPath = new Map();
   for (const assetSet of Object.values(ASSET_SETS)) {
     for (const file of collectFiles(assetSet)) {
@@ -101,14 +105,35 @@ function buildManifest() {
 
   const files = {};
   for (const relativePath of [...filesByPath.keys()].sort((a, b) => a.localeCompare(b, 'en'))) {
+    if ('/' + relativePath === CHARACTER_INDEX_PATH) continue;
     files[`/${relativePath}`] = hashFile(filesByPath.get(relativePath));
   }
 
+  const slugs = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, '_data/character_slugs.json'), 'utf8'));
+  const characterIndex = {};
+  for (const name of Object.keys(slugs)) {
+    const resources = {};
+    for (const resource of CHARACTER_RESOURCES) {
+      const hash = files[`/data/characters/${name}/${resource}.js`];
+      if (hash) resources[resource] = hash;
+    }
+    characterIndex[name] = resources;
+  }
+  const indexPath = path.join(PROJECT_ROOT, CHARACTER_INDEX_PATH.slice(1));
+  const indexOutput = JSON.stringify(characterIndex) + '\n';
+  const current = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, 'utf8').replace(/\r\n?/g, '\n') : '';
+  if (current !== indexOutput) {
+    if (check) throw new Error(`${CHARACTER_INDEX_PATH} is out of date`);
+    fs.writeFileSync(indexPath, indexOutput, 'utf8');
+  }
+  files[CHARACTER_INDEX_PATH] = hashFile({ absolutePath: indexPath, relativePath: CHARACTER_INDEX_PATH });
   return { schema: 1, files };
 }
 
 export function generateAssetVersions({ check = false } = {}) {
-  const manifest = buildManifest();
+  generateMapTileBounds({ check });
+  generateHomeGuideIndex({ check });
+  const manifest = buildManifest(check);
   const output = `${JSON.stringify(manifest, null, 2)}\n`;
   const current = fs.existsSync(OUTPUT_PATH) ? fs.readFileSync(OUTPUT_PATH, 'utf8') : '';
   const changed = current !== output;

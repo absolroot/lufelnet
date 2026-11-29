@@ -1,8 +1,4 @@
 {% assign calc_scripts = 'critical-data.js,boss.js,defense-data.js,defense-mutually-exclusive-rules.js' | split: ',' %}
-{% for file in calc_scripts %}
-{% assign calc_path = '/data/kr/calc/' | append: file %}
-<link rel="preload" as="script" href="{{ site.baseurl }}{{ calc_path }}?h={{ site.data.asset_versions.files[calc_path] }}">
-{% endfor %}
 {% assign translation_lang = page.language | default: 'kr' %}
 {% assign translation_path = '/i18n/pages/tactic-maker/' | append: translation_lang | append: '.js' %}
 {% if site.data.asset_versions.files[translation_path] %}
@@ -363,6 +359,8 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
 
 
 <!-- Data Scripts (Persona) -->
+<script defer src="{{ site.baseurl }}/data/kr/wonder/weapons.js?h={{ site.data.asset_versions.files['/data/kr/wonder/weapons.js'] }}"></script>
+<script defer src="{{ site.baseurl }}/data/kr/wonder/skills.js?h={{ site.data.asset_versions.files['/data/kr/wonder/skills.js'] }}"></script>
 <script src="{{ site.baseurl }}/data/persona/index.js?h={{ site.data.asset_versions.files['/data/persona/index.js'] }}"></script>
 <script src="{{ site.baseurl }}/data/persona/order.js?h={{ site.data.asset_versions.files['/data/persona/order.js'] }}"></script>
 <script src="{{ site.baseurl }}/data/persona/nonorder.js?h={{ site.data.asset_versions.files['/data/persona/nonorder.js'] }}"></script>
@@ -378,9 +376,11 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
         {% endfor %}
     };
 </script>
+{% include calculator-item-values.html %}
 <script type="importmap">
     {
         "imports": {
+            "{{ site.baseurl }}/apps/tactic-maker/js/ui-critical-card.js": "{{ site.baseurl }}/apps/tactic-maker/js/ui-critical-card.js?h={{ site.data.asset_versions.files['/apps/tactic-maker/js/ui-critical-card.js'] }}",
             "{{ site.baseurl }}/apps/tactic-maker/js/capture.js": "{{ site.baseurl }}/apps/tactic-maker/js/capture.js?h={{ site.data.asset_versions.files['/apps/tactic-maker/js/capture.js'] }}",
             "{{ site.baseurl }}/apps/tactic-maker/js/data-loader.js": "{{ site.baseurl }}/apps/tactic-maker/js/data-loader.js?h={{ site.data.asset_versions.files['/apps/tactic-maker/js/data-loader.js'] }}",
             "{{ site.baseurl }}/apps/tactic-maker/js/need-stat-state.js": "{{ site.baseurl }}/apps/tactic-maker/js/need-stat-state.js?h={{ site.data.asset_versions.files['/apps/tactic-maker/js/need-stat-state.js'] }}"

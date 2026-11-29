@@ -50,6 +50,7 @@ function handleSearchParam() {
             // 초기 파라미터 적용 시 자동완성 드롭다운은 표시하지 않음
             const dropdown = document.getElementById('searchDropdown');
             if (dropdown) dropdown.style.display = 'none';
+            window.isApplyingUrlSearch = false;
         }
     }
 }
@@ -210,7 +211,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         // 3. Initialize Page Content
         const runInit = () => {
             initializePageContent().then(() => {
-                setTimeout(handleSearchParam, 100);
                 triggerPersonaRoutingWhenReady();
                 setupGlobalSkillLevelSelector();
                 if (window.initPersonaSearch) window.initPersonaSearch();
@@ -302,7 +302,9 @@ async function initializePageContent() {
         const fragment = document.createDocumentFragment();
         const renderedCards = [];
         let processed = 0;
-        while (processed < CHUNK_SIZE && currentIndex < sortedPersonas.length) {
+        const searching = Boolean(document.getElementById('personaSearch')?.value.trim());
+        const chunkSize = searching && currentIndex > 0 ? 30 : CHUNK_SIZE;
+        while (processed < chunkSize && currentIndex < sortedPersonas.length) {
             const personaName = sortedPersonas[currentIndex];
             const index = currentIndex;
             const detailContainer = document.createElement('div');
@@ -460,6 +462,7 @@ async function initializePageContent() {
 
         if (currentIndex === processed) {
             window.LufelPageEntrance?.finish();
+            window.preparePersonaSearchData?.();
             triggerPersonaRoutingWhenReady();
             if (!window.hasInitialAutoSelected && containers.length > 0) {
                 const firstCard = containers[0];
@@ -470,7 +473,9 @@ async function initializePageContent() {
         }
 
         if (currentIndex < sortedPersonas.length) {
-            if ('requestIdleCallback' in window) {
+            if (searching) {
+                setTimeout(renderChunk, 0);
+            } else if ('requestIdleCallback' in window) {
                 requestIdleCallback(renderChunk, { timeout: 100 });
             } else {
                 setTimeout(renderChunk, 0);
@@ -489,26 +494,14 @@ async function initializePageContent() {
             const cText = window.t('filteredCount', '전체');
             const cUnit = window.t('countUnit', (currentLang === 'kr' ? '개' : ''));
             const cEl = document.getElementById('filteredCount');
-            if (cEl) cEl.textContent = `${cText} ${sortedPersonas.length}${cUnit}`;
+            if (cEl && !activeSearchValue && !Object.values(filterCache).some(values => values.size)) {
+                cEl.textContent = `${cText} ${sortedPersonas.length}${cUnit}`;
+            }
 
             // 컨테이너 목록 캐싱 (필터/검색에서 재사용)
             containers = document.querySelectorAll('.persona-detail-container');
             // 인터랙션 연결
             wireCardInteractions();
-
-            // 렌더 완료 후 URL 검색 파라미터 적용 (컨테이너 준비된 이후에만 실행)
-            try {
-                const urlParams = new URLSearchParams(window.location.search);
-                const searchQuery = urlParams.get('search');
-                if (searchQuery && searchInput) {
-                    searchInput.value = searchQuery;
-                    // 드롭다운은 표시하지 않음
-                    if (dropdown) dropdown.style.display = 'none';
-                    // 리스너가 연결된 이후 안전하게 트리거
-                    searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-                }
-
-            } catch (_) { /* no-op */ }
 
             // Always attempt detail routing after cards are rendered and interactions are wired.
             triggerPersonaRoutingWhenReady();

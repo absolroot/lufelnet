@@ -46,48 +46,35 @@ const AstrolabeDataLoader = (function() {
     return startStr ? parseRegionLocalToUTC(startStr, region) : null;
   }
 
-  // Preload all node images
+  function loadImage(name, priority) {
+    let pending = imageRequests.get(name);
+    if (pending) {
+      if (priority === 'high') pending.image.fetchPriority = 'high';
+      return pending.request;
+    }
+    const image = new Image();
+    image.fetchPriority = priority;
+    const request = new Promise(resolve => {
+      image.onload = () => resolve(image);
+      image.onerror = () => { imageRequests.delete(name); resolve(null); };
+      image.src = AstrolabeConfig.getImgUrl(name);
+    });
+    imageRequests.set(name, { image, request });
+    return request;
+  }
+
   async function preloadImages(nodes, onProgress, priority = 'auto') {
-    const imageNames = new Set();
-
-    // Collect unique image names
-    Object.values(nodes).forEach(node => {
-      if (node.img) imageNames.add(node.img);
-    });
-
-    // Add pin image
-    imageNames.add('tianerong-xingpan-now.png');
-
+    const names = new Set(Object.values(nodes).map(node => node.img).filter(Boolean));
+    names.add('tianerong-xingpan-now.png');
     let completed = 0;
-    onProgress?.(0, imageNames.size);
-    const promises = Array.from(imageNames).map(name => {
-      if (!imageRequests.has(name)) {
-        const request = new Promise(resolve => {
-          const img = new Image();
-          img.fetchPriority = priority;
-          img.onload = () => resolve({ name, img, success: true });
-          img.onerror = () => {
-            imageRequests.delete(name);
-            resolve({ name, img: null, success: false });
-          };
-          img.src = AstrolabeConfig.getImgUrl(name);
-        });
-        imageRequests.set(name, request);
-      }
-      return imageRequests.get(name).then(result => {
-        onProgress?.(++completed, imageNames.size);
-        return result;
-      });
-    });
-
-    const results = await Promise.all(promises);
-    const imageCache = {};
-    results.forEach(r => {
-      if (r.success) {
-        imageCache[r.name] = r.img;
-      }
-    });
-    return imageCache;
+    const images = {};
+    onProgress?.(0, names.size);
+    await Promise.all(Array.from(names, async name => {
+      const image = await loadImage(name, priority);
+      if (image) images[name] = image;
+      onProgress?.(++completed, names.size);
+    }));
+    return images;
   }
 
   return {
@@ -96,6 +83,7 @@ const AstrolabeDataLoader = (function() {
     getEndTime,
     getStartTime,
     preloadImages,
+    loadImage,
     parseRegionLocalToUTC
   };
 })();

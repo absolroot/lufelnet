@@ -1005,6 +1005,15 @@ function bootstrap() {
   setupSignalHandlers();
   setupReadline();
 
+  // The article editor writes the guide list while Jekyll is serving the site.
+  fs.watchFile(path.join(PROJECT_ROOT, 'apps/guides/data/guides-list.json'), { interval: 500, persistent: false }, () => {
+    try {
+      generateAssetVersions();
+    } catch (error) {
+      logDevError(`Guide index refresh failed: ${error.message}`);
+    }
+  });
+
   enqueueOperation('startup', async () => {
     await startJekyllProcess();
     if (runtime.config.patch.enabledOnStart) {

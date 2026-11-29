@@ -1,0 +1,34 @@
+{
+  "skill": {
+    "라쿤다": {
+      "name_en": "Rakunda",
+      "name_jp": "ラクンダ"
+    },
+    "음률의 침입": {
+      "name_en": "Sonic Interference",
+      "name_jp": "音波干渉"
+    },
+    "마하라쿤다": {
+      "name_en": "Marakunda",
+      "name_jp": "マハラクンダ"
+    }
+  },
+  "weapon": {
+    "천상의 별": {
+      "name_en": "Starry Compass",
+      "name_jp": "星天の羅針"
+    },
+    "망령의 저주": {
+      "name_en": "Cursed Ties",
+      "name_jp": "呪詛の楔"
+    },
+    "태고의 역장": {
+      "name_en": "Arc Knife",
+      "name_jp": "アークナイフ"
+    },
+    "망자의 눈": {
+      "name_en": "Eye of Obsequies",
+      "name_jp": "葬送の眼"
+    }
+  }
+}

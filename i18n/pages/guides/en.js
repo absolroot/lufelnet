@@ -1,4 +1,5 @@
 window.I18N_PAGE_GUIDES_EN = {
+    "searchRetry": "Search unavailable. Try again",
     navCurrent: 'Articles',
     pageTitle: 'Articles',
     pageDescription: 'Guides and tips on things the game doesn\'t tell you.',

@@ -65,6 +65,11 @@ class TacticMakerApp {
 
         // Initialize Store
         this.store = new TacticStore();
+        const params = new URLSearchParams(location.search);
+        let restoring = ['data', 'library', 'bin'].some(key => params.has(key));
+        try { restoring ||= Boolean(localStorage.getItem(this.store.autoSaveKey)); } catch (_) {}
+        if (restoring) await DataLoader.loadCriticalData();
+        else window.LufelPageLifecycle?.afterFirstRender(() => DataLoader.loadCriticalData());
         this.updateLoadingProgress(55);
 
         // Initialize Settings

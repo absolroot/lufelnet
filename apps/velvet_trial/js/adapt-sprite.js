@@ -28,29 +28,6 @@ const VelvetTrialAdaptSprite = (function () {
     }
   };
 
-  const ELEMENT_X = {
-    Phys: 15,
-    Gun: 43,
-    Fire: 75,
-    Ice: 100,
-    Electric: 124,
-    Wind: 149,
-    Psychokinesis: 175,
-    Nuclear: 205,
-    Bless: 235,
-    Curse: 263,
-    물리: 15,
-    총격: 43,
-    화염: 75,
-    빙결: 100,
-    전격: 124,
-    질풍: 149,
-    염동: 175,
-    핵열: 205,
-    축복: 235,
-    주원: 263
-  };
-
   function getLang() {
     const lang = VelvetTrialI18n.getLang();
     if (lang === 'en' || lang === 'jp') return lang;
@@ -102,7 +79,7 @@ const VelvetTrialAdaptSprite = (function () {
       const list = getAdaptList(adapt, adaptKey);
       const label = getLabel(adaptKey);
       list.forEach((elementName) => {
-        const x = ELEMENT_X[elementName];
+        const x = ElementSpritePositions.offset(elementName);
         if (!Number.isFinite(x)) return;
         const mark = document.createElement('span');
         mark.className = `el-mark ${label.cls}`.trim();

@@ -20,16 +20,6 @@
         return String(fromState || fromWindow || fromGlobalConst || '').replace(/\/+$/, '');
     }
 
-    function loadImageAsCanvas(src) {
-        return new Promise((resolve) => {
-            const img = new Image();
-            img.crossOrigin = 'anonymous';
-            img.onload = () => resolve(img);
-            img.onerror = () => resolve(null);
-            img.src = src;
-        });
-    }
-
     function normalizeDependencies(deps) {
         const raw = (deps && typeof deps === 'object') ? deps : {};
         return {
@@ -124,7 +114,7 @@
                 captureNode.classList.remove('rs-capture-mode');
             }
 
-            const srcImg = await loadImageAsCanvas(dataUrl);
+            const srcImg = await window.loadLufelCaptureImage(dataUrl);
             if (!srcImg) throw new Error('Failed to load captured image');
 
             const cw = srcImg.width + pad * 2 * pixelRatio;
@@ -140,7 +130,7 @@
             ctx.drawImage(srcImg, pad * pixelRatio, pad * pixelRatio);
 
             const logoSrc = `${resolveBaseUrl(d.state.baseUrl)}/assets/img/logo/lufel.webp`;
-            const logoImg = await loadImageAsCanvas(logoSrc);
+            const logoImg = await window.loadLufelCaptureImage(logoSrc);
             const logoSize = 16 * pixelRatio;
             const textSize = 11 * pixelRatio;
             const wmY = srcImg.height + (pad * 1.5) * pixelRatio;

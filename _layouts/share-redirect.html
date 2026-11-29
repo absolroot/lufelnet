@@ -1,0 +1,32 @@
+<!doctype html>
+{%- case page.language -%}
+{%- when 'kr' -%}{%- assign html_lang = 'ko' -%}{%- assign locale = 'ko_KR' -%}
+{%- when 'jp' -%}{%- assign html_lang = 'ja' -%}{%- assign locale = 'ja_JP' -%}
+{%- when 'cn' -%}{%- assign html_lang = 'zh-CN' -%}{%- assign locale = 'zh_CN' -%}
+{%- else -%}{%- assign html_lang = 'en' -%}{%- assign locale = 'en_US' -%}
+{%- endcase -%}
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/assets/img/favicon/favicon.svg">
+  <link rel="shortcut icon" href="{{ site.baseurl }}/assets/img/favicon/favicon.ico">
+  <title>{{ page.title | default: 'P5X 루페르넷' | escape }}</title>
+  <meta name="description" content="{{ page.description | default: 'Persona 5X Strategy and Information Site' | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% for alternate in page.alternate_urls %}<link rel="alternate" hreflang="{{ alternate[0] | replace: 'jp', 'ja' }}" href="{{ alternate[1] | absolute_url }}">{% endfor %}
+  <meta property="og:title" content="{{ page.title | default: 'P5X Lufelnet - Persona 5X Guide' | escape }}">
+  <meta property="og:description" content="{{ page.description | default: 'Persona 5X Strategy and Information Site' | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="P5X Lufelnet">
+  <meta property="og:locale" content="{{ locale }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | default: 'P5X Lufelnet - Persona 5X Guide' | escape }}">
+  <meta name="twitter:description" content="{{ page.description | default: 'Persona 5X Strategy and Information Site' | escape }}">
+  {% include social-image-meta.html %}
+  {% include analytics-consent.html %}
+  {% include analytics-tag.html %}
+</head>
+<body>{{ content }}</body>
+</html>

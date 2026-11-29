@@ -1,4 +1,5 @@
 window.I18N_PAGE_GUIDES_CN = {
+    "searchRetry": "搜索数据加载失败，点击重试",
     "navCurrent": "攻略",
     "pageTitle": "攻略",
     "pageDescription": "提供游戏内不会详细说明的攻略信息与技巧。",

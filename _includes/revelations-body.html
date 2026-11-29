@@ -609,6 +609,7 @@
         return header + `<div class="rev-table-wrap"><table class="rev-table rev-table-sub">${head}<tbody>${body}</tbody></table></div>`;
     }
 
+    let statsRequest;
     function buildRevStatsUI(currentLang) {
         // Headers and tabs are now handled by data-i18n in HTML and I18nService.updateDOM()
         // We just need to re-render the tables here.
@@ -625,14 +626,16 @@
         };
 
         const renderedTabs = window.__revelationStatsRenderedTabs || (window.__revelationStatsRenderedTabs = new Set());
-        const renderTab = (key) => {
+        const renderTab = async (key) => {
+            await (statsRequest ||= loadRevStatsData());
             const panel = panels[key];
             if (!panel || renderedTabs.has(key)) return;
             const group = key === 'uni' ? 'universe' : 'universal';
             panel.innerHTML = renderMainTable(lang, key) + renderSubTable(lang, group);
             renderedTabs.add(key);
         };
-        renderTab('uni');
+        const prepare = () => renderTab('uni');
+        requestAnimationFrame(() => requestAnimationFrame(prepare));
 
         // Events
         const accBtn = document.getElementById('rev-accordion-btn');
@@ -642,6 +645,7 @@
             const syncAccordionState = (isOpen, animate = false) => {
                 window.disclosureMotion?.cancel(panel);
                 if (isOpen) {
+                    renderTab(document.querySelector('.rev-tab.active')?.dataset.tab || 'uni');
                     panel.style.display = 'block';
                     if (animate) window.disclosureMotion?.reveal(panel);
                 } else if (animate && window.disclosureMotion) {
@@ -711,7 +715,7 @@
             }
 
             // 데이터 로드
-            await Promise.all([loadLanguageData(currentLang), loadCharacterData(), loadRevStatsData()]);
+            await loadLanguageData(currentLang);
 
             // 페이지 초기화
             await initializePageContent();
@@ -772,7 +776,7 @@
         }
 
         // Build stats UI in case language finished after
-        try { buildRevStatsUI(); } catch (e) { /* noop */ }
+
 
         function getPageLanguage() {
             try {
@@ -830,7 +834,17 @@
             }
         }
 
-        let visibleCharacterNames = await loadVisibleCharacterNamesForCurrentLanguage();
+        let visibleCharacterNames;
+        let rosterRequest;
+        function prepareRoster() {
+            if (!rosterRequest) {
+                rosterRequest = Promise.all([loadCharacterData(), loadVisibleCharacterNamesForCurrentLanguage()])
+                    .then(([, names]) => { visibleCharacterNames = names; })
+                    .catch(error => { rosterRequest = null; throw error; });
+            }
+            return rosterRequest;
+        }
+        const populateAccordions = [];
 
         function isSpoilerEnabled() {
             try {
@@ -1179,71 +1193,80 @@
             const content = document.createElement('div');
             content.className = 'accordion-content';
 
-            const users = findUsersOfRevelation(koreanName);
-            if (users.length) {
-                const grid = document.createElement('div');
-                grid.className = 'user-list';
-                const lang = (typeof LanguageRouter !== 'undefined' && LanguageRouter) ? LanguageRouter.getCurrentLanguage() : 'kr';
-                users
-                    .slice()
-                    .sort((a, b) => {
-                        const aHidden = shouldHideCharacter(a);
-                        const bHidden = shouldHideCharacter(b);
-                        if (aHidden !== bHidden) return aHidden ? 1 : -1;
-                        return a.localeCompare(b, 'ko');
-                    })
-                    .forEach(u => {
-                    const a = document.createElement('a');
-                    a.className = 'character-link';
-                    a.href = buildCharacterDetailUrl(u, lang);
-                    a.dataset.characterName = u;
+            let populated = false;
+            const populateUsers = async () => {
+                if (populated) return;
+                await prepareRoster();
+                if (populated) return;
+                populated = true;
+                const users = findUsersOfRevelation(koreanName);
+                if (users.length) {
+                    const grid = document.createElement('div');
+                    grid.className = 'user-list';
+                    const lang = (typeof LanguageRouter !== 'undefined' && LanguageRouter) ? LanguageRouter.getCurrentLanguage() : 'kr';
+                    users
+                        .slice()
+                        .sort((a, b) => {
+                            const aHidden = shouldHideCharacter(a);
+                            const bHidden = shouldHideCharacter(b);
+                            if (aHidden !== bHidden) return aHidden ? 1 : -1;
+                            return a.localeCompare(b, 'ko');
+                        })
+                        .forEach(u => {
+                        const a = document.createElement('a');
+                        a.className = 'character-link';
+                        a.href = buildCharacterDetailUrl(u, lang);
+                        a.dataset.characterName = u;
 
-                    const cimg = document.createElement('img');
-                    cimg.className = 'character-img';
-                    TierImages.set(cimg, `{{ site.baseurl }}/assets/img/tier/${u}.webp`, '32px');
-                    cimg.alt = u;
-                    cimg.loading = 'lazy';
-                    cimg.onerror = function () { this.onerror = null; this.src = `{{ site.baseurl }}/assets/img/character-half/${u}.webp`; };
+                        const cimg = document.createElement('img');
+                        cimg.className = 'character-img';
+                        TierImages.set(cimg, `{{ site.baseurl }}/assets/img/tier/${u}.webp`, '32px');
+                        cimg.alt = u;
+                        cimg.loading = 'lazy';
+                        cimg.onerror = function () { this.onerror = null; this.src = `{{ site.baseurl }}/assets/img/character-half/${u}.webp`; };
 
-                    const icons = document.createElement('span');
-                    icons.className = 'char-icons';
-                    const cdata = (typeof characterData !== 'undefined') ? characterData[u] : null;
-                    const pos = cdata && cdata.position ? cdata.position : '';
-                    const ele = cdata && cdata.element ? cdata.element : '';
-                    if (pos) {
-                        const pi = document.createElement('img');
-                        ResponsiveImages.set(pi, `{{ site.baseurl }}/assets/img/character-cards/직업_${pos}.png`, '16px');
-                        pi.alt = pos;
-                        pi.loading = 'lazy';
-                        pi.className = 'char-icon';
-                        icons.appendChild(pi);
-                    }
-                    if (ele) {
-                        const ei = document.createElement('img');
-                        ResponsiveImages.set(ei, `{{ site.baseurl }}/assets/img/character-cards/속성_${ele}.png`, '16px');
-                        ei.alt = ele;
-                        ei.loading = 'lazy';
-                        ei.className = 'char-icon';
-                        icons.appendChild(ei);
-                    }
+                        const icons = document.createElement('span');
+                        icons.className = 'char-icons';
+                        const cdata = (typeof characterData !== 'undefined') ? characterData[u] : null;
+                        const pos = cdata && cdata.position ? cdata.position : '';
+                        const ele = cdata && cdata.element ? cdata.element : '';
+                        if (pos) {
+                            const pi = document.createElement('img');
+                            ResponsiveImages.set(pi, `{{ site.baseurl }}/assets/img/character-cards/직업_${pos}.png`, '16px');
+                            pi.alt = pos;
+                            pi.loading = 'lazy';
+                            pi.className = 'char-icon';
+                            icons.appendChild(pi);
+                        }
+                        if (ele) {
+                            const ei = document.createElement('img');
+                            ResponsiveImages.set(ei, `{{ site.baseurl }}/assets/img/character-cards/속성_${ele}.png`, '16px');
+                            ei.alt = ele;
+                            ei.loading = 'lazy';
+                            ei.className = 'char-icon';
+                            icons.appendChild(ei);
+                        }
 
-                    const label = document.createElement('span');
-                    label.className = 'character-name';
-                    label.textContent = getCharacterLabel(u, lang);
+                        const label = document.createElement('span');
+                        label.className = 'character-name';
+                        label.textContent = getCharacterLabel(u, lang);
 
-                    a.appendChild(cimg);
-                    a.appendChild(icons);
-                    a.appendChild(label);
-                    if (shouldHideCharacter(u)) {
-                        a.classList.add('spoiler');
-                        bindSpoilerLink(a);
-                    }
-                    grid.appendChild(a);
-                });
-                content.appendChild(grid);
-            } else {
-                content.textContent = '-';
-            }
+                        a.appendChild(cimg);
+                        a.appendChild(icons);
+                        a.appendChild(label);
+                        if (shouldHideCharacter(u)) {
+                            a.classList.add('spoiler');
+                            bindSpoilerLink(a);
+                        }
+                        grid.appendChild(a);
+                    });
+                    content.appendChild(grid);
+                } else {
+                    content.textContent = '-';
+                }
+
+            };
+            populateAccordions.push(populateUsers);
 
             // Toggle on card click (ignore interactive elements)
             // Removed: card.addEventListener('click'...) - logic moved to separate handlers
@@ -1254,6 +1277,7 @@
                 const isOpen = header.getAttribute('aria-expanded') !== 'true';
                 window.disclosureMotion?.cancel(content);
                 if (isOpen) {
+                    populateUsers().catch(console.warn);
                     content.classList.add('open');
                     window.disclosureMotion?.reveal(content);
                 } else if (window.disclosureMotion) {
@@ -1281,7 +1305,9 @@
         window.LufelPageEntrance?.finish();
 
         addTooltips();
-        applyUserListSpoilers(cardsContainer);
+        const warmUsers = () => Promise.all(populateAccordions.map(populate => populate()))
+            .then(() => applyUserListSpoilers(cardsContainer)).catch(console.warn);
+        requestAnimationFrame(() => requestAnimationFrame(warmUsers));
 
         if (!window.__revelationSpoilerSyncBound && window.SpoilerState && typeof window.SpoilerState.subscribe === 'function') {
             window.__revelationSpoilerSyncBound = true;

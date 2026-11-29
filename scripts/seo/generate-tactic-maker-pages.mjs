@@ -68,7 +68,7 @@ function renderTacticMakerPage({ lang, title, description }) {
     'layout: default',
     'custom_css: []',
     'custom_js: [tooltip, character/spoiler-state, character/character-list]',
-    'custom_data: [/data/character_info.js, revelations/revelations.js, wonder/skills.js, wonder/weapons.js]',
+    'custom_data: [/data/character_info.js, revelations/revelations.js]',
     `title: ${yamlQuote(title)}`,
     `description: ${yamlQuote(description)}`,
     `image: ${yamlQuote(IMAGE_PATH)}`,

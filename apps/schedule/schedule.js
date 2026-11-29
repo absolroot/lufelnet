@@ -1208,6 +1208,66 @@
             ? `<span class="version-badge">v${release.version}</span>`
             : '';
 
+        return `
+            <div class="release-card status-${status}" data-status="${status}">
+                <div class="timeline-node"></div>
+                <div class="card-content section-card-cut">
+                    <div class="card-header">
+                        <div class="version-info">
+                            ${versionBadgeHtml}
+                            ${dateHtml}
+                        </div>
+                        <span class="status-badge ${status}">${statusLabel}</span>
+                    </div>
+                    <div class="character-list-wrapper">
+                        <div class="character-list">
+                            ${charactersHtml}
+                        </div>
+                        ${renderReleaseDetails(release, status)}
+                    </div>
+                    ${noteHtml}
+                </div>
+            </div>
+        `;
+    }
+
+    let pendingDetails = [];
+    const readyDetails = new Set();
+
+    function detailSlot(release, kind, render) {
+        if (readyDetails.has(kind)) return render(release);
+        const index = pendingDetails.push(release) - 1;
+        return `<template data-schedule-details="${kind}" data-release-index="${index}"></template>`;
+    }
+
+    async function prepareDetails(kind, load, render) {
+        try {
+            await load();
+        } catch (error) {
+            console.warn('Schedule detail data unavailable:', kind, error);
+        }
+        // Render from the current filter/server; loaders provide the existing fallbacks when offline.
+        readyDetails.add(kind);
+        const visible = [], remaining = [];
+        for (const marker of document.querySelectorAll(`template[data-schedule-details="${kind}"]`)) {
+            const rect = marker.closest('.release-card').getBoundingClientRect();
+            const near = !marker.closest('[inert]') && rect.bottom >= -200 && rect.top <= window.innerHeight + 200;
+            (near ? visible : remaining).push([marker, pendingDetails[Number(marker.dataset.releaseIndex)]]);
+        }
+        if (readyDetails.size === 3) pendingDetails = [];
+        function populate(entries) {
+            for (const [marker, release] of entries) {
+                if (!marker.isConnected) continue;
+                marker.insertAdjacentHTML('beforebegin', render(release));
+                marker.remove();
+            }
+            if (kind === 'revelation' && entries.length) bindScheduleTooltips();
+        }
+        populate(visible);
+        if (remaining.length) requestAnimationFrame(() => populate(remaining));
+    }
+
+    function renderReleaseDetails(release, status) {
         // 콜라보 이벤트 아이콘 (v0.0 제외)
         let collaboIconHtml = '';
         if (release.version !== '0.0' && release.schedulePending !== true) {
@@ -1344,88 +1404,6 @@
             `;
         }
 
-        // Weapon 표시 (weapon 필드 사용)
-        let weaponHtml = '';
-        const hasWeapons = release.weapon && Array.isArray(release.weapon) && release.weapon.length > 0;
-        const hasWeaponStamps = release.weapon_stamp && Array.isArray(release.weapon_stamp) && release.weapon_stamp.length > 0;
-
-        if (hasWeapons || hasWeaponStamps) {
-            // Merge both arrays so stamp-only weapons also render as pills.
-            const weaponsToShow = [...new Set([
-                ...(hasWeapons ? release.weapon : []),
-                ...(hasWeaponStamps ? release.weapon_stamp : [])
-            ])];
-            const weaponListHtml = weaponsToShow.map(weaponName => {
-                const localizedName = getLocalizedWeaponName(weaponName);
-                const hasStamp = hasWeaponStamps && release.weapon_stamp.includes(weaponName);
-
-                // Check if weapon data exists (if not, disable click and hover)
-                const hasWeaponData = weaponsData && weaponsData[weaponName];
-                const clickable = hasWeaponData;
-                const cursorStyle = clickable ? 'cursor: pointer;' : 'cursor: default;';
-                const dataAttrs = clickable ? `data-weapon-id="${weaponName}" data-weapon-image="${BASE_URL}/assets/img/wonder-weapon/${weaponName}.webp" data-weapon-name="${localizedName}"` : '';
-                const noHoverClass = clickable ? '' : 'weapon-item-no-hover';
-
-                const weaponImageUrl = `${BASE_URL}/assets/img/wonder-weapon/${weaponName}.webp`;
-                const stampAttr = hasStamp ? 'data-weapon-has-stamp="true"' : '';
-                // Weapon click handler (Prevent modal, go to link) -> a 태그로 변경
-                const tag = clickable ? 'a' : 'div';
-                const hrefAttr = clickable ? `href="${buildWonderWeaponUrl(weaponName)}"` : '';
-                const onClickAttr = clickable ? `onclick="event.stopPropagation();"` : '';
-                const lightningStampLabel = t('labelLightningStamp');
-
-                return `
-                    <${tag} class="weapon-item ${noHoverClass}" ${dataAttrs} ${stampAttr} style="${cursorStyle}" ${hrefAttr} ${onClickAttr}>
-                        ${hasStamp ? `<img class="weapon-stamp-icon" src="${BASE_URL}/assets/img/wonder-weapon/lightning_stamp.png" alt="${lightningStampLabel}" title="${lightningStampLabel}">` : ''}
-                        <img class="weapon-icon" src="${weaponImageUrl}" alt="${localizedName}" title="${localizedName}" onerror="this.src='${BASE_URL}/assets/img/placeholder.png';">
-                        <span class="weapon-name">${localizedName}</span>
-                    </${tag}>
-                `;
-            }).join('');
-
-            weaponHtml = `
-                <div class="weapon-list">
-                    ${weaponListHtml}
-                </div>
-            `;
-        }
-
-        // Revelation 표시 (revelation 필드 사용)
-        let revelationHtml = '';
-        if (release.revelation && Array.isArray(release.revelation) && release.revelation.length > 0) {
-            const revelationListHtml = release.revelation.map(revelationName => renderRevelationItem(revelationName)).join('');
-
-            revelationHtml = `
-                <div class="revelation-list">
-                    ${revelationListHtml}
-                </div>
-            `;
-        }
-
-        // Revelation set effect addition 표시 (rev_set 필드 사용)
-        let revelationSetHtml = '';
-        if (release.rev_set && Array.isArray(release.rev_set) && release.rev_set.length > 0) {
-            const revelationSetListHtml = release.rev_set.map(revelationName => renderRevelationItem(revelationName, 'rev-set-item')).join('');
-
-            revelationSetHtml = `
-                <div class="content-badge rev-set-list" title="${t('revelationSetEffectAdded')}">
-                    <span class="content-label rev-set-label">${t('revelationSetEffectAdded')}</span>
-                    <div class="rev-set-items">
-                        ${revelationSetListHtml}
-                    </div>
-                </div>
-            `;
-        }
-
-        let revelationReworkHtml = '';
-        if (Array.isArray(release.revelation_rework) && release.revelation_rework.length > 0) {
-            const items = release.revelation_rework.map(name => renderRevelationItem(name, 'rev-set-item')).join('');
-            revelationReworkHtml = `<div class="content-badge rev-set-list" title="${t('revelationSetEffectChanged')}">
-                <span class="content-label rev-set-label">${t('revelationSetEffectChanged')}</span>
-                <div class="rev-set-items">${items}</div>
-            </div>`;
-        }
-
         // Mindscape Core 표시 (mindscape_core 필드 사용)
         let mindscapeCoreHtml = '';
         if (release.mindscape_core && Array.isArray(release.mindscape_core) && release.mindscape_core.length > 0) {
@@ -1485,6 +1463,114 @@
             `;
         }
 
+        return `
+                        ${release.persona?.length ? detailSlot(release, 'persona', renderSchedulePersonas) : ''}
+                        <div class="badges-group">
+                            ${collaboIconHtml}
+                            ${mainStoryHtml}
+                            ${summerHtml}
+                            ${goldTicketHtml}
+                            ${release.weapon?.length || release.weapon_stamp?.length ? detailSlot(release, 'weapon', renderScheduleWeapons) : ''}
+                            ${release.revelation?.length || release.rev_set?.length || release.revelation_rework?.length ? detailSlot(release, 'revelation', renderScheduleRevelations) : ''}
+                            ${mindscapeCoreHtml}
+                            ${mindscapeSyncHtml}
+                            ${mindscapeNatureHtml}
+                            ${limitTransitionHtml}
+                        </div>
+        `;
+    }
+
+    function renderScheduleWeapons(release) {
+        // Weapon 표시 (weapon 필드 사용)
+        let weaponHtml = '';
+        const hasWeapons = release.weapon && Array.isArray(release.weapon) && release.weapon.length > 0;
+        const hasWeaponStamps = release.weapon_stamp && Array.isArray(release.weapon_stamp) && release.weapon_stamp.length > 0;
+
+        if (hasWeapons || hasWeaponStamps) {
+            // Merge both arrays so stamp-only weapons also render as pills.
+            const weaponsToShow = [...new Set([
+                ...(hasWeapons ? release.weapon : []),
+                ...(hasWeaponStamps ? release.weapon_stamp : [])
+            ])];
+            const weaponListHtml = weaponsToShow.map(weaponName => {
+                const localizedName = getLocalizedWeaponName(weaponName);
+                const hasStamp = hasWeaponStamps && release.weapon_stamp.includes(weaponName);
+
+                // Check if weapon data exists (if not, disable click and hover)
+                const hasWeaponData = weaponsData && weaponsData[weaponName];
+                const clickable = hasWeaponData;
+                const cursorStyle = clickable ? 'cursor: pointer;' : 'cursor: default;';
+                const dataAttrs = clickable ? `data-weapon-id="${weaponName}" data-weapon-image="${BASE_URL}/assets/img/wonder-weapon/${weaponName}.webp" data-weapon-name="${localizedName}"` : '';
+                const noHoverClass = clickable ? '' : 'weapon-item-no-hover';
+
+                const weaponImageUrl = `${BASE_URL}/assets/img/wonder-weapon/${weaponName}.webp`;
+                const stampAttr = hasStamp ? 'data-weapon-has-stamp="true"' : '';
+                // Weapon click handler (Prevent modal, go to link) -> a 태그로 변경
+                const tag = clickable ? 'a' : 'div';
+                const hrefAttr = clickable ? `href="${buildWonderWeaponUrl(weaponName)}"` : '';
+                const onClickAttr = clickable ? `onclick="event.stopPropagation();"` : '';
+                const lightningStampLabel = t('labelLightningStamp');
+
+                return `
+                    <${tag} class="weapon-item ${noHoverClass}" ${dataAttrs} ${stampAttr} style="${cursorStyle}" ${hrefAttr} ${onClickAttr}>
+                        ${hasStamp ? `<img class="weapon-stamp-icon" src="${BASE_URL}/assets/img/wonder-weapon/lightning_stamp.png" alt="${lightningStampLabel}" title="${lightningStampLabel}">` : ''}
+                        <img class="weapon-icon" src="${weaponImageUrl}" alt="${localizedName}" title="${localizedName}" onerror="this.src='${BASE_URL}/assets/img/placeholder.png';">
+                        <span class="weapon-name">${localizedName}</span>
+                    </${tag}>
+                `;
+            }).join('');
+
+            weaponHtml = `
+                <div class="weapon-list">
+                    ${weaponListHtml}
+                </div>
+            `;
+        }
+
+        return weaponHtml;
+    }
+
+    function renderScheduleRevelations(release) {
+        // Revelation 표시 (revelation 필드 사용)
+        let revelationHtml = '';
+        if (release.revelation && Array.isArray(release.revelation) && release.revelation.length > 0) {
+            const revelationListHtml = release.revelation.map(revelationName => renderRevelationItem(revelationName)).join('');
+
+            revelationHtml = `
+                <div class="revelation-list">
+                    ${revelationListHtml}
+                </div>
+            `;
+        }
+
+        // Revelation set effect addition 표시 (rev_set 필드 사용)
+        let revelationSetHtml = '';
+        if (release.rev_set && Array.isArray(release.rev_set) && release.rev_set.length > 0) {
+            const revelationSetListHtml = release.rev_set.map(revelationName => renderRevelationItem(revelationName, 'rev-set-item')).join('');
+
+            revelationSetHtml = `
+                <div class="content-badge rev-set-list" title="${t('revelationSetEffectAdded')}">
+                    <span class="content-label rev-set-label">${t('revelationSetEffectAdded')}</span>
+                    <div class="rev-set-items">
+                        ${revelationSetListHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        let revelationReworkHtml = '';
+        if (Array.isArray(release.revelation_rework) && release.revelation_rework.length > 0) {
+            const items = release.revelation_rework.map(name => renderRevelationItem(name, 'rev-set-item')).join('');
+            revelationReworkHtml = `<div class="content-badge rev-set-list" title="${t('revelationSetEffectChanged')}">
+                <span class="content-label rev-set-label">${t('revelationSetEffectChanged')}</span>
+                <div class="rev-set-items">${items}</div>
+            </div>`;
+        }
+
+        return revelationHtml + revelationSetHtml + revelationReworkHtml;
+    }
+
+    function renderSchedulePersonas(release) {
         // 페르소나 표시 (persona 필드 사용) - character-list와 뱃지 사이에 배치
         let personaHtml = '';
         if (release.persona && Array.isArray(release.persona) && release.persona.length > 0) {
@@ -1570,41 +1656,7 @@
             `;
         }
 
-        return `
-            <div class="release-card status-${status}" data-status="${status}">
-                <div class="timeline-node"></div>
-                <div class="card-content section-card-cut">
-                    <div class="card-header">
-                        <div class="version-info">
-                            ${versionBadgeHtml}
-                            ${dateHtml}
-                        </div>
-                        <span class="status-badge ${status}">${statusLabel}</span>
-                    </div>
-                    <div class="character-list-wrapper">
-                        <div class="character-list">
-                            ${charactersHtml}
-                        </div>
-                        ${personaHtml}
-                        <div class="badges-group">
-                            ${collaboIconHtml}
-                            ${mainStoryHtml}
-                            ${summerHtml}
-                            ${goldTicketHtml}
-                            ${weaponHtml}
-                            ${revelationHtml}
-                            ${revelationSetHtml}
-                            ${revelationReworkHtml}
-                            ${mindscapeCoreHtml}
-                            ${mindscapeSyncHtml}
-                            ${mindscapeNatureHtml}
-                            ${limitTransitionHtml}
-                        </div>
-                    </div>
-                    ${noteHtml}
-                </div>
-            </div>
-        `;
+        return personaHtml;
     }
 
     // Get all anniversary events (past and future)
@@ -1795,6 +1847,8 @@
         const container = document.getElementById('timeline-container');
         if (!container) return;
 
+        pendingDetails = [];
+
         // Get all anniversary events
         const anniversaryEvents = getAllAnniversaryEvents();
 
@@ -1876,7 +1930,10 @@
         container.innerHTML = html;
         initializeScheduleAds();
 
-        // Re-initialize tooltips after rendering
+        bindScheduleTooltips();
+    }
+
+    function bindScheduleTooltips() {
         setTimeout(() => {
             // Manually bind tooltips for revelation items
             document.querySelectorAll('.revelation-item.tooltip-text').forEach(el => {
@@ -1922,7 +1979,7 @@
     };
 
     // Initialize filter buttons
-    function initFilters(releases) {
+    function initFilters(releases, isSeaServer) {
         const filterBtns = document.querySelectorAll('.filter-btn');
 
         filterBtns.forEach(btn => {
@@ -1941,8 +1998,6 @@
         // Add SEA Server Mode checkbox
         const filterSection = document.querySelector('.filter-section');
         if (filterSection && !document.getElementById('seaServerCheckbox')) {
-            const isSeaServer = localStorage.getItem('schedule_isSeaServer') === 'true';
-
             const seaServerContainer = document.createElement('div');
             seaServerContainer.className = 'sea-server-toggle-container';
             seaServerContainer.innerHTML = `
@@ -1967,21 +2022,10 @@
                     applyServerDelayToData(isChecked);
 
                     // Re-generate schedule
-                    const newReleases = generateFullSchedule();
-
-                    // Re-render UI
-                    renderCurrentBanner(newReleases);
-                    renderTimeline(newReleases);
-
-
-                    // Re-initialize tooltips
-                    setTimeout(() => {
-                        if (typeof addTooltips === 'function') {
-                            addTooltips();
-                        } else if (window.addTooltips) {
-                            window.addTooltips();
-                        }
-                    }, 100);
+                    releases = generateFullSchedule();
+                    renderCurrentBanner(releases);
+                    const filter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+                    renderTimeline(releases, filter);
                 });
             }
         }
@@ -1990,12 +2034,7 @@
     // Main initialization
     async function init() {
         try {
-            const scheduleDataPromise = Promise.all([
-                ensureScheduleCharacterData(),
-                loadPersonaCsv(),
-                loadWeaponsData(),
-                loadRevelationData()
-            ]);
+            const charactersReady = ensureScheduleCharacterData();
 
             // Wait for i18n service (window.t) to be ready while data loads.
             if (typeof window.t !== 'function') {
@@ -2014,11 +2053,11 @@
             }
 
             // Data requests start before the i18n readiness wait and join here.
-            await scheduleDataPromise;
+            await charactersReady;
 
             // Get SEA server preference
             const urlParams = new URLSearchParams(window.location.search);
-            const isSea = urlParams.get('sea') === 'true';
+            const isSea = urlParams.has('sea') ? urlParams.get('sea') === 'true' : localStorage.getItem('schedule_isSeaServer') === 'true';
 
             // Apply SEA server delay if needed
             applyServerDelayToData(isSea);
@@ -2026,7 +2065,12 @@
             const releases = generateFullSchedule();
             renderTimeline(releases);
             renderCurrentBanner(releases);
-            initFilters(releases);
+            initFilters(releases, isSea);
+            requestAnimationFrame(() => {
+                prepareDetails('weapon', loadWeaponsData, renderScheduleWeapons);
+                prepareDetails('revelation', loadRevelationData, renderScheduleRevelations);
+                prepareDetails('persona', loadPersonaCsv, renderSchedulePersonas);
+            });
         } catch (error) {
             console.error('Schedule initialization failed:', error);
             const container = document.getElementById('timeline-container');

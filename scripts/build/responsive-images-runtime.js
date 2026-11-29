@@ -29,6 +29,20 @@
         }).join(', ');
     }
 
+    const bannerDimensions = /* BANNER_DIMENSIONS */ {};
+    function bannerSources(src, scale) {
+        const url = new URL(src, document.baseURI);
+        const dimensions = bannerDimensions[url.pathname.split('/assets/img/')[1]];
+        if (!dimensions || url.origin !== location.origin) return null;
+        const srcset = candidates(src);
+        if (!srcset) return null;
+        const [width, height] = dimensions;
+        // object-fit: cover must fill the 250px-tall mobile viewport.
+        const zoom = Math.max(1, scale || 1);
+        const minWidth = Math.ceil(250 * width / height * zoom);
+        return { srcset, sizes: `(max-width: 768px) max(${minWidth}px, ${zoom * 100}vw), ${width}px` };
+    }
+
     function set(image, src, sizes) {
         const srcset = candidates(src);
         if (srcset) {
@@ -64,6 +78,18 @@
         image.removeAttribute('sizes');
     }
 
-    window.ResponsiveImages = { set, attributes, personaCardSizes, setRosterPortrait };
+    const variantPath = /\/assets\/img\/(?:responsive|tier)\/\d+\//;
+    // A stale page can still select a variant URL after the published files change.
+    document.addEventListener('error', event => {
+        const image = event.target;
+        if (!(image instanceof HTMLImageElement) || !image.hasAttribute('src') || !image.srcset) return;
+        if (!variantPath.test(image.currentSrc || image.srcset)) return;
+        if (image.currentSrc === image.src) return;
+        event.stopImmediatePropagation();
+        image.removeAttribute('srcset');
+        image.removeAttribute('sizes');
+    }, true);
+
+    window.ResponsiveImages = { set, attributes, bannerSources, personaCardSizes, setRosterPortrait };
     window.TierImages = window.ResponsiveImages;
 })();

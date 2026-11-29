@@ -1,4 +1,5 @@
 (async () => {
+    const tooltipUrl = document.currentScript.dataset.tooltipSrc;
     try { await (window.__pullI18nReady || Promise.resolve()); } catch (_) { }
 
     function tr(key, fallback) {
@@ -664,19 +665,23 @@
 
     applyTexts();
 
-    // tooltip lib loader
+    let tooltipReady;
     function ensureTooltipLib() {
-        return new Promise((resolve) => {
-            try {
-                if (window.bindTooltipElement) return resolve();
-                const base = (typeof window.BASE_URL !== 'undefined') ? window.BASE_URL : '';
-                const s = document.createElement('script');
-                s.src = `${base}/assets/js/tooltip.js?v=${Date.now()}`;
-                s.onload = () => resolve();
-                s.onerror = () => resolve();
-                document.head.appendChild(s);
-            } catch (_) { resolve(); }
-        });
+        if (window.bindTooltipElement) return Promise.resolve();
+        if (!tooltipReady) {
+            tooltipReady = new Promise(resolve => {
+                const script = document.createElement('script');
+                script.src = tooltipUrl;
+                script.onload = resolve;
+                script.onerror = () => {
+                    script.remove();
+                    tooltipReady = null;
+                    resolve();
+                };
+                document.head.appendChild(script);
+            });
+        }
+        return tooltipReady;
     }
 
     // Load KR characters database for name→class mapping
@@ -977,7 +982,9 @@
         setResult('');
         const stop = startLoadingUI();
         try {
-            await loadCharacters();
+            const roster = loadCharacters();
+            window.ManualEditor.prepare();
+            await roster;
             await loadWeapons();
             const text = await fetchRecords(userUrl);
             // if (DEBUG) { try { console.log('[pull-tracker][raw-response]', text.slice(0, 1000)); } catch(_) {} }
@@ -1931,7 +1938,9 @@
 
         // 캐릭터 메타 → 무기 데이터 순으로 로드 후, 로컬 캐시/마지막 응답만 사용
         (async () => {
-            await loadCharacters();
+            const roster = loadCharacters();
+            window.ManualEditor.prepare();
+            await roster;
             await loadWeapons();
             try {
                 const mergedCached = localStorage.getItem('pull-tracker:merged');

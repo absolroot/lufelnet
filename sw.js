@@ -15,6 +15,7 @@ const IMAGE_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ic
 const IMAGE_REVALIDATE_INTERVAL_MS = 12 * 60 * 60 * 1000; // 12h
 const IMAGE_CACHE_MAX_ENTRIES = 2000;
 const IMAGE_CACHEABLE_MAX_BYTES = 5 * 1024 * 1024; // 5MB
+const IMAGE_RETRY_PARAM = '__lufel_img_retry';
 const imageRevalidateAt = new Map();
 
 function isCacheableResponse(response) {
@@ -35,6 +36,7 @@ function toImageCacheKey(request) {
     // Ignore runtime version query to avoid duplicate cache entries.
     url.searchParams.delete('v');
     url.searchParams.delete('h');
+    url.searchParams.delete(IMAGE_RETRY_PARAM);
     return url.toString();
   } catch (_) {
     return request.url;
@@ -51,6 +53,7 @@ function getResponseLengthBytes(response) {
 
 function isCacheableImageResponse(response) {
   if (!isCacheableResponse(response)) return false;
+  if (!response.headers.get('content-type')?.toLowerCase().startsWith('image/')) return false;
   const size = getResponseLengthBytes(response);
   if (size === null) return true;
   return size <= IMAGE_CACHEABLE_MAX_BYTES;
@@ -129,9 +132,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.open(IMAGE_CACHE).then(async (cache) => {
         const cacheKey = toImageCacheKey(request);
-        const cachedResponse = await cache.match(cacheKey);
+        const retry = url.searchParams.has(IMAGE_RETRY_PARAM);
+        const cachedResponse = retry ? null : await cache.match(cacheKey);
 
-        if (cachedResponse) {
+        if (isCacheableImageResponse(cachedResponse)) {
           if (shouldRevalidateImage(cacheKey)) {
             event.waitUntil(
               fetch(toNoCacheRequest(request))
@@ -148,8 +152,10 @@ self.addEventListener('fetch', (event) => {
         }
 
         try {
-          const response = await fetch(toNoCacheRequest(request));
+          const networkRequest = retry ? new Request(request, { cache: 'reload' }) : toNoCacheRequest(request);
+          const response = await fetch(networkRequest);
           if (isCacheableImageResponse(response)) {
+            if (retry) imageRevalidateAt.set(cacheKey, Date.now());
             event.waitUntil(
               cache
                 .put(cacheKey, response.clone())
@@ -159,7 +165,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         } catch (_) {
-          return cachedResponse || Response.error();
+          return Response.error();
         }
       })
     );

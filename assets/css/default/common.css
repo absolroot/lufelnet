@@ -298,15 +298,6 @@ body {
     margin-left: auto;
 }
 
-.header-container:has(> .nitro-ad-container--header [data-nitro-placement-empty]) {
-    position: relative;
-}
-
-.header-container > .nitro-ad-container--header:has([data-nitro-placement-empty]) {
-    position: absolute;
-    inset-inline-end: 0;
-}
-
 .header-container h1 {
     font-size: 28px;
     color: rgb(255, 255, 255, 0.9);
@@ -443,6 +434,14 @@ body {
     display: none;
 }
 
+/* Nitro centers the creative in the reserved rail. Keep dismissal beside its top-left corner. */
+.na-rail > #Sticky-1 ~ #Sticky-1-close {
+    top: max(0px, calc(50% - var(--nitro-rail-creative-half-height, 50%))) !important;
+    bottom: auto !important;
+    left: calc(max(0px, 50% - var(--nitro-rail-creative-half-width, 50%)) - 22px) !important;
+    right: auto !important;
+}
+
 .nitro-ad-container {
     width: 100%;
     max-width: 1200px;
@@ -453,6 +452,18 @@ body {
 
 .nitro-ad-container:has(.nitro-ad-slot[data-nitro-placement-empty]) {
     margin-block: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .nitro-ad-container {
+        transition: margin-block 560ms cubic-bezier(.37, 0, .63, 1);
+    }
+
+    .page-end-ad-region {
+        transition-property: left, width, margin-top;
+        transition-duration: 400ms, 400ms, 560ms;
+        transition-timing-function: cubic-bezier(.25, .8, .25, 1), cubic-bezier(.25, .8, .25, 1), cubic-bezier(.37, 0, .63, 1);
+    }
 }
 
 .nitro-ad-container--with-placeholder {
@@ -495,7 +506,7 @@ body {
     transform: translateX(-50%);
 }
 
-.nitro-ad-slot-frame:has([data-nitro-creative-visible], [data-nitro-placement-empty]) .nitro-ad-placeholder {
+.nitro-ad-slot-frame:has([data-nitro-placement-sized], [data-nitro-placement-empty]) .nitro-ad-placeholder {
     display: none;
 }
 
@@ -516,9 +527,15 @@ body {
 }
 
 .nitro-ad-slot[data-nitro-collapse-until-rendered="true"],
-.nitro-ad-slot:is([data-nitro-creative-visible], [data-nitro-placement-empty]) {
+.nitro-ad-slot:is([data-nitro-placement-sized], [data-nitro-placement-empty]) {
     min-height: 0 !important;
     height: var(--nitro-rendered-height, 0px) !important;
+}
+
+@media (width > 768px) {
+    .nitro-ad-container--header .nitro-ad-slot[data-nitro-placement-empty] {
+        height: 90px !important;
+    }
 }
 
 .nitro-ad-container--rectangle .nitro-ad-slot {
@@ -566,10 +583,19 @@ body {
         margin-top: 0;
     }
 
+    .header-container.header-container--with-ad {
+        flex-flow: column nowrap;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .header-container--with-ad > :is(.header-title, .nitro-ad-container--header) {
+        flex: 0 0 auto;
+    }
+
     .header-container--with-ad .nitro-ad-container--header {
         max-width: 320px;
-        margin-right: auto;
-        margin-left: auto;
+        margin: 8px auto 0;
     }
 
     .nitro-ad-container--banner .nitro-ad-slot,

@@ -79,15 +79,34 @@
     }
 
     const variantPath = /\/assets\/img\/(?:responsive|tier)\/\d+\//;
-    // A stale page can still select a variant URL after the published files change.
+    const imagePath = /\.(?:png|jpe?g|webp|avif|gif|svg|ico)$/i;
+    const retryParam = '__lufel_img_retry';
+    const retryToken = Date.now().toString(36);
+    const retriedUrls = new Set();
+    const maxRetryUrls = 6;
+
     document.addEventListener('error', event => {
         const image = event.target;
-        if (!(image instanceof HTMLImageElement) || !image.hasAttribute('src') || !image.srcset) return;
-        if (!variantPath.test(image.currentSrc || image.srcset)) return;
-        if (image.currentSrc === image.src) return;
+        if (!(image instanceof HTMLImageElement) || !image.getAttribute('src')) return;
+        const source = new URL(image.currentSrc || image.src, document.baseURI);
+        if (source.origin !== location.origin || !imagePath.test(source.pathname) || source.searchParams.has(retryParam)) return;
+
+        // A stale page can select a resized variant that has been removed.
+        if (image.srcset && variantPath.test(source.pathname) && source.href !== image.src) {
+            event.stopImmediatePropagation();
+            image.removeAttribute('srcset');
+            image.removeAttribute('sizes');
+            return;
+        }
+
+        source.hash = '';
+        if (!retriedUrls.has(source.href) && retriedUrls.size >= maxRetryUrls) return;
+        retriedUrls.add(source.href);
+        source.searchParams.set(retryParam, retryToken);
         event.stopImmediatePropagation();
         image.removeAttribute('srcset');
         image.removeAttribute('sizes');
+        image.src = source.href;
     }, true);
 
     window.ResponsiveImages = { set, attributes, bannerSources, personaCardSizes, setRosterPortrait };

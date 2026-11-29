@@ -921,7 +921,7 @@ small { color: #6c757d; display: block; margin-top: 0.5rem; }
     overflow: hidden;
 }
 
-.tactic-library-banner .nitro-ad-slot-frame:has([data-nitro-creative-visible]) {
+.tactic-library-banner .nitro-ad-slot-frame:has([data-nitro-placement-sized]) {
     padding-top: 16px;
 }
 
@@ -1131,7 +1131,7 @@ small { color: #6c757d; display: block; margin-top: 0.5rem; }
 }
 
 @media (width > 1100px) {
-    .tactic-library-page .tactic-library-header:has([data-nitro-creative-visible]) {
+    .tactic-library-page .tactic-library-header:has([data-nitro-placement-sized]) {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 728px;
         align-items: center;
@@ -1140,7 +1140,7 @@ small { color: #6c757d; display: block; margin-top: 0.5rem; }
 
     .tactic-library-title-row > .tactic-library-upload { display: none; }
 
-    .tactic-library-banner .nitro-ad-slot-frame:has([data-nitro-creative-visible]) {
+    .tactic-library-banner .nitro-ad-slot-frame:has([data-nitro-placement-sized]) {
         padding-top: 0;
     }
 

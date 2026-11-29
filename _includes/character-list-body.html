@@ -326,14 +326,12 @@ window.LufelPageLifecycle?.hold('character-list');
             }
         }
     </style>
-    <div class="character-cards character-cards--loading page-entrance-part" id="characterCards"
-        data-page-entrance-stagger=":scope > .card:not(.character-card-skeleton)">
+    <div class="character-cards character-cards--loading" id="characterCards">
         {% for i in (1..12) %}
         <div class="card character-card-skeleton" aria-hidden="true">
             <img class="character-card-skeleton__image"
                 {% include responsive-image-attributes.html path='/assets/img/character-cards/card_skeleton.webp' sizes='min(40vw, 160px)' %}
                 alt="" width="560" height="932">
-            <span class="character-portrait-spinner" aria-hidden="true"></span>
         </div>
         {% endfor %}
     </div>

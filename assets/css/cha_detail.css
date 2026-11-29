@@ -5,6 +5,11 @@
 
 .main-wrapper {
     box-sizing: border-box;
+    caret-color: transparent;
+}
+
+.main-wrapper :is(input, textarea, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]) {
+    caret-color: auto;
 }
 
 /* top section */
@@ -3340,7 +3345,7 @@ h2 {
     border-bottom: 0;
 }
 
-.nitro-ad-container--character-card:has([data-nitro-creative-visible]) {
+.nitro-ad-container--character-card:has([data-nitro-placement-sized]) {
     margin-top: 12px;
     padding-top: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);

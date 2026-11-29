@@ -68,9 +68,10 @@
     const MAPS_PATH = /^\/(?:(?:kr|en|jp|cn)\/)?maps\/?$/i;
     const GALLERY_PATH = /^\/(?:(?:kr|en|jp|cn)\/)?gallery\/?$/i;
 
+    const RIGHT_RAIL_ID = 'Sticky-1';
     const GLOBAL_PLACEMENTS = [
         {
-            id: 'Sticky-1',
+            id: RIGHT_RAIL_ID,
             excludedPaths: [
                 ASTROLABE_PATH,
                 MAPS_PATH
@@ -144,44 +145,59 @@
     const initializedGlobalPlacements = new Set();
     const managedSlotSelector = '[data-nitro-ad].nitro-ad-slot';
     const placementStates = new WeakMap();
+    const placementAnimations = new WeakMap();
     const pendingSizeObservers = new WeakMap();
+    const RESIZE_DURATION = 560;
+    const EMPTY_RESULT_DELAY = 240;
+    const TIMEOUT_RESULT_DELAY = 1200;
     let contentReady = Boolean(window.LufelPageLifecycle?.isReady?.());
 
-    function hasVisibleCreative(slot) {
-        const bidder = String(slot.dataset.bidder || '').trim().toLowerCase();
-        if (!bidder || bidder === 'blank') return false;
-        if (slot.matches('[data-ad-status="filled"]') || slot.querySelector('[data-ad-status="filled"]')) return true;
-
-        return Array.from(slot.querySelectorAll('iframe')).some((iframe) => {
-            const rect = iframe.getBoundingClientRect();
-            return rect.width > 0 && rect.height > 0;
-        });
-    }
-
     function showPlacement(slot, state, height = 0) {
-        state?.retainedCreativeObserver?.disconnect();
-        slot.style.setProperty('--nitro-rendered-height', `${height}px`);
-        slot.toggleAttribute('data-nitro-creative-visible', height > 0);
-        slot.toggleAttribute('data-nitro-placement-empty', height === 0);
-    }
+        window.clearTimeout(state?.emptyResultTimer);
+        const target = height + 'px';
+        const wasEmpty = slot.hasAttribute('data-nitro-placement-empty');
+        if (slot.style.getPropertyValue('--nitro-rendered-height') === target &&
+            slot.hasAttribute(height ? 'data-nitro-placement-sized' : 'data-nitro-placement-empty')) return;
 
-    function finishEmptyPlacement(slot, state, refresh) {
-        if (!refresh || !slot.hasAttribute('data-nitro-creative-visible') || !hasVisibleCreative(slot)) {
-            showPlacement(slot, state);
+        const container = slot.closest('.nitro-ad-container');
+        const previousHeight = container?.getBoundingClientRect().height;
+        const previousSlotHeight = slot.style.getPropertyValue('--nitro-rendered-height');
+        const previousAnimation = placementAnimations.get(slot);
+        previousAnimation?.cancel();
+        slot.style.setProperty('--nitro-rendered-height', target);
+        slot.toggleAttribute('data-nitro-placement-sized', height > 0);
+        slot.toggleAttribute('data-nitro-placement-empty', height === 0);
+        if (!container || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const nextHeight = container.getBoundingClientRect().height;
+        const finish = () => {
+            container.style.removeProperty('height');
+            placementAnimations.delete(slot);
+        };
+        if (previousHeight === nextHeight || (previousHeight < nextHeight && !wasEmpty)) {
+            finish();
             return;
         }
-
-        // Keep the previous creative until Nitro removes or replaces it with a blank frame.
-        state.retainedCreativeObserver?.disconnect();
-        state.retainedCreativeObserver = new MutationObserver(() => {
-            if (!hasVisibleCreative(slot)) showPlacement(slot, state);
-        });
-        state.retainedCreativeObserver.observe(slot, {
-            attributes: true,
-            attributeFilter: ['data-bidder', 'data-ad-status', 'style', 'class', 'hidden', 'src', 'width', 'height'],
-            childList: true,
-            subtree: true
-        });
+        const restoreReservation = () => {
+            slot.removeAttribute('data-nitro-placement-empty');
+            slot.style.setProperty('--nitro-rendered-height', previousSlotHeight);
+        };
+        if (window.gsap) {
+            const tween = window.gsap.fromTo(container, { height: previousHeight }, {
+                height: nextHeight, duration: RESIZE_DURATION / 1000, ease: 'sine.inOut', onComplete: finish
+            });
+            placementAnimations.set(slot, { restoreReservation, cancel() { tween.kill(); finish(); } });
+        } else {
+            const animation = container.animate(
+                [{ height: previousHeight + 'px' }, { height: nextHeight + 'px' }],
+                { duration: RESIZE_DURATION, easing: 'cubic-bezier(.37,0,.63,1)' }
+            );
+            animation.onfinish = finish;
+            placementAnimations.set(slot, {
+                restoreReservation,
+                cancel() { animation.onfinish = null; animation.cancel(); finish(); }
+            });
+        }
     }
 
     function isBlankCreative(adInfo) {
@@ -200,7 +216,13 @@
 
         const previous = placementStates.get(slot);
         if (previous?.requestId === requestId) return;
-        placementStates.set(slot, { requestId, retainedCreativeObserver: previous?.retainedCreativeObserver });
+        window.clearTimeout(previous?.emptyResultTimer);
+        const animation = placementAnimations.get(slot);
+        if (animation && slot.hasAttribute('data-nitro-placement-empty')) {
+            animation.cancel();
+            animation.restoreReservation();
+        }
+        placementStates.set(slot, { requestId });
     }
 
     document.addEventListener('nitroAds.adRequested', trackPlacementRequest);
@@ -217,7 +239,20 @@
         state.status = status;
 
         if (status !== 'filled' || isBlankCreative(adInfo)) {
-            finishEmptyPlacement(slot, state, refresh);
+            if (state.renderedHeight) {
+                showPlacement(slot, state, state.renderedHeight);
+                return;
+            }
+            // Keep the last occupied height between refreshes so content does not jump on each auction.
+            if (refresh && slot.hasAttribute('data-nitro-placement-sized')) return;
+
+            // A timeout can be followed by a late creative from the same request.
+            const delay = status === 'timeout' ? TIMEOUT_RESULT_DELAY : EMPTY_RESULT_DELAY;
+            state.emptyResultTimer = window.setTimeout(() => {
+                if (slot.isConnected && placementStates.get(slot) === state) {
+                    showPlacement(slot, state);
+                }
+            }, delay);
             return;
         }
 
@@ -227,14 +262,27 @@
 
     document.addEventListener('nitroAds.rendered', (event) => {
         const { id, requestId, adInfo, type, late } = event.detail || {};
-        const slot = document.getElementById(id || adInfo?.adUnitCode || '');
-        const state = slot && placementStates.get(slot);
-        if (!state || state.requestId !== (requestId || adInfo?.requestId) || type === 'blank' || isBlankCreative(adInfo)) return;
+        if (type === 'blank' || isBlankCreative(adInfo)) return;
 
+        const placementId = id || adInfo?.adUnitCode;
         const height = getCreativeHeight(adInfo);
+        if (placementId === RIGHT_RAIL_ID) {
+            const close = document.getElementById(RIGHT_RAIL_ID + '-close');
+            const width = Number(adInfo?.width);
+            if (close && height && Number.isFinite(width) && width > 0) {
+                close.style.setProperty('--nitro-rail-creative-half-width', `${width / 2}px`);
+                close.style.setProperty('--nitro-rail-creative-half-height', `${height / 2}px`);
+            }
+            return;
+        }
+
+        const slot = document.getElementById(placementId || '');
+        const state = slot && placementStates.get(slot);
+        if (!state || state.requestId !== (requestId || adInfo?.requestId)) return;
+
         if (!height) return;
         state.renderedHeight = height;
-        if (state.status === 'filled' || (state.status === 'timeout' && late === true)) {
+        if (state.status === 'filled' || late === true) {
             showPlacement(slot, state, height);
         }
     });

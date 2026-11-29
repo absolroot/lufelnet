@@ -512,19 +512,17 @@ async function initializePageContent(options = {}) {
         if (!realSrc) return;
         delete img.dataset.src;
 
-        const spinner = document.createElement('span');
-        spinner.className = 'character-portrait-spinner';
-        spinner.setAttribute('aria-hidden', 'true');
-        img.after(spinner);
-
-        const realImage = new Image();
-        realImage.onload = () => {
-            ResponsiveImages.setRosterPortrait(img, realSrc);
+        const placeholder = img.getAttribute('src');
+        const listeners = new AbortController();
+        img.addEventListener('load', () => {
+            listeners.abort();
             img.classList.add('loaded');
-            spinner.remove();
-        };
-        realImage.onerror = () => spinner.remove();
-        ResponsiveImages.setRosterPortrait(realImage, realSrc);
+        }, { signal: listeners.signal });
+        img.addEventListener('error', () => {
+            listeners.abort();
+            ResponsiveImages.set(img, placeholder, portraitSizes);
+        }, { signal: listeners.signal });
+        ResponsiveImages.setRosterPortrait(img, realSrc);
     }
 
     // IntersectionObserver for lazy image loading
@@ -539,7 +537,6 @@ async function initializePageContent(options = {}) {
 
     // Create card for each character using DocumentFragment (single reflow)
     const fragment = document.createDocumentFragment();
-    const initialSkeletonTransition = cardsContainer.classList.contains('character-cards--loading');
     const currentLang = typeof LanguageRouter !== 'undefined' ? LanguageRouter.getCurrentLanguage() : 'kr';
     const isKrLike = (typeof window.isKrLikeLanguage === 'function')
         ? window.isKrLikeLanguage(currentLang)
@@ -674,33 +671,8 @@ async function initializePageContent(options = {}) {
             loadCardImage(img);
         }
     });
-    if (initialSkeletonTransition) {
-        const skeletonOverlay = document.createElement('div');
-        skeletonOverlay.className = 'character-skeleton-overlay';
-        while (cardsContainer.firstChild) {
-            skeletonOverlay.appendChild(cardsContainer.firstChild);
-        }
-        cardsContainer.replaceChildren(fragment);
-        cardsContainer.appendChild(skeletonOverlay);
-        cardsContainer.classList.remove('character-cards--loading');
-        cardsContainer.classList.add('character-cards--skeleton-fading');
-        // Commit the opaque skeleton layer before starting its fade. Without this,
-        // a fast cached load can coalesce both states into one paint.
-        void skeletonOverlay.offsetWidth;
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                skeletonOverlay.classList.add('is-fading');
-                skeletonOverlay.addEventListener('transitionend', () => {
-                    skeletonOverlay.remove();
-                    cardsContainer.classList.remove('character-cards--skeleton-fading');
-                }, { once: true });
-            });
-        });
-    } else {
-    // 스켈레톤 또는 이전 카드와 한 번에 교체해 빈 그리드 구간을 만들지 않는다.
     cardsContainer.replaceChildren(fragment);
     cardsContainer.classList.remove('character-cards--loading');
-    }
     window.LufelNitroAds?.recordDebugTiming?.('character-first-content', { source: currentLang });
     window.LufelPageEntrance?.finish();
     releaseCharacterLifecycle();

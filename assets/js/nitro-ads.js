@@ -423,22 +423,27 @@
         }
 
         const { fitToContainer = false, mobileSizes, ...baseOptions } = basePreset;
+        const isMobile = window.matchMedia(MOBILE_BANNER_MEDIA_QUERY).matches;
         let preset = baseOptions;
         if (
             (format === 'banner' || format === 'leaderboard' || format === 'multi-size-banner')
-            && window.matchMedia(MOBILE_BANNER_MEDIA_QUERY).matches
+            && isMobile
         ) {
             preset = {
                 ...preset,
                 sizes: preset.sizes.filter(([width, height]) => width <= 320 && height <= 50)
             };
-        } else if (mobileSizes && window.matchMedia(MOBILE_BANNER_MEDIA_QUERY).matches) {
+        } else if (mobileSizes && isMobile) {
             preset = { ...preset, sizes: mobileSizes };
         }
         if (fitToContainer || managed) {
             const container = slot.closest('.nitro-ad-container') || slot;
             const availableWidth = Math.min(slot.clientWidth, container.clientWidth);
             const fittingSizes = preset.sizes.filter(([width]) => width <= availableWidth);
+            if (!fittingSizes.length && isMobile && availableWidth >= 300 &&
+                preset.sizes.some(([width, height]) => width === 320 && height === 50)) {
+                fittingSizes.push([300, 50]);
+            }
             if (!fittingSizes.length) {
                 // Sections populated asynchronously can have zero width on the first pass.
                 waitForPlacementWidth(slot, container);
@@ -465,7 +470,7 @@
             ...preset,
             ...(mediaQuery ? { mediaQuery } : {}),
             visibleMargin,
-            ...(format === 'article' && window.matchMedia('(max-width: 768px)').matches ? { pageInterval: 4 } : {}),
+            ...(format === 'article' && isMobile ? { pageInterval: 4 } : {}),
             ...(slot.dataset.nitroRenderVisibleOnly === 'true' ? {
                 renderVisibleOnly: true
             } : {}),

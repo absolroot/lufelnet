@@ -3351,6 +3351,16 @@ h2 {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.nitro-ad-container--character-operation .nitro-ad-slot[data-nitro-reserve-space="true"] {
+    min-height: 90px;
+}
+
+@media (max-width: 768px) {
+    .nitro-ad-container--character-operation .nitro-ad-slot[data-nitro-reserve-space="true"] {
+        min-height: 50px;
+    }
+}
+
 .settings-card .operation-settings > .setting-section:last-child {
     padding-bottom: 0;
 }

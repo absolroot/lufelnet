@@ -241,9 +241,15 @@
         if (previous?.requestId === requestId) return;
         window.clearTimeout(previous?.emptyResultTimer);
         const animation = placementAnimations.get(slot);
-        if (animation && slot.hasAttribute('data-nitro-placement-empty')) {
-            animation.cancel();
-            animation.restoreReservation();
+        if (slot.hasAttribute('data-nitro-placement-empty')) {
+            if (animation) {
+                animation.cancel();
+                animation.restoreReservation();
+            }
+            if (slot.dataset.nitroReserveSpace === 'true') {
+                slot.removeAttribute('data-nitro-placement-empty');
+                slot.style.removeProperty('--nitro-rendered-height');
+            }
         }
         placementStates.set(slot, { requestId });
     }
@@ -268,6 +274,10 @@
             }
             // Keep the last occupied height between refreshes so content does not jump on each auction.
             if (refresh && slot.hasAttribute('data-nitro-placement-sized')) return;
+
+            // Keep reserved slots measurable after a blank result or a timed-out request.
+            if (slot.dataset.nitroReserveSpace === 'true' &&
+                (status === 'unfilled' || status === 'timeout' || status === 'filled')) return;
 
             // A timeout can be followed by a late creative from the same request.
             const delay = status === 'timeout' ? TIMEOUT_RESULT_DELAY : EMPTY_RESULT_DELAY;

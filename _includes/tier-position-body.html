@@ -135,6 +135,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
         </div>
     </div>
 
+    {% capture tier_filter_section %}
     <!-- Filter section -->
     <div class="filter-section page-entrance-part">
         <div class="filter-header">
@@ -277,6 +278,8 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
 
         </div>
     </div>
+    {% endcapture %}
+    {% if page.tier_mode == 'maker' %}{{ tier_filter_section }}{% endif %}
 
     <!-- Separator line -->
     <div class="separator-line"></div>
@@ -300,6 +303,8 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
             </div>
         </div>
     </div>
+
+    {% unless page.tier_mode == 'maker' %}{{ tier_filter_section }}{% endunless %}
 
     {% include nitro-ad.html id="tier-criteria-banner" format="banner" class="nitro-ad-container--gap-after" placeholder=true %}
 

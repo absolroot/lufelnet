@@ -146,6 +146,7 @@ html:not(.i18n-loading) [data-i18n-tooltip] {
 body {
     background-color: #222222;
     color: #ffffff;
+    caret-color: transparent;
     margin: 0;
     padding: 0;
     line-height: 1.5;
@@ -153,6 +154,14 @@ body {
     opacity: 1;
     transition: opacity 0.3s ease;
     /*letter-spacing: -0.025em; */
+}
+
+input,
+textarea,
+[contenteditable=""],
+[contenteditable="true"],
+[contenteditable="plaintext-only"] {
+    caret-color: auto;
 }
 
 

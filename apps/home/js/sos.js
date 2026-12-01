@@ -135,8 +135,6 @@
     }
     // Reuse existing card if present (unified Boss card)
     let card = container.querySelector('.bosses-card');
-    let hadCountdown = !!(card && card.querySelector('#bosses-countdown'));
-    const hasInitialSkeleton = !!(card && card.querySelector('.home-boss-skeleton'));
     if (!card) {
       card = document.createElement('div');
       card.className = 'bosses-card';
@@ -147,21 +145,6 @@
       const header = document.createElement('div'); header.className = 'bosses-header';
       const t = document.createElement('div'); t.className='bosses-title'; t.textContent = titleByLang();
       header.appendChild(t); card.appendChild(header);
-      hadCountdown = false;
-    }
-
-    if (hasInitialSkeleton) {
-      card.classList.remove('home-boss-skeleton-card');
-      card.removeAttribute('aria-hidden');
-    }
-
-    // When SOS wins the initial race, retain a correctly sized placeholder
-    // until the guild boss loader replaces it with its section.
-    if (!card.querySelector('.guildboss-section, .bosses-loading-placeholder')) {
-      const placeholder = document.createElement('div');
-      placeholder.className = 'home-panel-skeleton bosses-loading-placeholder';
-      placeholder.setAttribute('aria-hidden', 'true');
-      card.appendChild(placeholder);
     }
 
     // section wrapper to add spacing for sos part
@@ -242,7 +225,7 @@
     });
 
     section.appendChild(list);
-    if (!container.querySelector('.bosses-card')) container.replaceChildren(card);
+    if (!card.parentNode) container.appendChild(card);
 
     // Countdown only if not already running from bosses.js
     const endStr = data && data.data && data.data.endTime; const endUTC=endStr?parseRegionLocalToUTC(endStr, region):null;

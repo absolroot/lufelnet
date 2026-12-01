@@ -555,7 +555,18 @@
 .home-boss-skeleton-card { box-sizing: border-box; width: 100%; max-width: 1200px; margin: 24px auto 0; padding: 20px; background: var(--card-background); border-bottom: 3px solid var(--border-red); border-radius: 10px; }
 .bosses-update-pending { margin: 16px 0 4px; color: #aaa; }
 #home-bosses-root { width: 100%; margin: 24px 0 0; color: #eee; }
-.bosses-card > .bosses-loading-placeholder { min-height: 574px; margin: 0; border-radius: 8px; }
+.bosses-card > .bosses-loading-placeholder { min-height: 574px; margin: 0; }
+.home-boss-skeleton-heading { width: 104px; min-height: 16px; margin-bottom: 18px; border-radius: 4px; }
+.home-boss-skeleton-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.home-boss-skeleton-grid > .home-panel-skeleton { min-height: 190px; }
+@media (max-width: 768px) {
+    .home-boss-skeleton-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #home-bosses-root :is(.guildboss-section, .sos-section, .bosses-update-pending) {
+        animation: home-item-entrance .42s cubic-bezier(.2, .7, .3, 1) both;
+    }
+}
 .home-row-skeleton { min-height: 95px; display: flex; gap: 15px; align-items: center; padding: 15px; box-sizing: border-box; border-bottom: 1px solid rgba(255,255,255,.05); }
 .home-row-skeleton i { display: block; flex: 0 0 100px; width: 100px; height: 65px; border-radius: 6px; background: rgba(255,255,255,.1); }
 .home-row-skeleton span { width: min(56%, 420px); height: 48px; border-radius: 6px; background: rgba(255,255,255,.1); }

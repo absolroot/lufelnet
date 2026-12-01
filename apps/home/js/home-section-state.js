@@ -140,7 +140,8 @@
       const selector = staggerSelectors[id];
       if (root.dataset.pageEntranceStagger) window.LufelPageEntrance?.stagger(root);
       else if (selector) staggerItems(root, selector);
-      else window.requestAnimationFrame(() => root.classList.add('home-section-ready'));
+      // Boss modes arrive independently and animate as each section is inserted.
+      else if (id !== 'bosses') window.requestAnimationFrame(() => root.classList.add('home-section-ready'));
       announce(root, text('home_section_ready', 'Content loaded.'));
       return;
     }

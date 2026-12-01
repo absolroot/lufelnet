@@ -213,7 +213,18 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
     <!-- Guild Bosses Section -->
     {% include nitro-ad.html id="home-bosses-banner" format="banner" class="nitro-ad-container--home-bosses" placeholder=true %}
-    <div id="home-bosses-root" class="page-entrance-part section-card-cut" data-home-section="bosses" aria-busy="true"><div class="bosses-card home-boss-skeleton-card" aria-hidden="true"><div class="home-panel-skeleton bosses-loading-placeholder" aria-hidden="true"></div></div></div>
+    <div id="home-bosses-root" class="section-card-cut" data-home-section="bosses" aria-busy="true">
+        <div class="bosses-card home-boss-skeleton-card" aria-hidden="true">
+            <div class="bosses-loading-placeholder">
+                <div class="home-panel-skeleton home-boss-skeleton-heading"></div>
+                <div class="home-boss-skeleton-grid">
+                    <div class="home-panel-skeleton"></div>
+                    <div class="home-panel-skeleton"></div>
+                    <div class="home-panel-skeleton"></div>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="separator-line"></div>
     <div class="guides-container page-entrance-part section-card-cut">
         <div class="posts-header">

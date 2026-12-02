@@ -57,6 +57,7 @@ class Navigation {
                 article: '아티클',
                 scheduleRelease: '출시 일정',
                 pullPlanner: '계약 플래너',
+                pullSimulator: '계약 시뮬레이터',
                 materialCalc: '육성 계산기',
                 defenseCalc: '방어력 감소 계산기',
                 criticalCalc: '크리티컬 계산기',
@@ -87,6 +88,7 @@ class Navigation {
                 article: 'Articles',
                 scheduleRelease: 'Release Schedule',
                 pullPlanner: 'Pull Planner',
+                pullSimulator: 'Pull Simulator',
                 materialCalc: 'Progression',
                 defenseCalc: 'Defense Reduction',
                 criticalCalc: 'Critical Rate',
@@ -117,6 +119,7 @@ class Navigation {
                 article: '攻略記事',
                 scheduleRelease: 'リリース',
                 pullPlanner: 'ガチャプランナー',
+                pullSimulator: '契約シミュレーター',
                 materialCalc: '育成',
                 defenseCalc: '防御力減少',
                 criticalCalc: 'クリティカル',
@@ -147,6 +150,7 @@ class Navigation {
                 article: '攻略',
                 scheduleRelease: '上线日程',
                 pullPlanner: '抽卡规划器',
+                pullSimulator: '契约模拟器',
                 materialCalc: '养成计算器',
                 defenseCalc: '防御力降低计算器',
                 criticalCalc: '暴击率计算器',
@@ -181,13 +185,13 @@ class Navigation {
             kr: krLikeMenus,
             en: [
                 'character', 'persona', 'revelations-info', 'synergy', 'wonderweapon', 'maps', 'article',
-                'schedule-release', 'pull-calc', 'material-calc', 'defense-calc', 'critical-calc', 'share', 'pullTracker',
+                'schedule-release', 'pull-calc', 'pull-simulator', 'material-calc', 'defense-calc', 'critical-calc', 'share', 'pullTracker',
                 'tier', 'tactic-library', 'tactic-maker', 'astrolabe', 'velvet-trial',
                 'gallery', 'about'
             ],
             jp: [
                 'character', 'persona', 'revelations-info', 'synergy', 'wonderweapon', 'maps', 'article',
-                'schedule-release', 'pull-calc', 'material-calc', 'defense-calc', 'critical-calc', 'share', 'pullTracker',
+                'schedule-release', 'pull-calc', 'pull-simulator', 'material-calc', 'defense-calc', 'critical-calc', 'share', 'pullTracker',
                 'tier', 'tactic-library', 'tactic-maker', 'astrolabe', 'velvet-trial',
                 'gallery', 'about'
             ],
@@ -217,6 +221,7 @@ class Navigation {
                 items: [
                     { key: 'schedule-release', textKey: 'scheduleRelease', icon: 'schedule.png', url: `/${currentLang}/schedule/` },
                     { key: 'pull-calc', textKey: 'pullPlanner', icon: 'pull-calc.png', url: `/${currentLang}/pull-calc/` },
+                    { key: 'pull-simulator', textKey: 'pullSimulator', icon: 'pull-calc.png', url: `/${currentLang}/pull-simulator/` },
                     { key: 'material-calc', textKey: 'materialCalc', icon: 'material.png', url: `/${currentLang}/material-calc/` },
                     { key: 'defense-calc', textKey: 'defenseCalc', icon: 'defense-calc.png', url: `/${currentLang}/defense-calc/` },
                     { key: 'critical-calc', textKey: 'criticalCalc', icon: 'critical.png', url: `/${currentLang}/critical-calc/` },

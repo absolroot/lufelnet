@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="{{ page.html_lang }}"><meta charset="utf-8">
+<title>{{ page.title }}</title>
+<link rel="canonical" href="{{ page.sim_url }}">
+<script>
+  const simulator = new URL('{{ page.sim_url }}');
+  for (const key of ['server','times']) {
+    const value = new URLSearchParams(location.search).get(key);
+    if (value !== null) simulator.searchParams.set(key, value);
+  }
+  location.replace(simulator.href);
+</script>
+<a href="{{ page.sim_url }}">{{ page.title }}</a></html>

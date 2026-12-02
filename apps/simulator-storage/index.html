@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Simulator storage transfer</title>
+<script>
+// Served at https://lufel.net/apps/simulator-storage/ for the new simulator.
+(() => {
+  if (window.parent === window || location.origin !== 'https://lufel.net') return;
+  const simulator = 'https://sim.lufel.net';
+  const profile = /^lufel-contract-local-v2(?:-global)?(?:-times\d+(?:\.\d+)?(?:e[+-]?\d+)?)?(?:-journal(?:\/[a-f0-9]{32})?)?$/;
+  const scope = /^p5x-download-scope-v1(?:-(?:en|jp|cn))?(?:-(?:asia|global))?$/;
+  const settings = new Set(['p5x-contract-sound', 'p5x-contract-skip-movies', 'p5x-contract-predownload']);
+  try {
+    const entries = Object.keys(localStorage)
+      .filter(key => profile.test(key) || scope.test(key) || settings.has(key))
+      .map(key => [key, localStorage.getItem(key)]);
+    window.parent.postMessage({type: 'lufel-simulator-storage-v1', entries}, simulator);
+  } catch {
+    window.parent.postMessage({type: 'lufel-simulator-storage-unavailable'}, simulator);
+  }
+})();
+</script></html>

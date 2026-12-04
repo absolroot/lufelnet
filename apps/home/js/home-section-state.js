@@ -53,7 +53,13 @@
     return document.querySelector(`[data-home-section="${id}"]`);
   }
 
+  const earlySections = {
+    bosses: { rootMargin: '800px', idleTimeout: 400 },
+    tactics: { rootMargin: '1000px', idleTimeout: 900 }
+  };
+
   function prepareSection(id, task) {
+    const early = earlySections[id];
     const root = rootFor(id);
     const lifecycle = window.LufelPageLifecycle;
     if (!root || !lifecycle?.afterFirstRender || !window.IntersectionObserver) {
@@ -70,9 +76,15 @@
     };
     const observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) start();
-    }, { rootMargin: '120px' });
+    }, { rootMargin: early?.rootMargin ?? '120px' });
     observer.observe(root);
-    lifecycle.afterFirstRender(start);
+    if (early) {
+      window.requestAnimationFrame(() => {
+        if (started) return;
+        if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: early.idleTimeout });
+        else window.setTimeout(start, early.idleTimeout);
+      });
+    } else lifecycle.afterFirstRender(start);
   }
 
   function clearStatus(root) {

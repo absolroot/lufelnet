@@ -44,24 +44,6 @@ function getHomeTacticCharacterImageUrl(name) {
   return `${BASE_URL}/assets/img/tier/${encodeURIComponent(name)}.webp`;
 }
 
-function preloadHomeTacticPortraits(tactics) {
-  const names = new Set();
-  (tactics || []).forEach(tactic => {
-    try {
-      normalizeHomePreviewParty(tactic.party).forEach(member => {
-        if (member?.name && member.name !== '원더' && member.name !== 'Wonder') names.add(member.name);
-      });
-    } catch (_) { }
-  });
-
-  names.forEach(name => {
-    const image = new Image();
-    image.decoding = 'async';
-    try { image.fetchPriority = 'high'; } catch (_) { image.setAttribute('fetchpriority', 'high'); }
-    TierImages.set(image, getHomeTacticCharacterImageUrl(name), 'clamp(38px, 12vw, 52px)');
-  });
-}
-
 async function waitHomeTacticI18nReady() {
   if (!window.__HOME_I18N_READY__) return;
   try {
@@ -121,7 +103,6 @@ async function loadHomeTacticsOnce(currentLang) {
     window.__HOME_LANG__ = rawLang || 'kr';
 
     const tactics = await fetchPublicHomeTactics(rawLang);
-    preloadHomeTacticPortraits(tactics);
 
     postsListEl.innerHTML = '';
     tactics.forEach(t => {
@@ -301,7 +282,6 @@ function createHomePreviewFromParty(party) {
     charImg.title = member.name;
     charImg.loading = 'eager';
     charImg.decoding = 'async';
-    charImg.setAttribute('fetchpriority', 'high');
     TierImages.set(charImg, getHomeTacticCharacterImageUrl(member.name), 'clamp(38px, 12vw, 52px)');
     container.appendChild(charImg);
 
@@ -312,7 +292,7 @@ function createHomePreviewFromParty(party) {
       ritualImg.src = `${BASE_URL}/assets/img/ritual/num${ritualLevel}.png`;
       const rawLang = detectHomeTacticRawLang();
       ritualImg.alt = formatTemplate(homeTacticT('tactic_ritual_alt', '의식 {value}', rawLang), ritualLevel);
-      ritualImg.loading = 'lazy';
+      ritualImg.loading = 'eager';
       ritualImg.decoding = 'async';
       ritualImg.setAttribute('fetchpriority', 'low');
       container.appendChild(ritualImg);

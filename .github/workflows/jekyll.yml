@@ -79,7 +79,7 @@ jobs:
       with:
         name: github-pages
         path: ${{ runner.temp }}/artifact.tar
-        compression-level: 0
+          compression-level: 6
         retention-days: 1
         if-no-files-found: error
 

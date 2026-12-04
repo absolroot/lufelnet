@@ -66,21 +66,24 @@ jobs:
         working-directory: .
     
     - name: Build site
-      run: bundle exec ruby scripts/build/_jekyll.rb --release-pack "$RUNNER_TEMP/rendered.bin" --config _config.yml,_config.full-build.yml
+      run: bundle exec ruby scripts/build/_jekyll.rb --config _config.yml,_config.full-build.yml
 
     - name: Validate sitemap outputs
       run: npm run seo:sitemap:check
 
-    - name: Package public files
-      run: python3 scripts/build/_package-pages.py _site "$RUNNER_TEMP/artifact.tar" "$RUNNER_TEMP/rendered.bin"
+    - name: Prepare public files
+      run: |
+        rm -rf -- _site/assets/img/character-detail/png _site/assets/img/persona/png _site/assets/img/character-cards/png
+        test ! -e _site/apps/patch-console
+        test ! -e _site/apps/patch-console-state
+        test ! -e _site/apps/patch-console.html
+        test ! -e _site/apps/patch-console.js
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-pages-artifact@v4
       with:
-        name: github-pages
-        path: ${{ runner.temp }}/artifact.tar
+        path: _site
         retention-days: 1
-        if-no-files-found: error
 
   # Deployment job
   deploy:

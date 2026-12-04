@@ -59,7 +59,9 @@ jobs:
       run: npm run assets:hashes:test && npm run assets:cache-policy:test
 
     - name: Test media routing
-      run: node --test _workers/pages-media/worker.test.mjs
+      run: |
+        node --test _workers/pages-media/*.test.mjs
+        python3 scripts/build/test-pages-media.py
 
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
@@ -81,9 +83,17 @@ jobs:
         test ! -e _site/apps/patch-console-state
         test ! -e _site/apps/patch-console.html
         test ! -e _site/apps/patch-console.js
-        python3 scripts/build/pages-media.py prepare _site
+
+    - name: Check media size budget (PR only)
+      if: github.event_name == 'pull_request'
+      run: python3 scripts/build/pages-media.py _site --check-only
+
+    - name: Publish and verify public media
+      if: github.event_name == 'push'
+      run: python3 scripts/build/pages-media.py _site
 
     - name: Upload artifact
+      if: github.event_name == 'push'
       uses: actions/upload-pages-artifact@v4
       with:
         path: _site
@@ -91,6 +101,7 @@ jobs:
 
   # Deployment job
   deploy:
+    if: github.event_name == 'push'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

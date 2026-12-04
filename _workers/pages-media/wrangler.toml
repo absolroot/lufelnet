@@ -12,6 +12,22 @@ zone_name = "lufel.net"
 pattern = "lufel.net/apps/guides/data/assets/*"
 zone_name = "lufel.net"
 
+[[routes]]
+pattern = "lufel.net/assets/media/*"
+zone_name = "lufel.net"
+
+[[routes]]
+pattern = "lufel.net/__pages_media_release/*"
+zone_name = "lufel.net"
+
 [[r2_buckets]]
 binding = "MEDIA"
 bucket_name = "lufelnet-pages-media"
+
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "MediaBudget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MediaBudget"]

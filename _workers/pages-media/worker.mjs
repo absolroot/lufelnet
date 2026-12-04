@@ -1,8 +1,19 @@
+import { canRead } from './budget.mjs';
+import { entries, mediaIndex, serveIndexed } from './indexed.mjs';
+import { release } from './publish.mjs';
+export { MediaBudget } from './budget.mjs';
+
 const GALLERY = 'assets/img/gallery/';
 const GUIDES = 'apps/guides/data/assets/';
 const TYPES = new Map([
     ['avif', 'image/avif'], ['gif', 'image/gif'], ['jpeg', 'image/jpeg'],
     ['jpg', 'image/jpeg'], ['png', 'image/png'], ['webp', 'image/webp']
+]);
+const EXTRA = new Map([
+    ['mp4', 'video/mp4'], ['webm', 'video/webm'], ['mp3', 'audio/mpeg'],
+    ['ogg', 'audio/ogg'], ['m4a', 'audio/mp4'], ['wav', 'audio/wav'],
+    ['pdf', 'application/pdf'], ['zip', 'application/zip'], ['bin', 'application/octet-stream'],
+    ['woff', 'font/woff'], ['woff2', 'font/woff2']
 ]);
 
 export function imagePath(pathname) {
@@ -15,16 +26,18 @@ export function imagePath(pathname) {
     if (parts.some(part => !part || part.startsWith('.') || /[/\\\u0000-\u001f]/.test(part))) return null;
     const path = parts.join('/');
     const name = parts.at(-1);
-    const type = name.includes('.') && TYPES.get(name.split('.').at(-1).toLowerCase());
+    const extension = name.includes('.') && name.split('.').at(-1).toLowerCase();
+    const type = TYPES.get(extension) || (path.startsWith('assets/media/') && EXTRA.get(extension));
     if (!type) return null;
     const tail = path.slice(GALLERY.length);
-    if (path.startsWith(GUIDES) || (path.startsWith(GALLERY) && (!tail.includes('/') || tail.startsWith('allout/')))) {
+    if (path.startsWith('assets/media/') || path.startsWith(GUIDES) ||
+        (path.startsWith(GALLERY) && (!tail.includes('/') || tail.startsWith('allout/')))) {
         return { path, type };
     }
     return null;
 }
 
-function rangeFor(value, size) {
+export function rangeFor(value, size) {
     const match = /^bytes=(\d*)-(\d*)$/.exec(value || '');
     if (!match) return null;
     const [, first, last] = match;
@@ -87,16 +100,40 @@ async function fetchImage(request, bucket, image) {
 export default {
     async fetch(request, env, ctx) {
         const url = new URL(request.url);
+        const publishPrefix = '/__pages_media_release/';
+        if (url.pathname.startsWith(publishPrefix)) return release(request, env, url.pathname.slice(publishPrefix.length));
         const image = imagePath(url.pathname);
         if (!image || !['GET', 'HEAD'].includes(request.method)) return fetch(request);
+
+        if (env.BUDGET) {
+            const index = await mediaIndex();
+            const entry = entries(index, image.path);
+            if (entry) return await serveIndexed(request, env, ctx, image.path, image.type, entry, rangeFor) || fetch(request);
+            if (index) {
+                const origin = await fetch(request);
+                if (origin.status !== 404) return origin;
+                const updated = entries(await mediaIndex(true), image.path);
+                if (!updated) return origin;
+                const response = await serveIndexed(request, env, ctx, image.path, image.type, updated, rangeFor);
+                if (response) {
+                    ctx.waitUntil(origin.body?.cancel() || Promise.resolve());
+                    return response;
+                }
+                return origin;
+            }
+        }
 
         const cacheable = request.method === 'GET' && !url.searchParams.has('pages_media_verify') &&
             !['Range', 'If-None-Match', 'If-Modified-Since', 'Cache-Control'].some(name => request.headers.has(name));
         const cache = cacheable ? caches.default : null;
         try {
-            const cached = await cache?.match(request);
+            const cached = await cache?.match(request).catch(() => null);
             if (cached) return cached;
-            const result = await fetchImage(request, env.MEDIA, image);
+            const bucket = env.BUDGET ? {
+                head: async (...args) => await canRead(env) ? env.MEDIA.head(...args) : null,
+                get: async (...args) => await canRead(env) ? env.MEDIA.get(...args) : null
+            } : env.MEDIA;
+            const result = await fetchImage(request, bucket, image);
             if (result) {
                 if (cache && result.status === 200) ctx.waitUntil(cache.put(request, result.clone()).catch(() => {}));
                 return result;
@@ -104,6 +141,17 @@ export default {
         } catch (error) {
             console.warn('R2 media unavailable', error.message);
         }
-        return fetch(request);
+        const origin = await fetch(request);
+        if (env.BUDGET && origin.status === 404) {
+            const updated = entries(await mediaIndex(true), image.path);
+            if (updated) {
+                const response = await serveIndexed(request, env, ctx, image.path, image.type, updated, rangeFor);
+                if (response) {
+                    ctx.waitUntil(origin.body?.cancel() || Promise.resolve());
+                    return response;
+                }
+            }
+        }
+        return origin;
     }
 };

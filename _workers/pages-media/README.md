@@ -1,11 +1,19 @@
-# Pages media
+# 루페르넷 미디어 배포
 
-GitHub Pages serves the site and its regular assets. A Worker serves selected gallery originals, All-Out images, and guide images from the private `lufelnet-pages-media` R2 bucket using their original same-origin URLs. The selected image bytes and formats match the Git files. Gallery thumbnails and all other site routes continue through Pages. Missing R2 objects are passed to the existing origin.
+GitHub Pages는 페이지와 일반 자산을 계속 제공합니다. 갤러리 원본·총공격 이미지, 공략 이미지, `assets/media/`의 공개 미디어와 첨부파일은 기존 URL에서 원본 바이트 그대로 제공합니다. 다른 경로의 신규 이미지와 일반 파일은 기존 Pages 빌드에 자동으로 들어갑니다.
 
-## Release
+## 자동 배포
 
-1. When an image under the selected paths changes or is added, run `python scripts/build/pages-media.py publish` from the release checkout. It uses an existing Wrangler session or `CLOUDFLARE_API_TOKEN` and verifies the uploaded size and digest. It processes Git-tracked public image files and never deletes stored objects.
-2. Deploy the Worker when its code or routing changes with `npx --yes wrangler@4.145.0 deploy --config _workers/pages-media/wrangler.toml`. Test with `node --test _workers/pages-media/worker.test.mjs`.
-3. The Pages workflow verifies each candidate using a same-origin HEAD request and compares the Worker’s ETag and byte length to the build. It keeps unpublished candidates in Pages, blocks stale R2 copies, and stops if the resulting output reaches 1,000,000,000 bytes. Only exact matches are removed from the generated output.
+1. `main`에 푸시하면 GitHub Actions가 최종 빌드와 Git 원본이 일치하는 파일을 수집합니다. 운영 배포 워크플로의 단기 OIDC 토큰으로만 Worker 업로드 경로에 접근합니다.
+2. R2 목록을 한 번 읽고 기존 파일을 재사용합니다. 새 내용은 SHA-256 이름으로 한 번만 업로드하고, 이름이 다른 동일 파일도 같은 객체를 사용합니다. 경로와 해시가 연결된 인덱스는 Pages 배포본과 함께 공개됩니다. 빌드에서만 생성됐거나 Git 원본과 다른 파일은 Pages에 남습니다.
+3. 일반 요청은 콘텐츠 해시로 엣지 캐시를 공유합니다. HEAD와 ETag 재검증은 인덱스에서 응답하므로 R2 본문을 읽지 않습니다. R2 한도에 도달하거나 읽기에 실패하면 현재 배포 커밋의 공개 GitHub 원본을 같은 URL 뒤에서 제공합니다. 배포 시점에 GitHub 원본까지 확인할 수 없는 신규 후보는 Pages에 남기며, 최종 크기가 1GB에 도달하면 배포를 중단합니다.
 
-For troubleshooting, run `python scripts/build/pages-media.py prepare _site --check-only` on a fresh build. It reports the projected output size with the usual source PNG exclusions and checks all candidates without changing the build directory. The Worker stays independent of the Pages release so a failed Pages deployment leaves the current site and the image routes in place.
+자동화가 적용되는 첨부파일 형식은 `scripts/build/pages-media.py`의 `IMAGES`와 `EXTRA`에 정의돼 있습니다. Worker 코드나 경로를 변경했을 때는 `npx --yes wrangler@4.145.0 deploy --config _workers/pages-media/wrangler.toml`로 배포합니다. 로컬 빌드 크기는 `python scripts/build/pages-media.py _site --check-only`로 예상할 수 있습니다.
+
+## 무료 사용량 보호
+
+루페르넷에 저장 2.5GB, UTC 월간 Class A 25,000건, Class B 2,000,000건 상한을 둡니다. 기존 객체를 포함해 저장량을 계산하며, 실패한 쓰기도 예약량에 보수적으로 반영합니다. 읽기 예약량이 소진되면 다음 달까지 R2 조회 대신 GitHub 원본을 사용합니다. 이 상한은 루페르넷 Worker를 통과하는 작업에 적용됩니다. 시뮬레이터와 다른 계정 내 작업에는 각자 사용량이 더해집니다. [R2 무료 한도](https://developers.cloudflare.com/r2/pricing/)
+
+2026-12-04 17:47 KST 계정 조회에서 루페르넷 버킷은 739,381,686바이트, 시뮬레이터 버킷은 808,743,171바이트였습니다. 직전 24시간에는 두 버킷의 객체 본문 읽기가 158건, 객체 HEAD가 1,228건, 객체 쓰기가 702건이었습니다. 루페르넷 버킷은 이 날 설치했으므로 603개 초기 복제와 배포 전후 HEAD 검사도 이 수치에 포함됩니다. [R2 분석 지표](https://developers.cloudflare.com/r2/platform/metrics-analytics/)
+
+같은 바이트를 가진 두 파일을 기존 운영 경로에서 각각 7회 측정했습니다. 첫 샘플은 캐시 예열로 제외했습니다. 6.41MB 파일의 전체 전송 중앙값은 R2 일반 URL 551ms, Pages 580ms였고, 2.17MB 파일은 각각 412ms와 401ms였습니다. R2 캐시 우회 경로는 각각 592ms와 467ms였습니다. 측정은 한 클라이언트에서 여러 아시아 엣지를 거쳤으므로 사이트 전체나 다른 지역의 성능을 대표하지 않습니다.

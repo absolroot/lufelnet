@@ -1,4 +1,4 @@
-"""Publish byte-identical public images to R2 and verify them before reducing Pages output."""
+"""Automatically publish byte-identical public assets before a Pages deployment."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -6,28 +6,36 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
+import threading
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
-BUCKET = 'lufelnet-pages-media'
-ACCOUNT = 'a0cdf7a5259c07c3848a8dc658a94e6b'
 PUBLIC = 'https://lufel.net'
+RELEASE = PUBLIC + '/__pages_media_release'
+RAW = 'https://raw.githubusercontent.com/absolroot/lufelnet/'
 GALLERY = 'assets/img/gallery/'
 GUIDES = 'apps/guides/data/assets/'
-FORMATS = {'.avif', '.gif', '.jpeg', '.jpg', '.png', '.webp'}
+MEDIA = 'assets/media/'
+IMAGES = {'.avif', '.gif', '.jpeg', '.jpg', '.png', '.webp'}
+EXTRA = {'.mp4', '.webm', '.mp3', '.ogg', '.m4a', '.wav', '.pdf', '.zip', '.bin', '.woff', '.woff2'}
 PAGES_LIMIT = 1_000_000_000
-SOURCE_IMAGE_DIRS = ('assets/img/character-detail/png/', 'assets/img/persona/png/', 'assets/img/character-cards/png/')
+UPLOAD_MAX = 32 * 1024 ** 2
+SOURCE_DIRS = ('assets/img/character-detail/png/', 'assets/img/persona/png/', 'assets/img/character-cards/png/')
 
 
 def selected(route):
     parts = route.split('/')
-    if any(not part or part.startswith('.') or '\\' in part for part in parts):
+    if any(not part or part.startswith('.') or '\\' in part or any(ord(char) < 32 for char in part) for part in parts):
         return False
-    if Path(route).suffix.lower() not in FORMATS:
+    suffix = Path(route).suffix.lower()
+    if route.startswith(MEDIA):
+        return suffix in (IMAGES | EXTRA)
+    if suffix not in IMAGES:
         return False
     if route.startswith(GUIDES):
         return True
@@ -37,17 +45,21 @@ def selected(route):
     return False
 
 
-def route_digest(path):
+def digests(path):
+    sha = hashlib.sha256()
+    md5 = hashlib.md5(usedforsecurity=False)
     with path.open('rb') as stream:
-        digest = hashlib.file_digest(stream, lambda: hashlib.md5(usedforsecurity=False)).hexdigest()
-    return digest, path.stat().st_size
+        while chunk := stream.read(1024 * 1024):
+            sha.update(chunk)
+            md5.update(chunk)
+    return sha.hexdigest(), md5.hexdigest()
 
 
 def request(url, *, headers=None, data=None, method='GET'):
     for attempt in range(4):
         try:
-            with urlopen(Request(url, data=data, method=method, headers=headers or {}), timeout=60) as res:
-                return res.status, {name.lower(): value for name, value in res.headers.items()}, res.read()
+            with urlopen(Request(url, data=data, method=method, headers=headers or {}), timeout=90) as res:
+                return res.read()
         except HTTPError as exc:
             if exc.code not in {429, 500, 502, 503, 504} or attempt == 3:
                 raise
@@ -57,127 +69,159 @@ def request(url, *, headers=None, data=None, method='GET'):
         time.sleep(2 ** attempt)
 
 
-def candidate_sources():
-    tracked = subprocess.check_output(
-        ['git', 'ls-files', '-z', '--', GALLERY, GUIDES], cwd=ROOT
-    ).decode('utf-8').split('\0')
-    return [(route, ROOT / route) for route in tracked if selected(route)]
+class Publisher:
+    """Short-lived OIDC tokens are scoped by the production Worker to main pushes."""
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.token = None
+        self.expires = 0
+
+    def headers(self):
+        with self.lock:
+            if time.monotonic() >= self.expires:
+                endpoint = os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']
+                joiner = '&' if '?' in endpoint else '?'
+                auth = os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']
+                response = request(endpoint + joiner + 'audience=' + quote(RELEASE, safe=''),
+                                   headers={'Authorization': 'Bearer ' + auth})
+                self.token = json.loads(response)['value']
+                self.expires = time.monotonic() + 210
+            return {'Authorization': 'Bearer ' + self.token}
+
+    def inventory(self):
+        try:
+            rows = json.loads(request(RELEASE + '/inventory', headers=self.headers()))
+        except HTTPError as exc:
+            if exc.code != 507:
+                raise
+            return {}
+        return {row[0]: (int(row[1]), row[2]) for row in rows}
+
+    def upload(self, sha, source, size):
+        try:
+            response = request(RELEASE + '/' + sha, data=source.read_bytes(), method='PUT',
+                               headers={**self.headers(), 'Content-Type': 'application/octet-stream'})
+        except HTTPError as exc:
+            if exc.code != 507:
+                raise
+            return None
+        result = json.loads(response)
+        expected = 'objects/' + sha
+        if result['key'] != expected or result['size'] != size:
+            raise RuntimeError('R2 did not acknowledge the expected immutable object')
+        return expected
 
 
-def publish():
-    token = os.environ.get('CLOUDFLARE_API_TOKEN')
-    if not token:
-        npx = 'npx.cmd' if os.name == 'nt' else 'npx'
-        credential = subprocess.run(
-            [npx, '--offline', 'wrangler@4.145.0', 'auth', 'token', '--json'],
-            check=True, capture_output=True, text=True, timeout=60
-        )
-        token = json.loads(credential.stdout)['token']
-    endpoint = f'https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/r2/buckets/{BUCKET}/objects'
-    headers = {'Authorization': f'Bearer {token}'}
-
-    def cloudflare(url, **options):
-        request_headers = {**headers, 'Content-Type': 'application/octet-stream'} if 'data' in options else headers
-        _, _, body = request(url, headers=request_headers, **options)
-        doc = json.loads(body)
-        if not doc.get('success'):
-            raise RuntimeError('Cloudflare rejected the R2 request')
-        return doc
-
-    inventory = {}
-    params = {'limit': 1000}
-    while True:
-        doc = cloudflare(endpoint + '?' + urlencode(params))
-        inventory.update((row['key'], row) for row in doc['result'])
-        cursor = doc.get('result_info', {}).get('cursor')
-        if not cursor:
-            break
-        if params.get('cursor') == cursor:
-            raise RuntimeError('Cloudflare R2 pagination did not advance')
-        params['cursor'] = cursor
-
-    def sync(item):
-        route, path = item
-        digest, size = route_digest(path)
-
-        def matches(row):
-            return int(row.get('size', -1)) == size and str(row.get('etag', '')).strip('"') == digest
-
-        if matches(inventory.get(route, {})):
-            return 0
-        new = cloudflare(endpoint + '/' + quote(route), data=path.read_bytes(), method='PUT')['result']
-        if not matches(new):
-            raise RuntimeError(f'R2 did not confirm {route}: expected {size} bytes, returned {new.get("size")}')
-        return size
-
-    sources = candidate_sources()
-    if not sources:
-        raise RuntimeError('No tracked public images found')
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        sizes = list(pool.map(sync, sources))
-    print(f'R2 verified {len(sources):,} files, uploaded {sum(size > 0 for size in sizes):,} files ({sum(sizes):,} bytes)')
+def raw_available(commit, route, size):
+    # The immutable commit guarantees the bytes; verify the public fallback answers before offloading.
+    url = RAW + commit + '/' + quote(route)
+    completed = subprocess.run(
+        ['curl', '--silent', '--show-error', '--head', '--output', os.devnull, '--max-time', '20',
+         '--retry', '2', '--write-out', '{"status":%{http_code},"headers":%{header_json}}', url],
+        check=True, capture_output=True, text=True, encoding='utf-8'
+    )
+    response = json.loads(completed.stdout)
+    length = response['headers'].get('content-length')
+    return response['status'] == 200 and (not length or length == [str(size)])
 
 
-def prepare(site, check_only):
+def prepare(site, check_only=False, publisher=None, raw_check=raw_available):
     if not (site / 'index.html').is_file() or not (site / 'CNAME').is_file():
         raise RuntimeError('Expected a complete Jekyll deployment output')
-    files = [path for path in site.rglob('*') if path.is_file()]
-    candidates = [(path.relative_to(site).as_posix(), path) for path in files]
+    routes = [(path.relative_to(site).as_posix(), path) for path in site.rglob('*') if path.is_file()]
     if check_only:
-        files = [path for route, path in candidates if not route.startswith(SOURCE_IMAGE_DIRS)]
-    candidates = [(route, path) for route, path in candidates if selected(route)]
+        routes = [(route, path) for route, path in routes if not route.startswith(SOURCE_DIRS)]
+    tracked = set(subprocess.check_output(
+        ['git', 'ls-files', '-z', '--', GALLERY, GUIDES, MEDIA], cwd=ROOT
+    ).decode('utf-8').split('\0'))
+    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    if not re.fullmatch('[a-f0-9]{40}', commit):
+        raise RuntimeError('Expected a full Git commit ID')
+    if not check_only and os.environ.get('GITHUB_SHA') != commit:
+        raise RuntimeError('Media release must use the exact GitHub Actions checkout')
 
-    def verified(item):
-        route, path = item
-        if path.is_symlink():
+    def candidate(item):
+        route, built = item
+        if not selected(route) or route not in tracked:
+            return None
+        original = ROOT / route
+        if built.is_symlink() or original.is_symlink():
             raise RuntimeError(f'Refusing to offload a symlink: {route}')
-        digest, size = route_digest(path)
-        url = PUBLIC + '/' + quote(route) + '?pages_media_verify=1'
-        completed = subprocess.run(
-            ['curl', '--silent', '--show-error', '--head', '--output', os.devnull,
-             '--max-time', '15', '--retry', '3', '--retry-max-time', '45',
-             '--write-out', '{"status":%{http_code},"headers":%{header_json}}', url],
-            check=True, capture_output=True, text=True, encoding='utf-8'
-        )
-        response = json.loads(completed.stdout)
-        if response['status'] == 404:
+        size = built.stat().st_size
+        if not size or size != original.stat().st_size:
             return None
-        if response['status'] != 200:
-            raise RuntimeError(f'Production verification returned HTTP {response["status"]} for {route}')
-        headers = response['headers']
-        if headers.get('x-lufelnet-media') != ['r2']:
+        sha, md5 = digests(built)
+        if digests(original)[0] != sha:
             return None
-        if headers.get('content-length') != [str(size)] or headers.get('etag') != [f'"{digest}"']:
-            raise RuntimeError(f'R2 file differs from the build: {route}. Publish the new image first.')
-        return path, size
+        return route, built, size, sha, md5
 
-    with ThreadPoolExecutor(max_workers=12) as pool:
-        matches = [item for item in pool.map(verified, candidates) if item is not None]
-    old = sum(path.stat().st_size for path in files)
-    freed = sum(size for _, size in matches)
-    if old - freed >= PAGES_LIMIT:
-        raise RuntimeError(f'Pages output would be {old - freed:,} bytes. Limit: {PAGES_LIMIT:,} bytes.')
-    if not check_only:
-        for path, _ in matches:
-            path.unlink()
-    print(f'Pages: {old:,} -> {old - freed:,} bytes. R2 confirmed {len(matches):,}/{len(candidates):,} images.')
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        candidates = [row for row in pool.map(candidate, routes) if row]
+    old = sum(path.stat().st_size for _, path in routes)
+    if check_only:
+        projected = old - sum(item[2] for item in candidates)
+        print(f'Eligible media: {len(candidates):,} files. Projected Pages bytes: {projected:,} of {PAGES_LIMIT:,}.')
+        if projected >= PAGES_LIMIT:
+            raise RuntimeError('Projected Pages output is oversized even after offload')
+        return
+
+    inventory = publisher.inventory()
+    # Reuse the existing media on migration and deduplicate even if identical files have different public names.
+    legacy = {(size, etag): key for key, (size, etag) in inventory.items() if selected(key)}
+    unique = {sha: (built, size, md5) for _, built, size, sha, md5 in candidates}
+
+    def reuse_or_upload(item):
+        sha, (built, size, md5) = item
+        key = 'objects/' + sha
+        if inventory.get(key, (0, ''))[0] == size:
+            return sha, key, False
+        match = legacy.get((size, md5))
+        if match:
+            return sha, match, False
+        if size <= UPLOAD_MAX:
+            uploaded = publisher.upload(sha, built, size)
+            if uploaded:
+                return sha, uploaded, True
+        return sha, None, False
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        storage = {sha: (key, uploaded) for sha, key, uploaded in pool.map(reuse_or_upload, unique.items())}
+
+    def released(item):
+        route, built, size, sha, _ = item
+        key, _ = storage[sha]
+        if not key and not raw_check(commit, route, size):
+            return None
+        return (route, built, size, sha, key)
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        matches = [row for row in pool.map(released, candidates) if row]
+
+    index = json.dumps({'version': 1, 'commit': commit, 'files': {
+        route: [sha, size, key] for route, _, size, sha, key in matches
+    }}, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    final = old - sum(size for _, _, size, _, _ in matches) + len(index)
+    if final >= PAGES_LIMIT:
+        raise RuntimeError(f'Pages output would be {final:,} bytes. Limit: {PAGES_LIMIT:,} bytes.')
+    target = site / 'assets' / 'pages-media-index.json'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(index)
+    for _, path, _, _, _ in matches:
+        path.unlink()
+    print(f'Pages: {old:,} -> {final:,} bytes. {len(matches):,} offloaded, '
+          f'{sum(uploaded for _, uploaded in storage.values()):,} new R2 objects, '
+          f'{sum(key is None for _, _, _, _, key in matches):,} GitHub fallbacks.')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    commands = parser.add_subparsers(dest='command', required=True)
-    commands.add_parser('publish')
-    output = commands.add_parser('prepare')
-    output.add_argument('site', type=Path)
-    output.add_argument('--check-only', action='store_true')
+    parser.add_argument('site', type=Path)
+    parser.add_argument('--check-only', action='store_true')
     args = parser.parse_args()
-    if args.command == 'publish':
-        publish()
-    else:
-        site = args.site.resolve()
-        if not site.is_relative_to(ROOT / '_site'):
-            raise RuntimeError('The output must be inside this checkout’s _site directory')
-        prepare(site, args.check_only)
+    site = args.site.resolve()
+    if not site.is_relative_to(ROOT / '_site'):
+        raise RuntimeError('The output must be inside this checkout’s _site directory')
+    prepare(site, args.check_only, Publisher())
 
 
 if __name__ == '__main__':

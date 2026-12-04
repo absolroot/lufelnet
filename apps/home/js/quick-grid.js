@@ -29,7 +29,7 @@
         tacticLibrary: 'quick_tactic_library',
         tacticMaker: 'quick_tactic_maker',
         tier: 'quick_tier',
-        guide: 'quick_guide',
+        pullSimulator: 'quick_pull_simulator',
         gallery: 'quick_gallery',
         synergy: 'quick_synergy',
         schedule: 'quick_schedule',
@@ -54,7 +54,7 @@
         criticalCalc: 'quick_tip_critical_calc',
         tacticLibrary: 'quick_tip_tactic_library',
         tacticMaker: 'quick_tip_tactic_maker',
-        guide: 'quick_tip_guide',
+        pullSimulator: 'quick_tip_pull_simulator',
         tier: 'quick_tip_tier',
         gallery: 'quick_tip_gallery',
         schedule: 'quick_tip_schedule',
@@ -73,7 +73,7 @@
         tacticLibrary: '택틱 도서관',
         tacticMaker: '택틱 메이커',
         tier: '티어',
-        guide: '아티클',
+        pullSimulator: '계약 시뮬레이터',
         gallery: '갤러리',
         synergy: '협력자',
         schedule: '스케줄',
@@ -99,7 +99,7 @@
         criticalCalc: 'Calculate critical chance values.',
         tacticLibrary: 'Browse community tactic posts.',
         tacticMaker: 'Create and share your own tactics.',
-        guide: 'Open system guides and tutorials.',
+        pullSimulator: 'Simulate character and weapon pulls.',
         tier: 'Check the latest tier lists.',
         gallery: 'Explore the image gallery.',
         schedule: 'Check global release schedules.',
@@ -191,7 +191,7 @@
         revelations: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/qishi.png`,
         wonderweapon: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/wonder-weapon.png`,
         maps: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/maps.png`,
-        pullTracker: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/pull.png`,
+        pullTracker: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/jiaohu-dollMachine.png`,
         pullTracker_global: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/pull-stat.png`,
         materialCalc: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/material.png`,
         defenseCalc: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/defense-calc.png`,
@@ -199,7 +199,7 @@
         tacticLibrary: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/tactic.png`,
         tacticMaker: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/tactic-maker.png`,
         tier: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/tier.png`,
-        guide: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/article.png`,
+        pullSimulator: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/pull.png`,
         gallery: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/gallery.png`,
         schedule: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/schedule.png`,
         synergy: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/synergy.png`,
@@ -224,7 +224,6 @@
         tacticLibrary: '/tactic/library/',
         tacticMaker: '/tactic-maker/',
         tier: '/tier/',
-        guide: '/article/',
         gallery: '/gallery/',
         schedule: '/schedule/',
         synergy: '/synergy/',
@@ -232,15 +231,19 @@
     };
 
     const buildHref = (key, lang) => {
+        if (key === 'pullSimulator') {
+            const simulatorLocale = ({ tw: 'cn', sea: 'en', es: 'en' })[lang] || lang;
+            return `https://sim.lufel.net/${simulatorLocale}/`;
+        }
         const base = typeof BASE_URL !== 'undefined' ? BASE_URL : '';
         const path = pathMap[key] || '/';
         const url = new URL(`${base}/${lang}${path}`, window.location.origin);
         return window.__LUFEL_SPANISH_PAGE__?.resolveRoute?.(url.pathname) || url.pathname;
     };
 
-    const KR_LIKE_ITEMS = ['character', 'persona', 'revelations', 'synergy', 'wonderweapon', 'maps', 'astrolabe', 'velvetTrial', 'pullTracker', 'pullTracker_global', 'materialCalc', 'defenseCalc', 'criticalCalc', 'tacticLibrary', 'tacticMaker', 'guide', 'tier', 'gallery'];
+    const KR_LIKE_ITEMS = ['character', 'persona', 'revelations', 'synergy', 'wonderweapon', 'maps', 'astrolabe', 'velvetTrial', 'pullTracker', 'pullTracker_global', 'materialCalc', 'defenseCalc', 'criticalCalc', 'tacticLibrary', 'tacticMaker', 'pullSimulator', 'tier', 'gallery'];
     const CN_ITEMS = KR_LIKE_ITEMS.filter((key) => key !== 'velvetTrial');
-    const GLOBAL_ITEMS = ['character', 'persona', 'revelations', 'synergy', 'wonderweapon', 'maps', 'astrolabe', 'velvetTrial', 'pullTracker', 'materialCalc', 'defenseCalc', 'criticalCalc', 'tacticLibrary', 'guide', 'tier', 'schedule', 'pullCalc', 'gallery'];
+    const GLOBAL_ITEMS = ['character', 'persona', 'revelations', 'synergy', 'wonderweapon', 'maps', 'astrolabe', 'velvetTrial', 'materialCalc', 'defenseCalc', 'criticalCalc', 'tacticLibrary', 'pullSimulator', 'tier', 'schedule', 'pullTracker', 'pullCalc', 'gallery'];
 
     const getItems = (lang) => {
         if (lang === 'kr') {

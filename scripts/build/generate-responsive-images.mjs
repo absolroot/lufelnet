@@ -9,7 +9,7 @@ const cacheFile = 'scripts/build/_responsive-images.json';
 const widthsFile = '_data/responsive_images.json';
 const runtimeFile = 'assets/js/responsive-images.js';
 const iconWidths = [16, 24, 32, 48, 64, 96];
-const navIcons = new Set('article astrolabe critical defense-calc gallery guaidao home maps material persona2 pull-calc pull-stat pull qishi schedule synergy tactic-maker tactic tier velvet-trial wonder-weapon'.split(' ').map(name => name + '.png'));
+const navIcons = new Set('article astrolabe critical defense-calc gallery guaidao home jiaohu-dollMachine maps material persona2 pull-calc pull-stat pull qishi schedule synergy tactic-maker tactic tier velvet-trial wonder-weapon'.split(' ').map(name => name + '.png'));
 
 const personaIconDirectory = 'apps/persona/persona_icon';
 const portraitIcons = new Set((await readdir(path.join(imageRoot, 'persona')))

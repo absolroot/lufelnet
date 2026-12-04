@@ -330,7 +330,7 @@ window.I18N_NAV_ES = {
         sectionGuide: 'Guías', sectionTools: 'Herramientas', sectionMeta: 'Estrategia y pruebas', sectionSite: 'Sitio',
         character: 'Personajes', persona: 'Personas', revelationsInfo: 'Revelaciones', synergy: 'Sinergias',
         wonderweapon: 'Dagas de Wonder', maps: 'Mapas', article: 'Artículos', scheduleRelease: 'Calendario',
-        pullPlanner: 'Planificador de contratos', materialCalc: 'Materiales de mejora', defenseCalc: 'Reducción de defensa',
+        pullPlanner: 'Planificador de contratos', pullSimulator: 'Simulador de contratos', materialCalc: 'Materiales de mejora', defenseCalc: 'Reducción de defensa',
         criticalCalc: 'Probabilidad de crítico', revelationSetting: 'Compartir revelaciones', shareHub: 'Compartir', pullTrackerIndividual: 'Estadísticas de contratos',
         pullTrackerGlobal: 'Estadísticas globales', payCalc: 'Calculadora de compras', tier: 'Clasificación',
         tacticLibrary: 'Biblioteca de tácticas', tacticMaker: 'Editor de tácticas', astrolabe: 'Astrolabio',

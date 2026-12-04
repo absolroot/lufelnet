@@ -208,7 +208,7 @@ class Navigation {
 
         const krLikeMenus = [
             'character', 'persona', 'revelations-info', 'synergy', 'wonderweapon', 'maps', 'article',
-            'material-calc', 'defense-calc', 'critical-calc', 'share', 'pullTracker', 'pay-calc',
+            'pullSimulator', 'material-calc', 'defense-calc', 'critical-calc', 'share', 'pullTracker', 'pay-calc',
             'tier', 'tactic-library', 'tactic-maker', 'astrolabe', 'velvet-trial',
             'gallery', 'about'
         ];
@@ -219,13 +219,13 @@ class Navigation {
             kr: krLikeMenus,
             en: [
                 'character', 'persona', 'revelations-info', 'synergy', 'wonderweapon', 'maps', 'article',
-                'schedule-release', 'pull-calc', 'material-calc', 'defense-calc', 'critical-calc', 'share', 'pullTracker',
+                'schedule-release', 'pull-calc', 'pullSimulator', 'material-calc', 'defense-calc', 'critical-calc', 'share', 'pullTracker',
                 'tier', 'tactic-library', 'tactic-maker', 'astrolabe', 'velvet-trial',
                 'gallery', 'about'
             ],
             jp: [
                 'character', 'persona', 'revelations-info', 'synergy', 'wonderweapon', 'maps', 'article',
-                'schedule-release', 'pull-calc', 'material-calc', 'defense-calc', 'critical-calc', 'share', 'pullTracker',
+                'schedule-release', 'pull-calc', 'pullSimulator', 'material-calc', 'defense-calc', 'critical-calc', 'share', 'pullTracker',
                 'tier', 'tactic-library', 'tactic-maker', 'astrolabe', 'velvet-trial',
                 'gallery', 'about'
             ],
@@ -255,11 +255,12 @@ class Navigation {
                 items: [
                     { key: 'schedule-release', textKey: 'scheduleRelease', icon: 'schedule.png', url: `/${currentLang}/schedule/` },
                     { key: 'pull-calc', textKey: 'pullPlanner', icon: 'pull-calc.png', url: `/${currentLang}/pull-calc/` },
+                    { key: 'pullSimulator', textKey: 'pullSimulator', icon: 'pull.png', url: `https://sim.lufel.net/${spanish ? 'en' : currentLang}/`, external: true },
                     { key: 'material-calc', textKey: 'materialCalc', icon: 'material.png', url: `/${currentLang}/material-calc/` },
                     { key: 'defense-calc', textKey: 'defenseCalc', icon: 'defense-calc.png', url: `/${currentLang}/defense-calc/` },
                     { key: 'critical-calc', textKey: 'criticalCalc', icon: 'critical.png', url: `/${currentLang}/critical-calc/` },
                     { key: 'share', textKey: 'shareHub', icon: 'shouji-shemei01.png', url: `/${currentLang}/share/` },
-                    { key: 'pullTracker', textKey: 'pullTracker', icon: 'pull.png', url: `/${currentLang}/pull-tracker/` },
+                    { key: 'pullTracker', textKey: 'pullTracker', icon: 'jiaohu-dollMachine.png', url: `/${currentLang}/pull-tracker/` },
                     { key: 'pay-calc', textKey: 'payCalc', icon: 'calculator.png', url: `/${currentLang}/pay-calc/` }
                 ]
             },
@@ -292,7 +293,7 @@ class Navigation {
 
             return sections.map(section => {
                 const visibleItems = section.items.filter(item => currentMenus.includes(item.key) ||
-                    (spanish && localizedHref(item.url).startsWith('/es/')));
+                    (spanish && !item.external && localizedHref(item.url).startsWith('/es/')));
                 if (visibleItems.length === 0) return '';
                 return `
                     <div class="nav-section" data-section="${section.key}">
@@ -304,7 +305,7 @@ class Navigation {
                         </div>
                         <div class="nav-section-items">
                             ${visibleItems.map(item => `
-                                <a href="${BASE_URL}${localizedHref(item.url)}" class="nav-section-item" data-nav="${item.key}">
+                                <a href="${item.external ? item.url : BASE_URL + localizedHref(item.url)}" class="nav-section-item" data-nav="${item.key}">
                                     <img fetchpriority="low" ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/nav/${item.icon}`, '22px')} alt="" class="nav-item-icon" />
                                     <span>${texts[item.textKey] || (item.key === 'pullTracker' ? pullTrackerFallbackText : item.textKey)}</span>
                                 </a>
@@ -493,7 +494,7 @@ class Navigation {
 
         // 활성 페이지 처리
         const menuLinks = [...mainNavEl.querySelectorAll('a.nav-section-item')];
-        const matchingLink = menuLinks.find(link => link.pathname === location.pathname);
+        const matchingLink = menuLinks.find(link => link.origin === location.origin && link.pathname === location.pathname);
         if (matchingLink || activePage) {
             // 이전 data-nav 값과의 호환성 매핑
             const activePageAliases = {

@@ -37,6 +37,21 @@
                 other: ['Add lufel.net to your blocker’s allowlist or exceptions.', 'If you use DNS blocking, also allow s.nitropay.com.', 'Reload after saving the change.']
             }
         },
+        es: {
+            eyebrow: 'Anuncios', title: '¿Quieres permitir anuncios en LufelNet?',
+            body: 'Los anuncios nos ayudan a ofrecer guías y datos de forma gratuita.',
+            reassurance: 'El cambio solo afecta a este sitio y puedes deshacerlo cuando quieras.',
+            status: 'Las solicitudes de anuncios están bloqueadas', guideLabel: 'Cómo permitir anuncios',
+            officialGuide: 'Ver la ayuda oficial', close: 'Ahora no', refresh: 'Recargar después de permitir anuncios',
+            steps: {
+                ublock: ['Abre uBlock Origin en la barra del navegador.', 'Pulsa el botón de encendido para permitir anuncios en lufel.net.', 'Recarga la página.'],
+                adguard: ['Abre AdGuard en la barra del navegador o en la aplicación.', 'Desactiva la protección para este sitio o añade lufel.net a las excepciones.', 'Recarga la página.'],
+                adblock: ['Abre AdBlock en la barra del navegador.', 'Añade lufel.net a las excepciones o pausa AdBlock para este sitio.', 'Recarga la página.'],
+                abp: ['Abre Adblock Plus en la barra del navegador.', 'En los ajustes, añade lufel.net a los sitios permitidos.', 'Recarga la página.'],
+                brave: ['Abre el icono de escudos junto a la barra de direcciones.', 'Desactiva los escudos para lufel.net.', 'Recarga la página.'],
+                other: ['Añade lufel.net a las excepciones del bloqueador.', 'Si usas un filtro DNS, permite también s.nitropay.com.', 'Guarda el cambio y recarga la página.']
+            }
+        },
         kr: {
             eyebrow: '광고 표시 설정', title: '광고 표시를 허용해 주실 수 있을까요?',
             body: '루페르넷은 광고 수익으로 공략과 데이터를 무료로 제공하고 있습니다.',
@@ -182,7 +197,12 @@
             const imageUrl = GUIDE_IMAGES[key];
             if (imageUrl) {
                 const media = element('figure', 'lufel-allowlist-panel__media');
-                const image = element('img', ''); image.src = imageUrl; image.loading = 'lazy'; image.decoding = 'async'; image.alt = `${PROVIDERS.find(([provider]) => provider === key)[1]} guide`;
+                const providerName = PROVIDERS.find(([provider]) => provider === key)[1];
+                const image = element('img', '');
+                image.src = imageUrl;
+                image.loading = 'lazy';
+                image.decoding = 'async';
+                image.alt = lang() === 'es' ? `Guía de ${providerName}` : `${providerName} guide`;
                 media.append(image); panel.append(media);
             }
             if (LINKS[key]) {

@@ -1,5 +1,4 @@
-{%- assign social_images = site.data.social_images -%}
-{%- assign social_image = social_images.files[page.image] | default: social_images.default -%}
+{%- assign social_image = site.data.social_images.files[page.image] | default: site.data.social_images.default -%}
 {%- assign social_image_path = social_image.url | default: '/assets/img/home/SEO.png' -%}
 {%- assign social_image_url = social_image_path | absolute_url -%}
 <meta property="og:image" content="{{ social_image_url | escape }}">

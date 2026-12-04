@@ -1,5 +1,6 @@
 (async () => {
     const tooltipUrl = document.currentScript.dataset.tooltipSrc;
+    const charactersUrl = document.currentScript.dataset.charactersSrc;
     try { await (window.__pullI18nReady || Promise.resolve()); } catch (_) { }
 
     function tr(key, fallback) {
@@ -115,7 +116,7 @@
         const guideBtn = document.getElementById('openGuideBtn');
         if (guideBtn) {
             guideBtn.querySelector('span').textContent = t.inputLabel;
-            const targetLang = ['kr', 'en', 'jp', 'cn'].includes(lang) ? lang : 'kr';
+            const targetLang = ['kr', 'en', 'jp', 'cn', 'es'].includes(lang) ? lang : 'kr';
             guideBtn.href = `${window.BASE_URL || ''}/${targetLang}/pull-tracker/url-guide/`;
         }
         document.getElementById('trackerUrlLabel').textContent = tr('individual.entry.url');
@@ -703,39 +704,12 @@
         return window.WeaponData || null;
     }
 
-    function getWeaponManifestNames() {
-        try {
-            if (Array.isArray(window.WEAPON_FILE_CHARACTER_NAMES) && window.WEAPON_FILE_CHARACTER_NAMES.length) {
-                return new Set(window.WEAPON_FILE_CHARACTER_NAMES);
-            }
-        } catch (_) { }
-        return null;
-    }
-
-    let __weaponManifestLoading = null;
-    async function loadWeaponManifest() {
-        if (getWeaponManifestNames()) return;
-        if (__weaponManifestLoading) return __weaponManifestLoading;
-        __weaponManifestLoading = new Promise((resolve) => {
-            try {
-                const base = (typeof window.BASE_URL !== 'undefined') ? window.BASE_URL : '';
-                const s = document.createElement('script');
-                s.src = `${base}/data/weapon-manifest.js?v=${Date.now()}`;
-                s.onload = () => resolve();
-                s.onerror = () => resolve();
-                document.head.appendChild(s);
-            } catch (_) { resolve(); }
-        });
-        return __weaponManifestLoading;
-    }
-
     async function loadCharacters() {
         if (getCharData()) return;
         await new Promise((resolve) => {
             try {
                 const s = document.createElement('script');
-                const base = (typeof window.BASE_URL !== 'undefined') ? window.BASE_URL : '';
-                s.src = `${base}/data/character_info.js?v=${Date.now()}`;
+                s.src = charactersUrl;
                 s.onload = () => resolve();
                 s.onerror = () => resolve();
                 document.head.appendChild(s);
@@ -750,49 +724,7 @@
         }*/
     }
 
-    // 무기 데이터는 이제 /data/characters/<캐릭터>/weapon.js 에서만 관리
-    let __weaponsLoading = null;
-    async function loadWeapons() {
-        if (__weaponsLoading) return __weaponsLoading;
-        __weaponsLoading = (async () => {
-            try {
-                // 글로벌 컨테이너 보장
-                window.WeaponData = window.WeaponData || {};
-                window.enCharacterWeaponData = window.enCharacterWeaponData || {};
-                window.jpCharacterWeaponData = window.jpCharacterWeaponData || {};
-                window.cnCharacterWeaponData = window.cnCharacterWeaponData || {};
-
-                const base = (typeof window.BASE_URL !== 'undefined') ? window.BASE_URL : '';
-                const ver = (typeof window.APP_VERSION !== 'undefined') ? window.APP_VERSION : Date.now();
-                await loadWeaponManifest();
-                const weaponManifest = getWeaponManifestNames();
-                const chars = Object.keys(getCharData() || {}).filter((name) => !weaponManifest || weaponManifest.has(name));
-                if (!chars.length) return;
-
-                const tasks = chars.map(async (name) => {
-                    try {
-                        const url = `${base}/data/characters/${encodeURIComponent(name)}/weapon.js?v=${ver}`;
-                        const response = await fetch(url, { cache: 'no-store' });
-                        if (!response.ok) return;
-                        const code = await response.text();
-                        if (!code) return;
-                        const s = document.createElement('script');
-                        s.text = `${code}\n//# sourceURL=${url}`;
-                        // 404 등 에러는 무시하고 계속 진행 (콘솔 에러는 브라우저가 표시하지만 프로세스는 계속됨)
-                        document.head.appendChild(s);
-                        s.remove();
-                    } catch (_) {
-                        // 에러 발생해도 계속 진행
-                        
-                    }
-                });
-                await Promise.all(tasks);
-                // 스크립트 로드 후 데이터가 설정될 시간을 약간 대기
-                await new Promise(resolve => setTimeout(resolve, 100));
-            } catch (_) { }
-        })();
-        return __weaponsLoading;
-    }
+    const loadWeapons = window.loadPullTrackerWeaponNames;
 
     // manual-editor에서 사용할 수 있도록 window에 노출
     try {
@@ -1759,6 +1691,9 @@
         const base = [info.name, info.name_en, info.name_jp, info.name_cn, info.codename, info.codename_en]
             .map(v => (v == null ? '' : String(v).trim()))
             .filter(Boolean);
+        if (lang === 'es' && window.LufelSpanishNames) {
+            base.push(window.LufelSpanishNames.character(info.name_en) || '', window.LufelSpanishNames.codename(info.codename_en || info.codename) || '');
+        }
         if (lang === 'jp') {
             const extra = [];
             for (const s of base) {
@@ -1774,6 +1709,10 @@
 
     function charNameByLang(info) {
         if (!info) return '';
+        if (lang === 'es') {
+            const name = info.codename_en || info.codename || info.name_en || info.name || '';
+            return window.LufelSpanishNames?.codename(name) || name;
+        }
         if (lang === 'en') return String(info.codename_en || info.codename || info.name_en || info.name || '').trim();
         if (lang === 'jp') return String(info.name_jp || info.name || '').trim();
         if (lang === 'cn') return String(info.name_cn || info.name || '').trim();
@@ -1852,6 +1791,10 @@
                         if (!k.startsWith('weapon')) continue;
                         const vname = v && typeof v.name === 'string' ? v.name.trim() : '';
                         if (vname && vname === needle) return { ownerKey: charKey, weaponKey: k };
+                        const spanish = window.LufelSpanishWeaponSlots?.[charKey]?.[k];
+                        if (spanish?.name === needle || spanish?.patchName === needle) {
+                            return { ownerKey: charKey, weaponKey: k };
+                        }
                     }
                 }
             }
@@ -1861,13 +1804,13 @@
 
     function weaponNameByLang(ownerKey, weaponKey) {
         try {
-            const db = (lang === 'en') ? (window.enCharacterWeaponData || getWeaponData())
+            const db = (lang === 'en' || lang === 'es') ? (window.enCharacterWeaponData || getWeaponData())
                 : (lang === 'jp') ? (window.jpCharacterWeaponData || getWeaponData())
                     : (lang === 'cn') ? (window.cnCharacterWeaponData || getWeaponData())
                     : getWeaponData();
             const entry = db && db[ownerKey] && db[ownerKey][weaponKey];
             const n = entry && entry.name ? String(entry.name).trim() : '';
-            return n || null;
+            return (lang === 'es' && window.LufelSpanishWeaponSlots?.[ownerKey]?.[weaponKey]?.name) || n || null;
         } catch (_) { return null; }
     }
 

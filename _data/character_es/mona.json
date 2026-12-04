@@ -1,0 +1,37 @@
+{
+  "role": "Sanador de Viento",
+  "review": {
+    "review": "Morgana consume sus acumulaciones para **curar automáticamente a todo el equipo** cuando un aliado con menos del 70% de sus PS ataca.\n\nSus curaciones pueden ser críticas. Como su curación base es modesta, **conviene dar prioridad a la probabilidad de crítico**. La tercera habilidad inflige daño físico y puede reducir los puntos de derribo si asesta un golpe crítico.\n\nTras el lanzamiento, la llegada de sanadores como MARIAN redujo su presencia en las composiciones de equipo.",
+    "pros": ["Su HIGHLIGHT puede revivir a un aliado.", "Cura automáticamente a todo el equipo."],
+    "cons": ["Aporta pocas mejoras adicionales al equipo.", "No puede eliminar los efectos negativos que reducen atributos."]
+  },
+  "skill": {
+    "skill1": {"name": "Torbellino de Misiles", "description": "Inflige daño de Viento a un enemigo equivalente al 146.4%/161.4%/155.4%/170.4% del Ataque y le aplica Azotado por el Viento durante 2 turnos. Puede obtener 1 acumulación de Caballería. La probabilidad es igual a su probabilidad de crítico actual."},
+    "skill2": {"name": "Brisa Curativa", "description": "Restaura a todo el equipo PS equivalentes al 37.6%/37.6%/39.9%/39.9% del Ataque de Morgana + 1069/1300/1315/1546 y cura 1 dolencia elemental. Si cura una dolencia elemental, obtiene 1 acumulación de Caballería."},
+    "skill3": {"name": "Puño Gentil", "description": "Reduce un 20% la precisión de esta habilidad, aumenta un 30% su probabilidad de crítico e inflige daño físico a un enemigo equivalente al 128.9%/142.1%/136.9%/150.1% del Ataque. Si el golpe es crítico, obtiene 1 acumulación de Caballería."},
+    "skill_highlight": {"name": "HIGHLIGHT", "description": "Inflige daño de Viento a un enemigo equivalente al 227.8%/251.1%/241.8%/265.1% del Ataque y revive a 1 aliado caído con el 20% de sus PS."},
+    "passive1": {"name": "Caballero enmascarado", "description": "Al curar con Caballería, aumenta la probabilidad de crítico un 30.0%.\nSi la curación es crítica, Caballería restaura PS adicionales equivalentes al 24.0% del Ataque de Morgana + 720."},
+    "passive2": {"name": "Método Morgana", "description": "Reduce un 15.0% el coste de PE de todo el equipo."}
+  },
+  "weapon": {
+    "weapon4-1": {"name": "Shamshir", "skill_name": "Ladrón nocturno", "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al curar a un aliado con el 80% de sus PS o más, le otorga Luz de Luna. Durante 2 turnos, Luz de Luna aumenta sus PS un 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% y su Ataque un 4.0%/5.3%/5.3%/6.7%/6.7%/8.0%/8.0%."},
+    "weapon4-2": {"name": "Cucharón de Cazador de Cabezas", "skill_name": "¡Cuidado!", "description": "Aumenta la probabilidad de crítico un 5.9%/5.9%/7.6%/7.6%/9.3%/9.3%/11.0%. Al atacar con una habilidad, restaura al aliado con menos PS una cantidad equivalente al 6.3%/8.0%/8.0%/9.7%/9.7%/11.4%/11.4% del Ataque. También tiene un 2.0%/3.0%/3.0%/4.0%/4.0%/5.0%/5.0% de probabilidad de causar Olvido al objetivo durante 1 turno."},
+    "weapon5-1": {"name": "Legado dorado", "skill_name": "¡Todo mío!", "description": "Aumenta la probabilidad de crítico un 18.0%/18.0%/23.4%/23.4%/28.8%/28.8%/34.2%. Cuando una habilidad asesta un golpe crítico a un enemigo, inflige daño adicional equivalente al 10.0%/13.3%/13.3%/16.7%/16.7%/20.0%/20.0% de los PS máximos, con un límite del 100.0%/133.3%/133.3%/166.7%/166.7%/200.0%/200.0% del Ataque. Al usar una habilidad de curación, restaura también el 9.0%/11.8%/11.8%/14.6%/14.6%/17.4%/17.4% de los PS máximos del objetivo. Si una habilidad falla, obtiene Caballería de inmediato."}
+  },
+  "ritual": {
+    "r0": "Favor de Morgana",
+    "r0_detail": "Cuando Morgana usa una habilidad distinta de la anterior, obtiene 1 acumulación de Caballería, hasta un máximo de 3.\nSi un aliado con menos del 70% de sus PS ataca con una habilidad, un HIGHLIGHT o una Teúrgia, se activa una Resonancia. Morgana consume 1 acumulación de Caballería para restaurar a todo el equipo PS equivalentes al 10% de su Ataque + 150/225/300 en los niveles 1/50/70, respectivamente.",
+    "r1": "Orgullo Maravilloso",
+    "r1_detail": "Caballería también restaura a los aliados con menos del 50% de sus PS una cantidad adicional equivalente al 30% del Ataque de Morgana.",
+    "r2": "Amuleto de Gato Negro",
+    "r2_detail": "Al usar Brisa Curativa, la curación del objetivo principal aumenta un 33%.",
+    "r3": "Acicalarse",
+    "r3_detail": "Aumenta en 3 los niveles de Brisa Curativa y Tácticas de Ladrón.",
+    "r4": "Cuidados Posteriores",
+    "r4_detail": "Mejora el HIGHLIGHT. Al revivir a un aliado, le restaura PS adicionales equivalentes al 60% del Ataque de Morgana + 800.",
+    "r5": "Modo Orejas de Avión",
+    "r5_detail": "Aumenta en 3 los niveles de Torbellino de Misiles y Puño Gentil.",
+    "r6": "¡Mira, Un Tesoro!",
+    "r6_detail": "Puño Gentil deja de sufrir la penalización de precisión. Aumenta un 15% el daño que recibe el objetivo durante 2 turnos."
+  }
+}

@@ -1,0 +1,21 @@
+window.I18N_PAGE_ABOUT_ES = {
+    siteTitle: 'LufelNet',
+    contactTitle: 'Contacto y sugerencias',
+    specialThanksTitle: 'Agradecimientos especiales',
+    supportersListTitle: 'Personas que apoyan LufelNet',
+    thanksTitle: 'Agradecimientos',
+    recentUpdatesTitle: 'Últimas novedades',
+    donateButton: 'Apoyar el proyecto',
+    supportersButton: 'Ver colaboradores',
+    supportersModalTitle: 'Personas que apoyan LufelNet',
+    showMoreButton: 'Ver el historial de cambios',
+    originalUpdate: 'Texto original',
+    copySuccessText: '¡Copiado!',
+    copyFailedText: 'No se pudo copiar.',
+    languageNotice: 'Cuando aún no se ha confirmado el nombre en español de un objeto o una habilidad, la guía conserva el nombre del juego en inglés.',
+    siteDescription: 'LufelNet es una web independiente de guías de Persona 5: The Phantom X. Nació para ayudar a más personas a disfrutar del juego.<br><br><strong>En las guías de estrategia colaboran jugadores destacados del servidor coreano.</strong>',
+    contactDescription: 'Si encuentras un error o algún dato incorrecto, escríbenos.',
+    donationMessage: 'Mantengo LufelNet porque disfruto jugando a P5X.<br>Tu apoyo me ayuda a seguir mejorando la web. ¡Muchas gracias!',
+    donateDescription: 'LufelNet sigue en marcha gracias a tu apoyo.',
+    donationInlineText: 'Mantengo LufelNet porque disfruto jugando a P5X.<br>Tu apoyo me ayuda a seguir mejorando la web. ¡Muchas gracias!'
+};

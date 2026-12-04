@@ -1,0 +1,485 @@
+{
+  "data": {
+    "item": [
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303207.png",
+        "name": "Brazalete de plata",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 2,
+            "moneyName": "Moneda del evento",
+            "price": 13600,
+            "resetType": "Sin reposición",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 68
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303242.png",
+        "name": "Guía gastronómica gourmet",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 2,
+            "moneyName": "Moneda del evento",
+            "price": 6400,
+            "resetType": "Sin reposición",
+            "shopName": "Librería Taiheido"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 32
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303222.png",
+        "name": "Funda para maceta",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 2,
+            "moneyName": "Moneda del evento",
+            "price": 6000,
+            "resetType": "Sin reposición",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 30
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-606313.png",
+        "name": "Juego de herramientas",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 2,
+            "moneyName": "Moneda del evento",
+            "price": 13600,
+            "resetType": "Sin reposición",
+            "shopName": "Triple Siete"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 68
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303206.png",
+        "name": "Almohada Suave",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 27600,
+            "resetType": "Sin reposición",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 138
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-317013.png",
+        "name": "Manta Suave",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 18400,
+            "resetType": "Sin reposición",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 92
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303265.png",
+        "name": "Broche Moonlight",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 48400,
+            "resetType": "Sin reposición",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 242
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303248.png",
+        "name": "Revista de moda",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 6000,
+            "resetType": "Sin reposición",
+            "shopName": "Librería Taiheido"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 30
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303229.png",
+        "name": "Perfume de diseñador",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 13600,
+            "resetType": "Sin reposición",
+            "shopName": "Aohige"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 68
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303209.png",
+        "name": "Rompecabezas 3D de 48 caras",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 11200,
+            "resetType": "Sin reposición",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 56
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303245.png",
+        "name": "Kendama",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 6800,
+            "resetType": "Sin reposición",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 34
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-606321.png",
+        "name": "Caja de sushi para llevar",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 15600,
+            "resetType": "Sin reposición",
+            "shopName": "Triple Siete"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 78
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-606322.png",
+        "name": "Lata de wagyu A5 para gatos",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 12800,
+            "resetType": "Sin reposición",
+            "shopName": "Triple Siete"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 64
+      }
+    ],
+    "name": "Morgana",
+    "special_award": [
+      {
+        "award": {
+          "name": null
+        },
+        "quest": 30363,
+        "rank": 1,
+        "skill": {
+          "affix": "211",
+          "description": "En el modo de combate de la aventura distorsionada, sube en 1 el nivel de Conciencia de la unidad de prueba Morgana Starlight. Además, aumenta el daño crítico del grupo un 7,5% en la aventura distorsionada.",
+          "effect": "2",
+          "icon": "PC067_03_12_33_02.png",
+          "name": "Ritmo de la danza del viento"
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 2,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": 30366,
+        "rank": 3,
+        "skill": {
+          "affix": "212",
+          "description": "En el modo de combate de la aventura distorsionada, sube en 1 el nivel de Conciencia de la unidad de prueba Morgana Starlight. Además, aumenta el daño crítico del grupo un 7,5% en la zona donde se cruzan las aventuras.",
+          "effect": "1",
+          "icon": "PC067_03_12_33_01.png",
+          "name": "Compás preciso"
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 4,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": 30369,
+        "rank": 5,
+        "skill": {
+          "affix": "213",
+          "description": "En el modo de combate de la aventura distorsionada, sube en 1 el nivel de Conciencia de la unidad de prueba Morgana Starlight. Además, aumenta el daño crítico del grupo un 15% en la aventura distorsionada.",
+          "effect": "2",
+          "icon": "PC067_03_12_33_02.png",
+          "name": "Danza del vendaval"
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 6,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": 30372,
+        "rank": 7,
+        "skill": {
+          "affix": "214",
+          "description": "En el modo de combate de la aventura distorsionada, sube en 1 el nivel de Conciencia de la unidad de prueba Morgana Starlight. Además, aumenta el daño crítico del grupo un 15% en la zona donde se cruzan las aventuras.",
+          "effect": "1",
+          "icon": "PC067_03_12_33_01.png",
+          "name": "Salto libre"
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 8,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": 30376,
+        "rank": 9,
+        "skill": {
+          "affix": "215",
+          "description": "En el modo de combate de la aventura distorsionada, sube en 1 el nivel de Conciencia de la unidad de prueba Morgana Starlight. Además, aumenta el daño crítico del grupo un 3% en todos los contenidos.",
+          "effect": "-1",
+          "icon": "PC067_03_12_33_03.png",
+          "name": "Dueño del escenario"
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 10,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 11,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 12,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      }
+    ],
+    "unlock_quest": [
+      {
+        "details": "En un lugar inesperado has encontrado una criatura misteriosa que te resulta a la vez familiar y extraña… Acércate a hablar con ella.",
+        "name": "Noche de baile felino"
+      }
+    ],
+    "spanishSource": "kr-cn"
+  },
+  "msg": "OK",
+  "status": 0
+}

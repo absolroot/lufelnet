@@ -31,7 +31,7 @@ window.enCharacterWeaponData["마코토"] = {
     "health": 1649.32,
     "attack": 613.28,
     "defense": 359.07,
-    "skill_name": "Unquenchable Flame",
+    "skill_name": "Fortitude",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. When dealing Nuclear damage, increase damage by 4.4%/5.6%/5.6%/6.8%/6.8%/8.0%/8.0% for each Tenacity stack gained."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["마코토"] = {
     "health": 2061.29,
     "attack": 766.41,
     "defense": 449.24,
-    "skill_name": "Will Extinction",
+    "skill_name": "Will of Extinction",
     "description": "Increase Nuclear damage by 24.2%/24.2%/31.5%/31.5%/38.8%/38.8%/46.1%. When attacking a foe with an elemental ailment, increase Attack by 30.0%/39.0%/39.0%/48.0%/48.0%/57.0%/57.0%. When an ally inflicts an elemental ailment, gain 1 Heat stack. When entering Crash Out state, spend all Heat stacks to increase next Nuclear skill damage by 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% for each Heat stack, up to 60.0%/78.0%/78.0%/96.0%/96.0%/114.0%/114.0%."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["마코토"] = {
     "health": 1649.32,
     "attack": 613.28,
     "defense": 359.07,
-    "skill_name": "消えぬ炎",
+    "skill_name": "不撓不屈",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。核熱属性のダメージを与える時、付与されている『我慢』１つ毎に、そのダメージが4.4%/5.6%/5.6%/6.8%/6.8%/8.0%/8.0%上昇する。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["마코토"] = {
     "health": 2061.29,
     "attack": 766.41,
     "defense": 449.24,
-    "skill_name": "意志消滅",
+    "skill_name": "殲滅の意志",
     "description": "核熱属性の与ダメージが24.2%/24.2%/31.5%/31.5%/38.8%/38.8%/46.1%上昇する。属性異常の敵を攻撃する時、攻撃力が30.0%/39.0%/39.0%/48.0%/48.0%/57.0%/57.0%上昇する。味方が属性異常を付与した時、自身が『熱気』を１つ獲得する。『ブチ切れ』状態になった時、すべての『熱気』を消費して、次の核熱属性のスキルダメージが『熱気』１つ毎に10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%（最大60.0%/78.0%/78.0%/96.0%/96.0%/114.0%/114.0%）上昇する。"
   }
 };

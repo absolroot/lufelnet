@@ -1,0 +1,117 @@
+{
+  "battleEntryStats": "· Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Apoyo especializado en HIGHLIGHT",
+  "review": {
+    "review": "Ayaka Sakai permite al equipo usar más HIGHLIGHT. Normalmente, un personaje necesita cuatro acciones para volver a usar el suyo. En un combate de seis turnos, lo habitual es activarlo en los turnos 2 y 6. **La tercera habilidad de Ayaka activa un HIGHLIGHT potenciado aunque esté en recarga.**\n\nLa segunda habilidad aumenta el Ataque de un aliado y, desde A1, también su probabilidad de crítico un 15%. El HIGHLIGHT de Ayaka potencia al equipo y acelera temporalmente la carga del medidor. Así se puede mantener la rotación habitual y llegar a activar otro HIGHLIGHT.\n\nSu arma exclusiva **carga el medidor al inicio del combate**. En R5 aporta un 76%. Con el conjunto de revelación que otorga otro 25%, **puedes usar HIGHLIGHT nada más empezar**. Por eso A1R5 es una inversión especialmente eficaz.\n\nEl golpe adicional de la primera habilidad cuenta como daño Eléctrico para el cálculo del daño, pero para la puntuación toma el elemento del aliado con Coprotagonista. También usa todos los atributos ofensivos de ese aliado, no solo su Ataque.",
+    "pros": [
+      "Permite que los aliados usen HIGHLIGHT más veces.",
+      "Puede causar Electrocución.",
+      "Cura cuando se activa un HIGHLIGHT."
+    ],
+    "cons": [
+      "Aporta menos a los atacantes que dependen poco de su HIGHLIGHT."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Distorsión",
+      "description": "Inflige daño Eléctrico a todos los enemigos equivalente al 85.4%/94.2%/90.6%/99.4% del Ataque. Tiene un 80% de probabilidad de causar Electrocución al objetivo principal durante 2 turnos. Si un aliado tiene Coprotagonista, inflige al objetivo principal un golpe Eléctrico adicional equivalente al 83.3%/91.8%/88.4%/96.9% del Ataque de ese aliado."
+    },
+    "skill2": {
+      "name": "Notas al Unísono",
+      "description": "Otorga Coprotagonista a un aliado y aumenta su Ataque en un 24% del Ataque de Ayaka (hasta 1220/1345/1295/1420 puntos) durante 3 turnos. Solo un aliado puede tener Coprotagonista a la vez."
+    },
+    "skill3": {
+      "name": "Gancho Pegadizo",
+      "description": "Activa de inmediato el HIGHLIGHT del aliado seleccionado y aumenta su daño un 78.1%/86.1%/82.9%/90.9%. Esta activación no altera la recarga del HIGHLIGHT de ese aliado. Si el personaje tiene Teúrgia, aumenta la amplificación de daño final de su próxima Teúrgia un 19.5%/19.5%/20.7%/20.7%."
+    },
+    "skill_highlight": {
+      "description": "Aumenta el daño del equipo un 45.5%/50.1%/48.3%/52.9% durante 4 acciones aliadas. Mientras dure, el medidor de HIGHLIGHT se llena un 10% después de cada acción aliada, hasta un 40%."
+    },
+    "passive1": {
+      "name": "Pista de Acompañamiento",
+      "description": "Cuando un aliado usa un HIGHLIGHT o una Teúrgia, su Ataque aumenta un 24.0% durante 1 turno. Si tiene Coprotagonista, el efecto se multiplica por 1.5."
+    },
+    "passive2": {
+      "name": "Efecto Chorus",
+      "description": "Después de que un aliado use un HIGHLIGHT o una Teúrgia, el aliado con menos PS recupera una cantidad equivalente al 15.0% del Ataque de Ayaka + 1350."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Rocanrol",
+      "skill_name": "Tempestad de ritmo",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Después de usar Gancho Pegadizo, aumenta el Ataque un 28.0%/36.0%/36.0%/44.0%/44.0%/52.0%/52.0% durante 2 turnos."
+    },
+    "weapon5-1": {
+      "name": "Superestrella",
+      "skill_name": "Sesión Groovy",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Al empezar el combate, llena el medidor de HIGHLIGHT un 40.0%/52.0%/52.0%/64.0%/64.0%/76.0%/76.0%. Aumenta el Ataque del aliado con Coprotagonista un 15.0%/19.5%/19.5%/24.0%/24.0%/28.5%/28.5%. Cada vez que un aliado usa un HIGHLIGHT o una Teúrgia, el Ataque del aliado con Coprotagonista aumenta un 5.0%/6.5%/6.5%/8.0%/8.0%/9.5%/9.5%. Se acumula hasta 3 veces."
+    }
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de todos los aliados de Electricidad."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el multiplicador de daño Eléctrico de los aliados de ese elemento."
+        },
+        {
+          "desc": "Reduce el daño Eléctrico que reciben los aliados de ese elemento."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Modulación",
+        "desc": "Aumenta el Ataque del aliado con Coprotagonista un 10.0%/15.0%/20.0%. Si es de Electricidad, aumenta además su daño un 15.0%/22.5%/30.0% y su daño crítico un 25.0%/37.5%/50.0%."
+      },
+      {
+        "name": "Sobrecarga",
+        "desc": "Al usar Gancho Pegadizo, aumenta de inmediato el multiplicador de daño final de HIGHLIGHT o Teúrgia del objetivo un 5.0%/7.5%/10.0% más un 3.67% por nivel de Conciencia. Su Ataque aumenta un 10.0%/15.0%/20.0% más un 5% por nivel de Conciencia durante 2 turnos."
+      }
+    ]
+  },
+  "operation": {
+    "note": [
+      "· Con el arma exclusiva en R5 y la bonificación de revelación del 25%, empiezas con el medidor de HIGHLIGHT lleno.",
+      "· En la versión global, las mejoras de A6 permiten más rotaciones."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "El HIGHLIGHT de Ren le permite obtener Voluntad de rebelión."
+      },
+      {
+        "comment": "Queen puede usar con más frecuencia su potente HIGHLIGHT."
+      },
+      {
+        "comment": "Kasumi puede usar su HIGHLIGHT más a menudo en los turnos en que está potenciado."
+      },
+      {
+        "comment": "Ichigo necesita usar su HIGHLIGHT cuanto antes para aprovechar todos los efectos de A0. Ayaka le permite activarlo más veces."
+      }
+    ]
+  },
+  "ritual": {
+    "r0_detail": "Al usar Gancho Pegadizo, aumenta el Ataque de Ayaka en un 20% (hasta un 40%) durante esa batalla.\nGancho Pegadizo tiene un tiempo de enfriamiento de 1 turno antes de poder usarse. Aumenta el tiempo de enfriamiento cada vez que se use Gancho Pegadizo (hasta 3 turnos).",
+    "r1_detail": "Al comienzo de la batalla, otorga Coprotagonista al aliado con el Ataque más alto durante 3 turnos (priorizando Asesinos y Barrendero). Aumenta la probabilidad de crítico de ese aliado en un 15%.",
+    "r2_detail": "Al usar Gancho Pegadizo aumenta el daño del aliado objetivo en un 30% durante 2 turnos.",
+    "r3_detail": "Aumenta el nivel de habilidad de Distorsión y Gancho Pegadizo en 3.",
+    "r4_detail": "Mejora el HIGHLIGHT. aumenta la duración del efecto a 6 acciones de aliado. Llena el indicador de HIGHLIGHT al 60% y reduce el tiempo de enfriamiento de activación de HIGHLIGHT de todos los demás aliados en 1 turno.",
+    "r5_detail": "Aumenta el nivel de habilidad de Notas al Unísono y Tácticas de ladrón en 3.",
+    "r6_detail": "Al inicio de la batalla, se puede usar Gancho Pegadizo inmediatamente. El tiempo de enfriamiento se reduce permanentemente a 1 turno y no aumentará.\nCada vez que se use Gancho Pegadizo, el daño del equipo aumenta en un 20% (hasta 2 acumulaciones).",
+    "r0": "Acto Inaugural",
+    "r1": "Rock duro",
+    "r2": "Grito Crescendo",
+    "r3": "Amplificador",
+    "r4": "Foco",
+    "r5": "Trituración",
+    "r6": "Espíritu del rock"
+  }
+}

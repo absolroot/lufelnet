@@ -1,0 +1,66 @@
+{
+  "role": "Atacante de Hielo contra un objetivo",
+  "review": {
+    "review": "La historia principal permite conseguir a Kotone Montagne de forma garantizada. Inflige daño de Hielo a un solo enemigo.\n\nAcumula Cristales de Hielo: con 10 o más activa un ataque adicional que siempre es crítico. Tiene daño suficiente para los primeros combates contra enemigos débiles a Hielo.\n\nMás adelante, los atributos y multiplicadores de su kit de 4★ limitan su rendimiento.",
+    "pros": [
+      "Aporta daño de Hielo suficiente en los primeros combates."
+    ],
+    "cons": [
+      "Sus atributos están limitados por su rareza de 4★."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Lirio de Escarcha",
+      "description": "Inflige daño de Hielo a todos los enemigos equivalente al 87.1%/96.0%/90.6%/99.5% del Ataque. Tiene un 29.3%/29.3%/30.5%/30.5% de probabilidad de causar Congelación."
+    },
+    "skill2": {
+      "name": "Tormenta Invernal",
+      "description": "Inflige daño de Hielo a un enemigo equivalente al 160.4%/176.8%/166.9%/183.4% del Ataque y obtiene 4 acumulaciones de Cristal de Hielo."
+    },
+    "skill3": {
+      "name": "Durandal de Hielo",
+      "description": "Inflige daño de Hielo a un enemigo equivalente al 179.7%/198.1%/187.0%/205.5% del Ataque. Si Kotone tiene Parhelio o al menos 10 acumulaciones de Cristal de Hielo, el daño aumenta según los PS perdidos por el enemigo (hasta un 29.3%/29.3%/30.5%/30.5%).\nCuando se activa Bailarina de Espadas, el daño aumenta según los PS perdidos por el enemigo (hasta un 29.3%/29.3%/30.5%/30.5%)."
+    },
+    "skill_highlight": {
+      "name": "HIGHLIGHT",
+      "description": "Inflige daño de Hielo a un enemigo equivalente al 292.8%/322.8%/304.8%/334.8% del Ataque. El daño aumenta cuanto más PS haya perdido el objetivo. Cuando le queda menos del 20% de sus PS, la bonificación llega al 30%."
+    },
+    "passive1": {
+      "name": "Congelado en el tiempo",
+      "description": "Cuando Bailarina de Espadas inflige daño, tiene un 100.0% de probabilidad de causar Congelación."
+    },
+    "passive2": {
+      "name": "Estado de desinterés",
+      "description": "Cuando Kotone derrota a un enemigo, obtiene 4 acumulaciones de Cristal de Hielo."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Edelweiss",
+      "skill_name": "Regalo glacial",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cada vez que Kotone obtiene Cristal de Hielo, su daño de Hielo aumenta un 2.4%/3.1%/3.1%/3.8%/3.8%/4.5%/4.5% durante 1 turno. Se acumula hasta 10 veces."
+    },
+    "weapon5-1": {
+      "name": "Reina del invierno",
+      "skill_name": "Invierno Eterno",
+      "description": "Aumenta el daño crítico un 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%. Bailarina de Espadas se activa con 8 o más acumulaciones de Cristal de Hielo y su daño aumenta un 46.0%/68.0%/68.0%/90.0%/90.0%/112.0%/112.0%. Durandal de Hielo también se potencia con 8 o más acumulaciones."
+    }
+  },
+  "ritual": {
+    "r0": "Bailarina de Espadas",
+    "r0_detail": "Cada vez que actúa un aliado, obtiene 1 acumulación de Cristal de Hielo, hasta 12. Si alcanza 10 después de usar una habilidad, activa una Resonancia y consume 10 acumulaciones para infligir al objetivo principal un 65% de daño de Hielo como ataque de seguimiento. El golpe crítico está garantizado.\nSi la Resonancia se activa al usar Lirio de Escarcha o Tormenta Invernal, obtiene Parhelio, que potencia Durandal de Hielo.",
+    "r1": "Giro Camel",
+    "r1_detail": "Al terminar su turno, Kotone obtiene durante 1 turno un escudo equivalente al 15% de su Ataque.",
+    "r2": "Princesa de Hielo",
+    "r2_detail": "El daño de Resonancia aumenta según los PS que haya perdido el enemigo, hasta un 50%.",
+    "r3": "Corazón de Hielo",
+    "r3_detail": "Aumenta en 2 los niveles de Lirio de Escarcha y Tormenta Invernal.",
+    "r4": "Resiliencia",
+    "r4_detail": "Mejora el HIGHLIGHT. El aumento de daño del HIGHLIGHT puede llegar al 60%.",
+    "r5": "Salto Axel",
+    "r5_detail": "Aumenta en 2 los niveles de Durandal de Hielo y Tácticas de Ladrón.",
+    "r6": "Ceremonia de Apertura",
+    "r6_detail": "Empieza el combate con 4 acumulaciones de Cristal de Hielo y eleva el máximo a 15."
+  }
+}

@@ -25,13 +25,13 @@ window.WeaponData["후카"] = {
 };
 
 window.enCharacterWeaponData["후카"] = {
-  "name": "야마기시 후카",
+  "name": "Fuuka Yamagishi",
   "weapon4-1": {
     "name": "Dancer in Moonlight",
     "health": 1839,
     "attack": 592,
     "defense": 310,
-    "skill_name": "Voice of Encouragement",
+    "skill_name": "Voice Our Moment",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nWhen activating Oracle Shift, increase Fuuka's Attack by 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%."
   },
   "weapon5-1": {
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["후카"] = {
     "health": 1838.99,
     "attack": 592.3,
     "defense": 310.39,
-    "skill_name": "",
+    "skill_name": "送り出す声",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n『オラクルシフト』を発動した時、自身の攻撃力が22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%上昇する。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["후카"] = {
     "health": 2299.15,
     "attack": 739.92,
     "defense": 387.56,
-    "skill_name": "",
+    "skill_name": "希望の声",
     "description": "クリティカルダメージが36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%上昇する。\n『オーバーオラクル』を獲得した時、味方全体の攻撃力が永続的に2.0%/2.6%/2.6%/3.2%/3.2%/3.8%/3.8%上昇する。この効果は最大５つまで累積できる。\n『オラクルシフト』を発動した時、３ターンの間、味方全体のクリティカルダメージが15.3%/19.9%/19.9%/24.5%/24.5%/29.1%/29.1%上昇する。"
   }
 };

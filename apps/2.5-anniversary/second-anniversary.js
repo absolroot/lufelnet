@@ -34,6 +34,12 @@
             { id: 'qa', ticket: 'login', pool: '', scopeChar: '', titleRaw: '뉴비 Q&A' }
         ],
         uiText: {
+            es: {
+                headerLead: 'Intenta conseguir a Kotone Shiomi al repetir los primeros contratos del segundo aniversario y medio. Después, usa los selectores para conseguir personajes de apoyo que encajen en varios equipos.\nTambién puedes empezar directamente y elegir un buen personaje con los selectores. Los recursos que obtienes al jugar te permiten conseguir a varios personajes. Te recomendamos aprovechar esta ocasión para conseguir a Kotone y a Ren Amamiya·Starlight.',
+                mailRule: 'En el buzón recibirás <strong>1 selector de evento</strong>.',
+                acquireMail: 'Después de 300 contratos estándar',
+                slotTitles: { reroll: 'Repetir los primeros contratos', event1: 'Selector de evento 1', event2: 'Selector de evento 2', event3: 'Selector de evento 3', standard: 'Selector estándar', qa: 'Preguntas frecuentes' }
+            },
             kr: {
                 headerLead: '2.5주년 리세마라에서 시오미 코토네를 확보하고, 이후 선택권은 범용적으로 활용할 수 있는 버퍼와 서포트 괴도를 확보하는 방법입니다.\n리세마라를 건너뛰는 경우에도 선택권 범위 안에서 좋은 캐릭터를 골라 시작할 수 있습니다.\n게임을 플레이하며 획득할 수 있는 추가 자원이 많은 만큼 코토네와 렌·댄싱 스타는 플레이로도 충분히 획득할 수 있습니다.',
                 mailRule: '우편 수령 = <strong>한정 선택권 1장</strong>',

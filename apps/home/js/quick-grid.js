@@ -235,7 +235,7 @@
         const base = typeof BASE_URL !== 'undefined' ? BASE_URL : '';
         const path = pathMap[key] || '/';
         const url = new URL(`${base}/${lang}${path}`, window.location.origin);
-        return url.pathname;
+        return window.__LUFEL_SPANISH_PAGE__?.resolveRoute?.(url.pathname) || url.pathname;
     };
 
     const KR_LIKE_ITEMS = ['character', 'persona', 'revelations', 'synergy', 'wonderweapon', 'maps', 'astrolabe', 'velvetTrial', 'pullTracker', 'pullTracker_global', 'materialCalc', 'defenseCalc', 'criticalCalc', 'tacticLibrary', 'tacticMaker', 'guide', 'tier', 'gallery'];

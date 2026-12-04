@@ -98,6 +98,9 @@
 
 .filter-item {
   position: relative;
+  border: 0;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
   padding: 8px;
   padding-bottom: 18px;
@@ -111,6 +114,17 @@
   justify-content: center;
   min-width: 0; /* 그리드 항목 축소 허용 */
   box-sizing: border-box;
+}
+
+.filter-item:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+#map-filter-label:not([hidden]) {
+  display: block;
+  padding: 2px 0 6px;
+  text-align: center;
 }
 
 .filter-item:hover {

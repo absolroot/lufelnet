@@ -53,7 +53,7 @@ class DefenseCalc {
         this.pierceSecondTarget = document.getElementById('pierceSecondTarget');
         this.skillEffectAmpState = this.loadSkillEffectAmpState();
         this.characterPresets = new CalculatorPresets({
-            getLang: () => this.getCurrentLang(),
+            getLang: () => window.__LUFEL_SPANISH_PAGE__ ? 'es' : this.getCurrentLang(),
             onChange: () => {
                 this.updatePenetrateTotal();
                 this.updateTotal();
@@ -158,7 +158,7 @@ class DefenseCalc {
     }
 
     syncI18nServiceLanguage() {
-        const lang = this.getCurrentLang();
+        const lang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : this.getCurrentLang();
         try {
             if (window.I18nService && window.I18nService.currentLang !== lang) {
                 window.I18nService.currentLang = lang;
@@ -204,6 +204,7 @@ class DefenseCalc {
     }
 
     getCurrentLang() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'en';
         try {
             const pathMatch = String(window.location.pathname || '').match(/^\/(kr|en|jp|cn)(\/|$)/i);
             if (pathMatch && pathMatch[1]) {
@@ -292,6 +293,7 @@ class DefenseCalc {
     }
 
     getKotoneAwarenessLabel(value) {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'Conciencia ' + value.slice(1);
         const labels = { kr: { r0: '의식0', r2: '의식2', r6: '의식6' }, en: { r0: 'Awareness 0', r2: 'Awareness 2', r6: 'Awareness 6' }, jp: { r0: '意識0', r2: '意識2', r6: '意識6' }, cn: { r0: '意识0', r2: '意识2', r6: '意识6' } };
         return (labels[this.getCurrentLang()] || labels.kr)[value];
     }
@@ -444,7 +446,7 @@ class DefenseCalc {
             }
         } catch (_) { }
 
-        return baseName;
+        return window.LufelSpanishCalculator?.text(baseName) || baseName;
     }
 
     async ensureCnBossNameMapLoaded() {
@@ -542,7 +544,7 @@ class DefenseCalc {
                     const displayCodename = (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function')
                         ? window.CharacterDataUtils.getDisplayCodename(characterData[groupName], 'en')
                         : (characterData[groupName].codename_en || characterData[groupName].codename || '');
-                    return displayCodename || groupName;
+                    return window.LufelSpanishNames?.codename(displayCodename) || displayCodename || groupName;
                 }
                 if (lang === 'jp') return characterData[groupName].name_jp || groupName;
                 if (lang === 'cn') return characterData[groupName].name_cn || groupName;
@@ -552,6 +554,7 @@ class DefenseCalc {
     }
 
     normalizeTextForLang(text) {
+        if (window.LufelSpanishCalculator) return window.LufelSpanishCalculator.text(text);
         const lang = this.getCurrentLang();
         if (!text || lang === 'kr') return text || '';
         // 의식3 -> 의식2 보정
@@ -1130,6 +1133,7 @@ class DefenseCalc {
             ? data.type_cn
             : this.normalizeTextForLang(data.type);
 
+        if (localizedName && window.LufelSpanishCalculator) localizedName = window.LufelSpanishCalculator.text(localizedName);
         const nameSpan = document.createElement('span');
         nameSpan.className = 'skill-name-text';
 
@@ -1722,7 +1726,7 @@ class DefenseCalc {
         const pierceRemaining = isFinite(pierceTarget) ? Math.max(0, pierceTarget - penetrateTotal) : 0;
         const pierceRemainingEl = document.getElementById('pierceValueRemaining');
         if (pierceRemainingEl) {
-            pierceRemainingEl.textContent = isFinite(pierceRemaining) ? `${pierceRemaining.toFixed(1)}%` : '-';
+            pierceRemainingEl.textContent = isFinite(pierceRemaining) ? this.normalizeTextForLang(`${pierceRemaining.toFixed(1)}%`) : '-';
         }
 
         // 방어력 감소 목표: 관통 적용 후 방어계수
@@ -1732,7 +1736,7 @@ class DefenseCalc {
         const reduceRemaining = isFinite(afterPierceCoef) ? Math.max(0, afterPierceCoef - reduceTotalRaw) : 0;
         const reduceRemainingEl = document.getElementById('reduceValueRemaining');
         if (reduceRemainingEl) {
-            reduceRemainingEl.textContent = isFinite(reduceRemaining) ? `${reduceRemaining.toFixed(1)}%` : '-';
+            reduceRemainingEl.textContent = isFinite(reduceRemaining) ? this.normalizeTextForLang(`${reduceRemaining.toFixed(1)}%`) : '-';
         }
 
         // 최종 방어 계수 표기 (새 카드)
@@ -1740,7 +1744,7 @@ class DefenseCalc {
         if (this.windsweptCheckbox && this.windsweptCheckbox.checked) {
             displayFinalCoef = finalCoef * 0.88;
         }
-        if (this.finalDefenseCoefValue) this.finalDefenseCoefValue.textContent = `${displayFinalCoef.toFixed(1)}%`;
+        if (this.finalDefenseCoefValue) this.finalDefenseCoefValue.textContent = this.normalizeTextForLang(`${displayFinalCoef.toFixed(1)}%`);
 
         // 대미지 계산 (windswept 적용)
         const noReduceDamage = 1 - this.calculateDamage(baseDefense, defenseCoef);
@@ -1749,17 +1753,17 @@ class DefenseCalc {
 
         // 화면 업데이트 (4행: 최종 대미지 증가)
         const damageText = damageIncrease >= 0
-            ? `+${damageIncrease.toFixed(1)}%`
-            : `${damageIncrease.toFixed(1)}%`;
+            ? this.normalizeTextForLang(`+${damageIncrease.toFixed(1)}%`)
+            : this.normalizeTextForLang(`${damageIncrease.toFixed(1)}%`);
         if (this.damageIncreaseDiv) {
             this.damageIncreaseDiv.textContent = damageText;
         }
         // × + 'noReduceDamage'
         if (this.noDefReduceSpan) {
-            this.noDefReduceSpan.textContent = isFinite(noReduceDamage) ? `× ${noReduceDamage.toFixed(3)}` : '-';
+            this.noDefReduceSpan.textContent = isFinite(noReduceDamage) ? this.normalizeTextForLang(`× ${noReduceDamage.toFixed(3)}`) : '-';
         }
         if (this.withDefReduceSpan) {
-            this.withDefReduceSpan.textContent = isFinite(withReduceDamage) ? `× ${withReduceDamage.toFixed(3)}` : '-';
+            this.withDefReduceSpan.textContent = isFinite(withReduceDamage) ? this.normalizeTextForLang(`× ${withReduceDamage.toFixed(3)}`) : '-';
         }
         // 통합 카드는 항상 표시
 
@@ -1953,12 +1957,12 @@ class DefenseCalc {
         if (type === 'pierce') {
             const vSum = document.getElementById('pierceValueSum');
             const vTarget = document.getElementById('pierceValueTarget');
-            if (vSum) vSum.textContent = `${sum.toFixed(1)}%`;
+            if (vSum) vSum.textContent = this.normalizeTextForLang(`${sum.toFixed(1)}%`);
             if (vTarget) { vTarget.textContent = '-'; }
         } else {
             const vSum = document.getElementById('reduceValueSum');
             const vTarget = document.getElementById('reduceValueTarget');
-            if (vSum) vSum.textContent = `${sum.toFixed(1)}%`;
+            if (vSum) vSum.textContent = this.normalizeTextForLang(`${sum.toFixed(1)}%`);
             if (vTarget) { vTarget.textContent = '-'; }
         }
     }
@@ -1967,10 +1971,10 @@ class DefenseCalc {
         if (type === 'pierce') {
             const vSum = document.getElementById('pierceValueSum');
             const vTarget = document.getElementById('pierceValueTarget');
-            if (vSum) vSum.textContent = `${sum.toFixed(1)}%`;
+            if (vSum) vSum.textContent = this.normalizeTextForLang(`${sum.toFixed(1)}%`);
             if (vTarget) {
                 if (isFinite(target)) {
-                    vTarget.textContent = `${target.toFixed(1)}%`;
+                    vTarget.textContent = this.normalizeTextForLang(`${target.toFixed(1)}%`);
                 } else {
                     vTarget.textContent = '-';
                 }
@@ -1978,10 +1982,10 @@ class DefenseCalc {
         } else {
             const vSum = document.getElementById('reduceValueSum');
             const vTarget = document.getElementById('reduceValueTarget');
-            if (vSum) vSum.textContent = `${sum.toFixed(1)}%`;
+            if (vSum) vSum.textContent = this.normalizeTextForLang(`${sum.toFixed(1)}%`);
             if (vTarget) {
                 if (isFinite(target)) {
-                    vTarget.textContent = `${target.toFixed(1)}%`;
+                    vTarget.textContent = this.normalizeTextForLang(`${target.toFixed(1)}%`);
                 } else {
                     vTarget.textContent = '-';
                 }

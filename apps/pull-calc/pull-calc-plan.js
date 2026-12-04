@@ -570,10 +570,10 @@
             const position = charData.position || '';
             const element = charData.element || '';
             if (position) {
-                metaHtml += `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/직업_${position}.png`, '16px')} alt="${position}" onerror="this.style.display='none'">`;
+                metaHtml += `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/직업_${position}.png`, '16px')} alt="${window.__LUFEL_SPANISH_PAGE__ ? (window.I18nService?.translateTerm(position) || position) : position}" onerror="this.style.display='none'">`;
             }
             if (element) {
-                metaHtml += `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/속성_${element}.png`, '16px')} alt="${element}" onerror="this.style.display='none'">`;
+                metaHtml += `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/속성_${element}.png`, '16px')} alt="${window.__LUFEL_SPANISH_PAGE__ ? (window.I18nService?.translateTerm(element) || element) : element}" onerror="this.style.display='none'">`;
             }
             const isPlaceholder = this.isPlannerPlaceholderCharacter(target.name);
             const detailHref = isPlaceholder ? '#' : this.getCharacterDetailHref(target.name);

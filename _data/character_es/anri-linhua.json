@@ -1,0 +1,77 @@
+{
+  "role": "Atacante de Bendición y Maldición que protege al grupo",
+  "skill": {
+    "skill1": {
+      "name": "Espejo de la virtud y el pecado",
+      "description": "Inflige a un enemigo daño dual de Bendición y Maldición equivalente al 562.6%/620.2%/597.2%/654.8% del Ataque. Aumenta el daño crítico de Aran un 117.1%/129.1%/124.3%/136.3% durante 2 turnos y le otorga Determinación. Este estado aumenta el Ataque un 60% y el daño a debilidades un 25% durante 2 turnos."
+    },
+    "skill2": {
+      "name": "Cúpula de espejos",
+      "description": "Concede Velo perpetuo a todos los aliados y Determinación a Aran. Durante 2 turnos, cambia todas las afinidades del grupo a Absorber y eleva la proporción de absorción del 20% al 29.8%/30.8%/30.4%/31.4%. El efecto termina tras absorber todo el daño de una habilidad. Velo perpetuo es un escudo acumulable que absorbe 2928/3228/3108/3408 de daño y dura 2 turnos."
+    },
+    "skill3": {
+      "name": "Luz del alba",
+      "description": "Inflige a un enemigo daño dual de Bendición y Maldición equivalente al 906.5%/999.4%/962.2%/1055.1% del Ataque. Con Determinación activa, aumenta la penetración de esta habilidad un 15% y su daño de habilidad un 150%."
+    },
+    "skill_highlight": {
+      "name": "HIGHLIGHT",
+      "description": "Inflige a un enemigo daño dual de Bendición y Maldición equivalente al 1297.7%/1430.6%/1377.5%/1510.4% del Ataque. Aumenta el Ataque de Aran un 48.8%/53.8%/51.8%/56.8% durante 3 turnos y concede Velo perpetuo a todos los aliados."
+    },
+    "passive1": {
+      "name": "Salvación",
+      "description": "Aumenta el daño de Bendición de Aran un 36,0%. El escudo de Velo perpetuo aumenta según su daño de Bendición."
+    },
+    "passive2": {
+      "name": "Recuerdo",
+      "description": "Aumenta el daño de Maldición de Aran un 36,0%. La parte de absorción de Cúpula de espejos que excede el 20% aumenta según su daño de Maldición."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Corazón del amparo sagrado",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Heart of Sacred Protection",
+      "skill_name": "Dicha y desdicha",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Tras obtener Determinación, aumenta permanentemente el daño un 8.8%/11.6%/11.6%/14.4%/14.4%/17.2%/17.2%, hasta 2 veces."
+    },
+    "weapon5-1": {
+      "name": "Corona de los mil espejos",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Crown of Thousand Mirrors",
+      "skill_name": "Instante reflejado",
+      "description": "Aumenta la probabilidad de crítico un 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%. Tras otorgar un escudo, aumenta el daño crítico del portador un 32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8% durante 4 turnos. Al activar un efecto de debilidad, aumenta el daño a debilidades de ese impacto un 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Aran inflige daño dual de Bendición y Maldición. Cuenta como daño a debilidades y activa todos sus efectos excepto el multiplicador de afinidad. Se utiliza la afinidad más débil del objetivo para calcular el coeficiente y se aplican las mejoras y penalizaciones de ambos elementos, salvo el daño y la resistencia a debilidades. Al comenzar el combate, otorga inmediatamente Velo perpetuo a todos los aliados. El escudo absorbe daño, dura 2 turnos y se puede acumular.",
+    "r1_detail": "Cúpula de espejos deja de consumir turno y PE. El máximo de acumulaciones de Determinación aumenta a 2.",
+    "r2_detail": "Por cada acumulación de Determinación, aumenta el daño crítico un 20% y el daño de habilidad de Luz del alba un 25%.",
+    "r3_detail": "Aumenta en 3 los niveles de Cúpula de espejos y Luz del alba, hasta el nivel 15.",
+    "r4_detail": "HIGHLIGHT mejorado: tras usarlo, aumenta el Ataque otro 20%. La bonificación de Ataque puede acumularse hasta 2 veces.",
+    "r5_detail": "Aumenta en 3 los niveles de Espejo de la virtud y el pecado y Tácticas de Ladrón, hasta el nivel 15.",
+    "r6_detail": "Cuando se rompe o expira una acumulación de Velo perpetuo de un aliado, aumenta el daño crítico de Aran un 10%, hasta 8 veces. Su HIGHLIGHT puede asestar críticos y obtiene un 15% de penetración. Tras Luz del alba, activa un HIGHLIGHT que prioriza al último enemigo dañado por esa habilidad.",
+    "r0": "Mirada de luz y oscuridad",
+    "r1": "Lo que retrato",
+    "r2": "Antes de que se apaguen los colores",
+    "r3": "Pintar con luces y sombras",
+    "r4": "El amor trasciende el tiempo",
+    "r5": "Dar color al absurdo",
+    "r6": "El ideal prometido"
+  },
+  "review": {
+    "review": "Aran inflige daño de Bendición y Maldición a un solo enemigo. Sus ataques duales activan efectos de debilidad y conservan el multiplicador de afinidad correspondiente al objetivo.\n\n**Usa la habilidad 1 o la 2 para obtener Determinación y después la 3.** Determinación aporta penetración y daño a la habilidad 3. La 1 también aumenta el daño crítico de Aran, por lo que conviene alternarlas mientras la 3 se recarga.\n\nLa habilidad 2 protege al grupo con escudos y permite absorber daño de cualquier elemento durante una habilidad enemiga. Conviene reservarla para el ataque que quieras absorber. Aran también concede escudos al comenzar el combate y con el HIGHLIGHT. En A0 la habilidad 2 consume la acción. **Desde A1 no gasta turno ni PE**, así que puede proteger al grupo y usar la habilidad 1 en el mismo turno. En A2, las acumulaciones de Determinación aumentan además el daño crítico y el de la habilidad 3.",
+    "pros": [
+      "Activa efectos de debilidad con ataques duales.",
+      "Aprovecha las bonificaciones de Bendición y Maldición.",
+      "Concede escudos y permite absorber daño de cualquier elemento."
+    ],
+    "cons": [
+      "En A0, proteger al grupo con la habilidad 2 consume una oportunidad de atacar."
+    ]
+  },
+  "operation": {
+    "note": [
+      "· En A1, la habilidad 2 no consume turno ni PE."
+    ]
+  }
+}

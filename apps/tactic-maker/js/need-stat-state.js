@@ -241,6 +241,7 @@ export function getSourceDisplayName(source, baseUrl) {
     // Character name - use characterData for proper display
     const charMeta = (window.characterData || {})[source];
     if (charMeta) {
+        if (window.__LUFEL_SPANISH_PAGE__) return DataLoader.getCharacterDisplayName(source);
         if (lang === 'en') {
             const displayCodename = (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function')
                 ? window.CharacterDataUtils.getDisplayCodename(charMeta, 'en')

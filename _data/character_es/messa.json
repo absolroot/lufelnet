@@ -1,0 +1,113 @@
+{
+  "role": "Atacante físico de Sangrado contra un objetivo",
+  "skill": {
+    "skill1": {
+      "name": "Bisturí de Luz Lunar / Cirugía de Medianoche",
+      "description": "Doctor: inflige daño Físico equivalente al 47.3%/52.2%/50.2%/55.1% del Ataque a un enemigo en 4 golpes y aplica 1 acumulación de Sangrado. Destripador: inflige daño Físico equivalente al 251.7%/277.5%/267.2%/292.9% del Ataque a un enemigo y elimina 2 acumulaciones de Sangrado del objetivo. Puede activar Desgarro."
+    },
+    "skill2": {
+      "name": "Operación Carmesí / Patología",
+      "description": "Doctor: inflige daño Físico equivalente al 84.2%/92.9%/89.4%/98.0% del Ataque a un enemigo en 2 golpes. Activa el daño de Sangrado y reinicia una vez la duración de las acumulaciones del objetivo. Destripador: inflige daño Físico equivalente al 251.7%/277.5%/267.2%/292.9% del Ataque a un enemigo. Por cada acumulación de Sangrado del objetivo, aumenta un 2% el daño de esta habilidad y del Desgarro que activa. Después elimina todas sus acumulaciones de Sangrado. Puede activar Desgarro."
+    },
+    "skill3": {
+      "name": "Anochecer",
+      "description": "Si algún enemigo tiene al menos 7 acumulaciones de Sangrado, Kitazato puede cambiar al modo Destripador. En este modo, sus habilidades cambian y aplican 1 Desgarro por cada 3 acumulaciones de Sangrado del objetivo. Cada Desgarro inflige daño Físico equivalente al 66.7%/73.5%/70.8%/77.6% del Ataque. Kitazato puede usar otra habilidad tras el cambio y vuelve al modo Doctor al final del turno."
+    },
+    "skill_highlight": {
+      "description": "Cambia al modo Doctor y aplica inmediatamente 5 acumulaciones de Sangrado a un enemigo. Después cambia al modo Destripador e inflige al objetivo daño Físico equivalente al 492.8%/543.3%/523.1%/573.6% del Ataque. Puede activar Desgarro."
+    },
+    "passive1": {
+      "name": "Máscara Espantosa",
+      "description": "Por cada 30% de precisión de estados alterados de Kitazato, aumenta el daño Físico de Sangrado en un 4% de su Ataque. Cuenta hasta un 90% de precisión."
+    },
+    "passive2": {
+      "name": "Cuchilla estirada",
+      "description": "En modo Doctor, aumenta la precisión de estados alterados un 36%. En modo Destripador, aumenta la penetración un 21%."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Brasas eternas",
+      "skill_name": "Cenizas, cenizas",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cada vez que aplica Sangrado a un enemigo, aumenta el Ataque otro 1.8%/2.4%/2.4%/3.0%/3.0%/3.6%/3.6% de forma permanente, hasta 10 veces."
+    },
+    "weapon5-1": {
+      "name": "Bloodletter",
+      "skill_name": "Humores oscuros",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0% y la precisión de estados alterados un 15%. Aumenta la penetración del daño de Desgarro un 25.0%/32.5%/32.5%/40.0%/40.0%/47.5%/47.5% y el daño contra enemigos con Sangrado un 25.0%/32.5%/32.5%/40.0%/40.0%/47.5%/47.5%."
+    }
+  },
+  "ritual": {
+    "r2_detail": "Aumenta el multiplicador de Ataque de Desgarro en un 35% del Ataque de Kitazato. Kitazato recupera PS equivalentes al 2% del daño que inflige con Desgarro, hasta su nivel × 15 + 300 por turno.",
+    "r0_detail": "Kitazato tiene 2 modos, Doctor y Destripador, y las propiedades de sus habilidades cambian según el modo. Comienza en modo Doctor.\nDoctor: Cada vez que Kitazato inflige daño con una habilidad, hay un 70% de probabilidad de infligir 1 acumulación de Sangrado al objetivo. Cuando un enemigo con Sangrado es derrotado, sus acumulaciones de Sangrado se pasan al enemigo con los PS más altos. También puede gastar PE para usar habilidades Físicas.\nDestripador: Cuando Kitazato usa una habilidad, inflige 1 acumulación de Desgarro por cada 3 acumulaciones de Sangrado que tenga el objetivo.\nSangrado: Cada turno, inflige daño Todopoderoso equivalente al 1% de los PS máximos del objetivo + daño Físico equivalente al 4% del Ataque de Kitazato. Este efecto dura 4 turnos y se acumula hasta 10 veces.\nDesgarro: Inflige daño Físico basado en el Ataque de Kitazato y el nivel de habilidad de Anochecer (este daño no puede infligir golpes críticos ni daño de Derribo).",
+    "r1_detail": "En modo Doctor, la primera vez que se inflige daño de habilidad a cada enemigo, inflige 5 acumulaciones más de Sangrado  al objetivo.\nEn modo Destripador, al usar una habilidad sobre un enemigo, aumenta el daño de esa habilidad en función del número de perjuicios que tenga el objetivo. Cuando tiene 10 o más perjuicios, maximiza este efecto y aumenta el daño de habilidad hasta en un 80%. Además, multiplica el daño Todopoderoso de Sangrado por 1.5.",
+    "r3_detail": "Aumenta los niveles de habilidad de Bisturí Lunar / Cirugía Nocturna y Tácticas de Ladrón en 3.",
+    "r4_detail": "Mejora el HIGHLIGHT. Aumenta el daño de HIGHLIGHT en un 8% por cada acumulación de Sangrado infligida al objetivo.",
+    "r5_detail": "Aumenta los niveles de habilidad de Operación Carmesí / Patología y Anochecer en 3.",
+    "r6_detail": "Aumenta las acumulaciones máximas de Sangrado a 13. Además, cada enemigo siempre sufrirá 3 acumulaciones de Sangrado.\nAl usar Cirugía de Medianoche en modo Destripador, no elimina las acumulaciones de Sangrado del objetivo. Además, evoluciona los efectos de Desgarro a Frenesí Asesino, aumenta el daño en un 100% e inflige un 50% de daño a todos los demás enemigos. Frenesí Asesino puede activar los efectos de Desgarro con todas las habilidades.",
+    "r0": "Responsabilidad Mortal",
+    "r1": "Incisiones Abdominales",
+    "r2": "Transfusión Prohibida",
+    "r3": "Maestro del Bisturí",
+    "r4": "Baccanal Sangriento",
+    "r5": "Enfoque Afilado Como Una Navaja",
+    "r6": "Gran doctor"
+  },
+  "review": {
+    "review": "Kira alterna entre **Doctor** y **Destripador**. Acumula **Sangrado** sobre un objetivo y activa **Desgarro** para infligir daño Físico.\n\n**A0–A1.** En modo Doctor, empieza con H1, añade 5 acumulaciones mediante HIGHLIGHT y renueva su duración con H2. Reserva el modo Destripador para el final. Desde A1 también puede concentrar el daño en un turno.\n\n**A6.** Acumula Sangrado hasta 13 veces, activa Anochecer y encadena H1 y H2 para activar Desgarro repetidamente.\n\n**Núcleo mental.** Al final del turno de cada enemigo, reduce permanentemente sus PS máximos un 1,25% por acumulación de Sangrado, hasta un 50%. Con 10 acumulaciones, puede reducir a la mitad los PS máximos de un jefe en cinco turnos. También puede apoyar equipos de daño continuo o de daño Físico.\n\nTras la actualización del núcleo, las habilidades de Persona y el HIGHLIGHT de Kira infligen daño continuo y reciben sus bonificaciones. El Desgarro de H2 puede asestar críticos, por lo que aumentan el valor de la probabilidad de crítico y del daño crítico. Además, el límite del daño proporcional a los PS de los jefes pasó a depender del Ataque de Kira, lo que mejora el rendimiento de Sangrado en contenido competitivo.",
+    "pros": [
+      "El daño proporcional a los PS facilita avanzar en la historia."
+    ],
+    "cons": [
+      "Antes de la actualización del núcleo, la reducción de daño proporcional a los PS de los jefes limitaba mucho el Sangrado."
+    ]
+  },
+  "party": {
+    "persona": [
+      {
+        "comment": "Coloca una Persona Todopoderosa en primer lugar para aumentar el daño continuo mediante la bonificación elemental del arma de Wonder."
+      }
+    ],
+    "friends": [
+      {
+        "comment": "Su HIGHLIGHT permite a Kira aplicar 5 acumulaciones de Sangrado."
+      },
+      {
+        "comment": "Aumenta la precisión de estados alterados y el Ataque, y aporta curación."
+      }
+    ]
+  },
+  "operation": {
+    "note": [
+      "· Ajusta los turnos en modo Doctor y Destripador según el tiempo disponible para infligir daño.",
+      "· La rotación cambia según utilices el HIGHLIGHT."
+    ]
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de todos los aliados de tipo Físico."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el daño Físico de todos los aliados de este tipo."
+        },
+        {
+          "desc": "Reduce el daño Físico recibido por todos los aliados de este tipo."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Frenesí",
+        "desc": "Al final del turno de cada enemigo, reduce permanentemente sus PS máximos un 1,25% por acumulación de Sangrado, hasta un 50%. En modo Doctor, aumenta el Ataque un 20.0%/30.0%/40.0%. En modo Destripador, aumenta el daño crítico un 20.0%/30.0%/40.0%."
+      },
+      {
+        "name": "Sed de sangre",
+        "desc": "Aumenta el daño de habilidad de Desgarro y Frenesí Asesino un 7.5%/11.2%/15.0% + nivel de Conciencia × 8%. Tras usar Anochecer, aumenta el daño continuo de todos los aliados un 10.0%/15.0%/20.0% + nivel de Conciencia × 5% durante 2 turnos. Cuando un aliado de tipo Físico inflige daño a un enemigo con 7 o más acumulaciones de Sangrado, aumenta la amplificación del daño total un 10.0%/15.0%/20.0% + nivel de Conciencia × 5% y el daño un 20.0%/30.0%/40.0% + nivel de Conciencia × 10%."
+      }
+    ]
+  }
+}

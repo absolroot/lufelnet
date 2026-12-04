@@ -403,7 +403,7 @@
 
   function buildCharacterListUrl() {
     const lang = getPageLanguage();
-    return `${BASE}/${lang}/character/`;
+    return `${BASE}/${window.__LUFEL_SPANISH_PAGE__ ? 'es' : lang}/character/`;
   }
 
   function getDisplayNameByLang(topKey, lang) {
@@ -540,6 +540,7 @@
   }
 
   function pickByLang(obj, baseKey, lang) {
+    if (window.__LUFEL_SPANISH_PAGE__ && obj[`${baseKey}_es`] !== undefined) return obj[`${baseKey}_es`];
     const v_en = obj[`${baseKey}_en`];
     const v_jp = obj[`${baseKey}_jp`];
     const v_cn = obj[`${baseKey}_cn`];
@@ -997,7 +998,8 @@
 
     const name = document.createElement('div');
     name.className = 'slide-name';
-    name.textContent = slide.name || '';
+    name.textContent = window.HomeI18n?.gameText(slide.name) || slide.name || '';
+    if (slide.name && name.textContent !== slide.name) name.title = slide.name;
 
     const types = document.createElement('div');
     types.className = 'slide-types';
@@ -1021,7 +1023,8 @@
       const uiLang = detectLang();
       const translated = rawNames.map(n => {
         const key = getCharacterTopKey(n);
-        return key ? getDisplayNameByLang(key, uiLang) : n;
+        const label = key ? getDisplayNameByLang(key, uiLang) : n;
+        return window.HomeI18n?.gameText(label) || label;
       });
       const isMobile = window.matchMedia && window.matchMedia('(max-width: 520px)').matches;
       if (isMobile && translated.length > 8) {
@@ -1065,7 +1068,7 @@
       if (slide.customImage) {
         const img = document.createElement('img');
         setImageLoadingPriority(img, isPrioritySlide, isWarmSlide);
-        img.alt = slide.name || 'banner';
+        img.alt = name.textContent;
         setDeferredImageSource(img, slide.customImage, deferSlideMedia);
         img.className = (slide.__aprilFools || slide.carouselStudioPreview) ? 'char-img front single-banner' : 'char-img front middle';
         if (slide.__aprilFools) {

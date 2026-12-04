@@ -1,8 +1,27 @@
 (function () {
     'use strict';
 
+    const sources = document.currentScript?.dataset || {};
+    const requests = new Map();
+
+    async function fetchList(url) {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const text = await response.text();
+        try {
+            const win = (new Function('window', `${text}\n; return window;`))({});
+            if (!win.characterList) throw new Error('Missing character list');
+            return win.characterList;
+        } catch (error) {
+            const match = text.match(/const characterList\s*=\s*({[\s\S]*?});/);
+            if (!match) throw error;
+            return new Function('return ' + match[1])();
+        }
+    }
+
     const CharacterListLoader = {
         getLang() {
+            if (window.__LUFEL_SPANISH_PAGE__) return window.__LUFEL_SPANISH_PAGE__.dataLanguage;
             try {
                 return (typeof getCurrentLanguage === 'function')
                     ? getCurrentLanguage()
@@ -24,27 +43,25 @@
                 return { characterList: globalList };
             }
 
-            const dataPath = (l === 'en' || l === 'jp')
-                ? '/data/character_info_glb.js'
-                : '/data/character_info.js';
-            const url = `${BASE_URL}${dataPath}?v=${APP_VERSION}`;
+            const globalRoster = l === 'en' || l === 'jp' || l === 'es';
+            const dataPath = globalRoster ? '/data/character_info_glb.js' : '/data/character_info.js';
+            const url = (globalRoster ? sources.globalSrc : sources.krSrc) || `${BASE_URL}${dataPath}?v=${APP_VERSION}`;
 
             try {
-                const resp = await fetch(url);
-                if (!resp.ok) throw new Error('HTTP ' + resp.status);
-                const text = await resp.text();
-                const sandbox = {};
-                let win;
-                try {
-                    win = (new Function('window', `${text}\n; return window;`))(sandbox);
-                } catch (e) {
-                    const listMatch = text.match(/const characterList\s*=\s*({[\s\S]*?});/);
-                    if (!listMatch) throw e;
-                    const parsed = new Function('return ' + listMatch[1])();
-                    return { characterList: parsed || { mainParty: [], supportParty: [] } };
+                if (!requests.has(url)) {
+                    requests.set(url, fetchList(url).catch(error => {
+                        requests.delete(url);
+                        throw error;
+                    }));
                 }
-                const list = (win && win.characterList) || { mainParty: [], supportParty: [] };
-                return { characterList: list };
+                const list = await requests.get(url);
+                return {
+                    characterList: {
+                        ...list,
+                        mainParty: [...(list.mainParty || [])],
+                        supportParty: [...(list.supportParty || [])]
+                    }
+                };
             } catch (_) {
                 return { characterList: { mainParty: [], supportParty: [] } };
             }

@@ -30,6 +30,7 @@ window.enCharacterWeaponData["류지"] = {
     "health": 2093.13,
     "attack": 581.37,
     "defense": 281.91,
+    "skill_name": "Sharp Breakthrough",
     "description": "Increase critical rate by 7.3%/7.3%/9.5%/9.5%/11.7%/11.7%/13.9%. When Ryuji has Rebound and deals a critical with a skill, increase damage by 38.0%/49.5%/49.5%/61.0%/61.0%/72.5%/72.5%."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["류지"] = {
     "health": 2616.25,
     "attack": 726.72,
     "defense": 352.36,
+    "skill_name": "Explosive Outburst",
     "description": "Increase critical damage by 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%. After foes or allies act, gain 1 Fired Up stack. Stacks up to 10 times. When dealing damage, spend all Fired Up stacks to increase skill damage by 4.5%/5.8%/5.8%/7.2%/7.2%/8.6%/8.6% per Fired Up stack."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["류지"] = {
     "health": 2093.13,
     "attack": 581.37,
     "defense": 281.91,
+    "skill_name": "一点突破",
     "description": "クリティカル率が7.3%/7.3%/9.5%/9.5%/11.7%/11.7%/13.9%上昇する。『反発』状態の時、スキルでクリティカルが発生するとダメージが38.0%/49.5%/49.5%/61.0%/61.0%/72.5%/72.5%上昇する。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["류지"] = {
     "health": 2616.25,
     "attack": 726.72,
     "defense": 352.36,
+    "skill_name": "闘志爆発",
     "description": "クリティカルダメージが36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%上昇する。敵味方それぞれの行動後に、自身が『闘志』を１つ獲得し、最大１０個まで累積できる。ダメージを与えた時、すべての『闘志』を消費してスキルダメージが上昇する（4.5%/5.8%/5.8%/7.2%/7.2%/8.6%/8.6%×『闘志』の数）。"
   }
 };

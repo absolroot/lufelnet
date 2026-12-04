@@ -1,3 +1,6 @@
+{% if page.language == 'es' %}
+<script src="{{ site.baseurl }}/i18n/pages/pull-tracker/weapon-names-es.js?h={{ site.data.asset_versions.files['/i18n/pages/pull-tracker/weapon-names-es.js'] }}"></script>
+{% endif %}
 <script>
 (function () {
   var params = new URLSearchParams(window.location.search || '');
@@ -17,7 +20,7 @@
     params.delete('lang');
     params.delete('v');
     var remainingLegacy = params.toString();
-    history.replaceState(null, '', '/' + effectiveLang + '/pull-tracker/global-stats/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+    history.replaceState(null, '', '/' + effectiveLang + '/pull-tracker/global-stats/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
     return;
   }
 
@@ -28,7 +31,7 @@
     params.delete('v');
     var remainingCanonical = params.toString();
     if (before !== remainingCanonical) {
-      history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+      history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
     }
     return;
   }
@@ -36,11 +39,11 @@
   if (isLegacyRoot && params.has('v')) {
     params.delete('v');
     var remainingRoot = params.toString();
-    history.replaceState(null, '', '/pull-tracker/global-stats/' + (remainingRoot ? '?' + remainingRoot : ''));
+    history.replaceState(null, '', '/pull-tracker/global-stats/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
   }
 })();
 </script>
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -61,7 +64,7 @@
   <div class="header-container page-entrance-part">
     <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
       <h1 id="pageTitle">Global Stats</h1>
-      <select id="globalRegion" class="url-input pull-tracker-region-select">
+      <select id="globalRegion" {% if page.language == 'es' %}aria-label="Servidor"{% endif %} class="url-input pull-tracker-region-select">
         <option value="EN">EN</option>
         <option value="JP">JP</option>
         <option value="SEA">SEA</option>
@@ -71,7 +74,7 @@
       </select>
     </div>
     <div class="pull-tracker-header-tools">
-      <div id="pull-tracker-mode-tabs" class="pull-tracker-mode-tabs" role="tablist" aria-label="Pull tracker mode tabs">
+      <div id="pull-tracker-mode-tabs" class="pull-tracker-mode-tabs" role="tablist" aria-label="{% if page.language == 'es' %}Vistas del registro de contratos{% else %}Pull tracker mode tabs{% endif %}">
         <a id="pull-tracker-tab-individual" class="pull-tracker-mode-tab" role="tab" data-mode="individual" href="/pull-tracker/">Pull Tracker</a>
         <a id="pull-tracker-tab-global" class="pull-tracker-mode-tab" role="tab" data-mode="global" href="/pull-tracker/global-stats/">Global Stats</a>
       </div>
@@ -144,6 +147,7 @@
     };
 
     const detectPageLang = () => {
+      if (window.__LUFEL_SPANISH_PAGE__) return 'es';
       const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)(\/|$)/i);
       if (pathMatch) return pathMatch[1].toLowerCase();
 
@@ -199,6 +203,7 @@
     try {
       updatePullTrackerModeTabs('global');
 
+      {% unless page.language == 'es' %}
       if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
         window.SeoEngine.setContextHint({
           domain: 'pull-tracker',
@@ -232,6 +237,7 @@
         canonical.setAttribute('href', currentUrl);
         document.documentElement.setAttribute('lang', pageLang === 'jp' ? 'ja' : pageLang === 'en' ? 'en' : pageLang === 'cn' ? 'zh' : 'ko');
       }
+      {% endunless %}
     } catch (_) { }
 
     try {
@@ -246,6 +252,7 @@
 
 <script src="{{ site.baseurl }}/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}"></script>
 <script src="{{ site.baseurl }}/apps/pull-tracker/js/lostlist.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/lostlist.js'] }}"></script>
+{% include pull-tracker-weapons.html %}
 <script src="{{ site.baseurl }}/apps/pull-tracker/js/global-stats.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/global-stats.js'] }}"></script>
 <script>
   // Initialize navigation (guarded)

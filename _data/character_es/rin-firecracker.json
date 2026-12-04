@@ -1,0 +1,129 @@
+{
+  "role": "Atacante de Fuego con golpes técnicos en área",
+  "skill": {
+    "skill1": {
+      "name": "Sorpresa Escarlata",
+      "description": "Inflige daño de Fuego equivalente al 120.4%/132.8%/127.8%/140.2% del Ataque a todos los enemigos. Aumenta la probabilidad de crítico de Yaoling un 10% durante 2 turnos. Durante 1 turno, Tajo Yanhua inflige daño de Fuego adicional equivalente al 72.8%/80.3%/77.3%/84.7% del Ataque."
+    },
+    "skill2": {
+      "name": "Final de Fuegos Artificiales",
+      "description": "Inflige daño de Fuego equivalente al 73.8%/81.3%/78.3%/85.9% del Ataque a todos los enemigos. Tiene un 90% de probabilidad de aplicar Quemadura y otro 90% de aplicar 1 acumulación de Llamas de Fin de Año durante 2 turnos. Durante 1 turno, Tajo Yanhua también tiene un 90% de probabilidad de aplicar 1 acumulación. Llamas de Fin de Año inflige daño de Fuego equivalente al 63.4%/69.9%/67.3%/73.8% del Ataque de Yaoling durante 2 turnos y se acumula hasta 4 veces."
+    },
+    "skill3": {
+      "name": "Hoja de Flor de Azahar",
+      "description": "Obtiene Danza de la Espada Flamígera, que aumenta el daño un 34.3%/37.8%/36.4%/39.9% y convierte el ataque cuerpo a cuerpo en Tajo Yanhua. El efecto termina al usar el tajo o al finalizar el turno. Tiene 1 turno de recarga y permite usar otras habilidades ese mismo turno. No cuenta como habilidad normal. Tajo Yanhua inflige daño de Fuego equivalente al 127.4%/140.4%/135.2%/148.2% del Ataque a todos los enemigos y puede activar un golpe técnico de Fuego. Al activar Fireburn, la bonificación de daño pasa al 20%."
+    },
+    "skill_highlight": {
+      "description": "Inflige daño de Fuego equivalente al 226.5%/249.7%/240.5%/263.7% del Ataque a todos los enemigos. Aumenta el Ataque de Yaoling un 19.5%/21.5%/20.7%/22.7% y el daño de Tajo Yanhua un 19.5%/21.5%/20.7%/22.7% durante 2 turnos."
+    },
+    "passive1": {
+      "name": "Prosperidad en Rojo",
+      "description": "Aumenta el daño contra enemigos con Quemadura un 36,0%."
+    },
+    "passive2": {
+      "name": "¡Feliz Año Nuevo!",
+      "description": "Al inicio del combate, aumenta el Ataque un 42,0% durante 2 turnos. Cuando Yaoling o un aliado activa un golpe técnico, renueva la duración y eleva la bonificación al 51,0%."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Espada de Purificación",
+      "skill_name": "Protección contra Fuego",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al usar Tajo Yanhua, aumenta el Ataque un 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%."
+    },
+    "weapon5-1": {
+      "name": "Luz de Año Nuevo",
+      "skill_name": "Gala de Flores de Fuego",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Durante Danza de la Espada Flamígera, aumenta la probabilidad de crítico un 16.0%/21.0%/21.0%/26.0%/26.0%/31.0%/31.0%. Al activar un golpe técnico de Fuego, aumenta su daño un 34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0%."
+    }
+  },
+  "ritual": {
+    "r0_detail": "El ataque cuerpo a cuerpo de Yaoling puede convertirse en Tajo Yanhua. Inflige mucho daño de Fuego y puede activar un golpe técnico de Fuego. Al activar Fireburn, la bonificación de daño pasa al 20%.",
+    "r1_detail": "Reduce en 1 turno la primera recarga de Hoja de Flor de Azahar. Danza de la Espada Flamígera dura 1 turno más y permite activar Tajo Yanhua hasta dos veces. Mientras la danza está activa, Sorpresa Escarlata aumenta el daño crítico del tajo otro 40% y Final de Fuegos Artificiales permite que el tajo aplique 1 acumulación adicional de Llamas de Fin de Año.",
+    "r2_detail": "Mientras Yaoling está presente, cada enemigo que aparece recibe 1 acumulación especial de Quemadura que supera el límite normal. Si se elimina, se aplica inmediatamente otra acumulación. La recarga es de 2 turnos por enemigo. Si en combate hay un enemigo con Quemadura, Yaoling gana un 10% de probabilidad de crítico y otro 3% por cada enemigo adicional con Quemadura, hasta un 16%.",
+    "r4_detail": "HIGHLIGHT mejorado: aumenta el daño crítico de Yaoling otro 15% durante 2 turnos y prolonga 2 turnos todas las mejoras obtenidas de este HIGHLIGHT.",
+    "r6_detail": "Danza de la Espada Flamígera pasa a ser permanente. Tajo Yanhua evoluciona a Tajo Liuxing, que inflige un 80% más de daño y conserva la danza después de su uso. La bonificación de probabilidad de crítico y la mejora del tajo de Sorpresa Escarlata pasan a ser permanentes. La Quemadura y la mejora del tajo de Final de Fuegos Artificiales duran 1 turno más.",
+    "r3_detail": "Aumenta los niveles de habilidad de Final de Fuegos Artificiales y Hoja de Flor de Azahar en 3.",
+    "r5_detail": "Aumenta los niveles de habilidad de Sorpresa Escarlata y Tácticas de Ladrón en 3.",
+    "r0": "Explosión de Año Nuevo",
+    "r1": "Faroles Lunares",
+    "r2": "Colores del Festival",
+    "r3": "Llama Purificadora",
+    "r4": "Gran Danza del León",
+    "r5": "Rojo Afortunado",
+    "r6": "Festival de Linternas del Cielo"
+  },
+  "review": {
+    "review": "Yaoling inflige daño de Fuego en área con golpes técnicos. La habilidad 1 la potencia y la 3 prende fuego a su espada para transformar el ataque cuerpo a cuerpo sin consumir el turno.\n\nFue la primera atacante en aprovechar plenamente los **golpes técnicos**. Potencia sus efectos y combina bien con Mio, que también se beneficia de la Quemadura. La rotación cambia con la Conciencia. En A6 puede usar el ataque mejorado en todos los turnos a partir del segundo sin tener que prepararlo de nuevo.",
+    "pros": [
+      "Puede infligir daño técnico de Fuego.",
+      "Su rotación sencilla funciona en contenidos diversos."
+    ],
+    "cons": [
+      "El daño depende de que el enemigo sufra Quemadura."
+    ]
+  },
+  "operation": {
+    "basic": [
+      {
+        "label": "A0",
+        "value": "1 › 3 + cuerpo a cuerpo › 1 › 3 + cuerpo a cuerpo › 1 › 3 + cuerpo a cuerpo"
+      },
+      {
+        "label": "A1",
+        "value": "1 › 3 + cuerpo a cuerpo › cuerpo a cuerpo › 1 › 3 + cuerpo a cuerpo › cuerpo a cuerpo"
+      },
+      {
+        "label": "A1 (turnos 3/6)",
+        "value": "3 + cuerpo a cuerpo › 1 › 3 + cuerpo a cuerpo › cuerpo a cuerpo › 3 + 1 › cuerpo a cuerpo"
+      },
+      {
+        "label": "A6",
+        "value": "3 + 1 › cuerpo a cuerpo › cuerpo a cuerpo › cuerpo a cuerpo › cuerpo a cuerpo › cuerpo a cuerpo"
+      }
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Mejora los efectos técnicos, reduce la Defensa de todos los enemigos y también necesita objetivos con Quemadura."
+      },
+      {
+        "comment": "Reduce la Defensa de todos los enemigos, aplica Quemadura y aumenta el daño de Fuego que reciben."
+      },
+      {
+        "comment": "Junpei rinde mejor con un atacante de Fuego y puede aplicar Quemadura con su habilidad 3."
+      },
+      {
+        "comment": "Refuerza la debilidad al Fuego de todos los enemigos, aplica Quemadura y aumenta el daño del grupo."
+      }
+    ]
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de todos los aliados de Fuego."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el daño de Fuego de todos los aliados de este elemento."
+        },
+        {
+          "desc": "Reduce el daño de Fuego recibido por todos los aliados de este elemento."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Buena fortuna",
+        "desc": "Mientras está en el estado Danza de la Espada Flamígera, aumenta el Ataque un 20.0%/30.0%/40.0%. Al activar un golpe técnico, aumenta la Precisión Técnica en 400/600/800."
+      },
+      {
+        "name": "Alegría",
+        "desc": "Al atacar a un enemigo con Quemadura, aumenta el daño de habilidad de Tajo Yanhua un 10.0%/15.0%/20.0% + nivel de Conciencia de Yaoling × 10%."
+      }
+    ]
+  }
+}

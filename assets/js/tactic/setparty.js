@@ -1,16 +1,4 @@
 /* ========== 파티 선택 ========== */
-function getCurrentLanguage() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const urlLang = urlParams.get('lang');
-  if (urlLang && ['kr', 'en', 'jp', 'cn'].includes(urlLang)) {
-    return urlLang;
-  }
-  const savedLang = localStorage.getItem('preferredLanguage');
-  if (savedLang && ['kr', 'en', 'jp', 'cn'].includes(savedLang)) {
-    return savedLang;
-  }
-  return 'kr';
-}
 
 function getPartyI18nText(key, fallback = '') {
   if (typeof window.t === 'function') {
@@ -23,7 +11,7 @@ function getPartyI18nText(key, fallback = '') {
 }
 
 function getCharacterDisplayName(charName) {
-  const currentLang = getCurrentLanguage();
+  const currentLang = getTacticDataLanguage();
   if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr') || !charName) {
     return charName;
   }
@@ -55,7 +43,7 @@ function getCharacterDisplayName(charName) {
 window.getCharacterDisplayName = getCharacterDisplayName;
 
 function getRevelationDisplayName(revName) {
-  const currentLang = getCurrentLanguage();
+  const currentLang = getTacticDataLanguage();
   if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr') || !revName) {
     return revName;
   }
@@ -77,7 +65,7 @@ function getRevelationDisplayName(revName) {
 let __translationsLoadingPromise = null;
 async function setupTranslations() {
   try {
-    const lang = getCurrentLanguage();
+    const lang = getTacticDataLanguage();
     if (((window.isKrLikeLanguage && window.isKrLikeLanguage(lang)) || lang === 'kr')) return; // 한국어는 원본 사용
 
     // languageData 구조 준비
@@ -97,33 +85,38 @@ async function setupTranslations() {
       const ver = (typeof APP_VERSION !== 'undefined' && APP_VERSION) ? `?v=${APP_VERSION}` : '';
 
       // 1) 계시(revelations) 매핑 로드
-      try {
-        const revUrl = `${base}/data/${lang}/revelations/revelations.js${ver}`;
-        const revRes = await fetch(revUrl);
-        if (!revRes.ok) throw new Error(`Failed to load revelations for ${lang}`);
-        const revTxt = await revRes.text();
+      if (window.esRevelationText) {
+        window.languageData[lang].revelationMapping = Object.fromEntries(
+          Object.entries(window.esRevelationText.cards).map(([key, card]) => [key, card.name]));
+      } else {
+        try {
+          const revUrl = `${base}/data/${lang}/revelations/revelations.js${ver}`;
+          const revRes = await fetch(revUrl);
+          if (!revRes.ok) throw new Error(`Failed to load revelations for ${lang}`);
+          const revTxt = await revRes.text();
 
-        // en/jp 각각 전역 공개로 변경 후 실행
-        let patchedRev = revTxt;
-        if (lang === 'en') {
-          patchedRev = patchedRev.replace('const enRevelationData', 'window.enRevelationData');
-        } else if (lang === 'jp') {
-          patchedRev = patchedRev.replace('const jpRevelationData', 'window.jpRevelationData');
-        }
-        // eslint-disable-next-line no-eval
-        eval(patchedRev);
+          // en/jp 각각 전역 공개로 변경 후 실행
+          let patchedRev = revTxt;
+          if (lang === 'en') {
+            patchedRev = patchedRev.replace('const enRevelationData', 'window.enRevelationData');
+          } else if (lang === 'jp') {
+            patchedRev = patchedRev.replace('const jpRevelationData', 'window.jpRevelationData');
+          }
+          // eslint-disable-next-line no-eval
+          eval(patchedRev);
 
-        // 매핑 추출 및 주입
-        let revMap = null;
-        if (lang === 'en' && window.enRevelationData) {
-          revMap = window.enRevelationData.mapping_en || null;
-        } else if (lang === 'jp' && window.jpRevelationData) {
-          revMap = window.jpRevelationData.mapping_jp || null;
-        }
-        if (revMap) {
-          window.languageData[lang].revelationMapping = revMap;
-        }
-      } catch (_) { /* 실패해도 계속 진행 */ }
+          // 매핑 추출 및 주입
+          let revMap = null;
+          if (lang === 'en' && window.enRevelationData) {
+            revMap = window.enRevelationData.mapping_en || null;
+          } else if (lang === 'jp' && window.jpRevelationData) {
+            revMap = window.jpRevelationData.mapping_jp || null;
+          }
+          if (revMap) {
+            window.languageData[lang].revelationMapping = revMap;
+          }
+        } catch (_) { /* 실패해도 계속 진행 */ }
+      }
 
       // 2) 언어별 캐릭터 목록 로드 (dropdown용)
       try {
@@ -162,7 +155,7 @@ async function setupTranslations() {
 }
 
 function translateSelectOptions(selectElement) {
-  const currentLang = getCurrentLanguage();
+  const currentLang = getTacticDataLanguage();
   if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr')) {
     const options = selectElement.options;
     for (let i = 0; i < options.length; i++) {
@@ -184,7 +177,7 @@ function translateSelectOptions(selectElement) {
 }
 
 async function setupPartySelection() {
-  const currentLang = getCurrentLanguage();
+  const currentLang = getTacticDataLanguage();
   
   // window.characterData가 준비될 때까지 대기 (한국어가 아닐 때만)
   if (!((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr')) {
@@ -337,7 +330,7 @@ async function setupPartySelection() {
         });
         // window.characterData가 준비된 후에만 렌더링 (한국어가 아닐 때)
         const ensureDataBeforeRender = async () => {
-          if (getCurrentLanguage() !== 'kr' && typeof window.ensureCharacterDataLoaded === 'function') {
+          if (getTacticDataLanguage() !== 'kr' && typeof window.ensureCharacterDataLoaded === 'function') {
             await window.ensureCharacterDataLoaded();
           }
           if (typeof updateAutoActions === 'function') updateAutoActions();
@@ -365,7 +358,7 @@ async function setupPartySelection() {
           // 괴도5는 자동 패턴/빈 자동 액션 생성 비활성화
           if (index === 5) {
             const ensureDataBeforeRender = async () => {
-              if (getCurrentLanguage() !== 'kr' && typeof window.ensureCharacterDataLoaded === 'function') {
+              if (getTacticDataLanguage() !== 'kr' && typeof window.ensureCharacterDataLoaded === 'function') {
                 await window.ensureCharacterDataLoaded();
               }
               if (typeof updateAutoActions === 'function') updateAutoActions();
@@ -411,7 +404,7 @@ async function setupPartySelection() {
 
           // 자동 액션 정합성 보정 및 UI 갱신
           const ensureDataBeforeRender = async () => {
-            if (getCurrentLanguage() !== 'kr' && typeof window.ensureCharacterDataLoaded === 'function') {
+            if (getTacticDataLanguage() !== 'kr' && typeof window.ensureCharacterDataLoaded === 'function') {
               await window.ensureCharacterDataLoaded();
             }
             if (typeof updateAutoActions === 'function') updateAutoActions();
@@ -430,7 +423,7 @@ async function setupPartySelection() {
 
       // 주 계시 옵션 추가 (언어별 A-Z 정렬)
       if (typeof revelationData !== 'undefined' && revelationData.main) {
-        const lang = getCurrentLanguage();
+        const lang = getTacticDataLanguage();
         const locale = ((window.isKrLikeLanguage && window.isKrLikeLanguage(lang)) || lang === 'kr') ? 'ko-KR' : (lang === 'jp' ? 'ja-JP' : 'en');
         let collator;
         try { collator = new Intl.Collator(locale, { usage: 'sort', sensitivity: 'base', numeric: true, ignorePunctuation: true }); }
@@ -456,7 +449,7 @@ async function setupPartySelection() {
 
           // 일월성진 옵션 설정 (언어별 A-Z 정렬, 빈 값 유지)
           subRevSelect.innerHTML = '<option value="">-</option>';
-          const lang = getCurrentLanguage();
+          const lang = getTacticDataLanguage();
           const locale = ((window.isKrLikeLanguage && window.isKrLikeLanguage(lang)) || lang === 'kr') ? 'ko-KR' : (lang === 'jp' ? 'ja-JP' : 'en');
           let collator;
           try { collator = new Intl.Collator(locale, { usage: 'sort', sensitivity: 'base', numeric: true, ignorePunctuation: true }); }
@@ -587,7 +580,7 @@ async function setupPartySelection() {
       setCharacterIconOnInputWithElement(input, partyMembers[index].name);
       // 초기 표시 시 EN/JP에서는 번역된 표시명을 보여주도록 처리 (값은 KR 고정)
       // window.characterData가 준비된 후에만 번역 표시 (나중에 initializePartyTranslations에서 처리)
-      if (getCurrentLanguage() !== 'kr' && input.value && window.characterData) {
+      if (getTacticDataLanguage() !== 'kr' && input.value && window.characterData) {
         const displayName = getCharacterDisplayName(input.value);
         inputContainer.setAttribute('data-display-text', displayName);
         inputContainer.classList.add('show-translation');
@@ -626,7 +619,7 @@ async function setupPartySelection() {
             onSelect: (charKR, displayName) => {
               input.value = charKR;
               // 번역 표시 (window.characterData가 준비된 경우에만)
-              if (getCurrentLanguage() !== 'kr' && window.characterData) {
+              if (getTacticDataLanguage() !== 'kr' && window.characterData) {
                 inputContainer.setAttribute('data-display-text', displayName || getCharacterDisplayName(charKR));
                 inputContainer.classList.add('show-translation');
               } else {
@@ -725,7 +718,7 @@ async function setupPartySelection() {
               if (revelationData.main[charData.main_revelation[0]]) {
                 subRevSelect.disabled = false;
                 subRevSelect.innerHTML = '<option value="">-</option>';
-                const lang = getCurrentLanguage();
+                const lang = getTacticDataLanguage();
                 const locale = ((window.isKrLikeLanguage && window.isKrLikeLanguage(lang)) || lang === 'kr') ? 'ko-KR' : (lang === 'jp' ? 'ja-JP' : 'en');
                 let collator;
                 try { collator = new Intl.Collator(locale, { usage: 'sort', sensitivity: 'base', numeric: true, ignorePunctuation: true }); }
@@ -799,7 +792,7 @@ async function setupPartySelection() {
         // 임포트 중에는 렌더/이미지 갱신 스킵 (import.js에서 수행)
         if (!window.__IS_APPLYING_IMPORT) {
           const ensureDataBeforeRender = async () => {
-            if (getCurrentLanguage() !== 'kr' && typeof window.ensureCharacterDataLoaded === 'function') {
+            if (getTacticDataLanguage() !== 'kr' && typeof window.ensureCharacterDataLoaded === 'function') {
               await window.ensureCharacterDataLoaded();
             }
             updatePartyImages();
@@ -886,7 +879,7 @@ async function setupPartySelection() {
 
         if (!window.__IS_APPLYING_IMPORT) {
           const ensureDataBeforeRender = async () => {
-            if (getCurrentLanguage() !== 'kr' && typeof window.ensureCharacterDataLoaded === 'function') {
+            if (getTacticDataLanguage() !== 'kr' && typeof window.ensureCharacterDataLoaded === 'function') {
               await window.ensureCharacterDataLoaded();
             }
             updateAutoActions();
@@ -967,7 +960,7 @@ async function setupPartySelection() {
         });
 
         const ensureDataBeforeRender = async () => {
-          if (getCurrentLanguage() !== 'kr' && typeof window.ensureCharacterDataLoaded === 'function') {
+          if (getTacticDataLanguage() !== 'kr' && typeof window.ensureCharacterDataLoaded === 'function') {
             await window.ensureCharacterDataLoaded();
           }
           updatePartyImages();
@@ -1237,7 +1230,7 @@ function enhanceRevSelectSimple(select) {
 
 // 번역 초기화 최상위 함수
 async function initializePartyTranslations() {
-  const currentLang = getCurrentLanguage();
+  const currentLang = getTacticDataLanguage();
 
   // 한국어 모드일 경우, 번역 표시 제거 및 원본 값으로 복원
   if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr')) {

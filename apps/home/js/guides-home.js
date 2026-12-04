@@ -84,7 +84,8 @@ function shouldPinHomeGuideArticle(rawLang) {
 }
 
 function sortHomeGuides(guides, rawLang) {
-    const sortedGuides = [...guides];
+    const displayLang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : rawLang;
+    const sortedGuides = guides.filter(guide => !guide.published_languages || guide.published_languages.includes(displayLang));
     const pinnedIds = getHomeGuidePinnedIds(rawLang);
     const rank = guide => {
         if (guide.category === 'notice') return 0;
@@ -166,20 +167,23 @@ function createGuideItem(guide, rawLang, index = 0, total = 1) {
     item.className = 'post-item guide-home-item section-row-motion';
 
     // Data extraction
-    const title = guide.titles?.[rawLang] || guide.titles?.kr || guide.title || homeGuideT('guides_untitled', 'Untitled', rawLang);
-    const excerpt = guide.excerpts?.[rawLang] || guide.excerpts?.kr || '';
+    const spanish = window.__LUFEL_SPANISH_PAGE__;
+    const preview = spanish && { title: guide.titles?.es, excerpt: guide.excerpts?.es };
+    const title = preview?.title || guide.titles?.[rawLang] || guide.titles?.kr || guide.title || homeGuideT('guides_untitled', 'Untitled', rawLang);
+    const excerpt = preview?.excerpt || guide.excerpts?.[rawLang] || guide.excerpts?.kr || '';
     // const category = guide.category || 'general';
     const dateStr = formatHomeGuideDate(new Date(guide.date), rawLang);
     const thumbnail = guide.thumbnail || '';
 
     // Determine URL
     const baseUrl = window.SITE_BASEURL || '';
-    const pathLang = resolveGuidePathLang(rawLang);
+    const spanishBody = guide.published_languages?.includes('es') ?? guide.spanishBody;
+    const pathLang = spanish && spanishBody ? 'es' : resolveGuidePathLang(rawLang);
     const guideId = encodeURIComponent(String(guide.id || '').trim());
     const url = guide.hasPage !== false
         ? `${baseUrl}/${pathLang}/article/${guideId}/`
         : `${baseUrl}/article/view/?id=${guideId}`;
-    item.href = url;
+    item.href = spanish?.resolveRoute?.(url) || url;
 
     // Styling overrides for guide items to distinguish or fit better
     item.style.cursor = 'pointer';
@@ -237,6 +241,7 @@ function createGuideItem(guide, rawLang, index = 0, total = 1) {
             </p>
             <div class="guide-meta" style="font-size: 12px; color: #666;">
                 <span>${dateStr}</span>
+                ${spanish && !spanishBody ? '<span> · En inglés</span>' : ''}
                 ${guide.author ? `<span style="margin: 0 6px;">|</span><span>${guide.author}</span>` : ''}
             </div>
         </div>

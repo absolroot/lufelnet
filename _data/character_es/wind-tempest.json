@@ -1,0 +1,161 @@
+{
+  "battleEntryStats": "<b>Recuperación de PE</b>/ Atributo base: 188,5 % / Conciencia 0: 60 % / Guarida de los Ladrones: 5 % (o superior) <b>Multiplicador crítico</b>/ Mejora de atributos del Elucidador / Pasiva: 84 % / Creación + Preocupación: 45 % / Guarida de los Ladrones: 2 % (o superior)",
+  "role": "Apoyo de Viento que aumenta el daño crítico",
+  "skill": {
+    "skill1": {
+      "name": "Tormenta de Pétalos",
+      "description": "Inflige daño de Viento equivalente al 183.0%/201.8%/194.2%/213.0% del Ataque a un enemigo y aplica Vendaval y Pétalos Caídos durante 2 turnos. Pétalos Caídos aumenta el Ataque usado para calcular el daño de Viento contra el objetivo en un 18,3% de la parte del multiplicador crítico de Riko que supere el 100%. Cuenta hasta un 388.0%/418.0%/418.0%/448.0% de multiplicador. Riko recupera 16 PE."
+    },
+    "skill2": {
+      "name": "Llegada de la Primavera",
+      "description": "Aumenta el Ataque del grupo durante 2 turnos en un 12,8% de la parte del multiplicador crítico de Riko que supere el 100%. Cuenta hasta un 388.0%/418.0%/418.0%/448.0% de multiplicador. El grupo recupera 4 PE. Una vez mientras dure el efecto, cuando un aliado inflija daño con una habilidad, Resonancia, HIGHLIGHT o Teúrgia, Riko recupera 12 PE."
+    },
+    "skill3": {
+      "name": "Temporada de Florecimiento",
+      "description": "Consume todos los PE y aumenta la probabilidad de crítico de otro aliado un 16.0%/17.0%/17.0%/18.0% durante 2 turnos. Por cada 2 PE consumidos, aumenta un 1% los siguientes efectos. Con al menos 50 PE, otorga 2,4 de Ataque por cada punto porcentual del multiplicador crítico de Riko que exceda el 100%. Con al menos 100 PE, aumenta el daño crítico en un 12% del excedente. Con al menos 150 PE, añade otro 6% del excedente al daño crítico. Cuenta hasta un 388.0%/418.0%/418.0%/448.0% de multiplicador."
+    },
+    "skill_highlight": {
+      "description": "Durante 2 turnos, otro aliado obtiene 2,5 de Ataque por cada punto porcentual del multiplicador crítico de Riko que exceda el 100% (cuenta hasta un 388.0%/418.0%/418.0%/448.0% de multiplicador) y un 24.4%/26.9%/25.9%/28.4% de daño crítico. Todos los aliados excepto Riko recuperan 20 PE."
+    },
+    "passive1": {
+      "name": "Esplendor Vernal",
+      "description": "Tras usar Temporada de Florecimiento, otorga Desentrañar al objetivo durante 2 turnos. Cada vez que inflige daño de habilidad, obtiene 1 acumulación de Florecer. Cada acumulación otorga 30 de Ataque durante 3 turnos, hasta 10 veces. Con 5 acumulaciones, aumenta además el Ataque y el daño crítico en un 8,0% y un 5,0%, respectivamente, de la parte del multiplicador crítico de Riko que exceda el 100%. Con 10 acumulaciones, suma otro 5,0% de ese excedente al daño crítico."
+    },
+    "passive2": {
+      "name": "Flores Besadas por el Sol",
+      "description": "En combate, aumenta el daño crítico y los PS según la recuperación de PE de Riko. Con un 450,0% de recuperación alcanza el máximo de un 84,0% de daño crítico y 1800 PS."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Salto del Gorrión",
+      "skill_name": "Temporada de Primavera",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cuando Riko recupera PE con una habilidad, aumenta su daño crítico un 8.7%/11.3%/11.3%/13.9%/13.9%/16.5%/16.5% durante 2 turnos, hasta 2 veces."
+    },
+    "weapon5-1": {
+      "name": "Danza de Ciruela del Viento",
+      "skill_name": "Temporada de Brillo",
+      "description": "Aumenta el daño crítico un 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%. Tras usar una habilidad sobre un aliado, aumenta el daño crítico de todos los aliados excepto Riko un 13.2%/17.2%/17.2%/21.2%/21.2%/25.2%/25.2% durante 2 turnos. Durante 2 turnos, si el objetivo principal inflige daño con una habilidad, aumenta ese daño un 3.3%/4.3%/4.3%/5.3%/5.3%/6.3%/6.3% por cada 50 PE que consuma la habilidad."
+    }
+  },
+  "ritual": {
+    "r2_detail": "Aumenta los PE máximos de Riko en 50 y con ello el efecto máximo de Temporada de Florecimiento. Tras usarla, recupera inmediatamente 50 PE. Mejora Esplendor Vernal: duplica la bonificación de daño crítico al alcanzar 5/10 acumulaciones de Florecer.",
+    "r0_detail": "Aumenta el PE máximo de Riko Tempestad a 200 y aumenta su Recuperación de PE en un 60%. Al usar una habilidad para restaurar su propio PE, la cantidad recuperada se ve afectada por la Recuperación de PE.\nAl usar Temporada de Florecimiento, consume todo el PE y activa diferentes efectos según la cantidad de PE consumida.",
+    "r1_detail": "La condición para activar el efecto de Pétalos Caídos del efecto Tormenta de Pétalos cambia de daño de Viento a daño de cualquier atributo. Además, aumenta el daño crítico recibido por el objetivo en un 30%.\nLlegada de la Primavera aumenta el Ataque de los aliados Barrenderos en un 25% más.",
+    "r3_detail": "Aumenta los niveles de habilidad de Llegada de la Primavera y Temporada de Florecimiento en 3.",
+    "r4_detail": "Mejora el HIGHLIGHT. El efecto de mejora ahora se aplica a todos los aliados, excepto Riko Tempestad. Aumenta el daño crítico del objetivo principal en un 12% más y restaura 32 PE a todos los aliados, excepto Riko Tempestad.",
+    "r5_detail": "Aumenta los niveles de habilidad de Tormenta de Pétalos y Tácticas de Ladrón en 3.",
+    "r6_detail": "Temporada de Florecimiento ahora afecta a todos los aliados además de Riko Tempestad. Cuando el objetivo principal usa una habilidad, activa inmediatamente Tormenta de Pétalos 1 vez sobre el enemigo seleccionado. Este efecto solo puede activarse 1 vez por cada uso de Temporada de Florecimiento. Además, prolonga la duración de Pétalos Caídos de Tormenta de Pétalos en 1 turno.\nMientras Riko esté en el campo, cuando cualquier aliado infrinja daño, por cada 1% de su probabilidad crítica que supere el 100%, aumenta el daño crítico de ese ataque en un 2%.",
+    "r0": "Brisa Perfumada",
+    "r1": "Colores del Amanecer",
+    "r2": "Viento del Este",
+    "r3": "Ramas Mecientes",
+    "r4": "Brisa Marina",
+    "r5": "Furia de la Primavera",
+    "r6": "Floración Total"
+  },
+  "review": {
+    "review": "Riko consume todos sus PE con la habilidad 3 para aumentar la probabilidad de crítico de un aliado. Cuantos más PE gaste, mayores serán las bonificaciones de Ataque y daño crítico. La magnitud de estas mejoras la ha convertido en un apoyo habitual desde su lanzamiento.\n\nEn A0 tiene un máximo de 200 PE. Al comenzar el turno recupera 10 PE de base y la recuperación se redondea hacia arriba: tanto un 0,1% como un 9,9% adicional otorgan 1 PE más. Las habilidades 1 y 2 permiten recuperar otros 16 PE. **Para recuperar 200 PE en dos turnos necesita un 450,1% de recuperación de PE.**\n\n> Sin contar la Guarida de los Ladrones, necesita un 31,2% en atributos secundarios de Revelación. La base (188,5%), A0/60%, el atributo principal (90,4%) y el conjunto (80%) suman un 418,9%.\n\nSi el aliado que recibe la habilidad 3 inflige daño de habilidad al menos cinco veces en dos turnos, activa la mejora pasiva. Con diez impactos alcanza el efecto máximo. Por eso Riko funciona bien con atacantes de varios golpes. La mejora pasiva carece de límite de multiplicador crítico, por lo que conviene aumentar este atributo.\n\nEn A0, la habilidad 1 solo beneficia al daño de Viento. En A1 admite todos los elementos y aumenta el daño crítico que recibe el objetivo.",
+    "pros": [
+      "Otorga bonificaciones elevadas de probabilidad de crítico y daño crítico.",
+      "Puede apoyar a atacantes de muchos elementos."
+    ],
+    "cons": [
+      "Para aprovechar toda la mejora, el atacante debe infligir daño al menos diez veces en tres turnos.",
+      "Antes de A1, la habilidad 1 solo beneficia al daño de Viento."
+    ]
+  },
+  "operation": {
+    "note": [
+      "· ↺ indica uso automático.",
+      "· La bonificación pasiva de daño crítico carece de límite.",
+      "· En A0, fuera de equipos de Viento, alterna las habilidades 3 y 2."
+    ],
+    "basic": [
+      {
+        "label": "A0",
+        "value": "3 › 2 › 3 › 2 › 3 › 2"
+      },
+      {
+        "label": "A0 (Viento)",
+        "value": "3 › 1 › 3 › 1 › 3 › 1"
+      },
+      {
+        "label": "A1 (un objetivo)",
+        "value": "3 › 1 › 3 › 1 › 3 › 1"
+      },
+      {
+        "label": "A1 (en área)",
+        "value": "3 › 2 › 3 › 2 › 3 › 2"
+      },
+      {
+        "label": "A6",
+        "value": "3 + 1↺ › 2 › 3 + 1↺ › 2 › 3 + 1↺ › 2"
+      }
+    ]
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de todos los aliados de Viento."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el daño de Viento de todos los aliados de este elemento."
+        },
+        {
+          "desc": "Reduce el daño de Viento recibido por todos los aliados de este elemento."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Flor del viento",
+        "desc": "Por cada acumulación de Florecer, el aliado obtiene un 4.0%/6.0%/8.0% de daño crítico adicional, hasta un 20.0%/30.0%/40.0%, y un 4.0%/6.0%/8.0% de Ataque, hasta un 20.0%/30.0%/40.0%. Tras usar Llegada de la Primavera, aumenta la penetración de todos los aliados un 7.5%/11.2%/15.0% y su probabilidad de crítico un 7.5%/11.2%/15.0% durante 2 turnos."
+      },
+      {
+        "name": "Gracia primaveral",
+        "desc": "Al usar Temporada de Florecimiento, por cada 100 PE consumidos aumenta el daño final de los aliados de Viento un 4.0%/6.0%/8.0% + nivel de Conciencia × 1,5% y el daño un 4.0%/6.0%/8.0% + nivel de Conciencia × 1,5% durante 2 turnos. Pétalos Caídos también aumenta el daño crítico de Viento que reciben los enemigos un 10.0%/15.0%/20.0% + 2,5% × nivel de Conciencia."
+      }
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Riko le otorga bonificaciones elevadas de Ataque y daño crítico."
+      },
+      {
+        "comment": "Riko le otorga bonificaciones elevadas de Ataque y daño crítico."
+      },
+      {
+        "comment": "Riko le otorga bonificaciones elevadas de Ataque y daño crítico."
+      },
+      {
+        "comment": "Riko le otorga bonificaciones elevadas de Ataque y daño crítico."
+      },
+      {
+        "comment": "Riko le otorga bonificaciones elevadas de Ataque y daño crítico."
+      },
+      {
+        "comment": "Riko le otorga bonificaciones elevadas de Ataque y daño crítico."
+      },
+      {
+        "comment": "Riko le otorga bonificaciones elevadas de Ataque y daño crítico."
+      },
+      {
+        "comment": "Riko le otorga bonificaciones elevadas de Ataque y daño crítico."
+      },
+      {
+        "comment": "Riko le otorga bonificaciones elevadas de Ataque y daño crítico."
+      },
+      {
+        "comment": "Riko le otorga bonificaciones elevadas de Ataque y daño crítico."
+      },
+      {
+        "comment": "Riko le otorga bonificaciones elevadas de Ataque y daño crítico."
+      }
+    ]
+  }
+}

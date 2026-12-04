@@ -1,0 +1,45 @@
+{
+  "battleEntryStats": "· Atributo base: 188,5 % / Guarida de los Ladrones: 5 % (o superior)",
+  "role": "Atacante de Hielo con Resonancias",
+  "review": {
+    "review": "Mientras surfea, Miyu ataca automáticamente al final del turno de cada aliado. **Cada Resonancia cuesta más PE y causa más daño que la anterior**. Usa la segunda habilidad para infligir un golpe fuerte y reiniciar las acumulaciones. Miyu recupera PE al empezar el turno de sus compañeros: procura gastarlos para activar más Resonancias.\n\nCon la recuperación de PE base (188.5%), una carta de Cielo con recuperación de PE como atributo principal (90.4%) y el 5% de la Guarida de los Ladrones, puede llegar al 283.9%.\n\nLa tabla indica la recuperación de PE necesaria para cada rotación. Excluye los turnos adicionales.\n\n- ORACLE (NAVI): 3 › 1 › 2 › 3 › 1 › 2\n- ANGE: 3 › 1 › 1 › 1 › 1 › 2\n\n{table}\n\n- Daño de Resonancia: multiplicador de la habilidad × (100% + 5% × acumulaciones).\n- Daño de la segunda habilidad: multiplicador de la habilidad × (100% + 10% × acumulaciones).",
+    "pros": ["Sus Resonancias se repiten automáticamente y sirven en distintos modos.", "Puede prolongar las mejoras durante un turno más."],
+    "cons": ["Es necesario vigilar los PE disponibles."]
+  },
+  "reviewTableHeaders": {"Awareness": "Conciencia", "Party Member": "Compañero", "Required SP Recovery": "Recuperación de PE necesaria", "+ RIKO 5★": "+ RIKO 5★", "Resonance Count (6 turns)": "Resonancias en 6 turnos"},
+  "operation": {"note": ["· La rotación cambia según el equipo. Consulta la biblioteca de tácticas para ver ejemplos de cada situación."]},
+  "party": {"friends": [
+    {"comment": "La acción adicional de Mayumi permite activar más ataques de seguimiento. La bonificación de perforación dura un turno más, lo que ayuda a mantener el daño."},
+    {"comment": "Riko aumenta el daño crítico y recupera PE para Miyu, lo que permite activar más ataques de seguimiento."},
+    {"comment": "Puede usar objetos para aumentar el daño de Resonancia mediante un multiplicador independiente."},
+    {"comment": "Koromaru puede potenciar la debilidad al Hielo de todos los enemigos y aumentar el daño de todo el equipo."}
+  ]},
+  "skill": {
+    "skill1": {"name": "Salpicadura de Medusa", "description": "Inflige daño de Hielo a todos los enemigos equivalente al 100.7%/111.0%/106.9%/117.2% del Ataque y causa Congelación durante 2 turnos.\nMiyu recupera 40 PE. Se aplica el atributo de recuperación de PE. Esta habilidad puede superar su máximo de PE en una cantidad igual a ese máximo."},
+    "skill2": {"name": "Marea Aérea", "description": "Inflige daño de Hielo a todos los enemigos equivalente al 178.7%/197.0%/189.7%/208.0% del Ataque. Durante Surf, el daño de esta habilidad aumenta un 10% por acumulación de Alta Mar. Después de usarla, termina Surf y elimina todas las acumulaciones de Alta Mar. Esta habilidad cuenta como Resonancia."},
+    "skill3": {"name": "Remada hacia el Mar", "description": "Elimina las dolencias mentales de Miyu y activa Surf. Si vuelve a usar la habilidad durante Surf, termina ese estado y pierde todas las acumulaciones de Alta Mar. En el turno en que sale de Surf puede usar otras habilidades, pero no volver a entrar en Surf.\nSurf: Miyu es inmune al derribo, a las dolencias mentales y a determinados efectos que impiden actuar. No puede usar ataques cuerpo a cuerpo, a distancia ni objetos. Prolonga en 1 turno las mejoras y los efectos negativos aplicados. Al final del turno de un aliado, si tiene PE suficientes, gasta los PE y activa Atrapar una Ola automáticamente.\nAtrapar una Ola: gasta 30 PE para infligir daño de Hielo a todos los enemigos equivalente al 50.2%/55.3%/53.3%/58.4% del Ataque y obtiene 1 acumulación de Alta Mar. Cada acumulación aumenta el daño de Atrapar una Ola un 5% y su coste en 30 PE, hasta 4 acumulaciones. Cuenta como Resonancia y no reduce los puntos de derribo."},
+    "skill_highlight": {"name": "HIGHLIGHT", "description": "Inflige daño de Hielo a todos los enemigos equivalente al 329.4%/363.2%/349.7%/383.4% del Ataque. Durante Surf, inflige 1 golpe adicional de Hielo equivalente al 164.7%/181.6%/174.8%/191.7% del Ataque."},
+    "passive1": {"name": "¡Al Borde de la Tabla!", "description": "En combate, el Ataque de Miyu aumenta en función de su recuperación de PE. Con un 280.0% de recuperación de PE, alcanza el aumento máximo del 98.0% de Ataque."},
+    "passive2": {"name": "¡Domando la Ola!", "description": "Durante Surf, el daño de Miyu aumenta un 30.0%."}
+  },
+  "weapon": {
+    "weapon4-1": {"name": "Jellie Voyager", "skill_name": "Tailslide en Ola Gigante", "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Durante Surf, aumenta el Ataque un 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%."},
+    "weapon5-1": {"name": "Soñadora de Sirenas", "skill_name": "Túnel del Azul Profundo", "description": "Aumenta el daño crítico un 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0% y la probabilidad de crítico de las Resonancias un 16.4%/21.4%/21.4%/26.4%/26.4%/31.4%/31.4%.\nAl gastar PE para activar una habilidad o Resonancia, aumenta el daño de Miyu un 6.8%/8.8%/8.8%/10.8%/10.8%/12.8%/12.8%. Este efecto es permanente y se acumula hasta 5 veces."}
+  },
+  "ritual": {
+    "r0": "Sirena Surfista",
+    "r0_detail": "Miyu puede activar Surf para gastar PE y atacar automáticamente.\nSus PE máximos aumentan a 200. Empieza el combate con 0 PE y recupera 15 al inicio del turno de cada compañero. Se aplica su recuperación de PE.\nObtiene mejoras según el total de PE recuperados durante el combate, incluidos los que superen el máximo.\n100: el Ataque aumenta un 25%.\n200: el daño aumenta un 25%.\n300: la probabilidad de crítico aumenta un 12%.\n400: el daño crítico aumenta un 24%.",
+    "r1": "Paraíso de Alta Mar",
+    "r1_detail": "Reduce en un 40% el coste de PE de Atrapar una Ola y aumenta en 2 el máximo de acumulaciones de Alta Mar. Al activar Surf, prolonga durante 1 turno todas las mejoras y los efectos negativos aplicados.",
+    "r2": "Línea de Oleaje Rugiente",
+    "r2_detail": "Durante Surf, el daño crítico de Miyu aumenta un 20%. Cada 4 activaciones de Atrapar una Ola, activa 1 vez más una versión especial sin gastar PE. Esta versión no cuenta como activación de habilidad ni otorga acumulaciones de Alta Mar.",
+    "r3": "Remada de Brisa Marina",
+    "r3_detail": "Aumenta en 3 los niveles de Remada hacia el Mar y Tácticas de Ladrón.",
+    "r4": "Resort de Playa Refrescante",
+    "r4_detail": "Mejora el HIGHLIGHT. Aumenta el daño de Resonancia de Miyu un 30% durante 2 turnos.",
+    "r5": "Marea Alta del Sur",
+    "r5_detail": "Aumenta en 3 los niveles de Salpicadura de Medusa y Marea Aérea.",
+    "r6": "Sirena del Mar de Verano",
+    "r6_detail": "Aumenta los PE máximos de Miyu en 250 más. Empieza el combate con los PE al máximo y con Surf activo. El máximo de acumulaciones de Alta Mar aumenta en 2.\nSalpicadura de Medusa recupera un 50% más de PE.\nMarea Aérea ya no termina Surf al usarse. Miyu pierde las acumulaciones de Alta Mar al terminar el turno y, cuando las pierde, recupera sus PE hasta el máximo."
+  }
+}

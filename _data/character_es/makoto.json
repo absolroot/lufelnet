@@ -1,0 +1,104 @@
+{
+  "role": "Atacante de Fuego contra un objetivo",
+  "review": {
+    "review": "Makoto Yuki, protagonista de Persona 3, es un atacante de Fuego de un solo objetivo. Su primera habilidad, las mejoras aliadas y sus Teúrgias le proporcionan acumulaciones. **Con la tercera habilidad las consume todas para concentrar el daño.**\n\n**Ya en A0 inflige mucho daño** y no exige compañeros concretos, por lo que se adapta a equipos y combates distintos. Su habilidad de comodín del juego original se refleja en que tiene dos Teúrgias.\n\nLas mejoras de sus dos primeras habilidades y de sus Teúrgias duran 2 turnos. Al final del turno en que se obtienen, no pierden un turno de duración. De ahí la expresión «2,1 turnos» que usan algunos jugadores.",
+    "pros": [
+      "Inflige mucho daño desde A0.",
+      "No necesita compañeros concretos.",
+      "Se adapta a distintos tipos de combate."
+    ],
+    "cons": [
+      "Antes de A6 tiene acceso a ambas Teúrgias, pero en la práctica su rotación suele centrarse en una de ellas."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Melodía de Llamas",
+      "description": "Inflige 3 golpes de Fuego a un enemigo, cada uno equivalente al 59.8%/66.0%/63.5%/69.6% del Ataque. Obtiene 2 acumulaciones de Fase Lunar. Duran 2 turnos y se acumulan hasta 4 veces. Durante 2 turnos, si consume Fase Lunar para usar Hades Escarlata, aumenta su multiplicador de habilidad un 32.5%/35.8%/34.5%/37.8%."
+    },
+    "skill2": {
+      "name": "Nocturno de Batalla",
+      "description": "Aumenta el daño crítico del equipo un 23.4%/25.8%/24.9%/27.3% y el Ataque de Makoto un 19.5%/21.5%/20.7%/22.7% durante 2 turnos. Obtiene 2 acumulaciones de Fase Lunar. Duran 2 turnos y se acumulan hasta 4 veces."
+    },
+    "skill3": {
+      "name": "Hades Escarlata",
+      "description": "Requiere al menos 2 acumulaciones de Fase Lunar. Consume todas y, por cada una, inflige un golpe de Fuego a un enemigo equivalente al 91.5%/100.8%/97.1%/106.5% del Ataque de Makoto. Después consume todas las acumulaciones de Luna Llena y, por cada una, inflige otro golpe de Fuego equivalente al 150.7%/166.2%/160.0%/175.5% de su Ataque. Si activa la habilidad con 4 acumulaciones de Fase Lunar, su perforación aumenta un 11.7%/12.9%/12.4%/13.6% y su daño un 24.4%/26.9%/25.9%/28.4%."
+    },
+    "passive1": {
+      "name": "Líder en Sitio",
+      "description": "Tras activar una Teúrgia, aumenta el Ataque del equipo un 40.0% durante 2 turnos. Los miembros de S.E.E.S. obtienen un 30.0% adicional."
+    },
+    "passive2": {
+      "name": "Esperanza Encomendada",
+      "description": "Cuando recibe de un aliado una habilidad de mejora, curación o escudo, su daño crítico aumenta un 7.2% durante 2 turnos. Se acumula hasta 3 veces. Se excluyen las habilidades que también tengan enemigos como objetivo."
+    },
+    "skill_highlight": {
+      "name": "Ardhanari",
+      "description": "Puede activarse cuando el medidor de Teúrgia alcanza 100 puntos. Inflige daño de Fuego a 1 enemigo equivalente al 147.5%/162.6%/156.5%/171.6% del Ataque de Makoto (4 golpes).\nAdemás, obtiene 1 acumulación de Luna Llena. Este efecto dura 2 turnos y se acumula hasta 4 veces."
+    },
+    "skill_highlight2": {
+      "name": "Cadencia",
+      "description": "Se puede activar cuando el medidor de Teúrgia alcanza 100 puntos. Aumenta el Ataque del grupo en un 24.4%/26.9%/25.9%/28.4% y aumenta el daño en un 19.5%/21.5%/20.7%/22.7% durante 2 turnos. Además, obtiene 1 acumulación de Luna Llena. Este efecto dura 2 turnos y se acumula hasta 4 veces."
+    },
+    "skill_support": {
+      "name": "Asistencia",
+      "description": "Aumenta el Ataque de 1 aliado en un 20% durante 1 turno."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Filo translúcido",
+      "nameSource": "Persona 3 Reload",
+      "nameOriginal": "Translucent Blade",
+      "namePatch": "Espada Translúcida",
+      "skill_name": "Vínculo de la esgrima",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cuando Makoto otorga una mejora a un aliado, aumenta el daño del equipo un 8.8%/11.6%/11.6%/14.4%/14.4%/17.2%/17.2% y el suyo un 8.8%/11.6%/11.6%/14.4%/14.4%/17.2%/17.2% adicional durante 2 turnos."
+    },
+    "weapon5-1": {
+      "name": "Deus Xiphos",
+      "skill_name": "Resplandor de la Vida",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Por cada 3 acumulaciones de Fase Lunar o Luna Llena obtenidas, su probabilidad de crítico aumenta un 16.3%/21.2%/21.2%/26.1%/26.1%/31.0%/31.0% durante 2 turnos. Si una habilidad o Teúrgia de Makoto golpea al menos 4 veces, su daño aumenta un 34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0%."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Makoto tiene dos Teúrgias: Cadencia y Ardhanari. Al empezar el combate, si su medidor tiene menos de 35 puntos, se llena hasta 35. Cuando recibe de un aliado una habilidad de mejora, curación o escudo que no afecte también a enemigos, obtiene 1 acumulación de Fase Lunar, como máximo una por turno. Dura 2 turnos y se acumula hasta 4 veces. Con Fase Lunar, su perforación aumenta un 4%/8%/12% según el nivel de Makoto (1/50/70).",
+    "r4_detail": "Cadencia aumenta el daño del equipo un 10% adicional durante 2 turnos. Ardhanari inflige 2 golpes de Fuego adicionales.",
+    "r1_detail": "Se añaden efectos adicionales a las siguientes habilidades.\nMelodía de Llamas: Esta habilidad inflige 1 golpe más de daño de Fuego.\nNocturno de Batalla: Aumenta la tasa de perforación del grupo en un 10% durante 2 turnos.\nHades Escarlata: Cuando esta habilidad se activa con 4 acumulaciones de Fase Lunar, aumenta la probabilidad crítica de Makoto en un 16%.",
+    "r2_detail": "Cuando Makoto tiene 4 acumulaciones de Fase Lunar en su acción, activa automáticamente Nocturno de batalla 1 vez.\nTiempo de enfriamiento: 1 turno.",
+    "r3_detail": "Aumenta los niveles de habilidad de Hades Escarlata y Tácticas de Combate en 3.",
+    "r5_detail": "Aumenta los niveles de habilidad de Melodía de Llamas y Nocturno de Batalla en 3.",
+    "r6_detail": "Cuando Makoto activa una Teúrgia, los efectos de la otra Teúrgia se activan al mismo tiempo.\nAumenta en un 35% el daño de habilidad infligido al consumir acumulaciones de Luna Llena con Hades Escarlata.\nLa primera vez que Makoto recibe daño letal, entra en un estado especial cercano a la muerte y sobrevive con 1 PS, y quedará K.O. al final del turno. Si los PS de Makoto se restauran por encima del 25%, este estado se elimina.",
+    "r0": "Pionero",
+    "r1": "Resultado de la Coincidencia",
+    "r2": "Alma Inamovible",
+    "r3": "Bajo la Luna Llena",
+    "r4": "Sendero de Espinas",
+    "r5": "Llamas del Alma",
+    "r6": "Quema mi Desesperación"
+  },
+  "operation": {
+    "note": [
+      "· Desde A2 conviene llevar la segunda habilidad al máximo o más allá.",
+      "· ↺ indica uso automático."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Riko aumenta el Ataque y el daño crítico. Los múltiples golpes de Makoto facilitan aprovechar al máximo su pasiva."
+      },
+      {
+        "comment": "Yukari ayuda a cargar Teúrgia, lo que permite activarla más veces y conseguir acumulaciones adicionales."
+      },
+      {
+        "comment": "Da Capo permite repetir el turno en que Makoto consume sus acumulaciones. El medidor de Teúrgia sigue cargándose durante la repetición."
+      },
+      {
+        "comment": "Mitsuru reduce considerablemente la Defensa e inflige daño adicional."
+      },
+      {
+        "comment": "Junpei aumenta mucho el daño de Fuego y el daño crítico."
+      }
+    ]
+  }
+}

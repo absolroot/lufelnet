@@ -43,7 +43,12 @@
             const legacyDetail = path === '/character.html' && url.searchParams.has('name');
             return characterDetail || legacyDetail ? url : null;
         }
-        return !url.search && /^\/(?:kr|en|jp|cn)\/(?:character|tier)\/$/.test(path) ? url : null;
+        if (url.search) return null;
+        // The main menu points to public localized pages. Warm only the document
+        // the visitor has hovered or focused, without executing its scripts.
+        if (link.matches('.main-nav a.nav-section-item[data-nav]') &&
+            /^\/(?:kr|en|jp|cn|es)\/(?:[\w-]+\/)+$/.test(path)) return url;
+        return /^\/(?:kr|en|jp|cn|es)\/(?:character|tier)\/$/.test(path) ? url : null;
     }
 
     // Automatic downloads share a small queue so a navigation can use the network immediately.

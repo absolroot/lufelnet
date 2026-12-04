@@ -8,7 +8,8 @@
       kr: 'ko_KR',
       en: 'en_US',
       jp: 'ja_JP',
-      cn: 'zh_CN'
+      cn: 'zh_CN',
+      es: 'es_ES'
     }
   };
 
@@ -28,14 +29,14 @@
 
   function normalizeLang(raw) {
     var value = String(raw || '').trim().toLowerCase();
-    if (value === 'en' || value === 'jp' || value === 'cn' || value === 'kr') return value;
+    if (value === 'en' || value === 'jp' || value === 'cn' || value === 'es' || value === 'kr') return value;
     return 'kr';
   }
 
   function htmlLangFromSeoLang(lang) {
     if (lang === 'jp') return 'ja';
     if (lang === 'cn') return 'zh';
-    if (lang === 'en') return 'en';
+    if (lang === 'en' || lang === 'es') return lang;
     return 'ko';
   }
 
@@ -59,7 +60,8 @@
       el.setAttribute(attribute, key);
       global.document.head.appendChild(el);
     }
-    el.setAttribute('content', String(content || ''));
+    var nextContent = String(content || '');
+    if (el.getAttribute('content') !== nextContent) el.setAttribute('content', nextContent);
   }
 
   function upsertCanonical(href) {
@@ -69,7 +71,7 @@
       link.setAttribute('rel', 'canonical');
       global.document.head.appendChild(link);
     }
-    link.setAttribute('href', href);
+    if (link.getAttribute('href') !== href) link.setAttribute('href', href);
   }
 
   function buildCanonicalUrl(context) {
@@ -264,7 +266,10 @@
     if (!resolved) return;
     state.suppressObserver = true;
     try {
-      if (resolved.title) global.document.title = String(resolved.title);
+      var titleElement = global.document.head.querySelector('title');
+      if (resolved.title && (!titleElement || titleElement.textContent !== String(resolved.title))) {
+        global.document.title = String(resolved.title);
+      }
       upsertMeta('meta[name="description"]', 'name', 'description', resolved.description || '');
       upsertMeta('meta[name="keywords"]', 'name', 'keywords', resolved.keywords || '');
 
@@ -432,6 +437,25 @@
           scheduleRun('pending');
         }
       });
+  }
+
+  // Static localized pages supply their own verified templates when a selection changes.
+  if (global.document.currentScript?.hasAttribute('data-static-page')) {
+    global.SeoEngine = {
+      updateSpanishPage: function (path, title, description) {
+        var canonical = global.document.querySelector('link[rel="canonical"]');
+        if (!canonical || !String(path).startsWith('/es/')) return;
+        applyMeta({
+          title: title,
+          description: description,
+          keywords: global.document.querySelector('meta[name="keywords"]')?.content || '',
+          locale: 'es_ES',
+          ogLocale: 'es_ES',
+          canonicalUrl: new URL(path, canonical.href).href
+        }, { lang: 'es' });
+      }
+    };
+    return;
   }
 
   global.SeoEngine = {

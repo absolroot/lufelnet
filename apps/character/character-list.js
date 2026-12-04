@@ -45,16 +45,22 @@ async function updateLanguageContent() {
         pageTitle.textContent = getI18nText('pageTitle', pageTitle.textContent || '');
     }
     if (characterListTab) {
-        characterListTab.textContent = resolvedTabLabels.list;
-        characterListTab.href = `${BASE_URL}/${currentLang}/character/`;
+        characterListTab.textContent = window.__LUFEL_SPANISH_PAGE__ ? getI18nText('navCurrent') : resolvedTabLabels.list;
+        characterListTab.href = `${BASE_URL}/${window.__LUFEL_SPANISH_PAGE__ ? 'es' : currentLang}/character/`;
     }
     if (rosterShareCta) {
-        rosterShareCta.textContent = resolvedTabLabels.share;
-        rosterShareCta.href = `${BASE_URL}/${currentLang}/share/character/`;
+        rosterShareCta.textContent = window.__LUFEL_SPANISH_PAGE__ ? getI18nText('rosterShareCta') : resolvedTabLabels.share;
+        const route = `/${currentLang}/share/character/`;
+        rosterShareCta.href = BASE_URL + (window.__LUFEL_SPANISH_PAGE__?.resolveRoute?.(route) || route);
     }
     if (searchInput) {
         searchInput.placeholder = getI18nText('searchPlaceholder', searchInput.placeholder || '');
+        searchInput.setAttribute('aria-label', searchInput.placeholder);
     }
+    const toggle = document.querySelector('.filter-toggle-btn img');
+    const reset = document.querySelector('.filter-reset-btn img');
+    if (toggle) toggle.alt = getI18nText('common.filter', toggle.alt);
+    if (reset) reset.alt = getI18nText('common.reset', reset.alt);
 
     const filteredFallback = 'Total';
     const countUnitFallback = '';
@@ -75,6 +81,7 @@ function updateFilterTitles() {
 }
 
 function updateSEOContent() {
+    if (window.__LUFEL_SPANISH_PAGE__) return;
     const metaDescription = document.querySelector('meta[name="description"]');
     const ogTitle = document.querySelector('meta[property="og:title"]');
     const ogDescription = document.querySelector('meta[property="og:description"]');
@@ -160,14 +167,8 @@ async function loadCharacterData(spoilerEnabled = isSpoilerEnabled()) {
         // KR 원본과 현재 언어 데이터는 독립 요청이므로 함께 시작한다.
         const krPromise = fetchCharactersData(`/data/character_info.js?h=${characterListAssets.krHash}`);
         let langPromise = Promise.resolve(null);
-        if (currentLang !== 'kr') {
-            const langDataPath = (currentLang === 'en' || currentLang === 'jp')
-                ? '/data/character_info_glb.js'
-                : `/data/${currentLang}/characters/characters.js`;
-            const langDataVersion = (currentLang === 'en' || currentLang === 'jp')
-                ? `h=${characterListAssets.globalHash}`
-                : `v=${APP_VERSION}`;
-            langPromise = fetchCharactersData(`${langDataPath}?${langDataVersion}`);
+        if (!isKrLike) {
+            langPromise = fetchCharactersData(`/data/character_info_glb.js?h=${characterListAssets.globalHash}`);
         }
 
         const [kr, lang] = await Promise.all([krPromise, langPromise]);
@@ -197,18 +198,12 @@ async function loadCharacterData(spoilerEnabled = isSpoilerEnabled()) {
                 window.characterData = krCharacterData;
                 window.characterList = krCharacterList;
             }
-        } else if (currentLang === 'cn') {
-            if (lang) {
-                const langCharacterData = lang.characterData || {};
-                window.characterData = mergeCharacterData(krCharacterData, langCharacterData);
-            } else {
-                window.characterData = krCharacterData;
-            }
-            originalLangCharacterList = [...(krCharacterList.mainParty || []), ...(krCharacterList.supportParty || [])];
-            window.characterList = krCharacterList;
         } else {
             window.characterData = krCharacterData;
             window.characterList = krCharacterList;
+            if (currentLang === 'cn') {
+                originalLangCharacterList = [...(krCharacterList.mainParty || []), ...(krCharacterList.supportParty || [])];
+            }
         }
 
         // 스포일러 모드에서 미출시 캐릭터 감지를 위해 원본 리스트를 전역 변수에 저장
@@ -270,7 +265,10 @@ function mergeCharacterData(krData, langData) {
             }
 
             // name 처리: 현재 언어에 따라 적절한 이름 사용
-            if (currentLang === 'en') {
+            const spanish = window.LufelSpanishNames?.identity(characterKey);
+            if (spanish) {
+                mergedData[characterKey].name = spanish.name;
+            } else if (currentLang === 'en') {
                 if (krChar.name_en) {
                     mergedData[characterKey].name = krChar.name_en;
                 } else if (langChar.name && langChar.name !== '') {
@@ -296,7 +294,7 @@ function mergeCharacterData(krData, langData) {
             // persona 처리: 현재 언어에 따라 적절한 페르소나 이름 사용
             if (currentLang === 'en') {
                 if (krChar.persona_en) {
-                    mergedData[characterKey].persona = krChar.persona_en;
+                    mergedData[characterKey].persona = window.I18N_PAGE_CHARACTER_ES?.partnerPersonaNames?.[krChar.persona_en] || krChar.persona_en;
                 } else if (langChar.persona && langChar.persona !== '') {
                     mergedData[characterKey].persona = langChar.persona;
                 }
@@ -588,6 +586,9 @@ async function initializePageContent(options = {}) {
         link.setAttribute('data-character-prefetch-portrait', '');
         if (typeof LanguageRouter !== 'undefined' && typeof LanguageRouter.buildCharacterDetailUrl === 'function') {
             link.href = LanguageRouter.buildCharacterDetailUrl(characterName, currentLang);
+            if (window.spanishCharacterSlugs?.has(LanguageRouter.resolveCharacterSlug(characterName))) {
+                link.pathname = link.pathname.replace(/^\/en\//, '/es/');
+            }
         } else {
             link.href = `/character.html?name=${encodeURIComponent(characterName)}&lang=${currentLang}`;
         }
@@ -627,7 +628,7 @@ async function initializePageContent(options = {}) {
             ? window.CharacterDataUtils.getDisplayCodename(charData, currentLang)
             : ((currentLang === 'en' && charData.codename_en) ? charData.codename_en : charData.codename);
         if (currentLang === 'en' && displayCodename) {
-            nameText.textContent = displayCodename;
+            nameText.textContent = window.LufelSpanishNames?.codename(displayCodename) || displayCodename;
         } else if (currentLang === 'jp' && spoilerEnabled && charData.name_jp) {
             // 스포일러 모드에서 일본어 이름 사용
             nameText.textContent = charData.name_jp;
@@ -636,7 +637,13 @@ async function initializePageContent(options = {}) {
         } else {
             nameText.textContent = charData.name;
         }
+        if (window.LufelSpanishNames) {
+            const fullName = window.LufelSpanishNames.character(characterName);
+            link.title = fullName;
+            link.setAttribute('aria-label', fullName === nameText.textContent ? fullName : fullName + ' (' + nameText.textContent + ')');
+        }
         nameText.className = 'name-text';
+        img.alt = nameText.textContent;
         nameText.dataset.persona3 = charData.persona3;
         nameText.dataset.persona3p = charData.persona3p;
         nameText.dataset.miku = charData.miku;
@@ -787,6 +794,7 @@ function setCharacterFilterTooltip(label, text) {
     const img = label.querySelector('img');
     if (img) {
         img.removeAttribute('title');
+        if (!img.hasAttribute('aria-hidden')) img.alt = text;
     }
 }
 
@@ -795,6 +803,9 @@ function getCharacterTypeFilterTooltip(input, label, currentLang) {
     if (input.name === 'rarity') return `${input.value}★`;
 
     const value = input.value;
+    if (window.__LUFEL_SPANISH_PAGE__ && window.I18N_PAGE_CHARACTER_ES.filterLabels[value]) {
+        return window.I18N_PAGE_CHARACTER_ES.filterLabels[value];
+    }
     const text = label.querySelector('span')?.textContent?.trim();
     if (text) return text;
 
@@ -847,6 +858,7 @@ function applyCharacterFilterTooltips(currentLang) {
 }
 
 function getCharacterFilterTagLabel(source, translated, currentLang) {
+    if (window.__LUFEL_SPANISH_PAGE__) return window.I18N_PAGE_CHARACTER_ES.filterLabels[source] || translated;
     if (currentLang !== 'en') return translated;
     const englishFilterLabels = {
         '방어력감소': 'Def. Reduction',
@@ -935,7 +947,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     VersionChecker.check();
 
     if (typeof LanguageRouter !== 'undefined' && !window.location.search.includes('lang=')
-        && !/^\/(kr|en|jp|cn)\//.test(window.location.pathname)) {
+        && !/^\/(kr|en|jp|cn|es)\//.test(window.location.pathname)) {
         const currentUrl = new URL(window.location);
         currentUrl.searchParams.set('lang', 'kr');
         window.history.replaceState({}, '', currentUrl);

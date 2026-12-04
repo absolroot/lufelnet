@@ -177,8 +177,27 @@ const VelvetTrialDataLoader = (function () {
       return cache.get(normalizedLang);
     }
 
-    const url = VelvetTrialConfig.getDataUrl(normalizedLang);
-    const json = await fetchJson(url);
+    const url = VelvetTrialConfig.getDataUrl(normalizedLang === 'es' ? 'en' : normalizedLang);
+    const [json, spanish] = await Promise.all([
+      fetchJson(url),
+      normalizedLang === 'es' ? fetchJson(VelvetTrialConfig.getDataUrl('es-text')) : null
+    ]);
+    if (spanish) {
+      for (const chapter of json.chapters) {
+        const copy = spanish.chapters[chapter.sn];
+        if (copy) {
+          chapter.name = copy.name;
+          chapter.effect.name = copy.effectName;
+          chapter.effect.desc = copy.effectDescription;
+        }
+        for (const level of chapter.levels) for (const phase of level.phases) for (const enemy of phase.monsters) {
+          const greedy = enemy.name.startsWith('Greedy ');
+          const source = greedy ? enemy.name.slice(7) : enemy.name;
+          const name = spanish.monsters[source] || source + ' (EN)';
+          enemy.name = greedy ? 'Sombra codiciosa · ' + name : name;
+        }
+      }
+    }
     cache.set(normalizedLang, json);
     return json;
   }

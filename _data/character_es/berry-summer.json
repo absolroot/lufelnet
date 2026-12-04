@@ -1,0 +1,101 @@
+{
+  "battleEntryStats": "· Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 260 / Guarida de los Ladrones Nv. 70: 560 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Sanadora de Psicoquinesis con ataque de apoyo",
+  "skill": {
+    "skill1": {
+      "name": "Perla romántica",
+      "description": "Asesta 5 golpes de Psicoquinesis a enemigos aleatorios. Cada golpe inflige daño equivalente al 46.2%/50.9%/49.0%/53.7% de los PS máximos de Ichigo. A partir del segundo prioriza objetivos nuevos y los impactos repetidos contra un mismo objetivo infligen un 25% de daño. Aumenta el daño de todos los aliados un 13.7%/15.1%/14.5%/15.9% durante 2 turnos, con hasta un 54.7%/60.3%/58.0%/63.6% adicional si Ichigo alcanza 17080/18830/18130/19880 PS máximos. Si hay otro aliado de Psicoquinesis, obtiene Sello ilusorio."
+    },
+    "skill2": {
+      "name": "Ancla astral",
+      "description": "Inflige daño de Psicoquinesis equivalente al 46.2%/50.9%/49.0%/53.7% de los PS máximos de Ichigo a todos los enemigos. Aumenta el daño de todos los aliados un 13.7%/15.1%/14.5%/15.9% durante 2 turnos, con hasta un 54.7%/60.3%/58.0%/63.6% adicional si Ichigo alcanza 17080/18830/18130/19880 PS máximos. Si hay otro personaje de verano, obtiene Sello del mar."
+    },
+    "skill3": {
+      "name": "El deseo del corazón",
+      "description": "Recarga: 1 turno. Todos los aliados recuperan PS equivalentes al 19.5%/21.5%/20.7%/22.7% de los PS máximos de Ichigo + 1250/1648/1537/1955 y obtienen un 14.6%/16.1%/15.5%/17.0% de probabilidad de crítico durante 2 turnos. Consume Sello ilusorio o Sello del mar para aumentar el daño crítico de los personajes de Psicoquinesis o de verano, respectivamente, un 19.5%/21.5%/20.7%/22.7%, con hasta un 78.1%/86.1%/82.9%/90.9% adicional si Ichigo alcanza 17080/18830/18130/19880 PS máximos. El objetivo principal toma el timón. Al final de su turno embiste con el Berry Milagroso y deja el timón.\nLa embestida inflige a todos los enemigos daño equivalente al 48.3%/53.3%/51.3%/56.2% de los PS máximos del barco + 173.7%/191.5%/184.4%/202.2% del Ataque del timonel. Su elemento es el de la Persona del timonel. Si Ichigo gastó un sello, el multiplicador de Ataque pasa al 347.4%/382.9%/368.7%/404.3%. Cuenta como habilidad de Persona y usa las bonificaciones de daño, la amplificación, la probabilidad de crítico y el daño crítico del timonel. Por cada enemigo que falte para llegar a cinco, el daño aumenta un 25%."
+    },
+    "skill_highlight": {
+      "name": "HIGHLIGHT",
+      "description": "Todos los aliados recuperan PS equivalentes al 20.3%/22.4%/21.5%/23.6% de los PS máximos de Ichigo + 1300/1703/1598/2022. Aumenta su daño y su daño crítico un 19.5%/21.5%/20.7%/22.7% durante 3 turnos."
+    },
+    "passive1": {
+      "name": "Palabras de amor",
+      "description": "Al curar a un aliado, elimina 1 penalización y aumenta su Ataque un 30,0% durante 1 turno."
+    },
+    "passive2": {
+      "name": "Corazón enamorado",
+      "description": "En combate, por cada 300 PS máximos de Ichigo que excedan los 8500, aumenta su efecto de curación un 1%, hasta un 30,0%."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Cadena del llamado",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Chain of Calling",
+      "skill_name": "Drenaje de almas",
+      "description": "Aumenta el efecto de curación un 8.7%/8.7%/11.3%/11.3%/13.9%/13.9%/16.5%. Cuando el portador recibe curación, aumenta su daño un 17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4% durante 1 turno."
+    },
+    "weapon5-1": {
+      "name": "Navegante enamorado",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Lovey-Dovey Voyager",
+      "skill_name": "Juramento del agua",
+      "description": "Aumenta los PS máximos un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Cuando Ichigo obtiene cualquier sello, aumenta el daño crítico de todos los aliados un 18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3% durante 2 turnos. Aumenta el Ataque del timonel un 22.6%/29.4%/29.4%/36.2%/36.2%/43.0%/43.0%."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Antes de la primera acción del combate, el grupo sube al Berry Milagroso. Sus PS actuales y máximos son la suma de los del grupo. Los PS de cada aliado pasan a 1 y todos obtienen inmunidad a la muerte instantánea. El barco recibe en su lugar todo el daño y la curación. Si llega a 0 PS, Ichigo queda fuera de combate. Mientras navega, al comenzar el turno de cada aliado, Ichigo le restaura PS equivalentes al 5% de los PS máximos del barco.",
+    "r1_detail": "Aumenta los PS máximos del barco un 20%. La primera vez que llega a 0, recupera el 10% de sus PS máximos. La embestida aumenta el daño crítico recibido por los objetivos un 50% durante 3 turnos.",
+    "r2_detail": "Las mejoras de Perla romántica y Ancla astral son un 60% más eficaces para el timonel. Al comienzo de su turno, aumenta su Ataque un 60% durante 2 turnos.",
+    "r3_detail": "Aumenta en 3 los niveles de Ancla astral y El deseo del corazón.",
+    "r4_detail": "HIGHLIGHT mejorado: aumenta el daño del objetivo principal un 20% y la curación que recibe un 10% durante 3 turnos.",
+    "r5_detail": "Aumenta en 3 los niveles de Perla romántica y Tácticas de Ladrón.",
+    "r6_detail": "El deseo del corazón aumenta además la amplificación de daño total del timonel un 20%. El timonel mantiene su puesto y embiste al final de cada uno de sus turnos. Solo puede haber un timonel a la vez. Aumenta el daño de habilidad de la embestida un 30%.",
+    "r0": "La mágica Ichigo se hace a la mar",
+    "r1": "El primer destello del océano",
+    "r2": "La llamada lejana de la marea",
+    "r3": "Aquí se encuentran dos corazones",
+    "r4": "El rumbo marca el camino",
+    "r5": "El destino navega más allá de la bahía",
+    "r6": "Donde llega el milagro"
+  },
+  "review": {
+    "review": "Ichigo de verano cura al grupo y aporta daño secundario. Al empezar el combate, **los PS actuales y máximos de todos los aliados se suman en un barco**. Los aliados se quedan con 1 PS y el barco recibe todo el daño y la curación.\n\nCon otro aliado de Psicoquinesis usa la habilidad 1 para obtener Sello ilusorio. Con otro personaje de verano usa la 2 para obtener Sello del mar. Los sellos producen la misma mejora para sus respectivos aliados. La habilidad 3 cura al grupo, aumenta la probabilidad de crítico, gasta el sello para potenciar el daño crítico del grupo correspondiente y nombra timonel al objetivo principal.\n\nAl final del turno del timonel, el barco embiste. El golpe aprovecha los PS máximos del barco y el Ataque, el elemento de la Persona, la penetración y los atributos de daño y crítico del timonel. Cuenta como habilidad de Persona de Ichigo y puede activar efectos como el ataque adicional de Mitsuru. Desde A6, el timonel conserva el puesto y puede embestir cada turno en vez de cada dos.",
+    "pros": [
+      "Cura a todos los aliados, elimina penalizaciones y otorga mejoras.",
+      "La embestida aprovecha el elemento y los atributos del timonel.",
+      "El ataque adicional puede activar efectos de habilidades de Persona."
+    ],
+    "cons": [
+      "Necesita compañeros de verano o de Psicoquinesis para aprovechar los sellos."
+    ]
+  },
+  "operation": {
+    "basic": [
+      {
+        "label": "A0 (Psicoquinesis)",
+        "value": "1 › 3 › 1 › 3 › 1 › 3"
+      },
+      {
+        "label": "A0 (verano)",
+        "value": "2 › 3 › 2 › 3 › 2 › 3"
+      }
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Habilita Sello ilusorio por su elemento y puede tomar el timón para efectuar la embestida."
+      },
+      {
+        "comment": "Habilita Sello ilusorio por su elemento y puede tomar el timón para efectuar la embestida."
+      },
+      {
+        "comment": "Como personaje de verano, habilita Sello del mar y puede tomar el timón para efectuar la embestida."
+      },
+      {
+        "comment": "La embestida cuenta como habilidad de Persona de Ichigo y puede volver a activar el ataque adicional de Mitsuru."
+      }
+    ]
+  }
+}

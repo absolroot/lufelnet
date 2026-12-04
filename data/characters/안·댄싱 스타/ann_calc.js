@@ -24,6 +24,16 @@
   };
 
   var I18N = {
+    es: {
+      title: 'Simulador de rotación',
+      mode0: 'Conciencia 0', mode1: 'Conciencia 1', mode2: 'Conciencia 2+',
+      turn: 'Turno', startSp: 'PE iniciales', usedSp: 'PE gastados', endSp: 'PE finales',
+      cheer: 'Cheer', startCheer: 'Cheer inicial', endCheer: 'Cheer final',
+      addSkill: 'Añadir habilidad', addTurn: 'Añadir turno', reset: 'Restablecer',
+      noSkills: 'Añade habilidades', spShort: 'Faltan PE', cheerShort: 'Falta Cheer',
+      actionLimit: 'Máximo de 10 acciones', remove: 'Haz clic para quitar',
+      skill1: 'Habilidad 1', skill2: 'Habilidad 2', skill3: 'Habilidad 3', turnLabel: 'T'
+    },
     kr: {
       title: '운영 시뮬레이터',
       mode0: '의식 0',
@@ -186,6 +196,7 @@
       var langParam = params.get('lang');
       if (I18N[langParam]) return langParam;
       var path = window.location.pathname || '';
+      if (path.indexOf('/es/') !== -1) return 'es';
       if (path.indexOf('/en/') !== -1) return 'en';
       if (path.indexOf('/jp/') !== -1) return 'jp';
       if (path.indexOf('/cn/') !== -1) return 'cn';
@@ -209,6 +220,9 @@
   }
 
   function getSkillName(skillNo) {
+    if (getCurrentLanguage() === 'es') {
+      return window.__CHARACTER_ES_TEXT?.skill?.['skill' + skillNo]?.name || t('skill' + skillNo);
+    }
     var bucket = getSkillDataBucket() || {};
     var data = bucket[CHARACTER_NAME] || {};
     var skill = data['skill' + skillNo];

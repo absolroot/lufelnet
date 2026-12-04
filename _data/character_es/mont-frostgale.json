@@ -1,0 +1,114 @@
+{
+  "role": "Atacante de Viento y Hielo contra un objetivo",
+  "skill": {
+    "skill1": {
+      "name": "Éclat de Vent / Explosión Gélida",
+      "description": "Primavera: inflige daño de Viento equivalente al 73.8%/81.3%/78.3%/85.9% del Ataque a un enemigo en 3 golpes, con un 30% de probabilidad de aplicar Azotado por el Viento. Con Filo Primaveral activo, obtiene 1 Vestigio Primaveral y aplica Secuencia Espiral durante 2 turnos. Cuando ataca a un objetivo con Secuencia Espiral, aumenta su daño crítico un 29.3%/29.3%/31.1%/31.1%. Invierno: inflige daño de Hielo equivalente al 152.7%/168.4%/162.1%/177.8% del Ataque a un enemigo, con un 97.6%/97.6%/103.6%/103.6% de probabilidad de congelarlo. Si ya estaba congelado, aplica Sobre Hielo durante 2 turnos, que aumenta el daño de Hielo recibido un 13.7%/13.7%/14.5%/14.5%."
+    },
+    "skill2": {
+      "name": "Zephyr / Tormenta de Zafiro",
+      "description": "Primavera: inflige daño de Viento equivalente al 31.3%/34.5%/33.3%/36.5% del Ataque a todos los enemigos en 3 golpes. Con Filo Primaveral activo, obtiene 2 Vestigios Primaverales. Invierno: inflige daño de Hielo equivalente al 83.8%/92.4%/89.0%/97.6% del Ataque a todos los enemigos, con un 48.8%/48.8%/51.8%/51.8% de probabilidad de congelarlos. Con Filo Invernal activo, aumenta el daño de esta habilidad un 20%."
+    },
+    "passive1": {
+      "name": "Puntuación del rendimiento",
+      "description": "Al comenzar el combate con un aliado de Viento, aumenta el daño de Viento de Kotone un 33,0%. Con un aliado de Hielo, aumenta su daño de Hielo un 33,0%."
+    },
+    "passive2": {
+      "name": "Puntuación técnica",
+      "description": "Primavera: cada vez que un aliado ataca con Viento, aumenta el Ataque del grupo un 8,1% durante 2 turnos, hasta 5 veces. Invierno: cada vez que Kotone recibe un escudo, aumenta la Defensa del grupo un 9,0% durante 2 turnos, hasta 4 veces."
+    },
+    "skill_highlight": {
+      "description": "Primavera: inflige daño de Viento equivalente al 212.5%/234.2%/225.5%/247.3% del Ataque a un enemigo en 3 golpes. Con Filo Primaveral activo, gana 1 Vestigio Primaveral adicional que puede superar el límite. Sin el filo, inflige un golpe adicional de Viento al objetivo. Invierno: inflige daño de Hielo equivalente al 380.6%/419.6%/404.0%/443.0% del Ataque a un enemigo, con un 68.3%/68.3%/72.5%/72.5% de probabilidad de aplicar Atadura de Hielo. Con Filo Invernal activo, aumenta esa probabilidad un 29.3%/29.3%/31.1%/31.1%. Sin el filo, aumenta el daño del HIGHLIGHT un 20%."
+    },
+    "skill3": {
+      "name": "Ailes au Vent / Alas de Escarcha",
+      "description": "Modo Primavera: Activa Filo Primaveral durante 1 turno y causa daño de Viento a 1 enemigo igual al 92.8%/102.3%/98.5%/108.0% de Ataque (3 golpes). Mientras Filo Primaveral está activo, cuando los aliados infligen daño de Viento con una habilidad, HIGHLIGHT, Teúrgia o Resonancia, inflige daño de Viento al objetivo seleccionado igual al 20% del Ataque de Kotone Vientogélido y obtiene 1 acumulación de Vestigios Primaveral. Cuando Filo Primaveral termina, gasta todas las acumulaciones de Vestigios Primaveral e inflige daño de Viento al objetivo seleccionado ese turno igual a (número de acumulaciones de Vestigios Primaveral + 4) x 36.4%/40.1%/38.6%/42.3% de Ataque. Este daño se cuenta como una Resonancia.\nModo Invierno: Activa Filo Invernal por 1 turno y causa daño de Hielo a 1 enemigo igual al 229.0%/252.5%/243.1%/266.5% de Ataque. Mientras Filo Invernal está activo, cuando un aliado recibe un ataque, otorga Corazón Glacial a todos los aliados durante 2 turnos, protegiéndolos de hasta 1301/1301/1380/1380 de daño. Este efecto puede activarse hasta 2 veces. Además, cuando los aliados infligen daño de Hielo con una habilidad, HIGHLIGHT, Teúrgia o Resonancia, ganan 1 acumulación de Vestigios Invernal. Cuando Filo Invernal termina, gasta todas las acumulaciones de Vestigios Invernal e inflige daño de Hielo al objetivo seleccionado ese turno igual a (número de acumulaciones de Vestigios Invernal + 4) x 27.9%/30.8%/29.6%/32.5% de Ataque. Este daño se cuenta como una Resonancia."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Lame de l'Aube",
+      "skill_name": "Hoja de Escarcha",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cada vez que Kotone obtiene un Vestigio Primaveral o Invernal, aumenta permanentemente el Ataque un 1.8%/2.3%/2.3%/2.8%/2.8%/3.3%/3.3%, hasta 10 veces."
+    },
+    "weapon5-1": {
+      "name": "Lame de l'Amour",
+      "skill_name": "El Vuelo del Cisne",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Cada vez que Kotone obtiene un Vestigio Primaveral o Invernal, aumenta su probabilidad de crítico un 5.4%/7.0%/7.0%/8.6%/8.6%/10.2%/10.2% durante 2 turnos, hasta 3 veces. Al activar Filo Primaveral o Filo Invernal, aumenta el daño de Viento o Hielo un 27.0%/35.0%/35.0%/43.0%/43.0%/51.0%/51.0% durante 2 turnos."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Kotone Vientogélido tiene 2 modos: Primavera e Invierno. Durante la batalla, puede cambiar libremente entre modos mientras Filo Primaveral / Filo Invernal no esté activo. Al cambiar de modo, los atributos de sus habilidades e HIGHLIGHT cambian. Al comienzo de la batalla, estará en modo Primavera, pero si hay más aliados en el grupo con el atributo Hielo que con el atributo Viento, estará en modo Invierno.\nPor cada acumulación de Vestigios Primaveral o Vestigios Invernales que gane, aumenta permanentemente el Ataque en un 5% (se acumula hasta 7 veces).",
+    "r1_detail": "Modo Primavera: Cada vez que se activa Filo Primaveral, gana 1 acumulación de Vestigios Primaveral. Cuando Filo Primaveral termina, aumenta el daño de Resonancia en un 8% por cada acumulación de Vestigios Primaveral (hasta un 40%).\nModo Invierno: Cada vez que se activa Filo Invernal, gana 1 acumulación de Vestigios Invernales. Cuando Filo Invernal termina, aumenta el daño de Resonancia en un 8% por cada acumulación de Vestigios Invernales (hasta un 40%).",
+    "r2_detail": "Modo Primavera: Mientras Filo Primaveral está activo, disminuye la Defensa de todos los enemigos en un 40% y disminuye los costes de PE de las habilidades del grupo en un 25%.\nModo Invierno: Mientras Filo Invernal está activo, aumenta el daño de Hielo del grupo en un 30% y disminuye los costes de PE de las habilidades en un 25%.",
+    "r3_detail": "Aumenta los niveles de habilidad de Zephyr / Tormenta de Zafiro y Ailes au Vent / Alas de Escarcha en 3.",
+    "r4_detail": "Modo Primavera: Al activar un HIGHLIGHT, si Filo Primaveral está activo, gana 1 acumulación más de Vestigios Primaveral (esta acumulación adicional puede superar el límite máximo). Si Filo Primaveral no está activo, aumenta el daño de HIGHLIGHT en un 35%.\nModo Invierno: Al activar un HIGHLIGHT, si Filo Invernal está activo, gana 1 acumulación más de Vestigios Invernales (esta acumulación adicional puede superar el límite máximo). Si Filo Invernal no está activo, aumenta el daño de HIGHLIGHT en un 35%.",
+    "r5_detail": "Aumenta los niveles de Éclat de Vent / Explosión Gélida y Tácticas de Ladrón en 3.",
+    "r6_detail": "Modo Primavera: Tras activar la Resonancia cuando termina Filo Primaveral, extiende la duración de Filo Primaveral en 1 turno. Recupera hasta 2 acumulaciones gastadas de Vestigios Primaveral y recupera hasta 2 acumulaciones que hayan superado el límite máximo. Después, la Resonancia se puede activar de nuevo (la duración no se puede extender otra vez). También aumenta la tasa de perforación de Resonancia en un 4% por cada acumulación de Vestigios Primaveral (hasta un 20%).\nModo Invierno: Tras activar la Resonancia cuando termina Filo Invernal, extiende la duración de Filo Invernal en 1 turno. Recupera hasta 2 acumulaciones gastadas de Vestigios Invernales y recupera hasta 2 acumulaciones que hayan superado el límite máximo. Después, la Resonancia se puede activar de nuevo (la duración no se puede extender otra vez). También aumenta la tasa de perforación de Resonancia en un 4% por cada acumulación de Vestigios Invernales (hasta un 20%).",
+    "r0": "Cisne sobre el Hielo",
+    "r1": "Grabado en Hielo",
+    "r2": "La Mirada del Cisne",
+    "r3": "Axel Triple",
+    "r4": "Reina de Hielo y Viento",
+    "r5": "Destacado de la Temporada",
+    "r6": "Danza de Amor"
+  },
+  "review": {
+    "review": "Kotone puede infligir daño de Viento o Hielo a un objetivo, aunque **el modo de Viento es el más utilizado**. La habilidad 3 despliega un campo. Los ataques aliados del mismo elemento acumulan Vestigios, que Kotone consume al turno siguiente para potenciar su propio ataque. Un ataque aliado de cinco golpes solo genera una acumulación.\n\nLa elección de Revelaciones depende del equipo. **Meditación + Opulencia** funciona a partir de A2, cuando Kotone reduce la Defensa, o si ya tiene mucha penetración. También resulta útil con aliados como HOWLER que reducen mucho la Defensa y restan valor a la penetración de **Libertad + Triunfo**. Wonder puede seguir infligiendo daño de Viento mientras reduce la Defensa. La calculadora de Defensa permite comparar los dos conjuntos para tu equipo.",
+    "pros": [
+      "Sus dos elementos permiten adaptarla a distintos combates."
+    ],
+    "cons": [
+      "Necesita aliados que ataquen con el mismo elemento."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Permite usar el HIGHLIGHT para conseguir acumulaciones por encima del límite."
+      },
+      {
+        "comment": "Potencia la Resonancia de la habilidad 3 de Montagne y reduce la Defensa enemiga."
+      },
+      {
+        "comment": "Inflige daño de Viento con la habilidad 1. Los ataques de varios golpes de Montagne también activan fácilmente la mejora pasiva de Riko."
+      }
+    ]
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de todos los aliados de Viento."
+        },
+        {
+          "desc": "Aumenta el daño final de todos los aliados de Hielo."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el daño de Viento de todos los aliados de este elemento."
+        },
+        {
+          "desc": "Reduce el daño de Viento recibido por todos los aliados de este elemento."
+        },
+        {
+          "desc": "Aumenta el daño de Hielo de todos los aliados de este elemento."
+        },
+        {
+          "desc": "Reduce el daño de Hielo recibido por todos los aliados de este elemento."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Claridad",
+        "desc": "Tras usar Ailes au Vent / Alas de Escarcha, obtiene inmediatamente 2 Vestigios Primaverales o Invernales. Cuando otro aliado de Viento o Hielo usa una habilidad de Persona, HIGHLIGHT o Teúrgia, obtiene 2 Vestigios que pueden superar el límite. Puede obtener hasta 6 así. Mientras está activo uno de los filos, aumenta la penetración un 5.0%/7.5%/10.0%."
+      },
+      {
+        "name": "Pureza",
+        "desc": "Por cada Vestigio Primaveral o Invernal consumido, aumenta el daño de la habilidad de seguimiento un 1.2%/1.9%/2.5% + nivel de Conciencia × 6%, hasta un 12.5%/18.8%/25.0% + nivel de Conciencia × 60%. Reduce un 15% el coste de PE de Kotone."
+      }
+    ]
+  }
+}

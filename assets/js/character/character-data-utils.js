@@ -1,6 +1,7 @@
 (function () {
     'use strict';
 
+    const rosterSources = document.currentScript?.dataset || {};
     const DEFAULT_OVERRIDE_FIELDS = ['limit', 'release_order', 'tag', 'role'];
 
     function normalizeLang(raw) {
@@ -83,7 +84,8 @@
 
     async function fetchCharacterScriptData(url) {
         try {
-            const response = await fetch(url, { cache: 'no-store' });
+            const hashed = new URL(url, document.baseURI).searchParams.has('h');
+            const response = await fetch(url, { cache: hashed ? 'default' : 'no-store' });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const text = await response.text();
             return parseCharacterScriptData(text);
@@ -198,7 +200,12 @@
         const version = opts.version != null ? String(opts.version) : String(window.APP_VERSION || Date.now());
         const suffix = version ? `?v=${encodeURIComponent(version)}` : '';
 
-        const kr = await fetchCharacterScriptData(`${getCharacterDataPath('kr')}${suffix}`);
+        const krPath = getCharacterDataPath('kr');
+        const langPath = getCharacterDataPath(lang);
+        const krRequest = opts.krRoster || fetchCharacterScriptData(rosterSources.krSrc || krPath + suffix);
+        const langRequest = langPath === krPath
+            ? krRequest : fetchCharacterScriptData(rosterSources.globalSrc || langPath + suffix);
+        const [kr, langBox] = await Promise.all([krRequest, langRequest]);
         if (!kr) return null;
 
         const krCharacterData = kr.characterData || {};
@@ -218,7 +225,6 @@
             return krResult;
         }
 
-        const langBox = await fetchCharacterScriptData(`${getCharacterDataPath(lang)}${suffix}`);
         const langCharacterData = (langBox && langBox.characterData) || {};
         const langCharacterList = (langBox && langBox.characterList) || { mainParty: [], supportParty: [] };
         const originalLangCharacterList = [...(langCharacterList.mainParty || []), ...(langCharacterList.supportParty || [])];

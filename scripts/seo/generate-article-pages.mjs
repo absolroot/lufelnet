@@ -10,6 +10,8 @@
  *   node scripts/seo/generate-article-pages.mjs --check
  */
 
+import { normalizeNewline, parseMode, readJson, runCheck, runGenerate, toPosix, yamlQuote } from './page-files.mjs';
+import { publishedLanguages } from './localized-pages.mjs';
 import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
@@ -20,34 +22,18 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..', '..');
 
 const OUTPUT_DIR = path.join(ROOT, 'pages', 'article');
-const LANGS = ['kr', 'en', 'jp', 'cn'];
+const LANGS = ['kr', 'en', 'jp', 'cn', 'es'];
 const IMAGE_PATH = '/assets/img/home/SEO.png';
 
 const seoMetaPath = path.join(ROOT, 'i18n', 'pages', 'guides', 'seo-meta.json');
 const guidesListPath = path.join(ROOT, 'apps', 'guides', 'data', 'guides-list.json');
 const guidesI18nPaths = {
+  es: path.join(ROOT, 'i18n', 'pages', 'guides', 'es.js'),
   kr: path.join(ROOT, 'i18n', 'pages', 'guides', 'kr.js'),
   en: path.join(ROOT, 'i18n', 'pages', 'guides', 'en.js'),
   jp: path.join(ROOT, 'i18n', 'pages', 'guides', 'jp.js'),
   cn: path.join(ROOT, 'i18n', 'pages', 'guides', 'cn.js')
 };
-
-function normalizeNewline(text) {
-  return String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-}
-
-function yamlQuote(value) {
-  return `"${String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-}
-
-function toPosix(relPath) {
-  return relPath.split(path.sep).join('/');
-}
-
-function readJson(filePath) {
-  const raw = fs.readFileSync(filePath, 'utf8');
-  return JSON.parse(raw);
-}
 
 function cleanText(value) {
   return String(value || '')
@@ -128,19 +114,29 @@ function loadGuides() {
 
     if (item.hasPage === false) continue;
 
+    const languages = publishedLanguages(item.published_languages, LANGS.filter(lang => lang !== 'es' || item.spanishBody));
     const titles = {};
     const descriptions = {};
-    for (const lang of LANGS) {
-      const title = pickFirstText(item?.titles?.[lang], item?.titles?.kr, item.title, id);
-      const description = pickFirstText(item?.excerpts?.[lang], item?.excerpts?.kr, title);
+    for (const lang of languages) {
+      if ((item.published_languages || lang === 'es') && !cleanText(item.titles?.[lang])) {
+        throw new Error('Missing article title for ' + id + ' / ' + lang);
+      }
+      const title = pickFirstText(item.titles?.[lang], item.titles?.kr, item.title, id);
       titles[lang] = title;
-      descriptions[lang] = description;
+      descriptions[lang] = pickFirstText(item.excerpts?.[lang],
+        !item.published_languages && lang !== 'es' ? item.excerpts?.kr : '', title);
     }
-
+    if (item.published_languages || languages.includes('es')) {
+      const post = readJson(path.join(ROOT, 'apps/guides/data/posts', id + '.json'));
+      for (const lang of item.published_languages || ['es']) {
+        if (!post.contents?.[lang]?.trim()) throw new Error('Missing article body for ' + id + ' / ' + lang);
+      }
+    }
     const thumbnail = pickFirstText(item.thumbnail);
     guides.push({
       id,
       titles,
+      languages,
       descriptions,
       image: thumbnail || IMAGE_PATH
     });
@@ -153,12 +149,13 @@ function loadGuides() {
   return guides;
 }
 
+function articleAlternates(languages, suffix) {
+  const codes = { kr: 'ko', en: 'en', jp: 'ja', cn: 'zh-CN', es: 'es' };
+  return ['alternate_urls:', ...languages.map(lang => '  ' + codes[lang] + ': /' + lang + suffix)];
+}
+
 function renderArticleListPage({ lang, title, description }) {
   const permalink = `/${lang}/article/`;
-  const altKo = '/kr/article/';
-  const altEn = '/en/article/';
-  const altJp = '/jp/article/';
-  const altCn = '/cn/article/';
 
   return [
     '---',
@@ -170,24 +167,18 @@ function renderArticleListPage({ lang, title, description }) {
     `image: ${yamlQuote(IMAGE_PATH)}`,
     `language: ${lang}`,
     `permalink: ${permalink}`,
-    'alternate_urls:',
-    `  ko: ${altKo}`,
-    `  en: ${altEn}`,
-    `  jp: ${altJp}`,
-    `  'zh-CN': ${altCn}`,
+    'spanish_alternate: true',
+    'i18n_scope: guides',
+    ...(lang === 'es' ? ['spanish_nav: true'] : []),
+    ...articleAlternates(LANGS, '/article/'),
     '---',
     '{% include guides-body.html %}',
     ''
   ].join('\n');
 }
 
-function renderArticleDetailPage({ lang, guideId, title, description, image }) {
+function renderArticleDetailPage({ lang, languages, guideId, title, description, image }) {
   const permalink = `/${lang}/article/${guideId}/`;
-  const altKo = `/kr/article/${guideId}/`;
-  const altEn = `/en/article/${guideId}/`;
-  const altJp = `/jp/article/${guideId}/`;
-  const altCn = `/cn/article/${guideId}/`;
-
   return [
     '---',
     'layout: default',
@@ -200,18 +191,15 @@ function renderArticleDetailPage({ lang, guideId, title, description, image }) {
     `language: ${lang}`,
     `guide_id: ${yamlQuote(guideId)}`,
     `permalink: ${permalink}`,
-    'alternate_urls:',
-    `  ko: ${altKo}`,
-    `  en: ${altEn}`,
-    `  jp: ${altJp}`,
-    `  'zh-CN': ${altCn}`,
+    ...(languages.includes('es') ? ['spanish_alternate: true', 'i18n_scope: guides'] : []),
+    ...articleAlternates(languages, '/article/' + guideId + '/'),
     '---',
     '{% include guides-article-body.html %}',
     ''
   ].join('\n');
 }
 
-function buildExpectedFiles(seoMeta, guides, siteNames) {
+export function buildArticleFiles(seoMeta, guides, siteNames) {
   const expected = new Map();
 
   for (const lang of LANGS) {
@@ -226,6 +214,7 @@ function buildExpectedFiles(seoMeta, guides, siteNames) {
     }
 
     for (const guide of guides) {
+      if (!guide.languages.includes(lang)) continue;
       const displayTitle = guide.titles[lang];
       const siteName = siteNames[lang] || 'Lufelnet';
       const pageTitle = cleanText(`${displayTitle} - ${siteName}`);
@@ -235,6 +224,7 @@ function buildExpectedFiles(seoMeta, guides, siteNames) {
         renderArticleDetailPage({
           lang,
           guideId: guide.id,
+          languages: guide.languages,
           title: pageTitle,
           description,
           image: guide.image
@@ -247,92 +237,6 @@ function buildExpectedFiles(seoMeta, guides, siteNames) {
   return expected;
 }
 
-function listExistingFiles(rootDir) {
-  const files = [];
-  if (!fs.existsSync(rootDir)) return files;
-
-  const walk = (currentDir) => {
-    for (const entry of fs.readdirSync(currentDir, { withFileTypes: true })) {
-      const fullPath = path.join(currentDir, entry.name);
-      if (entry.isDirectory()) {
-        walk(fullPath);
-      } else {
-        files.push(fullPath);
-      }
-    }
-  };
-
-  walk(rootDir);
-  return files;
-}
-
-function runCheck(expectedFiles) {
-  const missing = [];
-  const changed = [];
-
-  for (const [relativePath, expectedContent] of expectedFiles.entries()) {
-    const fullPath = path.join(ROOT, relativePath);
-    if (!fs.existsSync(fullPath)) {
-      missing.push(relativePath);
-      continue;
-    }
-    const actualContent = normalizeNewline(fs.readFileSync(fullPath, 'utf8'));
-    if (actualContent !== expectedContent) {
-      changed.push(relativePath);
-    }
-  }
-
-  const expectedSet = new Set(expectedFiles.keys());
-  const existingFiles = listExistingFiles(OUTPUT_DIR)
-    .map((fullPath) => toPosix(path.relative(ROOT, fullPath)));
-  const extra = existingFiles.filter((relativePath) => !expectedSet.has(relativePath));
-
-  if (missing.length || changed.length || extra.length) {
-    console.error('Article SEO pages are out of date.');
-    if (missing.length) {
-      console.error(`- Missing (${missing.length}):`);
-      for (const file of missing) console.error(`  - ${file}`);
-    }
-    if (changed.length) {
-      console.error(`- Changed (${changed.length}):`);
-      for (const file of changed) console.error(`  - ${file}`);
-    }
-    if (extra.length) {
-      console.error(`- Extra (${extra.length}):`);
-      for (const file of extra) console.error(`  - ${file}`);
-    }
-    process.exit(1);
-  }
-
-  console.log(`Article SEO pages are up to date (${expectedFiles.size} files).`);
-}
-
-function runGenerate(expectedFiles) {
-  if (fs.existsSync(OUTPUT_DIR)) {
-    fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
-  }
-
-  for (const [relativePath, content] of expectedFiles.entries()) {
-    const fullPath = path.join(ROOT, relativePath);
-    fs.mkdirSync(path.dirname(fullPath), { recursive: true });
-    fs.writeFileSync(fullPath, content, 'utf8');
-  }
-
-  console.log(`Generated ${expectedFiles.size} article SEO files in ${toPosix(path.relative(ROOT, OUTPUT_DIR))}`);
-}
-
-function parseMode() {
-  const args = process.argv.slice(2);
-  const known = new Set(['--check']);
-  for (const arg of args) {
-    if (!known.has(arg)) {
-      console.error(`Unknown argument: ${arg}`);
-      process.exit(1);
-    }
-  }
-  return { check: args.includes('--check') };
-}
-
 function main() {
   const mode = parseMode();
 
@@ -341,14 +245,14 @@ function main() {
   const guides = loadGuides();
   const siteNames = loadGuidesSiteNames();
 
-  const expectedFiles = buildExpectedFiles(seoMeta, guides, siteNames);
+  const expectedFiles = buildArticleFiles(seoMeta, guides, siteNames);
 
   if (mode.check) {
-    runCheck(expectedFiles);
+    runCheck(expectedFiles, OUTPUT_DIR, 'Article');
     return;
   }
 
-  runGenerate(expectedFiles);
+  runGenerate(expectedFiles, OUTPUT_DIR, 'article');
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) main();

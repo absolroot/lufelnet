@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["콧파텐구"] = {
+  "es_detail_ready": true,
   "id": "180",
   "key": "콧파텐구",
   "name": "콧파텐구",
   "name_en": "Koppa Tengu",
+  "name_es": "Koppa Tengu",
   "name_jp": "コッパテング",
   "grade": "2",
   "star": "2",
@@ -24,9 +26,11 @@ window.personaFiles["콧파텐구"] = {
     {
       "name": "신은의 광무",
       "name_en": "Dance of Disappearance",
+      "name_es": "Danza de la Desaparición",
       "name_jp": "神隠しの舞",
       "desc": "크리티컬 확률이 3.5% 증가한다. 광노 상태의 적 공격 시 공격력이 35% 증가한다.",
       "desc_en": "Increase critical rate by 3.5%. When attacking an Enraged foe, increase Attack by 35%.",
+      "desc_es": "Aumenta la probabilidad de crítico un 3.5%. Al atacar a un enemigo con Furia, aumenta el Ataque un 35%.",
       "desc_jp": "クリティカル率が３.５%上昇する。激怒状態の敵を攻撃する時、攻撃力が３５%上昇する。",
       "name_cn": "神隐的狂舞",
       "desc_cn": "暴击率提升3.5%。攻击处于狂怒状态的敌人时，攻击力提升35%。"
@@ -34,9 +38,11 @@ window.personaFiles["콧파텐구"] = {
     {
       "name": "신은의 광무Ⅰ",
       "name_en": "Dance of Disappearance I",
+      "name_es": "Danza de la Desaparición I",
       "name_jp": "神隠しの舞Ⅰ",
       "desc": "크리티컬 확률이 3.5% 증가한다. 광노 상태의 적 공격 시 공격력이 40% 증가한다.",
       "desc_en": "Increase critical rate by 3.5%. When attacking an Enraged foe, increase Attack by 40%.",
+      "desc_es": "Aumenta la probabilidad de crítico un 3.5%. Al atacar a un enemigo con Furia, aumenta el Ataque un 40%.",
       "desc_jp": "クリティカル率が３.５%上昇する。激怒状態の敵を攻撃する時、攻撃力が４０%上昇する。",
       "name_cn": "神隐的狂舞Ⅰ",
       "desc_cn": "暴击率提升3.5%。攻击处于狂怒状态的敌人时，攻击力提升40%。"
@@ -46,9 +52,11 @@ window.personaFiles["콧파텐구"] = {
     {
       "name": "정밀한 사격Ⅰ",
       "name_en": "Gun Boost I",
+      "name_es": "Aumento de Arma a Distancia I",
       "name_jp": "銃撃ブースタⅠ",
       "desc": "총격 대미지가 4.7% 증가한다.",
       "desc_en": "Increase Gun damage by 4.7%.",
+      "desc_es": "Aumenta el daño de arma a distancia un 4.7%.",
       "desc_jp": "銃撃属性の与ダメージが４.７%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -59,9 +67,11 @@ window.personaFiles["콧파텐구"] = {
     {
       "name": "지탄",
       "name_en": "Snap",
+      "name_es": "Chasquido",
       "name_jp": "指弾",
       "desc": "1명의 적에게 공격력 92.2/96.8/101.4%의 총격 속성 대미지를 주고, 크리티컬 확률이 16% 증가한다.",
       "desc_en": "Increase this skill's critical rate by 16%, and deal Gun damage to 1 foe equal to 92.2/96.8/101.4% of Attack.",
+      "desc_es": "Aumenta la probabilidad de crítico de esta habilidad un 16% e inflige a un enemigo daño de arma de fuego equivalente al 92.2/96.8/101.4% del Ataque.",
       "desc_jp": "このスキルのクリティカル率を１６%上昇させ、敵単体に攻撃力92.2/96.8/101.4%の銃撃属性ダメージを与える。",
       "cost": "체력 6.0%",
       "level": "6/7/8",
@@ -72,9 +82,11 @@ window.personaFiles["콧파텐구"] = {
     {
       "name": "질풍률 UPⅠ",
       "name_en": "Windsweep Boost I",
+      "name_es": "Aumento de Azotado por el Viento I",
       "name_jp": "風襲率ＵＰⅠ",
       "desc": "풍습 효과 부여 시 효과 명중이 8.8% 증가한다.",
       "desc_en": "Increase Windswept accuracy by 8.8%.",
+      "desc_es": "Aumenta la precisión de Azotado por el Viento un 8.8%.",
       "desc_jp": "風襲の命中率が８.８%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -86,9 +98,11 @@ window.personaFiles["콧파텐구"] = {
   "uniqueSkill": {
     "name": "갈",
     "name_en": "Garu",
+    "name_es": "Garu",
     "name_jp": "ガル",
     "desc": "1명의 적에게 공격력 106.2/111.5/116.8%의 질풍 속성 대미지를 주고, 59.0/62.0/64.9%의 기본 확률로 적을 2턴 동안 풍습 상태에 빠뜨린다.",
     "desc_en": "Deal Wind damage to 1 foe equal to 106.2/111.5/116.8% of Attack. 59.0/62.0/64.9% chance to inflict Windswept for 2 turns.",
+    "desc_es": "Inflige a un enemigo daño de Viento equivalente al 106.2/111.5/116.8% del Ataque. Tiene un 59.0/62.0/64.9% de probabilidad de aplicar Azotado por el Viento durante 2 turnos.",
     "desc_jp": "敵単体に攻撃力106.2/111.5/116.8%の疾風属性ダメージを与える。59.0/62.0/64.9%の確率で敵を２ターンの間、風襲状態にする。",
     "priority": 0,
     "icon": "질풍",
@@ -99,9 +113,11 @@ window.personaFiles["콧파텐구"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "1명의 적에게 공격력 360.0%/385.2%/410.4%의 질풍 속성 대미지를 준다.",
     "desc_en": "Deal Wind damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
+    "desc_es": "Inflige a un enemigo daño de Viento equivalente al 360.0%/385.2%/410.4% del Ataque.",
     "desc_jp": "敵単体に攻撃力360.0%/385.2%/410.4%の疾風属性ダメージを与える。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

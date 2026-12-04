@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["아라미타마"] = {
+  "es_detail_ready": true,
   "id": "231",
   "key": "아라미타마",
   "name": "아라미타마",
   "name_en": "Ara Mitama",
+  "name_es": "Ara Mitama",
   "name_jp": "アラミタマ",
   "grade": "4",
   "star": "3",
@@ -24,9 +26,11 @@ window.personaFiles["아라미타마"] = {
     {
       "name": "용맹의 본질",
       "name_en": "Essence of Strength",
+      "name_es": "Esencia de la fuerza",
       "name_jp": "剛毅の本質",
       "desc": "공격력이 11.6% 증가한다. 핵열 속성 스킬 시전 시 소모하는 SP가 27% 감소한다.",
       "desc_en": "Increase Attack by 11.6%. Decrease SP cost of Nuclear skills by 27%.",
+      "desc_es": "Aumenta el Ataque un 11.6% y reduce el coste en PE de las habilidades nucleares un 27%.",
       "desc_jp": "攻撃力が１１.６%上昇する。核熱属性スキルのＳＰ消費量を２７%低下させる。",
       "name_cn": "毅勇的本质",
       "desc_cn": "攻击力提升11.6%。释放核热属性技能时，消耗的精力值降低27%。"
@@ -34,9 +38,11 @@ window.personaFiles["아라미타마"] = {
     {
       "name": "용맹의 본질Ⅰ",
       "name_en": "Essence of Strength I",
+      "name_es": "Esencia de la fuerza I",
       "name_jp": "剛毅の本質Ⅰ",
       "desc": "공격력이 11.6% 증가한다. 핵열 속성 스킬 시전 시 소모하는 SP가 31% 감소한다.",
       "desc_en": "Increase Attack by 11.6%. Decrease SP cost of Nuclear skills by 31%.",
+      "desc_es": "Aumenta el Ataque un 11.6% y reduce el coste en PE de las habilidades nucleares un 31%.",
       "desc_jp": "攻撃力が１１.６%上昇する。核熱属性スキルのＳＰ消費量を３１%低下させる。",
       "name_cn": "毅勇的本质Ⅰ",
       "desc_cn": "攻击力提升11.6%。释放核热属性技能时，消耗的精力值降低31%。"
@@ -44,9 +50,11 @@ window.personaFiles["아라미타마"] = {
     {
       "name": "용맹의 본질Ⅱ",
       "name_en": "Essence of Strength II",
+      "name_es": "Esencia de la fuerza II",
       "name_jp": "剛毅の本質Ⅱ",
       "desc": "공격력이 11.6% 증가한다. 핵열 속성 스킬 시전 시 소모하는 SP가 35% 감소한다.",
       "desc_en": "Increase Attack by 11.6%. Decrease SP cost of Nuclear skills by 35%.",
+      "desc_es": "Aumenta el Ataque un 11.6% y reduce el coste en PE de las habilidades nucleares un 35%.",
       "desc_jp": "攻撃力が１１.６%上昇する。核熱属性スキルのＳＰ消費量を３５%低下させる。",
       "name_cn": "毅勇的本质Ⅱ",
       "desc_cn": "攻击力提升11.6%。释放核热属性技能时，消耗的精力值降低35%。"
@@ -56,9 +64,11 @@ window.personaFiles["아라미타마"] = {
     {
       "name": "격앙Ⅱ",
       "name_en": "Heat Up II",
+      "name_es": "Calentamiento II",
       "name_jp": "ヒートアップⅡ",
       "desc": "선제 공격 시 최대 생명 5.0%와 SP 6포인트를 회복한다.",
       "desc_en": "Restores 5.0% of max HP and 6 SP when ambushing.",
+      "desc_es": "Al iniciar una emboscada, recupera un 5.0% de los PS máximos y 6 PE.",
       "desc_jp": "先制時に最大ＨＰの５.０%とＳＰを６回復する。",
       "cost": "",
       "level": "6/7/8",
@@ -69,9 +79,11 @@ window.personaFiles["아라미타마"] = {
     {
       "name": "마술의 소양Ⅱ",
       "name_en": "Spell Master II",
+      "name_es": "Maestro de hechizos II",
       "name_jp": "魔術の素養Ⅱ",
       "desc": "스킬 사용 시 소모하는 SP가 3.6% 감소한다.",
       "desc_en": "Decrease SP cost of skills by 3.6%.",
+      "desc_es": "Reduce el coste en PE de las habilidades un 3.6%.",
       "desc_jp": "スキルのＳＰ消費量が３.６%低下する。",
       "cost": "",
       "level": "6/7/8",
@@ -82,9 +94,11 @@ window.personaFiles["아라미타마"] = {
     {
       "name": "마하프레이라",
       "name_en": "Mafreila",
+      "name_es": "Mafreila",
       "name_jp": "マハフレイラ",
       "desc": "적 전체에 공격력 61.8/64.2/66.6%의 핵열 속성 대미지를 주고, 원소 이상 상태의 적에게 TECHNICAL을 준다. 스킬 대미지는 18% 증가한다.",
       "desc_en": "Deal Nuclear damage to all foes equal to 61.8/64.2/66.6% of Attack. Deal a Technical and increase damage by 18% for foes with an elemental ailment.",
+      "desc_es": "Inflige a todos los enemigos daño nuclear equivalente al 61.8/64.2/66.6% del Ataque. Contra enemigos con una dolencia elemental, causa daño técnico y aumenta el daño un 18%.",
       "desc_jp": "敵全体に攻撃力61.8/64.2/66.6%の核熱属性ダメージを与える。属性異常の敵に対してテクニカルが発生しダメージが１８%上昇する。",
       "cost": "SP 20",
       "level": "6/7/8",
@@ -95,9 +109,11 @@ window.personaFiles["아라미타마"] = {
     {
       "name": "코칭Ⅱ",
       "name_en": "Sharp Student II",
+      "name_es": "Alumno sagaz II",
       "name_jp": "コーチングⅡ",
       "desc": "받는 크리티컬 확률이 5% 감소한다.",
       "desc_en": "Decreases critical hit taken rate by 5%.",
+      "desc_es": "Reduce la probabilidad de recibir un golpe crítico un 5%.",
       "desc_jp": "被クリティカル率が５%低下する。",
       "cost": "",
       "level": "6/7/8",
@@ -109,9 +125,11 @@ window.personaFiles["아라미타마"] = {
   "uniqueSkill": {
     "name": "프레이라",
     "name_en": "Freila",
+    "name_es": "Freila",
     "name_jp": "フレイラ",
     "desc": "1명의 적에게 공격력 124.2/129.1/134.0%의 핵열 속성 대미지를 주고, 원소 이상 상태의 적에게 TECHNICAL을 준다. 스킬 대미지는 18% 증가한다.",
     "desc_en": "Deal Nuclear damage to 1 foe equal to 124.2/129.1/134.0% of Attack. Deal a Technical and increase damage by 18% for foes with an elemental ailment.",
+    "desc_es": "Inflige a un enemigo daño nuclear equivalente al 124.2/129.1/134.0% del Ataque. Contra enemigos con una dolencia elemental, causa daño técnico y aumenta el daño un 18%.",
     "desc_jp": "敵単体に攻撃力124.2/129.1/134.0%の核熱属性ダメージを与える。属性異常の敵に対してテクニカルが発生しダメージが１８%上昇する。",
     "priority": 0,
     "icon": "Default",
@@ -122,9 +140,11 @@ window.personaFiles["아라미타마"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "1명의 적에게 공격력 360.0%/385.2%/410.4%의 핵열 속성 대미지를 준다.",
     "desc_en": "Deal Nuclear damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
+    "desc_es": "Inflige a un enemigo daño nuclear equivalente al 360.0%/385.2%/410.4% del Ataque.",
     "desc_jp": "敵単体に攻撃力360.0%/385.2%/410.4%の核熱属性ダメージを与える。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

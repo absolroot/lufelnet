@@ -17,7 +17,7 @@
     params.delete('lang');
     params.delete('v');
     var remainingLegacy = params.toString();
-    history.replaceState(null, '', '/' + effectiveLang + '/gallery/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+    history.replaceState(null, '', '/' + effectiveLang + '/gallery/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
     return;
   }
 
@@ -28,7 +28,7 @@
     params.delete('v');
     var remainingCanonical = params.toString();
     if (before !== remainingCanonical) {
-      history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+      history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
     }
     return;
   }
@@ -36,11 +36,11 @@
   if (isLegacyRoot && params.has('v')) {
     params.delete('v');
     var remainingRoot = params.toString();
-    history.replaceState(null, '', '/gallery/' + (remainingRoot ? '?' + remainingRoot : ''));
+    history.replaceState(null, '', '/gallery/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
   }
 })();
 </script>
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -53,12 +53,12 @@
 <div class="main-wrapper">
   <div class="gallery-header page-entrance-part">
     <div class="navigation-path">
-      <a href="{{ site.baseurl }}/" id="nav-home" data-i18n="nav.home">-</a>
+      <a href="{{ site.baseurl }}/{% if page.language == 'es' %}es/{% endif %}" id="nav-home" data-i18n="nav.home">-</a>
       <span class="separator">/</span>
-      <span class="current-page" id="nav-current" data-i18n="navCurrent">-</span>
+      <span class="current-page" id="nav-current" data-i18n="navCurrent">{{ page.initial_labels.navCurrent | default: '-' | escape }}</span>
     </div>
     <div class="header-container">
-      <h1 id="gallery-title" data-i18n="pageTitle">-</h1>
+      <h1 id="gallery-title" data-i18n="pageTitle">{{ page.initial_labels.pageTitle | default: '-' | escape }}</h1>
     </div>
     <!-- 
     <p id="gallery-desc" class="korean-content">썸네일을 클릭하면 원본 이미지를 모달로 확인할 수 있습니다.</p>
@@ -67,29 +67,29 @@
     -->
   </div>
 
-  <div class="gallery-tabs page-entrance-part" role="tablist" aria-label="Gallery content" data-i18n-aria="tabsLabel">
-    <button id="gallery-tab-illustrations" class="gallery-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="gallery-content" data-gallery-tab="illustrations" data-i18n="tabIllustrations">일러스트</button>
-    <button id="gallery-tab-allout" class="gallery-tab" type="button" role="tab" aria-selected="false" aria-controls="gallery-content" data-gallery-tab="allout" data-i18n="tabAllOut" tabindex="-1">총공격</button>
+  <div class="gallery-tabs page-entrance-part" role="tablist" aria-label="{{ page.initial_labels.tabsLabel | default: 'Gallery content' | escape }}" data-i18n-aria="tabsLabel">
+    <button id="gallery-tab-illustrations" class="gallery-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="gallery-content" data-gallery-tab="illustrations" data-i18n="tabIllustrations">{{ page.initial_labels.tabIllustrations | default: '일러스트' | escape }}</button>
+    <button id="gallery-tab-allout" class="gallery-tab" type="button" role="tab" aria-selected="false" aria-controls="gallery-content" data-gallery-tab="allout" data-i18n="tabAllOut" tabindex="-1">{{ page.initial_labels.tabAllOut | default: '총공격' | escape }}</button>
   </div>
 
   <div id="gallery-content" class="page-entrance-part" role="tabpanel" aria-labelledby="gallery-tab-illustrations">
     <div class="gallery-toolbar">
       <div class="filters">
-        <input id="search-input" style="display:none;" type="text" placeholder="검색..." aria-label="Search"
+        <input id="search-input" style="display:none;" type="text" placeholder="{{ page.initial_labels.searchPlaceholder | default: '검색...' | escape }}" aria-label="{{ page.initial_labels.searchLabel | default: 'Search' | escape }}"
           data-i18n-placeholder="searchPlaceholder" />
-        <select id="category-select" aria-label="Category">
-          <option value="" data-i18n="filterAll">전체</option>
+        <select id="category-select" aria-label="{{ page.initial_labels.categoryLabel | default: 'Category' | escape }}">
+          <option value="" data-i18n="filterAll">{{ page.initial_labels.filterAll | default: '전체' | escape }}</option>
         </select>
-        <select id="tag-select" aria-label="Tag">
-          <option value="" data-i18n="filterAllTags">모든 태그</option>
+        <select id="tag-select" aria-label="{{ page.initial_labels.tagLabel | default: 'Tag' | escape }}">
+          <option value="" data-i18n="filterAllTags">{{ page.initial_labels.filterAllTags | default: '모든 태그' | escape }}</option>
         </select>
       </div>
       <div class="sort" style="display:none;">
-        <select id="sort-select" aria-label="Sort">
-          <option value="order_desc" data-i18n="sortOrderDesc">순서 ↓</option>
-          <option value="order_asc" data-i18n="sortOrderAsc">순서 ↑</option>
-          <option value="name_asc" data-i18n="sortNameAsc">이름 A→Z</option>
-          <option value="name_desc" data-i18n="sortNameDesc">이름 Z→A</option>
+        <select id="sort-select" aria-label="{{ page.initial_labels.sortLabel | default: 'Sort' | escape }}">
+          <option value="order_desc" data-i18n="sortOrderDesc">{{ page.initial_labels.sortOrderDesc | default: '순서 ↓' | escape }}</option>
+          <option value="order_asc" data-i18n="sortOrderAsc">{{ page.initial_labels.sortOrderAsc | default: '순서 ↑' | escape }}</option>
+          <option value="name_asc" data-i18n="sortNameAsc">{{ page.initial_labels.sortNameAsc | default: '이름 A→Z' | escape }}</option>
+          <option value="name_desc" data-i18n="sortNameDesc">{{ page.initial_labels.sortNameDesc | default: '이름 Z→A' | escape }}</option>
         </select>
       </div>
     </div>
@@ -105,14 +105,14 @@
 </div>
 
 <!-- 이미지 모달 -->
-<div id="image-modal" class="gallery-modal" aria-hidden="true" role="dialog" aria-label="image viewer">
-  <button class="modal-close" id="modal-close" aria-label="close" data-i18n-aria="modalClose">×</button>
-  <button class="modal-nav modal-prev" id="modal-prev" aria-label="previous" data-i18n-aria="modalPrevious" disabled>
+<div id="image-modal" class="gallery-modal" aria-hidden="true" role="dialog" aria-label="{{ page.initial_labels.viewerLabel | default: 'image viewer' | escape }}">
+  <button class="modal-close" id="modal-close" aria-label="{{ page.initial_labels.modalClose | default: 'close' | escape }}" data-i18n-aria="modalClose">×</button>
+  <button class="modal-nav modal-prev" id="modal-prev" aria-label="{{ page.initial_labels.modalPrevious | default: 'previous' | escape }}" data-i18n-aria="modalPrevious" disabled>
     <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
       <path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
     </svg>
   </button>
-  <button class="modal-nav modal-next" id="modal-next" aria-label="next" data-i18n-aria="modalNext" disabled>
+  <button class="modal-nav modal-next" id="modal-next" aria-label="{{ page.initial_labels.modalNext | default: 'next' | escape }}" data-i18n-aria="modalNext" disabled>
     <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
       <path fill="currentColor" d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" />
     </svg>
@@ -133,6 +133,7 @@
 
 <script>
   function detectGalleryLang() {
+    if (window.__LUFEL_SPANISH_PAGE__) return 'es';
     const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)(\/|$)/i);
     if (pathMatch) return pathMatch[1].toLowerCase();
 
@@ -154,6 +155,7 @@
   }
 
   function applyGallerySeoMeta(lang) {
+    if (lang === 'es') return;
     if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
       window.SeoEngine.setContextHint({
         domain: 'gallery',
@@ -181,13 +183,13 @@
     document.documentElement.setAttribute('lang', lang === 'jp' ? 'ja' : lang === 'en' ? 'en' : lang === 'cn' ? 'zh' : 'ko');
   }
 
-  document.addEventListener('DOMContentLoaded', async () => {
+  async function initializeGalleryLocale() {
     const currentLang = detectGalleryLang();
 
     // Initialize i18n first
     if (typeof initPageI18n === 'function') {
-      await initPageI18n('gallery');
-      if (typeof setLang === 'function') {
+      await initPageI18n('gallery', { preloadLanguages: 'active-and-kr' });
+      if (typeof setLang === 'function' && window.getCurrentLang?.() !== currentLang) {
         await setLang(currentLang);
       }
     } else if (window.I18nService && typeof window.I18nService.init === 'function') {
@@ -200,5 +202,8 @@
     if (typeof Navigation !== 'undefined') {
       Navigation.load('gallery');
     }
+  }
+  window.galleryLocaleReady = new Promise(resolve => {
+    document.addEventListener('DOMContentLoaded', () => resolve(initializeGalleryLocale()), { once: true });
   });
 </script>

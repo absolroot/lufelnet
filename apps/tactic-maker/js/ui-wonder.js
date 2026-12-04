@@ -23,6 +23,7 @@ export class WonderUI extends EventEmitter {
     }
 
     getCurrentLang() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'es';
         if (window.I18nService && typeof window.I18nService.getCurrentLanguage === 'function') {
             return window.I18nService.getCurrentLanguage();
         }
@@ -40,7 +41,7 @@ export class WonderUI extends EventEmitter {
         }
         // Fallback per language
         if (lang === 'kr') return '원더';
-        if (lang === 'en') return 'WONDER';
+        if (lang === 'en' || lang === 'es') return 'WONDER';
         if (lang === 'jp') return 'ワンダー';
         if (lang === 'cn') return 'WONDER';
         return '원더';
@@ -50,12 +51,25 @@ export class WonderUI extends EventEmitter {
      * Get weapon tooltip text based on current language and mod level
      * Also includes lightning_stamp effect if stampLevel >= 1
      */
+    getSpanishWeapon(weaponData) {
+        if (!window.tacticSpanishNames) return null;
+        const key = Object.entries(DataLoader.getWeaponList()).find(([, data]) => data === weaponData)?.[0];
+        return window.tacticSpanishNames.weapons[key];
+    }
+
+    getStampName(weaponData, stamp) {
+        if (!stamp) return '-';
+        return this.getSpanishWeapon(weaponData)?.stamps?.[stamp.item_id]?.name
+            || stamp[`name_${this.getCurrentLang()}`] || stamp.name || '-';
+    }
+
     getWeaponTooltip(weaponData, modLevel = 6, stampLevel = 0, stampIndex = 0) {
         if (!weaponData) return '';
         const lang = this.getCurrentLang();
         let effect = '';
-        if (lang === 'en' && weaponData.effect_en) {
-            effect = weaponData.effect_en;
+        const spanish = this.getSpanishWeapon(weaponData);
+        if (spanish?.effect || (lang === 'en' && weaponData.effect_en)) {
+            effect = spanish?.effect || weaponData.effect_en;
         } else if (lang === 'jp' && weaponData.effect_jp) {
             effect = weaponData.effect_jp;
         } else if (lang === 'cn' && weaponData.effect_cn) {
@@ -89,21 +103,12 @@ export class WonderUI extends EventEmitter {
         const stamp = weaponData.lightning_stamp[stampIndex] || weaponData.lightning_stamp[0];
         if (!stamp) return '';
 
-        let stampName = '';
+        const stampName = this.getStampName(weaponData, stamp);
         let stampEffect = '';
 
-        if (lang === 'en' && stamp.name_en) {
-            stampName = stamp.name_en;
-        } else if (lang === 'jp' && stamp.name_jp) {
-            stampName = stamp.name_jp;
-        } else if (lang === 'cn' && stamp.name_cn) {
-            stampName = stamp.name_cn;
-        } else {
-            stampName = stamp.name || '';
-        }
-
-        if (lang === 'en' && stamp.effect_en) {
-            stampEffect = stamp.effect_en;
+        const spanish = this.getSpanishWeapon(weaponData)?.stamps?.[stamp.item_id];
+        if (spanish || (lang === 'en' && stamp.effect_en)) {
+            stampEffect = spanish?.effect || stamp.effect_en;
         } else if (lang === 'jp' && stamp.effect_jp) {
             stampEffect = stamp.effect_jp;
         } else if (lang === 'cn' && stamp.effect_cn) {
@@ -152,9 +157,10 @@ export class WonderUI extends EventEmitter {
                 const uniqueNameCn = unique.name_cn || '';
                 
                 // Check if skillName matches unique skill name in any language
-                if (skillName === uniqueNameKr || skillName === uniqueNameEn || skillName === uniqueNameJp || skillName === uniqueNameCn) {
+                if ([uniqueNameKr, uniqueNameEn, uniqueNameJp, uniqueNameCn, unique.name_es].includes(skillName)) {
                     let desc = '';
-                    if (lang === 'en' && unique.desc_en) desc = unique.desc_en;
+                    if (window.__LUFEL_SPANISH_PAGE__ && unique.desc_es) desc = unique.desc_es;
+                    else if (lang === 'en' && unique.desc_en) desc = unique.desc_en;
                     else if (lang === 'jp' && unique.desc_jp) desc = unique.desc_jp;
                     else if (lang === 'cn' && unique.desc_cn) desc = unique.desc_cn;
                     else desc = unique.desc || '';
@@ -168,7 +174,8 @@ export class WonderUI extends EventEmitter {
         const skillData = (window.personaSkillList || {})[skillName];
         if (skillData) {
             let desc = '';
-            if (lang === 'en' && skillData.description_en) desc = skillData.description_en;
+            if (window.__LUFEL_SPANISH_PAGE__ && skillData.description_es) desc = skillData.description_es;
+            else if (lang === 'en' && skillData.description_en) desc = skillData.description_en;
             else if (lang === 'jp' && skillData.description_jp) desc = skillData.description_jp;
             else if (lang === 'cn' && skillData.description_cn) desc = skillData.description_cn;
             else desc = skillData.description || '';
@@ -204,7 +211,10 @@ export class WonderUI extends EventEmitter {
         const lines = selectedPassives.map(p => {
             let name = p.name || '';
             let desc = p.desc || '';
-            if (lang === 'en') {
+            if (window.__LUFEL_SPANISH_PAGE__) {
+                name = p.name_es || p.name_en || name;
+                desc = p.desc_es || p.desc_en || desc;
+            } else if (lang === 'en') {
                 name = p.name_en || name;
                 desc = p.desc_en || desc;
             } else if (lang === 'jp') {
@@ -432,15 +442,6 @@ export class WonderUI extends EventEmitter {
             ? `<img class="preset-icon stamp-icon" src="${stampIconPath}" alt="Stamp"><span class="stamp-roman">${romanNumerals[currentStamp] || ''}</span>`
             : '';
 
-        // Get stamp name for dropdown display
-        const lang = this.getCurrentLang();
-        const getStampDisplayName = (stamp) => {
-            if (!stamp) return '-';
-            if (lang === 'en' && stamp.name_en) return stamp.name_en;
-            if (lang === 'jp' && stamp.name_jp) return stamp.name_jp;
-            return stamp.name || '-';
-        };
-
         return `
             <div class="wonder-persona-card wonder-slot-card" id="wonderSlotInGrid">
                 <div class="ws-header">
@@ -492,7 +493,7 @@ export class WonderUI extends EventEmitter {
                     <div class="revelation-dropdown stamp-type-dropdown">
                         <button type="button" class="revelation-button" style="width: 100%; justify-content: flex-start;" ${(hasValidStampIndex && currentStamp >= 1 && currentStampData) ? `data-tooltip="${this.getStampTooltip(weaponData, currentStamp, currentStampIndex).replace(/"/g, '&quot;')}"` : ''}>
                             ${(hasValidStampIndex && currentStampData && currentStampData.stamp_img) ? `<img class="revelation-icon" src="${this.baseUrl}/assets/img/wonder-weapon/${currentStampData.stamp_img}" onerror="this.style.display='none'">` : ''}
-                            <span>${hasValidStampIndex ? getStampDisplayName(currentStampData) : '-'}</span>
+                            <span>${hasValidStampIndex ? this.getStampName(weaponData, currentStampData) : '-'}</span>
                         </button>
                         <div class="revelation-menu"></div>
                     </div>
@@ -701,14 +702,6 @@ export class WonderUI extends EventEmitter {
                 const weaponData = weaponId ? DataLoader.getWeaponList()[weaponId] : null;
                 const stamps = (weaponData && Array.isArray(weaponData.lightning_stamp)) ? weaponData.lightning_stamp : [];
 
-                const lang = this.getCurrentLang();
-                const getStampName = (stamp) => {
-                    if (!stamp) return '-';
-                    if (lang === 'en' && stamp.name_en) return stamp.name_en;
-                    if (lang === 'jp' && stamp.name_jp) return stamp.name_jp;
-                    return stamp.name || '-';
-                };
-
                 stampMenu.innerHTML = '';
 
                 const addStampItem = (label, value, stampData) => {
@@ -751,7 +744,7 @@ export class WonderUI extends EventEmitter {
 
                 // Add stamp options
                 stamps.forEach((stamp, idx) => {
-                    addStampItem(getStampName(stamp), idx, stamp);
+                    addStampItem(this.getStampName(weaponData, stamp), idx, stamp);
                 });
             };
 
@@ -807,12 +800,7 @@ export class WonderUI extends EventEmitter {
         const unique = (personaData && personaData.uniqueSkill && personaData.uniqueSkill.name)
             ? personaData.uniqueSkill.name
             : '';
-        const getLang = () => {
-            if (window.I18nService && typeof window.I18nService.getCurrentLanguage === 'function') {
-                return window.I18nService.getCurrentLanguage();
-            }
-            return 'kr';
-        };
+        const getLang = () => this.getCurrentLang();
 
         const lang = getLang();
         const uniqueIconRaw = (personaData && personaData.uniqueSkill)
@@ -822,7 +810,8 @@ export class WonderUI extends EventEmitter {
         // Localized Unique Skill Name
         let uniqueName = unique;
         if (personaData && personaData.uniqueSkill) {
-            if (lang === 'en') uniqueName = personaData.uniqueSkill.name_en || uniqueName;
+            if (lang === 'es') uniqueName = personaData.uniqueSkill.name_es || personaData.uniqueSkill.name_en || uniqueName;
+            else if (lang === 'en') uniqueName = personaData.uniqueSkill.name_en || uniqueName;
             else if (lang === 'jp') uniqueName = personaData.uniqueSkill.name_jp || personaData.uniqueSkill.name_en || uniqueName;
             else if (lang === 'cn') uniqueName = personaData.uniqueSkill.name_cn || uniqueName;
         }
@@ -830,7 +819,7 @@ export class WonderUI extends EventEmitter {
         // Fallback: if persona unique skill icon is missing (or 'Default'), use personaSkillList lookup
         const skillNameForLookup = unique || (skills && skills[0]) || '';
         const skillInfo = skillNameForLookup ? ((window.personaSkillList || {})[skillNameForLookup] || {}) : {};
-        const listIcon = (lang === 'en' || lang === 'jp') ? (skillInfo.icon_gl || skillInfo.icon || '') : (skillInfo.icon || '');
+        const listIcon = (['en', 'jp', 'es'].includes(lang)) ? (skillInfo.icon_gl || skillInfo.icon || '') : (skillInfo.icon || '');
 
         let uniqueIcon = uniqueIconRaw;
         // Treat 'Default' as empty to trigger fallback
@@ -880,7 +869,7 @@ export class WonderUI extends EventEmitter {
         const escapedTooltip = passiveTooltip ? passiveTooltip.replace(/"/g, '&quot;') : '';
         
         // Get unique skill tooltip
-        const uniqueSkillTooltip = uniqueName ? this.getSkillTooltip(uniqueName, pName) : '';
+        const uniqueSkillTooltip = unique ? this.getSkillTooltip(unique, pName) : '';
         const escapedUniqueTooltip = uniqueSkillTooltip ? uniqueSkillTooltip.replace(/"/g, '&quot;') : '';
         
         return `
@@ -943,12 +932,7 @@ export class WonderUI extends EventEmitter {
             };
         });
 
-        const getLang = () => {
-            if (window.I18nService && typeof window.I18nService.getCurrentLanguage === 'function') {
-                return window.I18nService.getCurrentLanguage();
-            }
-            return 'kr';
-        };
+        const getLang = () => this.getCurrentLang();
 
         const getSkillDisplayName = (skillName) => {
             const lang = getLang();
@@ -956,6 +940,7 @@ export class WonderUI extends EventEmitter {
             if (lang === 'kr') return skillName;
             const data = (window.personaSkillList || {})[skillName];
             if (!data) return skillName;
+            if (window.__LUFEL_SPANISH_PAGE__ && data.name_es) return data.name_es;
             if (lang === 'en' && data.name_en) return data.name_en;
             if (lang === 'jp' && data.name_jp) return data.name_jp;
             if (lang === 'cn' && data.name_cn) return data.name_cn;
@@ -967,11 +952,12 @@ export class WonderUI extends EventEmitter {
             const data = (window.personaSkillList || {})[skillName];
             if (!data) return '';
             const lang = getLang();
-            return (lang === 'en' || lang === 'jp') ? (data.icon_gl || data.icon || '') : (data.icon || '');
+            return (['en', 'jp', 'es'].includes(lang)) ? (data.icon_gl || data.icon || '') : (data.icon || '');
         };
 
         const getLocale = () => {
             const lang = getLang();
+            if (lang === 'es') return 'es';
             if (lang === 'jp') return 'ja-JP';
             if (lang === 'en') return 'en';
             if (lang === 'cn') return 'zh-CN';
@@ -1070,6 +1056,10 @@ export class WonderUI extends EventEmitter {
 
             // Create all options once
             const allOptions = [];
+            const normalizeFilter = text => {
+                const value = String(text || '').toLowerCase();
+                return window.__LUFEL_SPANISH_PAGE__ ? value.normalize('NFD').replace(/[\u0301\u0308]/g, '').normalize('NFC') : value;
+            };
 
             const createOption = (label, value, iconKey) => {
                 const btn = document.createElement('button');
@@ -1078,7 +1068,8 @@ export class WonderUI extends EventEmitter {
                 btn.dataset.skillValue = value;
 
                 // Store text for filtering
-                const searchText = (label + (value || '')).toLowerCase();
+                const info = window.__LUFEL_SPANISH_PAGE__ ? window.personaSkillList?.[value] : null;
+                const searchText = normalizeFilter([label, value, info?.name_en, ...(info?.aliases_es || [])].join(' '));
 
                 if (iconKey) {
                     const img = document.createElement('img');
@@ -1133,7 +1124,7 @@ export class WonderUI extends EventEmitter {
             let rafId = null;
 
             const apply = (filter) => {
-                const f = String(filter || '').toLowerCase();
+                const f = normalizeFilter(filter);
                 if (f === lastFilter) return;
                 lastFilter = f;
 

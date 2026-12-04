@@ -5,18 +5,21 @@
   var MODE_IDS = ['r0', 'r1', 'r2', 'r6'];
   var VARIANT_IDS = ['standard', 'miku'];
   var MODE_LABELS = {
+    es: { r0: 'Conciencia 0', r1: 'Conciencia 1', r2: 'Conciencia 2', r6: 'Conciencia 6' },
     kr: { r0: '의식 0', r1: '의식 1', r2: '의식 2', r6: '의식 6' },
     en: { r0: 'Awareness 0', r1: 'Awareness 1', r2: 'Awareness 2', r6: 'Awareness 6' },
     jp: { r0: '意識 0', r1: '意識 1', r2: '意識 2', r6: '意識 6' },
     cn: { r0: '意识 0', r1: '意识 1', r2: '意识 2', r6: '意识 6' }
   };
   var VARIANT_LABELS = {
+    es: { standard: 'Normal (6 turnos)', miku: 'Miku (8 turnos)' },
     kr: { standard: '일반(6턴)', miku: '미쿠(8턴)' },
     en: { standard: 'Standard (6 turns)', miku: 'Miku (8 turns)' },
     jp: { standard: '通常（6ターン）', miku: '初音ミク（8ターン）' },
     cn: { standard: '普通（6回合）', miku: '初音未来（8回合）' }
   };
   var VARIANT_MOBILE_LABELS = {
+    es: { standard: 'Normal (6T)', miku: 'Miku (8T)' },
     kr: { standard: '일반(6턴)', miku: '미쿠(8턴)' },
     en: { standard: 'Standard (6 turns)', miku: 'Miku (8 turns)' },
     jp: { standard: '通常(6T)', miku: 'ミク(8T)' },
@@ -51,6 +54,7 @@
   function getLanguage() {
     try {
       var path = window.location.pathname || '';
+      if (path.indexOf('/es/') !== -1) return 'es';
       if (path.indexOf('/en/') !== -1) return 'en';
       if (path.indexOf('/jp/') !== -1) return 'jp';
       if (path.indexOf('/cn/') !== -1) return 'cn';
@@ -198,7 +202,7 @@
 
   function ensureTabs(operationSettings) {
     if (!operationSettings) return;
-    operationSettings.classList.remove('kotone-operation-lang-kr', 'kotone-operation-lang-en', 'kotone-operation-lang-jp', 'kotone-operation-lang-cn');
+    operationSettings.classList.remove('kotone-operation-lang-kr', 'kotone-operation-lang-en', 'kotone-operation-lang-jp', 'kotone-operation-lang-cn', 'kotone-operation-lang-es');
     operationSettings.classList.add(`kotone-operation-lang-${getLanguage()}`);
     var levels = operationSettings.querySelector('.operation-levels');
     if (!levels || !levels.querySelector('.operation-row[data-operation-group]')) return;
@@ -247,6 +251,7 @@
       buffText.textContent = ({
         kr: '활성 버프',
         en: 'Active buffs',
+        es: 'Mejoras activas',
         jp: '有効な強化効果',
         cn: '生效增益'
       })[getLanguage()] || '활성 버프';

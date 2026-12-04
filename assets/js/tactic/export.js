@@ -40,7 +40,7 @@ turnContainers.forEach(container => {
 });
 
 const data = {
-    title: document.querySelector('.title-input').value.slice(0, 20) || "페르소나5X 택틱 메이커",
+    title: document.querySelector('.title-input').value || "페르소나5X 택틱 메이커",
     wonderPersonas: wonderPersonas,
     weapon: document.querySelector(".wonder-weapon-input").value,
     personaSkills: Array.from(document.querySelectorAll(".persona-skill-input")).map(input => input.value),

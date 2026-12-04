@@ -17,7 +17,7 @@
     params.delete('lang');
     params.delete('v');
     var remainingLegacy = params.toString();
-    history.replaceState(null, '', '/' + effectiveLang + '/pull-tracker/url-guide/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+    history.replaceState(null, '', '/' + effectiveLang + '/pull-tracker/url-guide/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
     return;
   }
 
@@ -28,7 +28,7 @@
     params.delete('v');
     var remainingCanonical = params.toString();
     if (before !== remainingCanonical) {
-      history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+      history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
     }
     return;
   }
@@ -36,11 +36,11 @@
   if (isLegacyRoot && params.has('v')) {
     params.delete('v');
     var remainingRoot = params.toString();
-    history.replaceState(null, '', '/pull-tracker/url-guide/' + (remainingRoot ? '?' + remainingRoot : ''));
+    history.replaceState(null, '', '/pull-tracker/url-guide/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
   }
 })();
 </script>
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -51,7 +51,7 @@
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <div class="main-wrapper guide-page">
   <div class="navigation-path page-entrance-part">
-    <a href="{{ site.baseurl }}/" id="navhome"><span data-lang-key="home">Home</span></a>
+    <a href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}{{ site.baseurl }}/{% endif %}" id="navhome"><span data-lang-key="home">Home</span></a>
     <span class="separator">/</span>
     <a href="../"><span id="navBack">Pull Tracker</span></a>
     <span class="separator">/</span>
@@ -503,7 +503,7 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     try { window.BASE_URL = '{{ site.baseurl }}'; } catch (_) { }
-    try { if (window.Navigation && typeof Navigation.load === 'function') { Navigation.load('pullTracker'); } } catch (_) { }
+    if (typeof Navigation !== 'undefined') Navigation.load('pullTracker');
     try { await (window.__pullI18nReady || Promise.resolve()); } catch (_) { }
 
     const tr = (key, fallback) => {

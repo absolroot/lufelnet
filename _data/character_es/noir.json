@@ -1,0 +1,119 @@
+{
+  "battleEntryStats": "· Guarida de los Ladrones 2,3 % (o superior) / Calificación de la Guarida de los Ladrones",
+  "skill": {
+    "skill1": {
+      "name": "Objetivo Extrasensorial",
+      "description": "Inflige daño de Psicoquinesis a todos los enemigos equivalente al 75.8%/83.6%/80.5%/88.3% del Ataque en 2 golpes. Tiene una probabilidad del 97.6%/97.6%/103.6%/103.6% de aplicar 1 acumulación de Público Objetivo al objetivo principal y del 53.7%/53.7%/57.0%/57.0% de aplicarla a los demás enemigos. Transfiere a Haru las acumulaciones de los enemigos y fija su duración en 3 turnos. Obtiene 1 Proyectil Enfocado.\nProyectil Enfocado: al usar un ataque a distancia con Público Objetivo, aumenta el daño de habilidad un 29.3%/32.3%/31.1%/34.1%. Tras el ataque, Haru pierde todas sus acumulaciones de Público Objetivo."
+    },
+    "skill2": {
+      "name": "Volea Precisa",
+      "description": "Inflige daño de Disparo a un enemigo equivalente al 151.6%/167.1%/160.9%/176.4% del Ataque. Si Haru tiene Público Objetivo, aumenta la penetración de esta habilidad un 19.5%/19.5%/20.7%/20.7% y obtiene 1 Proyectil de Punto Débil.\nProyectil de Punto Débil: al usar un ataque a distancia, también inflige al objetivo principal daño de Psicoquinesis equivalente al 39.0%/43.0%/41.4%/45.4% del Ataque. Se beneficia del aumento de daño de Proyectil Enfocado."
+    },
+    "skill3": {
+      "name": "Liberación Consciente",
+      "description": "Inflige daño de Psicoquinesis a todos los enemigos equivalente al 142.1%/156.7%/150.8%/165.4% del Ataque. Si Haru tiene Público Objetivo, aumenta la probabilidad de crítico de esta habilidad un 19.5%/19.5%/20.7%/20.7% y obtiene 1 Proyectil de Dispersión.\nProyectil de Dispersión: al usar un ataque a distancia, también inflige a todos los enemigos daño de Psicoquinesis equivalente al 29.3%/32.3%/31.1%/34.1% del Ataque. Se beneficia del aumento de daño de Proyectil Enfocado."
+    },
+    "skill_highlight": {
+      "description": "Inflige daño de Psicoquinesis a todos los enemigos equivalente al 206.9%/228.1%/219.6%/240.8% del Ataque. Si Haru no tiene ningún Proyectil de Sobrecarga y aún no ha alcanzado el máximo de Proyectiles Reflexivos, obtiene 1 Proyectil de Sobrecarga.\nProyectil de Sobrecarga: aumenta la probabilidad de crítico de los ataques a distancia un 14.6%/14.6%/15.5%/15.5%. Si Haru no obtiene ningún Proyectil de Sobrecarga, aumenta el daño de esta habilidad un 14.6%/16.1%/15.5%/17.0%."
+    },
+    "passive1": {
+      "name": "Liderazgo de la heredera",
+      "description": "En combate, aumenta el Ataque un 1% por cada 1,45% de precisión de estados (hasta un 165,0% de Ataque). Además, aumenta el daño crítico un 20% por cada 50% de precisión de estados, hasta 3 veces."
+    },
+    "passive2": {
+      "name": "Ayudar a los demás",
+      "description": "Obtienes permanentemente 1 acumulación de Mejorar área por cada acumulación de Proyectil Reflexivo obtenida. Consigue los siguientes efectos en función del número de acumulaciones de Mejorar área.\n1 acumulación: Aumenta la precisión de la dolencia en 18.0% y resistencia a las dolencias por 18.0%.\n2 acumulaciones: Aumenta el ataque en 18.0% y Defensa por 18.0%.\n3 acumulaciones: Aumenta el daño crítico en 18.0%."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Hacha Gilgamesh",
+      "skill_name": "Ventaja decisiva",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Por cada enemigo que sufra una penalización, aumenta el Ataque y la precisión de estados un 3.3%/4.3%/4.3%/5.3%/5.3%/6.3%/6.3%, hasta un 9.9%/12.9%/12.9%/15.9%/15.9%/18.9%/18.9%."
+    },
+    "weapon5-1": {
+      "name": "Último trimestre",
+      "skill_name": "Sentencia definitiva",
+      "description": "Aumenta la precisión de estados un 36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%. Cuando Haru inflige daño de Psicoquinesis mientras tiene Público Objetivo, aumenta su daño de Psicoquinesis un 24.0%/31.0%/31.0%/38.0%/38.0%/45.0%/45.0%. Por cada Proyectil Reflexivo obtenido, aumenta el Ataque un 34.0%/43.0%/43.0%/52.0%/52.0%/61.0%/61.0% durante 1 turno."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Para los ataques a distancia de Haru, inflige daño de Psicoquinesis a todos los enemigos equivalente al 66% del Ataque de Haru. Al usar ciertas habilidades, obtiene 1 acumulación de Proyectil Reflexivo correspondiente y recarga. Se pueden tener hasta 3 acumulaciones de Proyectil Reflexivo con diferentes efectos al mismo tiempo.\nPor cada acumulación de Proyectil Reflexivo, otorga efectos únicos a los ataques a distancia. Cuando Haru usa un ataque a distancia, aumenta el daño de habilidad según las acumulaciones de Proyectil Reflexivo (aumenta un 20%/40%/50% con 1/2/3 acumulaciones, respectivamente). Si tiene 2 o más acumulaciones de Proyectil Reflexivo, también aumenta el Ataque en un 25%.\nDespués de usar un ataque a distancia, elimina todas las acumulaciones de Proyectil Reflexivo.",
+    "r1_detail": "Cuando aparezca un nuevo enemigo, activa Objetivo Extrasensorial para ese enemigo al inicio del siguiente turno de Haru. Basado en el Público Objetivo aumenta el ataque en un 8% (hasta un 24%) y el probabilidad de críticos de ataque a distancia en un 6% (hasta un 18%).",
+    "r2_detail": "Cuando Haru tiene 1 o más Público Objetivo disminuye el daño recibido un 25%. Con más de 3 acumulaciones de Público Objetivo, aumenta el daño de Psicoquinesis un 60%.",
+    "r3_detail": "Aumenta los niveles de habilidad de Liberación Consciente y Tácticas de Ladrón en 3.",
+    "r4_detail": "Proyectil de Sobrecarga Mejorado: Al usar un ataque a distancia, aumenta el daño crítico en un 30%.",
+    "r5_detail": "Aumenta los niveles de habilidad de Objetivo Extrasensorial y Volea Precisa en 3.",
+    "r6_detail": "Cuando tiene 2 o más acumulaciones de Proyectil Reflexivo, evoluciona los ataques a distancia de Haru a Disparos Resonantes. Además, realiza un ataque a distancia que activa todos los efectos de Proyectil Reflexivo una vez. El daño de este ataque adicional es el 70% del ataque original. Con 2 o más acumulaciones de Proyectil Reflexivo, activa los siguientes efectos para la Proyectil Reflexivo obtenida de las habilidades.\nProyectil Enfocado: Al usar un ataque a distancia, también reduce la resistencia a estados alterados del enemigo en un 27% durante 2 turnos.\nProyectil de Punto Débil: Al usar un ataque a distancia y Haru tiene Público Objetivo, aumenta la tasa de perforación en un 12%.\nProyectil de Dispersión: Al usar un ataque a distancia y Haru tiene Público Objetivo, aumenta la probabilidad crítica en un 20% y el daño crítico en un 20%.",
+    "r0": "Me llamo La Ladrona de Belleza",
+    "r1": "Expresando Emociones",
+    "r2": "Fe Inquebrantable",
+    "r3": "Avanzando Coraje",
+    "r4": "Directo al Grano",
+    "r5": "Dándolo Todo",
+    "r6": "Heroína de la Justicia"
+  },
+  "review": {
+    "review": "Haru, de Persona 5, inflige daño de Psicoquinesis a todos los enemigos. **Sus habilidades 1/2/3 y su HIGHLIGHT preparan distintos proyectiles. Un solo ataque a distancia aprovecha todos sus efectos.**\n\nLa preparación lleva varios turnos y exige conocer el efecto de cada proyectil. Haru también necesita precisión de estados. Como pocos aliados pueden aumentarla, conviene tenerla en cuenta al elegir el equipo y las cartas. La Psicoquinesis debutó en Persona 5 y Haru ocupa un lugar singular entre los atacantes de este elemento.",
+    "pros": [
+      "Concentra mucho daño en un solo disparo."
+    ],
+    "cons": [
+      "Necesita varios turnos de preparación.",
+      "La rotación requiere conocer los efectos de cada proyectil."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Aumenta la precisión de estados de Haru y aplica una penalización a todos los enemigos."
+      },
+      {
+        "comment": "Aplica una penalización potente cada 3 turnos, al ritmo de Haru."
+      },
+      {
+        "comment": "Al retroceder un turno, Haru puede aprovechar las mejoras acumuladas para efectuar otro disparo."
+      }
+    ]
+  },
+  "operation": {
+    "basic": [
+      {
+        "label": "A0",
+        "value": "1 › HL + 3 › Disparo › 1 › 3 › HL + Disparo"
+      },
+      {
+        "label": "A0 (núcleo mental)",
+        "value": "1 › 3 + Disparo › 1 › 3 + Disparo › 1 › 3 + Disparo"
+      }
+    ]
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de todos los aliados de Psicoquinesis."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el daño de Psicoquinesis de todos los aliados de este elemento."
+        },
+        {
+          "desc": "Reduce el daño de Psicoquinesis recibido por todos los aliados de este elemento."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Rechamber",
+        "desc": "Después de usar Liberación Consciente, recupera el 50% de su coste en PH. Si Haru aún no tiene el máximo de Proyectiles Reflexivos, obtiene un tipo que le falte. Prioridad: Proyectil de Sobrecarga, Proyectil Enfocado y Proyectil de Punto Débil. Por cada tipo que posea, aumenta el Ataque un 15.0%/22.5%/30.0% y el daño crítico un 18.0%/27.0%/36.0%."
+      },
+      {
+        "name": "Fierce Assault",
+        "desc": "Antes de finalizar el turno, si tiene el máximo de Proyectiles Reflexivos, realiza automáticamente un ataque a distancia. Por cada acumulación de Público Objetivo, aumenta el daño de habilidad un 13.0%/19.5%/26.0% + 3% × nivel de Conciencia, hasta un 39.0%/58.5%/78.0% + 9% × nivel de Conciencia. Al realizar un ataque a distancia, aumenta la amplificación del daño final un 12.0%/18.0%/24.0% + 3% × nivel de Conciencia y el daño un 28.0%/42.0%/56.0% + 7% × nivel de Conciencia."
+      }
+    ]
+  },
+  "role": "Atacante de Psicoquinesis en área"
+}

@@ -31,7 +31,7 @@ window.enCharacterWeaponData["미나미·여름"] = {
     "health": 2125.04,
     "attack": 475.65,
     "defense": 320.45,
-    "skill_name": "Sweet Feast",
+    "skill_name": "Lovely Flower Basket",
     "description": "Increase max HP by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. When using a skill on an ally, increase Beachflower Minami's critical multiplier by 17.4%/22.6%/22.6%/27.8%/27.8%/33.0%/33.0%."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["미나미·여름"] = {
     "health": 2655.87,
     "attack": 594.58,
     "defense": 400.84,
-    "skill_name": "Summer Breeze",
+    "skill_name": "Sparkling Flower Basket",
     "description": "Increase medicine effects by 20.0%/20.0%/26.0%/26.0%/32.0%/32.0%/38.0%. Also, when using medicine on an ally, also increase the main target's critical damage by 15.3%/19.9%/19.9%/24.5%/24.5%/29.1%/29.1% for 3 turns.\nWhen using a skill on an ally, increase the main target's Attack by 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% for 2 turns."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["미나미·여름"] = {
     "health": 2125.04,
     "attack": 475.65,
     "defense": 320.45,
-    "skill_name": "甘い饗宴",
+    "skill_name": "ときめき花かご",
     "description": "最大ＨＰが12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。味方にスキルを使用する時、自身のＣＲＴ倍率が17.4%/22.6%/22.6%/27.8%/27.8%/33.0%/33.0%上昇する。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["미나미·여름"] = {
     "health": 2655.87,
     "attack": 594.58,
     "defense": 400.84,
-    "skill_name": "そよぐ夏風",
+    "skill_name": "きらめき花かご",
     "description": "薬品効果が20.0%/20.0%/26.0%/26.0%/32.0%/32.0%/38.0%上昇する。さらに、味方に薬品を使用した時、３ターンの間、追加で選択した対象のクリティカルダメージが15.3%/19.9%/19.9%/24.5%/24.5%/29.1%/29.1%上昇する。\n味方にスキルを使用した時、２ターンの間、選択した対象の攻撃力が10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%上昇する。"
   }
 };

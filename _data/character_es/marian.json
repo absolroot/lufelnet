@@ -1,0 +1,44 @@
+{
+  "battleEntryStats": "· Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 260 / Guarida de los Ladrones Nv. 70: 560 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Sanadora de Bendición",
+  "review": {
+    "review": "Minami combina curaciones potentes con la capacidad de eliminar efectos negativos. Aumenta los PS máximos del equipo y deja una curación que se activa al empezar los turnos de los aliados. Ambas cosas ayudan a sobrevivir a los combates largos.\n\nCon su primera mejora de Conciencia, **una curación que supere los PS máximos otorga un 20% de perforación**. También aporta acumulaciones de Bendición que pueden aprovechar otros personajes.",
+    "pros": ["Restaura una gran cantidad de PS.", "Puede eliminar efectos negativos de los aliados.", "Puede aumentar la perforación."],
+    "cons": ["Sus habilidades consumen muchos PE."]
+  },
+  "skill": {
+    "skill1": {"name": "Luz de la Enfermera", "description": "Inflige daño de Bendición a un enemigo equivalente al 56.9%/62.7%/60.4%/66.2% de los PS máximos de Minami. Otorga 1 acumulación de Bendición a todos los aliados. Minami obtiene 1 acumulación de Diagnóstico."},
+    "skill2": {"name": "Gracia Curativa", "description": "Cura al aliado con menos PS y a un aliado elegido. Restaura PS equivalentes al 17.4%/17.4%/18.5%/18.5% de los PS máximos de Minami + 1488/1809/1829/2151 y elimina 2 efectos negativos.\nOtorga 1 acumulación de Bendición a los aliados curados y 1 de Diagnóstico a Minami.\nDurante 2 turnos, al empezar sus turnos, los aliados curados por esta habilidad recuperan PS equivalentes al 13.9%/13.9%/14.8%/14.8% de los PS máximos de Minami + 1190/1447/1463/1720."},
+    "skill3": {"name": "Cura Compasiva", "description": "Consume todas las acumulaciones de Diagnóstico y restaura al aliado elegido PS equivalentes al 15.8%/15.8%/16.8%/16.8% de los PS máximos de Minami + 1347/1638/1656/1947.\nTambién aplica 2 veces esta curación al aliado con menos PS y la repite 1 vez más por acumulación de Diagnóstico.\nPor cada acumulación consumida, los PS máximos de los demás aliados aumentan durante 2 turnos en una cantidad equivalente al 7.5% de los PS máximos de Minami (hasta 1057/1057/1226/1226)."},
+    "skill_highlight": {"description": "Restaura a todo el equipo PS equivalentes al 17.6%/17.6%/18.6%/18.6% de los PS máximos de Minami + 1500/1824/1844/2168 y elimina 1 efecto negativo.\nDurante 2 turnos, aumenta los PS máximos del equipo en una cantidad equivalente al 16.5% de los PS máximos de Minami (hasta 2326/2326/2697/2697). Durante 1 turno, al terminar una acción, restaura PS equivalentes al 6.5%/6.5%/6.9%/6.9% de los PS máximos de Minami + 556/676/683/803."},
+    "passive1": {"name": "La salud es lo primero", "description": "Después de que Minami cure a un aliado, aumenta el daño de ese aliado un 15.0% más un 3.0% por cada una de sus acumulaciones de Bendición, hasta un máximo del 30%. Dura 1 turno."},
+    "passive2": {"name": "Tranquilidad de Espíritu", "description": "Al empezar el combate, aumenta los PS máximos del equipo en una cantidad equivalente al 10.0% de los PS máximos de Minami (hasta 1500)."}
+  },
+  "weapon": {
+    "weapon4-1": {"name": "Himno de la vida", "skill_name": "Cobertura total", "description": "Aumenta la curación un 8.7%/8.7%/11.3%/11.3%/13.9%/13.9%/16.5%. La curación continua aumenta un 28.5%/37.0%/37.0%/45.5%/45.5%/54.0%/54.0%. Después de usar una habilidad curativa, tiene un 26.0%/34.0%/34.0%/42.0%/42.0%/50.0%/50.0% de probabilidad de otorgar Bendición al objetivo principal."},
+    "weapon5-1": {"name": "Corazón Angel", "skill_name": "Juramento de rescate", "description": "Aumenta los PS máximos un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Mientras Minami tenga Diagnóstico, la curación aumenta un 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%. Al consumir Diagnóstico, aumenta el daño de todo el equipo un 25.0%/33.0%/33.0%/41.0%/41.0%/49.0%/49.0% durante 1 turno."}
+  },
+  "ritual": {
+    "r0": "Juramento de la Enfermera",
+    "r0_detail": "Minami empieza el combate con 1 acumulación de Diagnóstico. Al actuar, si a algún aliado le queda menos del 70% de sus PS, obtiene Diagnóstico. Puede reunir hasta 2 acumulaciones.",
+    "r1": "Ángel en Blanco",
+    "r1_detail": "Si la curación de un aliado supera sus PS máximos, aumenta la tasa de perforación de ese aliado un 20% durante 2 turnos.",
+    "r2": "Atención Clínica",
+    "r2_detail": "Gracia Curativa cura a 1 aliado más. Si al objetivo le queda menos del 50% de sus PS, aumenta la curación un 20%.",
+    "r3": "Cuidado Práctico",
+    "r3_detail": "Aumenta en 3 los niveles de Gracia Curativa y Tácticas de Ladrón.",
+    "r4": "Práctica de Enfermería",
+    "r4_detail": "Mejora el HIGHLIGHT. Prolonga 1 turno tanto el aumento de PS máximos como el efecto de curación.",
+    "r5": "Devoción Eterna",
+    "r5_detail": "Aumenta en 3 los niveles de Luz de la Enfermera y Cura Compasiva.",
+    "r6": "Guardián de la Vida",
+    "r6_detail": "Revive a un aliado caído y le restaura PS equivalentes al 40% de los PS máximos de Minami + 1200. Puede activarse una vez por combate."
+  },
+  "innate": {
+    "final_innate": [[{"desc": "Aumenta el daño final de todos los aliados de Bendición."}], [{"desc": "Aumenta el multiplicador de daño de Bendición de todos los aliados de ese elemento."}, {"desc": "Reduce el daño de Bendición que reciben los aliados de ese elemento."}]],
+    "innate_awake_skill": [
+      {"name": "Favor divino", "desc": "Cuando un aliado baja del 50% de sus PS, le restaura de inmediato PS equivalentes al 7.0%/10.5%/14.0% de los PS máximos de Minami + 320/717/1271. Deben pasar 2 turnos para que el efecto vuelva a activarse. Los aliados que Minami cure obtienen permanentemente un 10.0%/15.0%/20.0% de daño y un 10.0%/15.0%/20.0% de daño crítico. Para los aliados de Bendición, ambas bonificaciones pasan al 30.0%/45.0%/60.0%."},
+      {"name": "Sustento", "desc": "Las mejoras que otorga Minami duran 1 turno más y el coste de sus habilidades en PE disminuye un 15%.\nCuando obtiene Diagnóstico, aumenta durante 2 turnos el daño total de Bendición de todos los aliados un 10.0%/15.0%/20.0%, más un 3% por nivel de Conciencia.\nCuando Cura Compasiva consume Diagnóstico, aumenta durante 2 turnos el Ataque de todos los aliados un 15.0%/22.5%/30.0%, más un 3% por nivel de Conciencia. El daño del objetivo principal aumenta un 10.0%/15.0%/20.0%, más un 2% por nivel."}
+    ]
+  }
+}

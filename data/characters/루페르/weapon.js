@@ -30,6 +30,7 @@ window.enCharacterWeaponData["루페르"] = {
     "health": 1981.98,
     "attack": 554.96,
     "defense": 334.73,
+    "skill_name": "Blaze of Rebirth",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. If Starfire is active, increase healing effect by 6.9%/9.0%/9.0%/11.1%/11.1%/13.2%/13.2% per stack of Starfire."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["루페르"] = {
     "health": 2477.51,
     "attack": 693.7,
     "defense": 418.4,
+    "skill_name": "Plume of Knowledge",
     "description": "Increase healing effect by 22.0%/22.0%/28.5%/28.5%/35.0%/35.0%/41.5%. For each Starfire stack on allies, increase healing received by 4.5%/5.9%/5.9%/7.3%/7.3%/8.7%/8.7%, and increase Attack by 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["루페르"] = {
     "health": 1981.98,
     "attack": 554.96,
     "defense": 334.73,
+    "skill_name": "転生の火",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。場に『星火』が存在する時、『星火』の数に応じて、回復量が6.9%/9.0%/9.0%/11.1%/11.1%/13.2%/13.2%上昇する。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["루페르"] = {
     "health": 2477.51,
     "attack": 693.7,
     "defense": 418.4,
+    "skill_name": "知識の火羽",
     "description": "回復量が22.0%/22.0%/28.5%/28.5%/35.0%/35.0%/41.5%上昇する。『星火』状態の味方の被回復量が4.5%/5.9%/5.9%/7.3%/7.3%/8.7%/8.7%上昇し、攻撃力が22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%上昇する。"
   }
 };

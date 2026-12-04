@@ -17,16 +17,18 @@ const overrides = await readJson(path.join(output, 'overrides.json')).catch(erro
     throw error;
 });
 const translations = await readJson(path.join(output, 'provisional.json'));
+const spanishTips = await readJson(path.join(root, 'data', 'es', 'tooltips.json'));
 
 async function readSiteDescriptions() {
     const characters = path.join(root, 'data', 'characters');
     const personas = path.join(root, 'data', 'persona');
     const groups = [];
+    const slugs = await readJson(path.join(root, '_data', 'character_slugs.json'));
     for (const dir of await readdir(characters, { withFileTypes: true })) {
         if (!dir.isDirectory() || dir.name === 'template') continue;
         for (const file of await readdir(path.join(characters, dir.name))) {
             if (!/^(skill|ritual|innate|weapon)\.js$/u.test(file)) continue;
-            groups.push([path.join(characters, dir.name, file), dir.name]);
+            groups.push([path.join(characters, dir.name, file), dir.name, file.slice(0, -3)]);
         }
     }
     for (const file of await readdir(personas)) {
@@ -34,22 +36,26 @@ async function readSiteDescriptions() {
             groups.push([path.join(personas, file), path.basename(file, '.js')]);
         }
     }
+    for (const file of await readdir(path.join(personas, 'nonorder'))) {
+        if (file.endsWith('.js')) groups.push([path.join(personas, 'nonorder', file), path.basename(file, '.js'), '', true]);
+    }
     const descriptions = [];
-    function visit(base, localized) {
+    const esSheets = new Map();
+    function visit(base, localized, spanishOnly, owner, field, mechanicsRegion) {
         for (const [key, value] of Object.entries(base || {})) {
             if (value && typeof value === 'object') {
-                visit(value, Object.fromEntries(['en', 'jp', 'cn'].map(lang => [lang, localized[lang]?.[key]])));
+                visit(value, Object.fromEntries(['en', 'jp', 'cn', 'es'].map(lang => [lang, localized[lang]?.[key]])), spanishOnly, owner, field + '.' + key, mechanicsRegion);
                 continue;
             }
             if (!present(value) || !/^(?:description|desc|r\d+_detail)$/u.test(key)) continue;
-            const row = { kr: value };
-            for (const lang of ['en', 'jp', 'cn']) {
+            const row = { kr: value, spanishOnly, owner, field: field + '.' + key, mechanicsRegion };
+            for (const lang of ['en', 'jp', 'cn', 'es']) {
                 row[lang] = localized[lang]?.[key] || base[`${key}_${lang}`];
             }
             descriptions.push(row);
         }
     }
-    for (const [file, name] of groups) {
+    for (const [file, name, section, spanishOnly] of groups) {
         const window = {};
         vm.runInNewContext(await readFile(file, 'utf8'), { window }, { filename: file, timeout: 1000 });
         const local = Object.entries(window).find(([key, rows]) => !/^(en|jp|cn)/u.test(key) && rows?.[name]);
@@ -59,16 +65,33 @@ async function readSiteDescriptions() {
         const versions = Object.fromEntries(['en', 'jp', 'cn'].map(lang => [
             lang, window[`${lang}Character${suffix.replace(/^Character/u, '')}`]?.[name]
         ]));
-        visit(base[name], versions);
+        if (section && slugs[name]) {
+            if (!esSheets.has(name)) {
+                const esFile = path.join(root, '_data', 'character_es', slugs[name].slug + '.json');
+                esSheets.set(name, await readJson(esFile).catch(error => {
+                    if (error.code === 'ENOENT') return {};
+                    throw error;
+                }));
+            }
+            versions.es = esSheets.get(name)[section];
+        }
+        visit(base[name], versions, spanishOnly, name, section || 'persona', esSheets.get(name)?.mechanicsRegion);
     }
     return descriptions;
 }
 
 function translatedLinks(text, sourceLinks, lang) {
-    const compact = tooltipText.compact(textOnly(text));
+    const raw = textOnly(text).normalize('NFKC');
+    const compact = tooltipText.compact(raw);
+    const offsets = [];
+    if (lang === 'es') {
+        for (let index = 0; index < raw.length; index++) {
+            if (!/\s/u.test(raw[index])) offsets.push(index);
+        }
+    }
     const found = [];
     for (const id of new Set(sourceLinks.map(([id]) => id))) {
-        const phrases = translations[id]?.[lang]?.phrases;
+        const phrases = lang === 'es' ? spanishTips[id]?.phrases : translations[id]?.[lang]?.phrases;
         if (!phrases) continue;
         const reference = sourceLinks.filter(([key]) => key === id);
         const groups = new Map();
@@ -84,6 +107,12 @@ function translatedLinks(text, sourceLinks, lang) {
             for (const start of tooltipText.occurrences(compact.toLowerCase(), alias.toLowerCase())) {
                 if (before && !compact.slice(0, start).toLowerCase().endsWith(before.toLowerCase())) continue;
                 const last = start + alias.length;
+                if (lang === 'es') {
+                    const left = raw[offsets[start] - 1] || '';
+                    const right = raw[offsets[last - 1] + 1] || '';
+                    if ((/[\p{L}\p{N}]/u.test(left) && /[\p{L}\p{N}]/u.test(alias[0])) ||
+                        (/[\p{L}\p{N}]/u.test(right) && /[\p{L}\p{N}]/u.test(alias.at(-1)))) continue;
+                }
                 if (matches.some(match => start < match.last && match.start < last)) continue;
                 matches.push({ start, last });
             }
@@ -106,6 +135,7 @@ function addTranslatedFields(fields, lang, sourcePacks, descriptions) {
     const proposed = new Map();
     const conflicts = new Set();
     for (const row of descriptions) {
+        if (row.spanishOnly) continue;
         if (!present(row[lang])) continue;
         const key = tooltipText.signature(textOnly(row[lang]));
         if (!key || fields.get(key)?.length || conflicts.has(key)) continue;
@@ -123,6 +153,66 @@ function addTranslatedFields(fields, lang, sourcePacks, descriptions) {
     for (const [key, links] of proposed) {
         if (links.length) fields.set(key, links);
     }
+}
+
+function spanishPack(packs, rows) {
+    const fields = new Map();
+    const conflicting = new Set();
+    const tips = {};
+    const overridesByField = new Map();
+    for (const [id, entry] of Object.entries(spanishTips)) {
+        assert(['kr', 'cn', 'en', 'jp'].some(lang => packs[lang].tips[id]), 'Unknown Spanish tooltip ID: ' + id);
+        if (entry.title !== undefined) assert(present(entry.title), 'Empty Spanish tooltip title: ' + id);
+        if (entry.adaptedFrom) assert(entry.source === 'LufelNet' && /^https:\/\//u.test(entry.adaptedFrom),
+            'Invalid source for adapted Spanish tooltip: ' + id);
+        assert(entry.source === 'LufelNet' || /^https:\/\//u.test(entry.source), 'Missing Spanish description source: ' + id);
+        assert(present(entry.description) && entry.phrases?.every(present), 'Invalid Spanish tooltip: ' + id);
+        tips[id] = entry.description;
+        for (const placement of entry.placements || []) {
+            const key = placement.owner + ':' + placement.field;
+            if (!overridesByField.has(key)) overridesByField.set(key, []);
+            overridesByField.get(key).push({ ...placement, id: Number(id) });
+        }
+    }
+    for (const row of rows) {
+        if (!present(row.es)) continue;
+        const key = tooltipText.signature(textOnly(row.es));
+        if (!key || conflicting.has(key)) continue;
+        // Link only a corresponding field with verified Config annotations.
+        // An explicitly unlinked source field must stay unlinked.
+        let reference;
+        for (const lang of row.mechanicsRegion === 'kr-cn' ? ['kr', 'cn'] : ['en', 'jp', 'kr', 'cn']) {
+            if (!present(row[lang])) continue;
+            reference = packs[lang].fields[tooltipText.signature(textOnly(row[lang]))];
+            if (reference !== undefined) break;
+        }
+        if (!reference) continue;
+        let links = translatedLinks(row.es, reference, 'es');
+        const ownerField = row.owner + ':' + row.field;
+        const placements = overridesByField.get(ownerField);
+        if (placements) {
+            const text = tooltipText.compact(textOnly(row.es));
+            for (const { id, phrase, occurrence, count } of placements) {
+                assert(reference.some(link => link[0] === id), `Missing source link ${id} in ${ownerField}`);
+                const label = tooltipText.compact(phrase);
+                const starts = tooltipText.occurrences(text, label);
+                assert(starts.length === count && starts[occurrence - 1] !== undefined,
+                    `Review Spanish tooltip placement ${id} in ${ownerField}`);
+                links = links.filter(link => link[0] !== id);
+                links.push([id, label, occurrence - 1, count]);
+            }
+            overridesByField.delete(ownerField);
+        }
+        if (fields.has(key) && JSON.stringify(fields.get(key)) !== JSON.stringify(links)) {
+            fields.delete(key);
+            conflicting.add(key);
+        } else {
+            fields.set(key, links);
+        }
+    }
+    assert(!overridesByField.size, 'Unmatched Spanish tooltip fields: ' + [...overridesByField.keys()].join(', '));
+    return { tips, fields: Object.fromEntries([...fields].filter(([, links]) => links.length)
+        .sort(([a], [b]) => a.localeCompare(b, 'en'))) };
 }
 
 function readLinks(markup, tips) {
@@ -148,7 +238,7 @@ async function generate(lang, sourcePacks, descriptions) {
         ? [`conftranslation${lang}/ConfSkillTips_${code}.json`, `conftranslation${lang}/ConfSkill_${code}.json`]
         : ['default/ConfSkillTips.json', 'battle/ConfSkill.json'];
     const [tipRows, skillRows] = await Promise.all(tables.map(file => readJson(path.join(config, file))));
-    const tips = Object.fromEntries(tipRows.filter(row => present(row.desc))
+    const tips = Object.fromEntries(tipRows.filter(row => present(row.desc) && !/\[SkillTips_desc_\d+\]/u.test(row.desc))
         .map(row => [row.sn, textOnly(row.desc)]));
     const provisional = [];
     if (translated) {
@@ -251,25 +341,30 @@ async function audit(name) {
 }
 
 const mode = process.argv[2];
-assert([undefined, '--check', '--validate', '--audit'].includes(mode), 'Use --check, --validate or --audit');
+assert([undefined, '--check', '--validate', '--audit', '--generate-es', '--check-es'].includes(mode), 'Unknown tooltip generation mode');
 if (mode === '--audit') {
     await audit(process.argv[3]);
     process.exit(0);
 }
 if (!mode) await mkdir(output, { recursive: true });
 const packs = {};
-if (mode !== '--validate') {
+const spanishOnly = mode === '--generate-es' || mode === '--check-es';
+if (spanishOnly) {
+    for (const lang of languages) packs[lang] = await readJson(path.join(output, lang + '.json'));
+    packs.es = spanishPack(packs, await readSiteDescriptions());
+} else if (mode !== '--validate') {
     for (const lang of ['kr', 'cn']) packs[lang] = await generate(lang);
     const descriptions = await readSiteDescriptions();
     for (const lang of ['en', 'jp']) packs[lang] = await generate(lang, packs, descriptions);
+    packs.es = spanishPack(packs, descriptions);
 }
-for (const lang of languages) {
+for (const lang of spanishOnly ? ['es'] : [...languages, 'es']) {
     const file = path.join(output, `${lang}.json`);
     const pack = mode === '--validate' ? await readJson(file) : packs[lang];
     validate(pack, lang);
     const bytes = JSON.stringify(pack) + '\n';
-    if (mode === '--check') assert.equal(await readFile(file, 'utf8'), bytes, `${lang}: regenerate tooltips`);
-    if (!mode) await writeFile(file, bytes, 'utf8');
+    if (mode === '--check' || mode === '--check-es') assert.equal(await readFile(file, 'utf8'), bytes, `${lang}: regenerate tooltips`);
+    if (!mode || mode === '--generate-es') await writeFile(file, bytes, 'utf8');
     const linked = Object.values(pack.fields).filter(links => links.length).length;
     console.log(`${lang}: ${Object.keys(pack.tips).length} tips, ${linked} linked fields, ${Buffer.byteLength(bytes)} bytes`);
 }

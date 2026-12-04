@@ -31,7 +31,7 @@ window.enCharacterWeaponData["리코·매화"] = {
     "health": 1918.23,
     "attack": 517.62,
     "defense": 338.09,
-    "skill_name": "",
+    "skill_name": "Season of Spring",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nWhen Tempest Riko restores SP with a skill, increase her critical damage by 8.7%/11.3%/11.3%/13.9%/13.9%/16.5%/16.5% for 2 turns. Stacks up to 2 times."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["리코·매화"] = {
     "health": 2398.2,
     "attack": 647.48,
     "defense": 422.82,
-    "skill_name": "",
+    "skill_name": "Season of Brightness",
     "description": "Increase critical damage by 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%.\nAfter using a skill on an ally, increase all allies' critical damage by 13.2%/17.2%/17.2%/21.2%/21.2%/25.2%/25.2% besides Tempest Riko for 2 turns. Also, when the main target deals damage with a skill, increase the damage by 3.3%/4.3%/4.3%/5.3%/5.3%/6.3%/6.3% for every 50 SP spent by that skill for 2 turns."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["리코·매화"] = {
     "health": 1918.23,
     "attack": 517.62,
     "defense": 338.09,
-    "skill_name": "",
+    "skill_name": "春分の候",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n自身がスキルでＳＰを回復すると、２ターンの間、自身のクリティカルダメージが8.7%/11.3%/11.3%/13.9%/13.9%/16.5%/16.5%上昇する。この効果は最大２つまで累積できる。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["리코·매화"] = {
     "health": 2398.2,
     "attack": 647.48,
     "defense": 422.82,
-    "skill_name": "",
+    "skill_name": "清明の候",
     "description": "クリティカルダメージが36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%上昇する。\n味方にスキルを使用した時、２ターンの間、自身以外の味方のクリティカルダメージが13.2%/17.2%/17.2%/21.2%/21.2%/25.2%/25.2%上昇する。さらに２ターンの間、選択した対象の与ダメージが使用したスキルの消費ＳＰ５０ごとに3.3%/4.3%/4.3%/5.3%/5.3%/6.3%/6.3%上昇する。"
   }
 };

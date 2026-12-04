@@ -20,16 +20,16 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
     var params = new URLSearchParams(window.location.search || '');
     var path = String(window.location.pathname || '/');
     var lowerPath = path.toLowerCase();
-    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn)(\/|$)/);
+    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     var pathLang = pathLangMatch ? pathLangMatch[1] : '';
     var queryLang = String(params.get('lang') || '').toLowerCase();
-    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn'].indexOf(queryLang) !== -1 ? queryLang : '');
+    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn', 'es'].indexOf(queryLang) !== -1 ? queryLang : '');
     var queryMode = (params.get('list') === 'false') ? 'maker' : 'list';
 
     var isLegacyTierRoot = /^\/tier\/position-tier\/?$/.test(lowerPath);
-    var isLegacyTierRootWithLang = /^\/(kr|en|jp|cn)\/tier\/position-tier\/?$/.test(lowerPath);
-    var isCanonicalTier = /^\/(kr|en|jp|cn)\/tier\/?$/.test(lowerPath);
-    var isCanonicalTierMaker = /^\/(kr|en|jp|cn)\/tier-maker\/?$/.test(lowerPath);
+    var isLegacyTierRootWithLang = /^\/(kr|en|jp|cn|es)\/tier\/position-tier\/?$/.test(lowerPath);
+    var isCanonicalTier = /^\/(kr|en|jp|cn|es)\/tier\/?$/.test(lowerPath);
+    var isCanonicalTierMaker = /^\/(kr|en|jp|cn|es)\/tier-maker\/?$/.test(lowerPath);
 
     var buildCanonicalPath = function (lang, mode) {
         if (!lang) return '';
@@ -48,7 +48,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
         params.delete('list');
         var remainingLegacy = params.toString();
         var nextLegacyPath = buildCanonicalPath(effectiveLang, queryMode);
-        history.replaceState(null, '', nextLegacyPath + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', nextLegacyPath + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -61,7 +61,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
         params.delete('list');
         var remainingLegacyLang = params.toString();
         var nextLegacyLangPath = buildCanonicalPath(pathLang, queryMode);
-        history.replaceState(null, '', nextLegacyLangPath + (remainingLegacyLang ? '?' + remainingLegacyLang : ''));
+        history.replaceState(null, '', nextLegacyLangPath + (remainingLegacyLang ? '?' + remainingLegacyLang : '') + location.hash);
         return;
     }
 
@@ -83,7 +83,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
         var nextCanonical = nextCanonicalPath + (remainingCanonical ? '?' + remainingCanonical : '');
         var currentCanonical = window.location.pathname + window.location.search;
         if (nextCanonical !== currentCanonical) {
-            history.replaceState(null, '', nextCanonical);
+            history.replaceState(null, '', nextCanonical + location.hash);
         }
         return;
     }
@@ -93,11 +93,11 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
         params.delete('v');
         params.delete('list');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/tier/position-tier/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/tier/position-tier/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -118,20 +118,23 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
         <p id="language-notice-text"></p>
     </div>
 
+    {% assign tier_language = page.language | default: 'kr' %}
+    {% assign tier_heading = page.initial_labels.tierListTitle %}
+    {% if page.tier_mode == 'maker' %}{% assign tier_heading = page.initial_labels.tierMakerTitle %}{% endif %}
     <!-- Navigation path -->
     <div class="navigation-path page-entrance-part">
-        <a href="{{ site.baseurl }}/" id="nav-home" data-i18n="nav.home">-</a>
+        <a href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}{{ site.baseurl }}/{% endif %}" id="nav-home" data-i18n="nav.home">-</a>
         <span class="separator">/</span>
-        <span class="current-page" id="nav-current" data-i18n="navCurrent">-</span>
+        <span class="current-page" id="nav-current" data-i18n="navCurrent">{{ tier_heading | escape }}</span>
     </div>
     <div class="header-container page-entrance-part">
         <div class="header-title">
-            <h1 id="page-title" data-i18n="pageTitle">-</h1>
-            <p class="page-description" id="page-description" data-i18n="pageDescription"></p>
+            <h1 id="page-title" data-i18n="pageTitle">{{ tier_heading | escape }}</h1>
+            <p class="page-description" id="page-description" data-i18n="pageDescription">{{ page.initial_labels.pageDescription | escape }}</p>
         </div>
-        <div id="tier-mode-tabs" class="tier-mode-tabs" role="tablist" aria-label="Tier mode tabs">
-            <a id="tier-tab-list" class="tier-mode-tab" role="tab" data-mode="list" href="/tier/">티어 리스트</a>
-            <a id="tier-tab-maker" class="tier-mode-tab" role="tab" data-mode="maker" href="/tier-maker/">티어 메이커</a>
+        <div id="tier-mode-tabs" class="tier-mode-tabs" role="tablist" aria-label="{% if page.language == 'es' %}Modos de clasificación{% else %}Tier mode tabs{% endif %}">
+            <a id="tier-tab-list" class="tier-mode-tab" role="tab" data-mode="list" href="{{ site.baseurl }}/{{ tier_language }}/tier/">{{ page.initial_labels.tierListTitle | escape }}</a>
+            <a id="tier-tab-maker" class="tier-mode-tab" role="tab" data-mode="maker" href="{{ site.baseurl }}/{{ tier_language }}/tier-maker/">{{ page.initial_labels.tierMakerTitle | escape }}</a>
         </div>
     </div>
 
@@ -507,8 +510,8 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
         }
 
         const path = String(window.location.pathname || '').toLowerCase();
-        if (/^\/(kr|en|jp|cn)\/tier-maker\/?$/.test(path)) return 'maker';
-        if (/^\/(kr|en|jp|cn)\/tier\/?$/.test(path)) return 'list';
+        if (/^\/(kr|en|jp|cn|es)\/tier-maker\/?$/.test(path)) return 'maker';
+        if (/^\/(kr|en|jp|cn|es)\/tier\/?$/.test(path)) return 'list';
         if (/^\/tier-maker\/?$/.test(path)) return 'maker';
         if (/^\/tier\/?$/.test(path)) return 'list';
 
@@ -522,18 +525,18 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
 
     function getTierPathLanguage() {
         const seoLang = String(window.__SEO_PATH_LANG__ || '').toLowerCase();
-        if (['kr', 'en', 'jp', 'cn'].includes(seoLang)) {
+        if (['kr', 'en', 'jp', 'cn', 'es'].includes(seoLang)) {
             return seoLang;
         }
 
         if (typeof LanguageRouter !== 'undefined' && typeof LanguageRouter.getCurrentLanguage === 'function') {
             const routerLang = String(LanguageRouter.getCurrentLanguage() || '').toLowerCase();
-            if (['kr', 'en', 'jp', 'cn'].includes(routerLang)) {
+            if (['kr', 'en', 'jp', 'cn', 'es'].includes(routerLang)) {
                 return routerLang;
             }
         }
 
-        const pathMatch = String(window.location.pathname || '').match(/^\/(kr|en|jp|cn)(\/|$)/i);
+        const pathMatch = String(window.location.pathname || '').match(/^\/(kr|en|jp|cn|es)(\/|$)/i);
         if (pathMatch && pathMatch[1]) {
             return String(pathMatch[1]).toLowerCase();
         }
@@ -613,6 +616,16 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
 
         updateTierModeTabs();
 
+        if (window.__LUFEL_SPANISH_PAGE__) {
+            const labels = window.I18N_PAGE_TIER_ES?.filterIconLabels || {};
+            document.querySelectorAll('.filter-options label input').forEach((input) => {
+                const img = input.parentElement.querySelector('img');
+                if (img && labels[input.value]) img.alt = labels[input.value];
+            });
+            document.querySelector('.filter-toggle-btn')?.setAttribute('aria-label', 'Filtrar');
+            document.querySelector('.filter-reset-btn')?.setAttribute('aria-label', 'Restablecer filtros');
+        }
+
         // 도움말 메시지 업데이트 (리스트 모드에서는 숨김)
         const helpText = document.querySelector('.help-text');
         if (helpText) {
@@ -639,7 +652,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
         const btnKRSpoiler = document.getElementById('btn-kr-spoiler-tier');
         if (sourceToggle && btnGlobal && btnKR && btnKRSpoiler) {
             // 리스트 모드(보기)에서만 노출, 메이커(list=false)에서는 숨김
-            if (isListMode && (currentLang === 'en' || currentLang === 'jp')) {
+            if (isListMode && (['en', 'jp', 'es'].includes(currentLang))) {
                 sourceToggle.style.display = 'block';
                 btnGlobal.textContent = getTierText('tierSourceGlobal', btnGlobal.textContent || 'Global');
                 btnKR.textContent = getTierText('tierSourceGlobalOnKr', btnKR.textContent || 'GLB on KR');
@@ -752,6 +765,14 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
 
     // 언어별 characters.js를 샌드박스에서 평가해 순수 데이터만 추출
     const characterRequests = new Map();
+    // Keep the original roster when a source change replaces the page globals.
+    {% if page.custom_data contains '/data/character_info.js' %}
+    const initialKrRoster = window.characterData && window.characterList
+        ? { characterData: window.characterData, characterList: window.characterList }
+        : null;
+    {% else %}
+    const initialKrRoster = null;
+    {% endif %}
     function fetchCharactersData(url) {
         if (!characterRequests.has(url)) {
             const request = readCharactersData(url).then(data => {
@@ -786,7 +807,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
 
         try {
             // 1) KR 데이터 샌드박스 로드
-            const kr = await fetchCharactersData(`/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}`);
+            const kr = initialKrRoster || await fetchCharactersData(`/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}`);
             if (version !== characterRequestVersion) return false;
             if (!kr) throw new Error('Failed to load KR character data');
             const krCharacterData = kr.characterData || {};
@@ -813,7 +834,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
             // 2. 언어별 데이터 로딩 (한국어가 아닌 경우)
             if (!((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr')) {
                 try {
-                    const langDataPath = (currentLang === 'en' || currentLang === 'jp')
+                    const langDataPath = (['en', 'jp', 'es'].includes(currentLang))
                         ? '/data/character_info_glb.js'
                         : `/data/${currentLang}/characters/characters.js`;
                     const langUrl = langDataPath === '/data/character_info_glb.js'

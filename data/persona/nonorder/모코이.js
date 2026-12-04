@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["모코이"] = {
+  "es_detail_ready": true,
   "id": "129",
   "key": "모코이",
   "name": "모코이",
   "name_en": "Mokoi",
+  "name_es": "Mokoi",
   "name_jp": "モコイ",
   "grade": "1",
   "star": "2",
@@ -24,9 +26,11 @@ window.personaFiles["모코이"] = {
     {
       "name": "붕괴의 충돌",
       "name_en": "Off-Kilter",
+      "name_es": "Fuera de quicio",
       "name_jp": "崩壊の感触",
       "desc": "효과 명중이 3.5% 증가한다. 현기증 효과를 줄 때 효과 명중이 30% 증가한다.",
       "desc_en": "Increase ailment accuracy by 3.5%. Increase Dizzy accuracy by 30%.",
+      "desc_es": "Aumenta la precisión de dolencias un 3.5% y la probabilidad de aplicar Mareo un 30%.",
       "desc_jp": "状態異常命中が３.５%上昇する。目眩の命中率が３０%上昇する。",
       "name_cn": "崩溃的触碰",
       "desc_cn": "效果命中提升3.5%。造成晕眩效果时，效果命中提升30%。"
@@ -34,9 +38,11 @@ window.personaFiles["모코이"] = {
     {
       "name": "붕괴의 충돌Ⅰ",
       "name_en": "Off-Kilter I",
+      "name_es": "Fuera de quicio I",
       "name_jp": "崩壊の感触Ⅰ",
       "desc": "효과 명중이 3.5% 증가한다. 현기증 효과를 줄 때 효과 명중이 35% 증가한다.",
       "desc_en": "Increase ailment accuracy by 3.5%. Increase Dizzy accuracy by 35%.",
+      "desc_es": "Aumenta la precisión de dolencias un 3.5% y la probabilidad de aplicar Mareo un 35%.",
       "desc_jp": "状態異常命中が３.５%上昇する。目眩の命中率が３５%上昇する。",
       "name_cn": "崩溃的触碰Ⅰ",
       "desc_cn": "效果命中提升3.5%。造成晕眩效果时，效果命中提升35%。"
@@ -46,9 +52,11 @@ window.personaFiles["모코이"] = {
     {
       "name": "폴 다운",
       "name_en": "Skull Cracker",
+      "name_es": "Rompecráneos",
       "name_jp": "脳天落とし",
       "desc": "1명의 적에게 공격력 82.4/86.5/90.6%의 물리 속성 대미지를 주고, 2턴 동안 9.3/9.8/10.2%의 기본 확률로 적을 혼란 상태에 빠뜨린다.",
       "desc_en": "Deal Physical damage to 1 foe equal to 82.4/86.5/90.6% of Attack. 9.3/9.8/10.2% chance to inflict Confuse for 2 turns.",
+      "desc_es": "Inflige a un enemigo daño físico equivalente al 82.4/86.5/90.6% del Ataque. Tiene un 9.3/9.8/10.2% de probabilidad de aplicar Confusión durante 2 turnos.",
       "desc_jp": "敵単体に攻撃力82.4/86.5/90.6%の物理属性ダメージを与える。9.3/9.8/10.2%の確率で敵を２ターンの間、混乱状態にする。",
       "cost": "체력 7.0%",
       "level": "6/7/8",
@@ -59,9 +67,11 @@ window.personaFiles["모코이"] = {
     {
       "name": "현기증률 UPⅠ",
       "name_en": "Dizzy Boost I",
+      "name_es": "Aumento de Mareo I",
       "name_jp": "目眩率ＵＰⅠ",
       "desc": "현기증 효과 부여 시 효과 명중이 8.8% 증가한다.",
       "desc_en": "Increase Dizzy accuracy by 8.8%.",
+      "desc_es": "Aumenta la probabilidad de aplicar Mareo un 8.8%.",
       "desc_jp": "目眩の命中率が８.８%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -73,9 +83,11 @@ window.personaFiles["모코이"] = {
   "uniqueSkill": {
     "name": "현기증",
     "name_en": "Dazzler",
+    "name_es": "Deslumbrar",
     "name_jp": "目眩し",
     "desc": "32.6/34.2/35.9%의 기본 확률로 2턴 동안 적 1명을 현기증 상태에 빠뜨린다.",
     "desc_en": "32.6/34.2/35.9% chance to inflict Dizzy on 1 foe for 2 turns.",
+    "desc_es": "Tiene un 32.6/34.2/35.9% de probabilidad de aplicar Mareo a un enemigo durante 2 turnos.",
     "desc_jp": "32.6/34.2/35.9%の確率で敵単体を２ターンの間、目眩状態にする。",
     "priority": 0,
     "icon": "디버프",
@@ -86,9 +98,11 @@ window.personaFiles["모코이"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "모든 적에게 공격력 90.0%/96.3%/102.6%의 물리 속성 대미지를 주며, 적이 받는 대미지가 19.6%/21.0%/22.3% 증가한다. 효과는 2턴 동안 지속된다.",
     "desc_en": "Deal Physical damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
+    "desc_es": "Inflige a todos los enemigos daño físico equivalente al 90.0%/96.3%/102.6% del Ataque. Aumenta el daño que reciben un 19.6%/21.0%/22.3% durante 2 turnos.",
     "desc_jp": "敵全体に攻撃力90.0%/96.3%/102.6%の物理属性ダメージを与える。さらに２ターンの間、被ダメージが19.6%/21.0%/22.3%上昇する。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

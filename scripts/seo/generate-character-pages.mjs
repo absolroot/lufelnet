@@ -10,6 +10,10 @@
  *   node scripts/seo/generate-character-pages.mjs --check
  */
 
+import { renderDetailRedirectStub } from './detail-redirect.mjs';
+import { checkCharacterSpanish } from './check-character-spanish.mjs';
+import { initialPageLabels } from './localized-pages.mjs';
+import { normalizeNewline, parseMode, readJson, runCheck, runGenerate, toPosix, yamlQuote } from './page-files.mjs';
 import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
@@ -23,24 +27,12 @@ const OUTPUT_DIR = path.join(ROOT, 'pages', 'character');
 const ROOT_STUB_DIR = path.join(OUTPUT_DIR, 'roots');
 
 const DETAIL_LANGS = ['kr', 'en', 'jp', 'cn'];
-const LIST_PAGE_LANGS = ['kr', 'en', 'jp', 'cn'];
+const LIST_PAGE_LANGS = ['kr', 'en', 'jp', 'cn', 'es'];
 const ROOT_REDIRECT_LANGS = [];
 
 const characterInfoPath = path.join(ROOT, 'data', 'character_info.js');
 const seoMetaPath = path.join(ROOT, 'i18n', 'pages', 'character', 'seo-meta.json');
 const slugMapPath = path.join(ROOT, '_data', 'character_slugs.json');
-
-function normalizeNewline(text) {
-  return String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-}
-
-function yamlQuote(value) {
-  return `"${String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-}
-
-function toPosix(relPath) {
-  return relPath.split(path.sep).join('/');
-}
 
 function sortByCodePoint(values) {
   return [...values].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
@@ -61,11 +53,6 @@ function slugify(value) {
     .replace(/['".]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-}
-
-function readJson(filePath) {
-  const raw = fs.readFileSync(filePath, 'utf8');
-  return JSON.parse(raw);
 }
 
 function ensureSeoMetaShape(meta) {
@@ -180,7 +167,7 @@ function getImagePath(krName) {
   return `/assets/img/character-cards/${encodeURIComponent(krName)}.webp`;
 }
 
-function renderCharacterPage({ lang, slug, characterKrName, title, description, imagePath }) {
+function renderCharacterPage({ lang, slug, characterKrName, displayName, title, description, imagePath, hasSpanish }) {
   const permalink = `/${lang}/character/${slug}/`;
   const altKo = `/kr/character/${slug}/`;
   const altEn = `/en/character/${slug}/`;
@@ -189,23 +176,22 @@ function renderCharacterPage({ lang, slug, characterKrName, title, description, 
   return [
     '---',
     'layout: default',
-    'custom_css: [cha_detail, cha_detail_img, tactic-posts, tactic-share]',
-    'custom_js: [character/cha_video, character/cha_detail, tooltip, detail/dot-carousel,',
-    '  marked.min, character/cha_stats, character/character-i18n, character/helpmodal, character/QEVEL]',
-    'custom_data: [/data/character_info.js, revelations/revelations.js,',
-    '  tooltip.js, wonder/weapons.js]',
     `title: ${yamlQuote(title)}`,
     `description: ${yamlQuote(description)}`,
     `image: ${yamlQuote(imagePath)}`,
     `language: ${lang}`,
     `permalink: ${permalink}`,
     `character_kr_name: ${yamlQuote(characterKrName)}`,
+    `character_display_name: ${yamlQuote(displayName)}`,
     `character_slug: ${slug}`,
+    ...(hasSpanish ? ['spanish_alternate: true'] : []),
+    ...(lang === 'es' ? ['i18n_scope: character'] : []),
     'alternate_urls:',
     `  ko: ${altKo}`,
     `  en: ${altEn}`,
-    `  jp: ${altJp}`,
+    `  ${hasSpanish ? 'ja' : 'jp'}: ${altJp}`,
     `  'zh-CN': ${altCn}`,
+    ...(hasSpanish ? [`  es: /es/character/${slug}/`] : []),
     '---',
     '{% include character-detail-body.html %}',
     ''
@@ -218,18 +204,23 @@ function renderCharacterListPage({ lang, title, description }) {
     'layout: default',
     'custom_css: [character]',
     'custom_js: [character/spoiler-state]',
+    'custom_data: []',
     'preload_character_skeleton: true',
     `title: ${yamlQuote(title)}`,
     `description: ${yamlQuote(description)}`,
     `language: ${lang}`,
     `permalink: /${lang}/character/`,
-    'robots: noindex,nofollow',
-    'sitemap: false',
+    ...initialPageLabels('character', lang, ['pageTitle', 'navCurrent', 'rosterShareCta', 'searchPlaceholder',
+      'filterElement', 'filterPosition', 'filterType', 'filterTag', 'characterFilterMindscapeCore', 'showSpoilers']),
+    'i18n_scope: character',
+    'spanish_alternate: true',
+    ...(lang === 'es' ? ['spanish_nav: true'] : ['robots: noindex,nofollow', 'sitemap: false']),
     'alternate_urls:',
     '  ko: /kr/character/',
     '  en: /en/character/',
     '  ja: /jp/character/',
     "  'zh-CN': /cn/character/",
+    '  es: /es/character/',
     '---',
     '{% include character-list-body.html %}',
     ''
@@ -248,94 +239,14 @@ function toRedirectStubFilePath(fromPath) {
   return path.join(OUTPUT_DIR, 'redirects', fileName);
 }
 
-function buildDetailLangTargets(domain, slug) {
+function buildDetailLangTargets(domain, slug, hasSpanish) {
   return {
     kr: `/kr/${domain}/${slug}/`,
     en: `/en/${domain}/${slug}/`,
     jp: `/jp/${domain}/${slug}/`,
-    cn: `/cn/${domain}/${slug}/`
+    cn: `/cn/${domain}/${slug}/`,
+    ...(hasSpanish ? { es: `/es/${domain}/${slug}/` } : {})
   };
-}
-
-function renderDetailRedirectStub({ fromPath, toPath, languageTargets = null }) {
-  const fallbackPath = (languageTargets && (
-    languageTargets.en ||
-    languageTargets.kr ||
-    languageTargets.jp
-  )) || toPath;
-  return [
-    '---',
-    'layout: null',
-    `permalink: ${fromPath}`,
-    'sitemap: false',
-    '---',
-    '<!doctype html>',
-    '<html lang="en">',
-    '<head>',
-    '  <meta charset="utf-8">',
-    '  <meta name="robots" content="noindex,nofollow">',
-    '  <title>Redirecting...</title>',
-    '</head>',
-    '<body>',
-    '  <script>',
-    '    (function () {',
-    '      var params = new URLSearchParams(window.location.search || "");',
-    '      var requestedLang = params.get("lang");',
-    '      params.delete("lang");',
-    '      params.delete("name");',
-    `      var languageTargets = ${JSON.stringify(languageTargets)};`,
-    `      var defaultPath = ${JSON.stringify(fallbackPath)};`,
-    '      function normalizeLang(raw) {',
-    '        var value = String(raw || "").toLowerCase();',
-    '        if (value === "kr" || value === "en" || value === "jp" || value === "cn") return value;',
-    '        if (value === "tw" || value === "sea") return "en";',
-    '        return "";',
-    '      }',
-    '      function detectReferrerLang() {',
-    '        try {',
-    '          var ref = document.referrer || "";',
-    '          if (!ref) return "";',
-    '          var refUrl = new URL(ref, window.location.origin);',
-    '          if (refUrl.origin !== window.location.origin) return "";',
-    '          var match = refUrl.pathname.match(/^\\/(kr|en|jp|cn|tw|sea)(?:\\/|$)/i);',
-    '          return match ? normalizeLang(match[1]) : "";',
-    '        } catch (_) {',
-    '          return "";',
-    '        }',
-    '      }',
-    '      function resolveLang() {',
-    '        var queryLang = normalizeLang(requestedLang);',
-    '        if (queryLang) return queryLang;',
-    '        try {',
-    '          var savedLang = normalizeLang(window.localStorage.getItem("preferredLanguage"));',
-    '          if (savedLang) return savedLang;',
-    '        } catch (_) {}',
-    '        return detectReferrerLang();',
-    '      }',
-    '      var nextPath = defaultPath;',
-    '      if (languageTargets && typeof languageTargets === "object") {',
-    '        var effectiveLang = resolveLang();',
-    '        if (effectiveLang && languageTargets[effectiveLang]) {',
-    '          nextPath = languageTargets[effectiveLang];',
-    '        } else if (languageTargets.en) {',
-    '          nextPath = languageTargets.en;',
-    '        } else if (languageTargets.kr) {',
-    '          nextPath = languageTargets.kr;',
-    '        } else if (languageTargets.jp) {',
-    '          nextPath = languageTargets.jp;',
-    '        }',
-    '      }',
-    '      var query = params.toString();',
-    '      var next = nextPath + (query ? ("?" + query) : "");',
-    '      window.location.replace(next);',
-    '    })();',
-    '  </script>',
-    `  <noscript><meta http-equiv="refresh" content="0; url=${fallbackPath}"></noscript>`,
-    `  <a href="${fallbackPath}">Continue</a>`,
-    '</body>',
-    '</html>',
-    ''
-  ].join('\n');
 }
 
 function renderRootRedirectPage(lang, permalinkPath = `/${lang}/character/`) {
@@ -371,6 +282,8 @@ function renderRootRedirectPage(lang, permalinkPath = `/${lang}/character/`) {
 }
 
 function buildExpectedFiles(allCharacters, characterData, seoMeta, slugMap) {
+  const spanishNames = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'i18n/common/es-character-names.js'), 'utf8'), spanishNames);
   const expected = new Map();
   const slugOwner = new Map();
   const redirectOwner = new Map();
@@ -404,7 +317,8 @@ function buildExpectedFiles(allCharacters, characterData, seoMeta, slugMap) {
       renderDetailRedirectStub({
         fromPath: from,
         toPath: to,
-        languageTargets: normalizedTargets
+        languageTargets: normalizedTargets,
+        obsoleteParams: ['name']
       })
     );
     expected.set(fileRel, content);
@@ -451,9 +365,15 @@ function buildExpectedFiles(allCharacters, characterData, seoMeta, slugMap) {
     }
 
     const imagePath = getImagePath(krName);
+    const spanishFile = path.join(ROOT, '_data', 'character_es', `${slug}.json`);
+    const hasSpanish = fs.existsSync(spanishFile);
+    if (hasSpanish) checkCharacterSpanish(ROOT, krName, slug, readJson(spanishFile));
 
-    for (const lang of DETAIL_LANGS) {
-      const displayName = getDisplayName(krName, lang, charEntry);
+    for (const lang of hasSpanish ? [...DETAIL_LANGS, 'es'] : DETAIL_LANGS) {
+      const displayName = lang === 'es'
+        ? spanishNames.window.LufelSpanishNames.identity(krName)?.name
+        : getDisplayName(krName, lang, charEntry);
+      if (!displayName) throw new Error('Missing character display name: ' + lang + ' / ' + krName);
       const titleTemplate = seoMeta[lang].title;
       const descriptionTemplate = seoMeta[lang].description;
 
@@ -466,6 +386,8 @@ function buildExpectedFiles(allCharacters, characterData, seoMeta, slugMap) {
           lang,
           slug,
           characterKrName: krName,
+          displayName,
+          hasSpanish,
           title,
           description,
           imagePath
@@ -475,14 +397,16 @@ function buildExpectedFiles(allCharacters, characterData, seoMeta, slugMap) {
     }
 
     const canonicalKoPath = `/kr/character/${slug}/`;
-    addRedirectStub(`/character/${slug}/`, canonicalKoPath, buildDetailLangTargets('character', slug));
+    const languageTargets = buildDetailLangTargets('character', slug, hasSpanish);
+    addRedirectStub(`/character/${slug}/`, canonicalKoPath, languageTargets);
 
     for (const alias of aliasSlugs) {
-      addRedirectStub(`/character/${alias}/`, canonicalKoPath, buildDetailLangTargets('character', slug));
+      addRedirectStub(`/character/${alias}/`, canonicalKoPath, languageTargets);
       addRedirectStub(`/kr/character/${alias}/`, canonicalKoPath);
       addRedirectStub(`/en/character/${alias}/`, `/en/character/${slug}/`);
       addRedirectStub(`/jp/character/${alias}/`, `/jp/character/${slug}/`);
       addRedirectStub(`/cn/character/${alias}/`, `/cn/character/${slug}/`);
+      if (hasSpanish) addRedirectStub(`/es/character/${alias}/`, `/es/character/${slug}/`);
     }
   }
 
@@ -495,92 +419,6 @@ function buildExpectedFiles(allCharacters, characterData, seoMeta, slugMap) {
   return expected;
 }
 
-function listExistingFiles(rootDir) {
-  const files = [];
-  if (!fs.existsSync(rootDir)) return files;
-
-  const walk = (currentDir) => {
-    for (const entry of fs.readdirSync(currentDir, { withFileTypes: true })) {
-      const fullPath = path.join(currentDir, entry.name);
-      if (entry.isDirectory()) {
-        walk(fullPath);
-      } else {
-        files.push(fullPath);
-      }
-    }
-  };
-
-  walk(rootDir);
-  return files;
-}
-
-function runCheck(expectedFiles) {
-  const missing = [];
-  const changed = [];
-
-  for (const [relativePath, expectedContent] of expectedFiles.entries()) {
-    const fullPath = path.join(ROOT, relativePath);
-    if (!fs.existsSync(fullPath)) {
-      missing.push(relativePath);
-      continue;
-    }
-    const actualContent = normalizeNewline(fs.readFileSync(fullPath, 'utf8'));
-    if (actualContent !== expectedContent) {
-      changed.push(relativePath);
-    }
-  }
-
-  const expectedSet = new Set(expectedFiles.keys());
-  const existingFiles = listExistingFiles(OUTPUT_DIR)
-    .map((fullPath) => toPosix(path.relative(ROOT, fullPath)));
-  const extra = existingFiles.filter((relativePath) => !expectedSet.has(relativePath));
-
-  if (missing.length || changed.length || extra.length) {
-    console.error('Character SEO pages are out of date.');
-    if (missing.length) {
-      console.error(`- Missing (${missing.length}):`);
-      for (const file of missing) console.error(`  - ${file}`);
-    }
-    if (changed.length) {
-      console.error(`- Changed (${changed.length}):`);
-      for (const file of changed) console.error(`  - ${file}`);
-    }
-    if (extra.length) {
-      console.error(`- Extra (${extra.length}):`);
-      for (const file of extra) console.error(`  - ${file}`);
-    }
-    process.exit(1);
-  }
-
-  console.log(`Character SEO pages are up to date (${expectedFiles.size} files).`);
-}
-
-function runGenerate(expectedFiles) {
-  if (fs.existsSync(OUTPUT_DIR)) {
-    fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
-  }
-
-  for (const [relativePath, content] of expectedFiles.entries()) {
-    const fullPath = path.join(ROOT, relativePath);
-    fs.mkdirSync(path.dirname(fullPath), { recursive: true });
-    fs.writeFileSync(fullPath, content, 'utf8');
-  }
-
-  console.log(`Generated ${expectedFiles.size} character SEO files in ${toPosix(path.relative(ROOT, OUTPUT_DIR))}`);
-}
-
-function parseMode() {
-  const args = process.argv.slice(2);
-  const known = new Set(['--check']);
-  for (const arg of args) {
-    if (!known.has(arg)) {
-      console.error(`Unknown argument: ${arg}`);
-      process.exit(1);
-    }
-  }
-  return { check: args.includes('--check') };
-}
-
 function main() {
   const mode = parseMode();
 
@@ -591,11 +429,11 @@ function main() {
   const expectedFiles = buildExpectedFiles(allCharacters, characterData, seoMeta, slugMap);
 
   if (mode.check) {
-    runCheck(expectedFiles);
+    runCheck(expectedFiles, OUTPUT_DIR, 'Character');
     return;
   }
 
-  runGenerate(expectedFiles);
+  runGenerate(expectedFiles, OUTPUT_DIR, 'character');
 }
 
 main();

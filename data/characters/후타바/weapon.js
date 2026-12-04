@@ -31,7 +31,7 @@ window.enCharacterWeaponData["후타바"] = {
     "health": 1791.59,
     "attack": 602.36,
     "defense": 317.1,
-    "skill_name": "",
+    "skill_name": "Polymorphic Malware",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nAfter inflicting Virus on a foe, increase the target's damage taken by 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% for 2 turns."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["후타바"] = {
     "health": 2239.65,
     "attack": 753.13,
     "defense": 396.41,
-    "skill_name": "",
+    "skill_name": "A Modest CPU",
     "description": "Increase Attack by 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%.\nWhen an ally deals weakness damage, increase the ally's Attack by 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% for 2 turns.\nAfter Futaba inflicts a debuff with a skill, increase the foe's critical damage taken by 7.6%/9.9%/9.9%/12.2%/12.2%/14.5%/14.5% for 3 turns. This effect can stack up to 2 times."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["후타바"] = {
     "health": 1791.59,
     "attack": 602.36,
     "defense": 317.1,
-    "skill_name": "",
+    "skill_name": "マルウェア改良",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n敵に『ウイルス』を付与した後、２ターンの間、対象の被ダメージが10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%上昇する。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["후타바"] = {
     "health": 2239.65,
     "attack": 753.13,
     "defense": 396.41,
-    "skill_name": "",
+    "skill_name": "チョットデキルＣＰＵ",
     "description": "攻撃力が30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%上昇する。\n味方が弱点ダメージを与えた時、２ターンの間、その味方の攻撃力が10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%上昇する。\n自身がスキルで弱体を付与した後、３ターンの間、その敵が受けるクリティカルダメージが7.6%/9.9%/9.9%/12.2%/12.2%/14.5%/14.5%上昇する。この効果は最大２つまで累積できる。"
   }
 };

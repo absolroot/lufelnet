@@ -29,7 +29,7 @@ window.enCharacterWeaponData["준페이"] = {
     "health": 2346.55,
     "attack": 422.82,
     "defense": 320.45,
-    "skill_name": "Oath of Protection",
+    "skill_name": "Guardian's Heart",
     "description": "Increase max HP by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nAfter dealing damage, increase Junpei's max HP by 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0% for 2 turns."
   },
   "weapon5-1": {
@@ -37,7 +37,7 @@ window.enCharacterWeaponData["준페이"] = {
     "health": 2933.35,
     "attack": 528.55,
     "defense": 400.84,
-    "skill_name": "Hero's Sword",
+    "skill_name": "Heroic Sword",
     "description": "Increase max HP by 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%.\nAfter using All Eyes on Me, increase Junpei's damage reduction by 12.0%/15.6%/15.6%/19.2%/19.2%/22.8%/22.8% for 2 turns.\nAfter using Batter Up, increase party's critical damage by 30.6%/39.8%/39.8%/49.0%/49.0%/58.2%/58.2% for 2 turns."
   }
 };
@@ -49,7 +49,7 @@ window.jpCharacterWeaponData["준페이"] = {
     "health": 2346.55,
     "attack": 422.82,
     "defense": 320.45,
-    "skill_name": "固有効果",
+    "skill_name": "守護の念",
     "description": "最大ＨＰが12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\nダメージを与えた後、２ターンの間、自身の最大ＨＰが22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%上昇する。"
   },
   "weapon5-1": {
@@ -57,7 +57,7 @@ window.jpCharacterWeaponData["준페이"] = {
     "health": 2933.35,
     "attack": 528.55,
     "defense": 400.84,
-    "skill_name": "固有効果",
+    "skill_name": "英雄の剣",
     "description": "最大ＨＰが30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%上昇する。\n『フォーカスヒーロー』を使用した後、２ターンの間、自身のダメージ軽減が12.0%/15.6%/15.6%/19.2%/19.2%/22.8%/22.8%上昇する。\n『フルスイング』を発動した後、２ターンの間、味方全体のクリティカルダメージが30.6%/39.8%/39.8%/49.0%/49.0%/58.2%/58.2%上昇する。"
   }
 };

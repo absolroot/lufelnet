@@ -20,7 +20,7 @@ class LanguageRouter {
 
     static parseSeoDetailPath(pathname) {
         const path = String(pathname || '');
-        const match = path.match(/^\/(?:(kr|en|jp|cn)\/)?(synergy|wonder-weapon|character)\/([^/]+)\/?$/i);
+        const match = path.match(/^\/(?:(kr|en|jp|cn|es)\/)?(synergy|wonder-weapon|character)\/([^/]+)\/?$/i);
         if (!match) return null;
 
         const prefix = (match[1] || '').toLowerCase();
@@ -92,7 +92,8 @@ class LanguageRouter {
         const safeLang = this.normalizeLang(lang) || this.getCurrentLanguage() || 'kr';
         const slug = this.resolveCharacterSlug(safeName);
         if (slug) {
-            return `/${safeLang}/character/${slug}/`;
+            const displayLang = window.__LUFEL_SPANISH_PAGE__?.characterSlugs?.has(slug) ? 'es' : safeLang;
+            return `/${displayLang}/character/${slug}/`;
         }
 
         return `/character.html?name=${encodeURIComponent(safeName)}&lang=${safeLang}`;
@@ -180,36 +181,10 @@ class LanguageRouter {
                 newPath = pathMappings[newPath];
             }
 
-            // URL 전체를 문자열로 처리
-            let newUrl = fullUrl;
-
-            // 경로 부분 교체
-            const oldPathPattern = new RegExp(`^(https?://[^/]+)/(kr|en|jp|cn)(/.*)?`);
-            const match = newUrl.match(oldPathPattern);
-            if (match) {
-                const [, protocol, , remainingPathFromUrl] = match;
-                newUrl = newUrl.replace(oldPathPattern, `${protocol}${newPath}`);
-
-                // lang 파라미터 처리
-                if (newUrl.includes('?')) {
-                    if (newUrl.includes('lang=')) {
-                        // 기존 lang 파라미터 교체
-                        newUrl = newUrl.replace(/([?&])lang=[^&]*/, `$1lang=${langPrefix}`);
-                    } else {
-                        // lang 파라미터 추가
-                        newUrl = newUrl + `&lang=${langPrefix}`;
-                    }
-                } else {
-                    // 쿼리 파라미터가 없는 경우
-                    newUrl = newUrl + `?lang=${langPrefix}`;
-                }
-
-                // 즉시 리다이렉트
-                //console.log('Redirecting from:', fullUrl);
-                //console.log('Redirecting to:', newUrl);
-                window.location.replace(newUrl);
-                return;
-            }
+            const target = new URL(fullUrl);
+            target.pathname = newPath;
+            target.searchParams.set('lang', langPrefix);
+            window.location.replace(target.href);
         }
     }
 
@@ -222,12 +197,14 @@ class LanguageRouter {
         const patterns = [
             // Home SEO roots (e.g. /kr/, /en/, /jp/)
             /^\/(kr|en|jp|cn)\/?$/i,
-            /^\/(kr|en|jp|cn)\/(synergy|wonder-weapon|character)\/[^/]+\/?$/i,
+            /^\/(kr|en|jp|cn|es)\/(synergy|wonder-weapon|character)\/[^/]+\/?$/i,
             /^\/(synergy|wonder-weapon|character)\/[^/]+\/?$/i
         ];
         return patterns.some((re) => re.test(path));
     }
     static getCurrentLanguage() {
+        // Legacy data consumers expect a released game-data locale.
+        if (window.__LUFEL_SPANISH_PAGE__) return window.__LUFEL_SPANISH_PAGE__.dataLanguage;
         const seoDetail = this.parseSeoDetailPath(window.location.pathname);
         if (seoDetail) {
             return seoDetail.lang;
@@ -387,7 +364,7 @@ class LanguageRouter {
             // 현재 URL이 이미 올바른 형식이 아닌 경우에만 리다이렉션
             if (path !== newPath || search !== newSearch) {
                 window.routingInProgress = true;
-                const newUrl = `${newPath}${newSearch}`;
+                const newUrl = `${newPath}${newSearch}${window.location.hash}`;
                 window.location.replace(newUrl);
                 return;
             }
@@ -400,7 +377,7 @@ class LanguageRouter {
             if (!isCorrectPage) {
                 window.routingInProgress = true;
                 const newSearch = search ? `${search}&lang=${currentLang}` : `?lang=${currentLang}`;
-                const newUrl = `${path}${newSearch}`;
+                const newUrl = `${path}${newSearch}${window.location.hash}`;
                 window.location.replace(newUrl);
             }
         }
@@ -410,8 +387,10 @@ class LanguageRouter {
     static setupLanguageRedirection() {
         // Navigation 클래스의 언어 선택 함수 오버라이드
         window.addEventListener('DOMContentLoaded', function () {
-            if (window.Navigation) {
+            if (typeof window.Navigation?.selectLanguage === 'function') {
+                const selectLanguage = window.Navigation.selectLanguage.bind(window.Navigation);
                 window.Navigation.selectLanguage = async function (lang, event) {
+                    if (lang === 'es' || window.__LUFEL_SPANISH_PAGE__) return selectLanguage(lang, event);
                     if (event) {
                         event.preventDefault();
                         event.stopPropagation();
@@ -440,14 +419,14 @@ class LanguageRouter {
                         currentParams.delete('lang');
                         currentParams.delete('weapon');
                         const query = currentParams.toString();
-                        const newUrl = `${nextPath}${query ? `?${query}` : ''}`;
+                        const newUrl = `${nextPath}${query ? `?${query}` : ''}${window.location.hash}`;
                         window.location.href = newUrl;
                         return;
                     }
 
                     // query-based language URL: ?lang= 파라미터 변경
                     currentParams.set('lang', lang);
-                    const newUrl = `${currentPath}?${currentParams.toString()}`;
+                    const newUrl = `${currentPath}?${currentParams.toString()}${window.location.hash}`;
                     window.location.href = newUrl;
                 };
             }
@@ -493,6 +472,8 @@ class LanguageRouter {
     // 언어 설정 초기화 (테스트용)
     static resetLanguageSettings() {
         localStorage.removeItem('preferredLanguage');
+        localStorage.removeItem('preferred_language');
+        localStorage.removeItem('preferredDisplayLanguage');
         localStorage.removeItem('languageDetected');
         localStorage.removeItem('detectedCountry');
         localStorage.removeItem('detectionMethod');

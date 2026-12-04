@@ -30,6 +30,7 @@ window.enCharacterWeaponData["미나미"] = {
     "health": 2188,
     "attack": 481.15,
     "defense": 355.72,
+    "skill_name": "Total Coverage",
     "description": "Increase healing effect by 8.7%/8.7%/11.3%/11.3%/13.9%/13.9%/16.5%. Increase continuous healing effect by 28.5%/37.0%/37.0%/45.5%/45.5%/54.0%/54.0%. After using a healing skill, 26.0%/34.0%/34.0%/42.0%/42.0%/50.0%/50.0% chance to grant Blessing to the main target."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["미나미"] = {
     "health": 2735.18,
     "attack": 601.18,
     "defense": 444.88,
+    "skill_name": "Oath of Rescue",
     "description": "Increase max HP by 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. When Minami has Diagnosis, increase healing effect by 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%. When spending Diagnosis, increase party's damage by 25.0%/33.0%/33.0%/41.0%/41.0%/49.0%/49.0% for 1 turn."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["미나미"] = {
     "health": 2188,
     "attack": 481.15,
     "defense": 355.72,
+    "skill_name": "トータルケア",
     "description": "回復量が8.7%/8.7%/11.3%/11.3%/13.9%/13.9%/16.5%上昇する。持続回復量が28.5%/37.0%/37.0%/45.5%/45.5%/54.0%/54.0%上昇する。さらに回復スキルを使用した時、選択した対象に26.0%/34.0%/34.0%/42.0%/42.0%/50.0%/50.0%の確率で祝印を付与する。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["미나미"] = {
     "health": 2735.18,
     "attack": 601.18,
     "defense": 444.88,
+    "skill_name": "救命の誓い",
     "description": "最大ＨＰが30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%上昇する。『カルテ』を所持している時、自身の回復量が10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%上昇する。『カルテ』を消費した時、１ターンの間、味方全体の与ダメージが25.0%/33.0%/33.0%/41.0%/41.0%/49.0%/49.0%上昇する。"
   }
 };

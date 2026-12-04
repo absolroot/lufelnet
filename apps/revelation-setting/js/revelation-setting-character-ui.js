@@ -156,7 +156,7 @@
                 d.dom.elementFilters.innerHTML = available.elements.map((value) => `
                     <label class="rs-filter-chip">
                         <input type="checkbox" data-kind="element" value="${d.escapeHtml(value)}" ${d.state.characterFilters.elements.has(value) ? 'checked' : ''}>
-                        <img ${ResponsiveImages.attributes(`${d.state.baseUrl}/assets/img/character-cards/${encodeURIComponent(`속성_${value}`)}.png`, '20px')} alt="${d.escapeHtml(value)}">
+                        <img ${ResponsiveImages.attributes(`${d.state.baseUrl}/assets/img/character-cards/${encodeURIComponent(`속성_${value}`)}.png`, '20px')} alt="${d.escapeHtml(translateGameTerm(value))}" title="${d.escapeHtml(translateGameTerm(value))}">
                     </label>
                 `).join('');
             }
@@ -183,7 +183,7 @@
                 const chipHtml = available.positions.map((value) => `
                     <label class="rs-filter-chip">
                         <input type="checkbox" data-kind="position" value="${d.escapeHtml(value)}" ${d.state.characterFilters.positions.has(value) ? 'checked' : ''}>
-                        <img ${ResponsiveImages.attributes(`${d.state.baseUrl}/assets/img/character-cards/${encodeURIComponent(`직업_${value}`)}.png`, '20px')} alt="${d.escapeHtml(value)}">
+                        <img ${ResponsiveImages.attributes(`${d.state.baseUrl}/assets/img/character-cards/${encodeURIComponent(`직업_${value}`)}.png`, '20px')} alt="${d.escapeHtml(translateGameTerm(value))}" title="${d.escapeHtml(translateGameTerm(value))}">
                     </label>
                 `).join('');
 
@@ -274,9 +274,11 @@
                     meta.name_cn || '',
                     meta.codename || '',
                     meta.codename_en || '',
+                    window.LufelSpanishNames?.character(meta.name_en) || '',
+                    d.getCharacterLabel(name),
                     (name === '후타바' || String(meta.codename || '').toLowerCase() === 'navi') ? 'oracle' : ''
                 ].join(' ').toLowerCase();
-                return searchText.includes(query);
+                return searchText.includes(query) || window.LufelSpanishNames?.matches?.(meta, query);
             });
         }
 

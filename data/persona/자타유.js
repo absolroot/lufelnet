@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["자타유"] = {
+  "es_detail_ready": true,
   "id": "141",
   "key": "자타유",
   "name": "자타유",
   "name_en": "Jatayu",
+  "name_es": "Jatayu",
   "name_jp": "ジャターユ",
   "grade": "4",
   "star": "3",
@@ -15,6 +17,7 @@ window.personaFiles["자타유"] = {
   "tier": "B",
   "tier_desc": "질풍 내성 제거 효과가 필요할 때 채용한다.",
   "tier_desc_en": "Adopted when Wind Resistance Removal effects are needed.",
+  "tier_desc_es": "Sirve para anular la resistencia al Viento de un enemigo.",
   "tier_desc_jp": "疾風属性耐性を解除する必要がある時採用する。",
   "tier_desc_cn": "需要移除疾风耐性效果时会采用。",
   "comment": "",
@@ -30,9 +33,11 @@ window.personaFiles["자타유"] = {
     {
       "name": "파공의 금빛 날개",
       "name_en": "Golden Wings",
+      "name_es": "Alas doradas",
       "name_jp": "破空の金翼",
       "desc": "효과 명중이 14% 증가한다. 질풍 속성 페르소나 스킬 시전 후 2턴 동안 스킬 목표의 방어력이 16% 감소한다.",
       "desc_en": "Increase ailment accuracy by 14%. After using a Wind skill, decrease target's Defense by 16% for 2 turns.",
+      "desc_es": "Aumenta la precisión de dolencias un 14%. Después de usar una habilidad de Viento, reduce la Defensa del objetivo un 16% durante 2 turnos.",
       "desc_jp": "状態異常命中が１４%上昇する。疾風属性のスキルを使用した時、２ターンの間、対象の防御力を１６%低下させる。",
       "name_cn": "破空的金翅",
       "desc_cn": "效果命中提升14%。释放疾风属性人格面具技能后，使技能目标的防御力降低16%，效果持续2回合。"
@@ -40,9 +45,11 @@ window.personaFiles["자타유"] = {
     {
       "name": "파공의 금빛 날개Ⅰ",
       "name_en": "Golden Wings I",
+      "name_es": "Alas doradas I",
       "name_jp": "破空の金翼Ⅰ",
       "desc": "효과 명중이 14% 증가한다. 질풍 속성 페르소나 스킬 시전 후 2턴 동안 스킬 목표의 방어력이 18% 감소한다.",
       "desc_en": "Increase ailment accuracy by 14%. After using a Wind skill, decrease target's Defense by 18% for 2 turns.",
+      "desc_es": "Aumenta la precisión de dolencias un 14%. Después de usar una habilidad de Viento, reduce la Defensa del objetivo un 18% durante 2 turnos.",
       "desc_jp": "状態異常命中が１４%上昇する。疾風属性のスキルを使用した時、２ターンの間、対象の防御力を１８%低下させる。",
       "name_cn": "破空的金翅Ⅰ",
       "desc_cn": "效果命中提升14%。释放疾风属性人格面具技能后，使技能目标的防御力降低18%，效果持续2回合。"
@@ -50,9 +57,11 @@ window.personaFiles["자타유"] = {
     {
       "name": "파공의 금빛 날개Ⅱ",
       "name_en": "Golden Wings II",
+      "name_es": "Alas doradas II",
       "name_jp": "破空の金翼Ⅱ",
       "desc": "효과 명중이 14% 증가한다. 질풍 속성 페르소나 스킬 시전 후 2턴 동안 스킬 목표의 방어력이 20% 감소한다.",
       "desc_en": "Increase ailment accuracy by 14%. After using a Wind skill, decrease target's Defense by 20% for 2 turns.",
+      "desc_es": "Aumenta la precisión de dolencias un 14%. Después de usar una habilidad de Viento, reduce la Defensa del objetivo un 20% durante 2 turnos.",
       "desc_jp": "状態異常命中が１４%上昇する。疾風属性のスキルを使用した時、２ターンの間、対象の防御力を２０%低下させる。",
       "name_cn": "破空的金翅Ⅱ",
       "desc_cn": "效果命中提升14%。释放疾风属性人格面具技能后，使技能目标的防御力降低20%，效果持续2回合。"
@@ -61,9 +70,11 @@ window.personaFiles["자타유"] = {
   "uniqueSkill": {
     "name": "질풍 내성 제거",
     "name_en": "Wind Break",
+    "name_es": "Ruptura de viento",
     "name_jp": "疾風ガードキル",
     "desc": "2턴 동안 적 1명의 질풍 내성을 제거한다.",
     "desc_en": "Remove Wind resistance from 1 target for 2 turns.",
+    "desc_es": "Anula la resistencia al Viento de un objetivo durante 2 turnos.",
     "desc_jp": "２ターンの間、敵単体の疾風耐性を打ち消す。",
     "priority": 3,
     "icon": "디버프",
@@ -74,9 +85,11 @@ window.personaFiles["자타유"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "모든 적에게 공격력 90.0%/96.3%/102.6%의 질풍 속성 대미지를 주며, 적이 받는 대미지가 19.6%/21.0%/22.3% 증가한다. 효과는 2턴 동안 지속된다.",
     "desc_en": "Deal Wind damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
+    "desc_es": "Inflige a todos los enemigos daño de Viento equivalente al 90.0%/96.3%/102.6% del Ataque. Aumenta el daño que reciben un 19.6%/21.0%/22.3% durante 2 turnos.",
     "desc_jp": "敵全体に攻撃力90.0%/96.3%/102.6%の疾風属性ダメージを与える。さらに２ターンの間、被ダメージが19.6%/21.0%/22.3%上昇する。",
     "priority": 1,
     "name_cn": "HIGHLIGHT",
@@ -86,9 +99,11 @@ window.personaFiles["자타유"] = {
     {
       "name": "갈라",
       "name_en": "Garula",
+      "name_es": "Garula",
       "name_jp": "ガルーラ",
       "desc": "1명의 적에게 공격력 114.0/119.7/125.4%의 질풍 속성 대미지를 주고, 63.3/66.5/69.6%의 기본 확률로 적을 2턴 동안 풍습 상태에 빠뜨린다.",
       "desc_en": "Deal Wind damage to 1 foe equal to 114.0/119.7/125.4% of Attack. 63.3/66.5/69.6% chance to inflict Windswept for 2 turns.",
+      "desc_es": "Inflige a un enemigo daño de Viento equivalente al 114.0/119.7/125.4% del Ataque. Tiene un 63.3/66.5/69.6% de probabilidad de aplicar Azotado por el Viento durante 2 turnos.",
       "desc_jp": "敵単体に攻撃力114.0/119.7/125.4%の疾風属性ダメージを与える。63.3/66.5/69.6%の確率で敵を２ターンの間、風襲状態にする。",
       "cost": "SP 20",
       "level": "6/7/8",
@@ -99,9 +114,11 @@ window.personaFiles["자타유"] = {
     {
       "name": "민첩의 마음가짐Ⅱ",
       "name_en": "Agility Master II",
+      "name_es": "Maestro de Agilidad II",
       "name_jp": "敏捷の心得Ⅱ",
       "desc": "속도가 9포인트 증가하고, 방어력이 4% 감소한다.",
       "desc_en": "Increase Speed by 9. Decrease Defense by 4%.",
+      "desc_es": "Aumenta la Velocidad en 9 y reduce la Defensa un 4%.",
       "desc_jp": "速さが９上昇し、防御力が４%低下する。",
       "cost": "",
       "level": "6/7/8",
@@ -112,9 +129,11 @@ window.personaFiles["자타유"] = {
     {
       "name": "마하갈라",
       "name_en": "Magarula",
+      "name_es": "Magarula",
       "name_jp": "マハガルーラ",
       "desc": "모든 적에게 공격력 57.0/59.8/62.7%의 질풍 속성 대미지를 주고, 31.7/33.3/34.9%의 기본 확률로 적을 풍습 상태에 빠뜨린다. 2턴 동안 지속된다.",
       "desc_en": "Deal Wind damage to all foes equal to 57.0/59.8/62.7% of Attack. 31.7/33.3/34.9% chance to inflict Windswept for 2 turns.",
+      "desc_es": "Inflige a todos los enemigos daño de Viento equivalente al 57.0/59.8/62.7% del Ataque. Tiene un 31.7/33.3/34.9% de probabilidad de aplicar Azotado por el Viento durante 2 turnos.",
       "desc_jp": "敵全体に攻撃力57.0/59.8/62.7%の疾風属性ダメージを与える。31.7/33.3/34.9%の確率で敵を２ターンの間、風襲状態にする。",
       "cost": "SP 20",
       "level": "6/7/8",
@@ -125,9 +144,11 @@ window.personaFiles["자타유"] = {
     {
       "name": "질풍 강화Ⅱ",
       "name_en": "Wind Boost II",
+      "name_es": "Aumento de Viento II",
       "name_jp": "疾風ブースタⅡ",
       "desc": "질풍 속성 대미지가 6.7% 증가한다.",
       "desc_en": "Increase Wind damage by 6.7%.",
+      "desc_es": "Aumenta el daño de Viento un 6.7%.",
       "desc_jp": "疾風属性の与ダメージが６.７%上昇する。",
       "cost": "",
       "level": "6/7/8",

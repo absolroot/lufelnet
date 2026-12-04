@@ -1,0 +1,827 @@
+{
+  "data": {
+    "advance_dialog": [
+      {
+        "good_answers": [
+          [
+            {
+              "content": "¿Tú no haces lo mismo?",
+              "reward": 50
+            },
+            {
+              "content": "¿Crees que te ha superado?",
+              "reward": 60
+            },
+            {
+              "content": "Ella también es una monada.",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 2,
+          "to": 3
+        },
+        "unlock_cond": "Encanto Nv. 3"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "¿Con eso bastaría?",
+              "reward": 60
+            },
+            {
+              "content": "Quiero que te dediques a esto profesionalmente.",
+              "reward": 50
+            },
+            {
+              "content": "Yo tampoco puedo decir nada…",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 4,
+          "to": 5
+        },
+        "unlock_cond": "Encanto Nv. 5"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "No te preocupes.",
+              "reward": 50
+            },
+            {
+              "content": "Quería una foto contigo.",
+              "reward": 60
+            },
+            {
+              "content": "Es difícil ser popular...",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 6,
+          "to": 7
+        },
+        "unlock_cond": "Encanto Nv. 6"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Shoki quiere mucho a sus padres.",
+              "reward": 50
+            },
+            {
+              "content": "Su familia puede superar lo que sea.",
+              "reward": 60
+            },
+            {
+              "content": "Eso no te incumbe.",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 8,
+          "to": 9
+        },
+        "unlock_cond": "Encanto Nv. 8"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Eso no es verdad, ¿no?",
+              "reward": 40
+            },
+            {
+              "content": "He visto la pasión que sientes por la actuación.",
+              "reward": 60
+            },
+            {
+              "content": "Ahora es distinto, ¿verdad?",
+              "reward": 50
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 10,
+          "to": 11
+        },
+        "unlock_cond": "Encanto Nv. 10"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "¿Ha funcionado?",
+              "reward": 50
+            },
+            {
+              "content": "Pensé que te gustaría patinar.",
+              "reward": 60
+            },
+            {
+              "content": "Solo quería verla patinar.",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 12,
+          "to": 13
+        },
+        "unlock_cond": "Encanto Nv. 11"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Qué bien cuentas las historias.",
+              "reward": 50
+            },
+            {
+              "content": "Lo que marcó la diferencia fue tu actuación.",
+              "reward": 60
+            },
+            {
+              "content": "Se nota cuánto te gusta el cine.",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 14,
+          "to": 15
+        },
+        "unlock_cond": "Encanto Nv. 13"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Llevaba tiempo esperando oír eso.",
+              "reward": 60
+            },
+            {
+              "content": "Sé que puedes hacerlo.",
+              "reward": 50
+            },
+            {
+              "content": "Estaré animándote.",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 16,
+          "to": 17
+        },
+        "unlock_cond": "Encanto Nv. 15"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Por supuesto.",
+              "reward": 60
+            },
+            {
+              "content": "También tus amigos y tu familia.",
+              "reward": 50
+            },
+            {
+              "content": "¿Tú crees?",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 19,
+          "to": 20
+        },
+        "unlock_cond": "Encanto Nv. 17"
+      }
+    ],
+    "can_romance": false,
+    "friend_lover_dialog": [],
+    "item": [
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303068.png",
+        "name": "Toalla deportiva",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Puntos de bateo",
+            "price": 500,
+            "resetType": "Ninguno",
+            "shopName": "Intercambio de puntos de bateo"
+          },
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 4,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Tienda Taisho"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 55,
+        "compound": [],
+        "image": "item-303201.png",
+        "name": "Paranormal VHS",
+        "new_gift_synergy": 110,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 31000,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "personalityLimit": "Coraje Nv. 10",
+            "price": 32000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 55
+      },
+      {
+        "bonus_synergy": 4,
+        "compound": [],
+        "image": "item-303233.png",
+        "name": "Sombrero de sol para hombre",
+        "new_gift_synergy": 8,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 1520,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 8,
+            "moneyName": "Dinero",
+            "price": 1600,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Tienda Taisho"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 4
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303259.png",
+        "name": "DVD de Actuaciones Famosas de Rakugo",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Shinjuku",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.7",
+            "resetType": "Semanal",
+            "shopName": "Triple Siete"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303278.png",
+        "name": "Termo de Alta Capacidad",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Zoshigaya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.9",
+            "resetType": "Semanal",
+            "shopName": "Mercado de Zoshigaya"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303282.png",
+        "name": "Llavero de edición limitada",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.13",
+            "resetType": "Semanal",
+            "shopName": "Curación con cristales"
+          },
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Akihabara",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.5",
+            "resetType": "Semanal",
+            "shopName": "Tokobushiya"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303283.png",
+        "name": "Set de dulces",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Yongen-Jaya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.9",
+            "resetType": "Semanal",
+            "shopName": "Super Muramasa"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 19,
+        "compound": [],
+        "image": "item-303284.png",
+        "name": "Aceites esenciales",
+        "new_gift_synergy": 38,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 7320,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 2,
+            "moneyName": "Dinero",
+            "price": 7700,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "La tienda del cuerpo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 19
+      },
+      {
+        "bonus_synergy": 15,
+        "compound": [],
+        "image": "item-303285.png",
+        "name": "Mont Blanc",
+        "new_gift_synergy": 30,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 5700,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 6000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Tienda Taisho"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 15
+      },
+      {
+        "bonus_synergy": 24,
+        "compound": [],
+        "image": "item-303286.png",
+        "name": "Globo de nieve",
+        "new_gift_synergy": 48,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 9500,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 10000,
+            "reducePriceCond": "Runa Dogenzaka LV.13",
+            "resetType": "Semanal",
+            "shopName": "Papelería"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 24
+      },
+      {
+        "bonus_synergy": 28,
+        "compound": [],
+        "image": "item-303287.png",
+        "name": "Difusor de aroma",
+        "new_gift_synergy": 56,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 11400,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 12000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "La tienda del cuerpo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 28
+      },
+      {
+        "bonus_synergy": 38,
+        "compound": [],
+        "image": "item-303296.png",
+        "name": "Auriculares deportivos",
+        "new_gift_synergy": 76,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 17860,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 18800,
+            "reducePriceCond": "Runa Dogenzaka LV.13",
+            "resetType": "Semanal",
+            "shopName": "Papelería"
+          },
+          {
+            "discountPrice": 17860,
+            "isHidden": 0,
+            "mapName": "Akihabara",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 18800,
+            "reducePriceCond": "Runa Dogenzaka LV.5",
+            "resetType": "Semanal",
+            "shopName": "Akindo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 38
+      },
+      {
+        "bonus_synergy": 29,
+        "compound": [],
+        "image": "item-317007.png",
+        "name": "Muñeco de Featherman",
+        "new_gift_synergy": 58,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 11970,
+            "isHidden": 0,
+            "mapName": "Akihabara",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 12600,
+            "reducePriceCond": "Runa Dogenzaka LV.5",
+            "resetType": "Semanal",
+            "shopName": "Tokobushiya"
+          },
+          {
+            "isHidden": 1,
+            "mapName": null,
+            "maxBuy": -1,
+            "moneyName": "Vale de Intercambio Arcade",
+            "price": 2520,
+            "resetType": "Ninguno",
+            "shopName": "AAAAAA=="
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 29,
+        "name_en": "Featherman Doll"
+      },
+      {
+        "bonus_synergy": 23,
+        "compound": [],
+        "image": "item-317023.png",
+        "name": "Antología de obras clásicas",
+        "new_gift_synergy": 46,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 9120,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 9600,
+            "reducePriceCond": "Runa Dogenzaka LV.13",
+            "resetType": "Semanal",
+            "shopName": "Papelería"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 23,
+        "name_en": "Classic Play Anthology"
+      },
+      {
+        "bonus_synergy": 5,
+        "compound": [],
+        "image": "item-317024.png",
+        "name": "Surtido de pastillas para la tos",
+        "new_gift_synergy": 10,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 1710,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 5,
+            "moneyName": "Dinero",
+            "price": 1800,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Tienda Taisho"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 5,
+        "name_en": "Cough Drop Set"
+      },
+      {
+        "bonus_synergy": 48,
+        "compound": [],
+        "image": "item-317025.png",
+        "name": "Bolso de hombro",
+        "new_gift_synergy": 96,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 25800,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 26800,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 48,
+        "name_en": "Shoulder Bag"
+      },
+      {
+        "bonus_synergy": 1000,
+        "compound": [],
+        "image": "item-305976.png",
+        "name": "Amor Eterno",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [],
+        "synergy": 999
+      }
+    ],
+    "name": "Shoki Ikenami",
+    "romance_dialog": [
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Se me da bien limpiar.",
+              "reward": 60
+            },
+            {
+              "content": "¿Qué tal tu casa?",
+              "reward": 50
+            }
+          ]
+        ]
+      }
+    ],
+    "special_award": [
+      {
+        "description": "Desbloquea el registro de atuendos.",
+        "icon": "xielizhe-icon-chiboxinghui-01.png",
+        "name": "Registro de atuendos 1",
+        "rank": 1,
+        "name_en": "Outfit Log 1"
+      },
+      {
+        "description": "Desbloquea los conjuntos de ropa guardados y elige atuendos según el tiempo o la hora del día.",
+        "icon": "xielizhe-icon-chiboxinghui-02.png",
+        "name": "Conjuntos de ropa guardados 1",
+        "rank": 5,
+        "name_en": "Outfit Preset 1"
+      },
+      {
+        "description": "Aumenta el límite de recompensas por progresar en el registro de atuendos.",
+        "icon": "xielizhe-icon-chiboxinghui-03.png",
+        "name": "Registro de atuendos 2",
+        "rank": 9,
+        "name_en": "Outfit Log 2"
+      },
+      {
+        "description": "Aumenta la cantidad máxima de conjuntos de ropa guardados.",
+        "icon": "xielizhe-icon-chiboxinghui-04.png",
+        "name": "Conjuntos de ropa guardados 2",
+        "rank": 13,
+        "name_en": "Outfit Preset 2"
+      },
+      {
+        "description": "Aumenta aún más el límite de recompensas por progresar en el registro de atuendos.",
+        "icon": "xielizhe-icon-chiboxinghui-03.png",
+        "name": "Registro de atuendos 3",
+        "rank": 17,
+        "name_en": "Outfit Log 3"
+      }
+    ],
+    "time": "After School",
+    "unlock_quest": [
+      {
+        "details": "Mientras tanto, Aran…",
+        "name": "Las Máscaras que Llevamos"
+      }
+    ],
+    "visit_dialog": [
+      {
+        "destination": "Tsukishima",
+        "good_answers": [
+          [
+            {
+              "content": "Te puedo enseñar.",
+              "reward": 60
+            },
+            {
+              "content": "Preguntemos al personal…",
+              "reward": 50
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Ueno",
+        "good_answers": [
+          [
+            {
+              "content": "Me gustan las galerías de arte.",
+              "reward": 60
+            },
+            {
+              "content": "¿No tienes otros amigos?",
+              "reward": 50
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Shinjuku",
+        "good_answers": [
+          [
+            {
+              "content": "Compremos palomitas.",
+              "reward": 60
+            },
+            {
+              "content": "Vamos a por el folleto.",
+              "reward": 50
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Shibuya",
+        "good_answers": [
+          [
+            {
+              "content": "Siempre me apetecen unas crepes.",
+              "reward": 60
+            },
+            {
+              "content": "Siempre que invites tú.",
+              "reward": 50
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Parque Inokashira",
+        "good_answers": [
+          [
+            {
+              "content": "Suena divertido.",
+              "reward": 60
+            },
+            {
+              "content": "Si tengo que hacerlo.",
+              "reward": 50
+            }
+          ]
+        ]
+      }
+    ],
+    "unlock_notes": [
+      {
+        "type": "story",
+        "text": "Se desbloquea al terminar el capítulo 4."
+      }
+    ],
+    "krCnGiftIds": [
+      "item-303298.png",
+      "item-305971.png",
+      "item-305972.png",
+      "item-305973.png",
+      "item-305974.png",
+      "item-305975.png"
+    ]
+  },
+  "msg": "OK",
+  "status": 0
+}

@@ -30,6 +30,7 @@ window.enCharacterWeaponData["세이지"] = {
     "health": 1744.19,
     "attack": 596.93,
     "defense": 328.02,
+    "skill_name": "Spirit of Chivalry",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. When dealing damage to the same foe multiple times, each hit has a 30% chance to deal 3.8%/4.9%/4.9%/6.0%/6.0%/7.1%/7.1% more damage (up to 19.0%/24.5%/24.5%/30.0%/30.0%/35.5%/35.5%)."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["세이지"] = {
     "health": 2180.22,
     "attack": 746.53,
     "defense": 409.62,
+    "skill_name": "Flash in the Night",
     "description": "Increase critical rate by 18.0%/18.0%/23.5%/23.5%/29.0%/29.0%/34.5%. At the start of battle, gain 1 Right to Strike stack, and increase critical damage by 12%. For each stack of Right to Strike, increase damage by (current number of stacks × 7.5%/9.8%/9.8%/12.1%/12.1%/14.4%/14.4%). Lasts for 1 turn."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["세이지"] = {
     "health": 1744.19,
     "attack": 596.93,
     "defense": 328.02,
+    "skill_name": "騎士道精神",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。同じ敵に連続でダメージを与えた場合、各攻撃ごとに３０%の確率でダメージが3.8%/4.9%/4.9%/6.0%/6.0%/7.1%/7.1%（最大19.0%/24.5%/24.5%/30.0%/30.0%/35.5%/35.5%）上昇する。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["세이지"] = {
     "health": 2180.22,
     "attack": 746.53,
     "defense": 409.62,
+    "skill_name": "夜を裂く閃き",
     "description": "クリティカル率が18.0%/18.0%/23.5%/23.5%/29.0%/29.0%/34.5%上昇する。戦闘開始時、『アタック権』を１つ付与し、クリティカルダメージが１２%上昇する。『アタック権』を付与するごとに、１ターンの間、与ダメージが上昇（現在の『アタック権』の数×7.5%/9.8%/9.8%/12.1%/12.1%/14.4%/14.4%）する。"
   }
 };

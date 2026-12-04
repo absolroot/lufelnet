@@ -1,0 +1,79 @@
+{
+  "role": "Atacante Nuclear especializada en ataques combinados",
+  "review": {
+    "review": "Yui Cósmica ataca a un solo objetivo y aprovecha el multiplicador de daño de los ataques combinados. Su rotación es sencilla una vez que conoces el orden de las invocaciones.\n\n- Al inicio de cada turno invoca automáticamente a un Caballero Vegetal. La segunda habilidad, con una recarga de 1 turno, invoca a otro. El orden es berenjena, papa, champiñón y espárrago.\n- Si tiene al menos 2 Caballeros de la Papa al usar Ataque Vegetal, consume los adicionales para aumentar el daño. Siempre conserva al menos uno.\n- Al reunir 7 acumulaciones de Energía Vegetal, su pasiva activa automáticamente el efecto de daño de Ataque Vegetal.",
+    "pros": [
+      "Aunque se especializa en un solo objetivo, puede infligir daño en área con el ataque combinado.",
+      "Su Resonancia puede reducir los puntos de derribo enemigos."
+    ],
+    "cons": [
+      "Para maximizar el daño hay que ajustar cuándo usar el ataque combinado y, a veces, cancelarlo."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Festival de la Cosecha",
+      "description": "Inflige daño Nuclear a un enemigo equivalente al 120.8%/133.2%/128.3%/140.6% del Ataque. Obtiene 3 acumulaciones de Energía Vegetal y entra en Gran Cosecha hasta el final de su siguiente turno. Si hay un Caballero de la Papa al usar la habilidad, cambia automáticamente a <span style='color:#C7BE5A;'>Papa Amarilla</span> al final del turno.\nGran Cosecha: al final de la acción de Yui, activa la Resonancia Cosecha Caótica e inflige daño Nuclear a un enemigo al azar equivalente al 93.5%/103.1%/99.2%/108.8% del Ataque. El efecto adicional depende de su estado.\n<span style='color:rgb(184, 33, 214);'>Berenjena Púrpura</span>: obtiene 1 acumulación de Energía Vegetal.\n<span style='color:#C7BE5A;'>Papa Amarilla</span>: obtiene Poder de la Papa y aumenta el daño de ataque combinado un 14.6%/16.1%/15.5%/17.0% durante 3 turnos.\n<span style='color:rgb(254, 149, 244);'>Champiñón Rojo</span>: aplica Esporas de Champiñón al objetivo, que recibe un 19.5%/21.5%/20.7%/22.7% más de daño durante 2 turnos.\n<span style='color:rgb(11, 190, 11);'>Espárrago Verde</span>: restaura 976/1076/1036/1136 PS al aliado con menos PS restantes."
+    },
+    "skill2": {
+      "name": "¡Adelante, Caballeros Vegetales!",
+      "description": "Aumenta el Ataque de Yui un 29.3%/32.3%/31.1%/34.1% y su probabilidad de crítico un 11.7%/12.9%/12.4%/13.6% durante 2 turnos. Invoca a 1 Caballero Vegetal siguiendo el orden de invocación. Después puede usar otra habilidad en el mismo turno, ya que esta no cuenta como habilidad normal.\nPasiva: al inicio de su acción, invoca automáticamente a 1 Caballero Vegetal siguiendo ese mismo orden. Puede tener hasta 1 caballero de berenjena, 1 de champiñón, 1 de espárrago y 4 de papa."
+    },
+    "skill3": {
+      "name": "Ataque Vegetal",
+      "description": "Inflige daño Nuclear a 1 enemigo equivalente al 130.2%/143.5%/138.2%/151.5% del Ataque, y por cada Caballero Vegetal presente, inflige 1 golpe adicional de daño Nuclear equivalente al 29.3%/32.3%/31.1%/34.1% del Ataque. Además, si hay 2 o más Caballeros de la Papa presentes, consume todos excepto 1 Caballero de la Papa, y por cada uno consumido, inflige 1 golpe adicional de daño Nuclear equivalente al 24.4%/26.9%/25.9%/28.4% del Ataque. El daño de esta habilidad se considera daño de Ataque Combinado.\nAl seleccionar y usar esta habilidad, obtiene 2 acumulaciones de Energía Vegetal.\nSi el Caballero de la Berenjena está presente tras activar esta habilidad, cambia automáticamente al estado de <span style='color:rgb(184, 33, 214);'>Berenjena Púrpura</span> al finalizar el turno.\nPasiva: Al alcanzar 7 acumulaciones de Energía Vegetal, permite gastar todas las acumulaciones de Energía Vegetal para activar el efecto de daño de Ataque Vegetal. El daño se distribuye por igual entre todos los enemigos. Esto no se considera daño de habilidad normal."
+    },
+    "skill_highlight": {
+      "description": "Inflige daño Nuclear a 1 enemigo equivalente al 439.2%/484.2%/466.2%/511.2% del Ataque. Además, de acuerdo con las reglas específicas, activa Cosecha Caótica en el objetivo."
+    },
+    "passive1": {
+      "name": "Satélite Vegetal",
+      "description": "Durante la batalla, por cada Caballero Vegetal conseguido, aumenta el daño de Yui Cósmica en un 8.1% (hasta un máximo de 4 Caballeros Vegetales)."
+    },
+    "passive2": {
+      "name": "Verduras Mixtas",
+      "description": "Aumenta el daño de Ataque Combinado en un 15.0%. Al participar en un Ataque Combinado, aumenta dicho daño de forma adicional según el número total de Caballeros Vegetales que posea Yui Cósmica."
+    }
+  },
+  "ritual": {
+    "r2_detail": "Obtiene 1 Caballero de la Papa adicional que no se consume. Al activar la Resonancia Cosecha Caótica, los efectos de Poder de la Papa aumentan un 10% adicional. Al empezar el combate, obtiene Poder de la Papa durante 2 turnos.",
+    "r0_detail": "Yui Cósmica puede invocar 4 tipos de Caballeros Vegetales durante la batalla y puede acumular Energía Vegetal. Cuando la Energía Vegetal se acumula, Yui Cósmica puede activar Ataque Vegetal. El daño de esta habilidad se considera daño de Ataque Combinado.\nAl inicio del turno, obtiene habilidades basadas en los Caballeros Vegetales conseguidos y cambia el color del atuendo de Ladrón Fantasma de Yui Cósmica.\n<span style='color:rgb(184, 33, 214);'>Berenjena Púrpura</span>: Al usar una habilidad, obtiene 1 acumulación adicional de Energía Vegetal.\n<span style='color:#C7BE5A;'>Papa Amarilla</span>: Aumenta el daño de Ataque Combinado de Yui Cósmica en un 15%.\n<span style='color:rgb(254, 149, 244);'>Champiñón Rojo</span>: Al infligir daño con una habilidad o un Ataque Combinado, hay un 4.5% de probabilidad de infligir Lavado de Cerebro al objetivo durante 1 turno.\n<span style='color:rgb(11, 190, 11);'>Espárrago Verde</span>: Al infligir daño con una habilidad o un Ataque Combinado, restaura los PV de Yui Cósmica en un 1% del daño causado (hasta un máximo de 1000 por vez).",
+    "r1_detail": "Al inicio de la batalla, Yui Cósmica invoca inmediatamente los 4 tipos de Caballeros Vegetales y obtiene el número máximo de acumulaciones de Energía Vegetal.\nPor cada Caballero Vegetal conseguido, aumenta el daño crítico de Yui Cósmica en un 8% (hasta un máximo de 5 Caballeros Vegetales).\nAl inicio de la batalla, Yui Cósmica cambia al estado de <span style='color:#C7BE5A;'>Papa Amarilla</span> y, al inicio de su primer turno, cambia automáticamente a <span style='color:rgb(184, 33, 214);'>Berenjena Púrpura</span>.",
+    "r3_detail": "Aumenta en 3 el nivel de las habilidades ¡Adelante, Caballeros Vegetales! y Ataque Vegetal.",
+    "r4_detail": "Mejora el HIGHLIGHT. Aumenta el Ataque de Yui Cósmica en un 35% durante 4 turnos.",
+    "r5_detail": "Aumenta en 3 el nivel de las habilidades Festival de la Cosecha y Tácticas de Ladrón.",
+    "r6_detail": "Desbloquea el estado prismático. Cambia el atuendo de Ladrón Fantasma de Yui Cósmica al color prismático y, al mismo tiempo, obtiene las habilidades de <span style='color:rgb(184, 33, 214);'>Berenjena Púrpura</span>, <span style='color:#C7BE5A;'>Papa Amarilla</span>, <span style='color:rgb(254, 149, 244);'>Champiñón Rojo</span> y <span style='color:rgb(11, 190, 11);'>Espárrago Verde</span>.\nAl inicio de la batalla, entra permanentemente en el estado de Gran Cosecha y se modifican los siguientes efectos.\nCuando un aliado finaliza su acción, activa la resonancia Cosecha Caótica.\nAl utilizar \"¡Adelante, Caballeros Vegetales!\", invoca 1 Caballero de la Papa adicional.",
+    "r0": "Avatar Vegetal",
+    "r1": "Rondas de Caballeros Vegetales",
+    "r2": "Caballero de la Papa Semilla",
+    "r3": "Maestro de los Caballeros Vegetales",
+    "r4": "Granjero Cibernético",
+    "r5": "Festival de la Luz Estelar",
+    "r6": "Vegetales Prismáticos"
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Los objetos de Minami aumentan el daño de ataque combinado mediante un multiplicador independiente."
+      },
+      {
+        "comment": "En A6, Yui ataca al final de cada turno y reduce los puntos de derribo. Esto encaja con la rotación de Katayama."
+      },
+      {
+        "comment": "Mitsuru reduce considerablemente la Defensa enemiga e inflige daño adicional."
+      }
+    ]
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Viajeros de los Brotes",
+      "skill_name": "Luz Profunda",
+      "description": "Aumenta el Ataque en un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nTras activar una Resonancia, aumenta el Ataque al usar Ataque Vegetal en un 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0% durante 2 turnos."
+    },
+    "weapon5-1": {
+      "name": "Aniquiladores de la Luz Estelar",
+      "skill_name": "Fulgor Vegetal",
+      "description": "Aumenta la probabilidad de crítico en un 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%.\nCuando se invoca a los Caballeros Vegetales, aumenta el Ataque de Yui Cósmica en un 10.7%/13.8%/13.8%/16.9%/16.9%/20.0%/20.0%. Este efecto es permanente y se acumula hasta 4 veces.\nAl usar Ataque Vegetal, aumenta el daño crítico en un 32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8%."
+    }
+  }
+}

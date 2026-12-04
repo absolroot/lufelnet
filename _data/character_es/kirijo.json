@@ -1,0 +1,90 @@
+{
+  "battleEntryStats": "· Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Atacante secundaria de Hielo y reducción de Defensa",
+  "review": {
+    "review": "Mitsuru es una atacante de un solo objetivo de la colaboración con Persona 3. Aunque pertenece al rol de asesino, destaca como **atacante secundaria y especialista en debilitar enemigos**. Su segunda habilidad puede reducir de forma permanente la Defensa de un enemigo y aumentar el daño que recibe. La primera aplica 3 acumulaciones de Confinamiento de Escarcha y reduce la Defensa. La tercera inflige mucho daño de Hielo y aumenta los atributos del equipo en un 3% de los del navegante.\n\nSu **Teúrgia** inflige daño de Hielo. Durante los 2 turnos siguientes, cuando un aliado golpea con una habilidad de Persona, Mitsuru inflige daño adicional según **los atributos del aliado y el elemento de su habilidad**. El efecto equivale a aumentar el multiplicador de la habilidad.\n\nEn los niveles de Conciencia 0/1/6 puede aplicar 5/7/8 acumulaciones de Confinamiento de Escarcha, respectivamente. En A6 duplica el daño de Hoja de Hielo. En los tres niveles, los multiplicadores resultantes son del 121.0%/169.4%/614.4%. Si un atacante usa una habilidad con un multiplicador del 450%, el aumento efectivo equivale al 26.9%/37.6%/136.5%, respectivamente. Aún se desconoce qué atributos copia exactamente Mitsuru, por lo que tampoco se sabe si las mejoras de multiplicadores independientes de sus aliados afectan a este daño.\n\n<table border=\"1\"><thead><tr><th>Conciencia</th><th>Reducción de Defensa con H1 y H2</th><th>Daño recibido por la pasiva 2</th><th>Multiplicador de habilidad</th></tr></thead><tbody><tr><td>A0 (Nv. 10+5), 5 acumulaciones</td><td>107,6%</td><td>24,0%</td><td>121,0%</td></tr><tr><td>A1 (Nv. 10+5), 7 acumulaciones</td><td>133,4%</td><td>33,6%</td><td>169,4%</td></tr><tr><td>A6 (Nv. 13+5), 8 acumulaciones</td><td>154,5%</td><td>38,4%</td><td>614,4%</td></tr></tbody></table>",
+    "pros": [
+      "Inflige mucho daño y reduce considerablemente la Defensa."
+    ],
+    "cons": [
+      "Como única atacante, suele infligir menos daño que otros atacantes principales."
+    ]
+  },
+  "skill": {
+    "skill_highlight": {
+      "name": "Ventisca punzante",
+      "description": "Requiere 70 puntos de Teúrgia. Inflige daño de Hielo a un enemigo equivalente al 362.3%/399.4%/384.6%/421.7% del Ataque. Durante 2 turnos, transforma las acumulaciones de Confinamiento de Escarcha del objetivo en Bloqueo de Nieve y aumenta un 19.5%/21.5%/20.7%/22.7% el daño que recibe. Cuando un aliado golpea con una habilidad a un enemigo con Bloqueo de Nieve, activa Hoja de Hielo una vez. Por cada acumulación de Confinamiento de Escarcha del objetivo, inflige daño equivalente al 22.0%/24.2%/23.3%/25.6% del Ataque de ese aliado."
+    },
+    "skill_support": {
+      "name": "Asistencia",
+      "description": "Aplica Charged Mark a un enemigo durante 2 turnos. La primera vez que cada aliado ataca a un enemigo con esta marca, gana 35 puntos de Teúrgia si dispone de ella. Si dispone de HIGHLIGHT, el medidor de HIGHLIGHT aumenta un 15%."
+    },
+    "skill1": {
+      "name": "Flor de Hielo",
+      "description": "Inflige daño de Hielo a 1 enemigo igual al 211.2%/232.8%/224.2%/245.8% del Ataque.\nAplica 3 acumulaciones de Confinamiento de Escarcha al objetivo y, por cada 300 de Ataque de Mitsuru, reduce la Defensa del objetivo en un 1.2% multiplicado por la cantidad de acumulaciones de Confinamiento de Escarcha durante 2 turnos (hasta un máximo de 2928/3228/3108/3408 de Ataque)."
+    },
+    "skill2": {
+      "name": "Tempestad Helada",
+      "description": "Aplica Reina del Imperio a 1 enemigo.\nReduce la Defensa del objetivo en un 7.8%/8.6%/8.3%/9.1%, y la reduce en un 3.2% adicional por cada 300 de Ataque de Mitsuru (hasta 2928/3228/3108/3408 de Ataque). Además, aumenta el daño recibido en un 2% por cada 300 de Ataque de Mitsuru (hasta 2928/3228/3108/3408 de Ataque). Estos efectos son permanentes.\nReina del Imperio solo puede estar activa en un objetivo a la vez y se transferirá automáticamente al nuevo objetivo cada vez que se use esta habilidad. Cuando un objetivo con Reina del Imperio sea derrotado, se transferirá al enemigo con más PS, y todas las desventajas infligidas por Mitsuru también se transferirán.\nTras usar esta habilidad, Mitsuru puede usar otra habilidad en el mismo turno (esta habilidad no cuenta como una habilidad normal)."
+    },
+    "skill3": {
+      "name": "Vals Invernal Perforanieves",
+      "description": "Aumenta las estadísticas del grupo en un 3% de las estadísticas de Elucidador durante 2 turnos.\nInflige daño de Hielo a 1 enemigo igual al 345.1%/380.5%/366.3%/401.7% del Ataque. Por cada acumulación de Confinamiento de Escarcha, aumenta el daño de la habilidad en un 10%. Además, cuando el objetivo tenga 5 o más acumulaciones de Confinamiento de Escarcha, aumenta el daño de esta habilidad en un 35% y su probabilidad de crítico en un 15%."
+    },
+    "passive1": {
+      "name": "Pre-Navegador",
+      "description": "Reduce el tiempo de recarga inicial de cualquier Elucidador en 4 acciones."
+    },
+    "passive2": {
+      "name": "Marca de Congelación",
+      "description": "Si Mitsuru está en el campo, cuando los aliados de tipo Asesino y Aniquilador atacan a enemigos afectados por Confinamiento de Escarcha, aumenta el daño en un 4.8% multiplicado por el número de acumulaciones de Confinamiento de Escarcha."
+    }
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Makoto es un potente atacante de un solo objetivo. Se combina a menudo con Mitsuru contra jefes que aumentan el daño final al usar una Teúrgia."
+      },
+      {
+        "comment": "La pasiva de Mitsuru reduce la preparación inicial de Fuuka en 4 acciones aliadas."
+      },
+      {
+        "comment": "Mitsuru reduce considerablemente la Defensa e inflige daño adicional en cada turno extra de Narumi."
+      }
+    ]
+  },
+  "ritual": {
+    "r0_detail": "Cuando Mitsuru inflige daño con una habilidad o Teúrgia, aplica 1 acumulación de Confinamiento de Escarcha al objetivo. Si usa la misma habilidad que la anterior, aplica 3 acumulaciones más de Confinamiento de Escarcha tras el ataque. Dura 2 turnos. Se acumula hasta 5 veces.\nCuando Mitsuru ataca a un enemigo afectado por Confinamiento de Escarcha, aumenta el Ataque en un 7% por cada acumulación de Confinamiento de Escarcha en el objetivo.\nCuando un aliado usa una habilidad para atacar a un enemigo afectado por Bloqueo de Nieve, activa Hoja de Hielo.",
+    "r1_detail": "Al inicio de la batalla, aplica 2 acumulaciones de Bloqueo de Nieve a todos los enemigos (estas acumulaciones pueden exceder el límite máximo, se acumulan hasta 2 veces). Este efecto es permanente. Aumenta la probabilidad de recibir golpes críticos en un 10% para los enemigos afectados por Bloqueo de Nieve.",
+    "r2_detail": "Aumenta el daño crítico recibido por los enemigos en estado Reina del Imperio en un 50%. Al transferir Reina del Imperio, transfiere todas las penalizaciones al objetivo.",
+    "r3_detail": "Aumenta el nivel de las habilidades Tempestad helada y Tácticas de Ladrón en 3.",
+    "r4_detail": "Aumenta el daño de Teúrgia en un 20% y aumenta el daño que recibe el objetivo en un 25% más durante 2 turnos.",
+    "r5_detail": "Aumenta el nivel de las habilidades Flor de hielo y Vals Invernal Perforanieves en 3.",
+    "r6_detail": "Aumenta el número máximo de acumulaciones de Confinamiento de Escarcha a 6.\nDuplica la velocidad con la que se llena la barra de Teúrgia de Mitsuru. Al usar una Teúrgia, evoluciona el Bloqueo de Nieve a Confinamiento de Glaciar en el objetivo durante 2 turnos.\nCuando los aliados usan habilidades para atacar a enemigos afectados por Confinamiento de Glaciar, también activan Hoja de Hielo 1 vez más con un 200% de su daño original.\nCuando Mitsuru ataca a enemigos afectados por Confinamiento de Glaciar, aumenta la amplificación de daño final en un 15%.",
+    "r0": "Deber del Capitán",
+    "r1": "C'est Magnifique",
+    "r2": "Reina de la Esgrima",
+    "r3": "¡Ejecución!",
+    "r4": "Detrás de las Mentiras",
+    "r5": "Lado Vulnerable",
+    "r6": "Espíritu Ardiente"
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Rosa Flambergue",
+      "nameSource": "Persona 3 Reload",
+      "nameOriginal": "Rose Flamberge",
+      "namePatch": "Flambarte de Rosa",
+      "skill_name": "Estocada Gélida",
+      "description": "Aumenta el Ataque en un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cuando se aplica Confinamiento de Escarcha a los enemigos, aumenta el daño de Mitsuru en un 17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4% durante 1 turno."
+    },
+    "weapon5-1": {
+      "name": "Longino",
+      "nameSource": "Persona 3 Reload",
+      "nameOriginal": "Longinus",
+      "namePatch": "Longinos",
+      "skill_name": "Ruptura Glacial",
+      "description": "Aumenta la probabilidad de crítico en un 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%.\nCuando se aplica Confinamiento de Escarcha a los enemigos, aumenta el Ataque del grupo en un 18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3% durante 2 turnos.\nTras activar la Teúrgia de Mitsuru, aumenta el daño crítico del grupo en un 18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3% y el daño crítico de Mitsuru en un 14.7%/19.3%/19.3%/23.9%/23.9%/28.5%/28.5% durante 2 turnos."
+    }
+  }
+}

@@ -17,8 +17,8 @@ function isTierListMode() {
     if (forcedMode === 'maker') return false;
 
     const path = String(window.location.pathname || '').toLowerCase();
-    if (/^\/(kr|en|jp|cn)\/tier-maker\/?$/.test(path) || /^\/tier-maker\/?$/.test(path)) return false;
-    if (/^\/(kr|en|jp|cn)\/tier\/?$/.test(path) || /^\/tier\/?$/.test(path)) return true;
+    if (/^\/(kr|en|jp|cn|es)\/tier-maker\/?$/.test(path) || /^\/tier-maker\/?$/.test(path)) return false;
+    if (/^\/(kr|en|jp|cn|es)\/tier\/?$/.test(path) || /^\/tier\/?$/.test(path)) return true;
 
     return new URLSearchParams(window.location.search).get('list') !== 'false';
 }

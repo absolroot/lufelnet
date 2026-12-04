@@ -16,8 +16,15 @@ layout: null
         window.SITE_BASEURL = '{{ site.baseurl }}';
         window.BASE_URL = '{{ site.baseurl }}';
         (function () {
-            var pathMatch = String(window.location.pathname || '').match(/^\/(kr|en|jp|cn)(\/|$)/i);
-            var lang = pathMatch ? String(pathMatch[1] || '').toLowerCase() : 'kr';
+            var pathMatch = String(window.location.pathname || '').match(/^\/(kr|en|jp|cn|es)(\/|$)/i);
+            var lang = pathMatch ? pathMatch[1].toLowerCase() : 'kr';
+            if (!pathMatch) {
+                try {
+                    var explicit = new URLSearchParams(location.search).get('lang');
+                    if (explicit === 'es' || (!explicit && localStorage.getItem('preferredDisplayLanguage') === 'es')) lang = 'es';
+                } catch (_) {}
+            }
+            if (lang === 'es') window.__LUFEL_SPANISH_PAGE__ = { scope: 'home', dataLanguage: 'en' };
             window.__SEO_PATH_LANG__ = lang;
             window.__SEO_CONTEXT_HINT__ = {
                 domain: 'not-found',
@@ -29,6 +36,7 @@ layout: null
     <script src="{{ site.baseurl }}/assets/js/seo/context-resolver.js?h={{ site.data.asset_versions.files['/assets/js/seo/context-resolver.js'] }}"></script>
     <script src="{{ site.baseurl }}/assets/js/seo/url-normalizer.js?h={{ site.data.asset_versions.files['/assets/js/seo/url-normalizer.js'] }}"></script>
     <script src="{{ site.baseurl }}/assets/js/seo/engine.js?h={{ site.data.asset_versions.files['/assets/js/seo/engine.js'] }}"></script>
+    <script src="{{ site.baseurl }}/i18n/pages/home/es.js?h={{ site.data.asset_versions.files['/i18n/pages/home/es.js'] }}"></script>
     <script src="{{ site.baseurl }}/i18n/service/i18n-service.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-service.js'] }}"></script>
     <script src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -215,7 +223,7 @@ layout: null
                     if (fromParam && ['kr', 'en', 'jp', 'cn'].indexOf(fromParam) !== -1) return fromParam;
 
                     var path = window.location.pathname || '';
-                    var match = path.match(/^\/(kr|en|jp|cn)(\/|$)/);
+                    var match = path.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
                     if (match && match[1]) return match[1];
 
                     var saved = localStorage.getItem('preferredLanguage');
@@ -225,6 +233,7 @@ layout: null
             }
 
             function tr(key, fallbackValue) {
+                if (window.__LUFEL_SPANISH_PAGE__) return window.I18N_PAGE_HOME_ES[key] || fallbackValue;
                 if (typeof window.t === 'function') {
                     return window.t(key, fallbackValue);
                 }
@@ -232,8 +241,8 @@ layout: null
             }
 
             function applyLocalizedText() {
-                var langCode = (typeof window.getCurrentLang === 'function' && window.getCurrentLang()) || detectLangFallback();
-                document.documentElement.lang = langCode === 'jp' ? 'ja' : (langCode === 'kr' ? 'ko' : 'en');
+                var langCode = window.__LUFEL_SPANISH_PAGE__ ? 'es' : (typeof window.getCurrentLang === 'function' && window.getCurrentLang()) || detectLangFallback();
+                document.documentElement.lang = langCode === 'jp' ? 'ja' : (langCode === 'kr' ? 'ko' : langCode === 'cn' ? 'zh-CN' : langCode);
 
                 var title = document.getElementById('notfound-title');
                 var description = document.getElementById('notfound-description');
@@ -243,6 +252,7 @@ layout: null
 
                 if (title) title.textContent = tr('notfound_title', FALLBACK_TEXT.notfound_title);
                 if (description) description.textContent = tr('notfound_description', FALLBACK_TEXT.notfound_description);
+                if (homeLink && langCode === 'es') homeLink.href = window.BASE_URL + '/es/';
                 if (homeLink) homeLink.textContent = tr('notfound_home', FALLBACK_TEXT.notfound_home);
                 if (backButton) backButton.textContent = tr('notfound_back', FALLBACK_TEXT.notfound_back);
                 if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
@@ -272,13 +282,13 @@ layout: null
                         window.history.back();
                         return;
                     }
-                    window.location.href = '{{ site.baseurl }}/';
+                    window.location.href = document.getElementById('home-link').href;
                 });
             }
 
             (async function () {
                 try {
-                    if (typeof window.initPageI18n === 'function') {
+                    if (!window.__LUFEL_SPANISH_PAGE__ && typeof window.initPageI18n === 'function') {
                         await window.initPageI18n('home');
                     }
                 } catch (_) { }

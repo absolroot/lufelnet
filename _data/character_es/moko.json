@@ -1,0 +1,70 @@
+{
+  "battleEntryStats": "· Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Apoyo de Psicoquinesis especializado en Sueño",
+  "review": {
+    "review": "Tomoko se especializa en causar Sueño. Muchos jefes son inmunes a las dolencias mentales, por lo que cuesta aprovecharla en combates de puntuación.\n\nCon la segunda habilidad otorga Canción de Ánimo a un aliado. Con la tercera hace que el enemigo reciba más daño en el siguiente golpe. La primera sirve para recuperar acumulaciones de Hoja Verde.\n\nAjusta su Velocidad para que actúe en tercer lugar, justo antes de tu atacante principal. Así este podrá aprovechar el aumento de daño del siguiente golpe.",
+    "pros": [
+      "Puede causar Sueño.",
+      "Puede aumentar la precisión de dolencias de sus aliados."
+    ],
+    "cons": [
+      "Tiene pocas oportunidades de destacar.",
+      "Las dolencias mentales tienen menos utilidad en los modos de puntuación.",
+      "Su aumento de daño recibido solo dura un impacto."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Melodía Psíquica",
+      "description": "Inflige daño de Psicoquinesis a todos los enemigos equivalente al 91.5%/100.9%/95.3%/104.7% del Ataque y obtiene 2 acumulaciones de Hoja Verde."
+    },
+    "skill2": {
+      "name": "Animándote",
+      "description": "Consume 2 acumulaciones de Hoja Verde para otorgar Canción de Ánimo a otro aliado durante 2 turnos.\nCanción de Ánimo aumenta el Ataque del objetivo un 30% y añade una cantidad equivalente al 30% del Ataque de Tomoko (hasta 1171/1291/1219/1339). También aumenta la precisión de dolencias un 15%."
+    },
+    "skill3": {
+      "name": "Canción de Cuna del Espíritu",
+      "description": "Consume 2 acumulaciones de Hoja Verde. Tiene un 78.1%/86.1%/81.3%/89.3% de probabilidad de causar Sueño a un enemigo durante 1 turno. Si tiene éxito, el objetivo recibe un 29.3%/32.3%/30.5%/33.5% más de daño en el próximo ataque durante 1 turno. Si falla, el próximo daño que reciba aumenta un 14.6%/16.1%/15.2%/16.7% durante 1 turno."
+    },
+    "skill_highlight": {
+      "name": "HIGHLIGHT",
+      "description": "Causa Sueño a un enemigo durante 1 turno y aumenta el próximo daño que reciba un 32.8%/36.2%/34.1%/37.5%."
+    },
+    "passive1": {
+      "name": "Espíritu de cuerpo",
+      "description": "Después de usar una habilidad en un aliado, aumenta el daño de ese aliado un 6.0% durante 2 turnos."
+    },
+    "passive2": {
+      "name": "Insulto a la Lesión",
+      "description": "El equipo inflige un 36.0% más de daño a enemigos con dolencias mentales."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Coronas sombrías",
+      "skill_name": "Llamada al sueño",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al consumir Hoja Verde, aumenta el Ataque un 19.0%/24.0%/24.0%/29.0%/29.0%/34.0%/34.0% durante 2 turnos."
+    },
+    "weapon5-1": {
+      "name": "Sueño y pesadilla",
+      "skill_name": "Ilusión Sinfónica",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. La probabilidad de causar Sueño aumenta un 41.0%/54.0%/54.0%/67.0%/67.0%/80.0%/80.0%. Al usar una habilidad en un aliado, el Ataque de ese aliado aumenta un 21.0%/27.0%/27.0%/33.0%/33.0%/39.0%/39.0% durante 2 turnos."
+    }
+  },
+  "ritual": {
+    "r0": "Autorenovación",
+    "r0_detail": "Tomoko empieza el combate con 4 acumulaciones de Hoja Verde. Puede reunir hasta 5. Cada 2 acciones obtiene 1 acumulación.",
+    "r1": "Buen Ahorro",
+    "r1_detail": "Cuando Tomoko consume Hoja Verde, restaura al aliado con menos PS una cantidad equivalente al 15% de su Ataque.",
+    "r2": "Cambio de turno",
+    "r2_detail": "Autorenovación pasa a otorgar 1 acumulación de Hoja Verde en cada acción.",
+    "r3": "Dar lo Mejor de Uno Mismo",
+    "r3_detail": "Aumenta en 2 los niveles de Melodía Psíquica y Animándote.",
+    "r4": "Canción de Cuna Persistente",
+    "r4_detail": "Mejora el HIGHLIGHT. El próximo daño que reciba el objetivo aumenta un 24%.",
+    "r5": "Desafío Diario",
+    "r5_detail": "Aumenta en 2 los niveles de Canción de Cuna del Espíritu y Tácticas de Ladrón.",
+    "r6": "Tono Festivo",
+    "r6_detail": "Canción de Ánimo aumenta el daño de un aliado un 20% y su precisión de dolencias un 15%."
+  }
+}

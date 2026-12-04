@@ -1,0 +1,94 @@
+{
+  "battleEntryStats": "· Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Apoyo que modifica las debilidades enemigas",
+  "review": {
+    "review": "Futaba, de Persona 5, fue la primera ladrona limitada de 5★ capaz de modificar las debilidades enemigas. **Su tercera habilidad cambia la afinidad del objetivo: resistente (×0,5) pasa a normal (×1,0), normal pasa a débil (×1,2) y las debilidades existentes se potencian (×1,45).**\n\nPara usarla necesita **Tormenta de datos**, que se obtiene al alcanzar el 100% de Progreso de Análisis. Si el enemigo no tiene una debilidad natural, usa la segunda habilidad para acumular progreso.\n\n**La primera habilidad reduce mucho la Defensa** cuando los aliados golpean una debilidad. Contra un enemigo que vaya a recibir esos golpes, conviene empezar con ella y reunir el progreso restante mediante turnos adicionales u otros medios.",
+    "pros": [
+      "Modifica las debilidades de los enemigos.",
+      "Reduce considerablemente la Defensa de todos los enemigos.",
+      "Sus niveles de Conciencia añaden efectos útiles."
+    ],
+    "cons": [
+      "Puede tardar en habilitar su tercera habilidad.",
+      "Sus efectos negativos se pierden cuando un enemigo es derrotado y otro ocupa su lugar."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "¡Prueba de intrusión completada!",
+      "description": "Reduce la Defensa de todos los enemigos un 6% durante 3 turnos. Por cada 100 puntos de Ataque de Futaba, la reduce un 0.53% adicional (se tienen en cuenta hasta 4600/5060/5980/6440 puntos de Ataque). Si el enemigo recibe daño por debilidad, se duplica el efecto de esta reducción. Cuando Futaba tiene un 100% de Progreso de Análisis, también otorga Tormenta de datos a todos los aliados durante 2 turnos."
+    },
+    "skill2": {
+      "name": "¡Vulnerabilidad Encontrada!",
+      "description": "Aumenta un 6% el daño que recibe un enemigo durante 3 turnos. Por cada 100 puntos de Ataque de Futaba, el aumento es un 0.57% mayor (se tienen en cuenta hasta 4600/5060/5980/6440 puntos de Ataque). Cuando un aliado inflige daño al objetivo afectado con una habilidad, Resonancia, HIGHLIGHT o Teúrgia, Futaba obtiene un 20% de Progreso de Análisis. Si tiene un 100% de progreso, también otorga Tormenta de datos a todos los aliados durante 2 turnos."
+    },
+    "skill3": {
+      "name": "¡Enlace de Datos Establecido!",
+      "description": "Solo se puede usar mientras los aliados tengan Tormenta de datos. Aumenta el Ataque de un aliado en 270/297/302/329 durante 2 turnos, más 21.7 puntos por cada 100 de Ataque de Futaba (hasta 4600/5060/5980/6440 puntos de Ataque). Aplica Virus a todos los enemigos durante 1 turno según el elemento del aliado seleccionado.\nVirus modifica la afinidad enemiga: anular, repeler o absorber pasa a resistir. Resistir pasa a normal, y normal pasa a debilidad. Los elementos a los que ya sea débil infligen un 25% más de daño por debilidad."
+    },
+    "skill_highlight": {
+      "name": "Mejora de atributos",
+      "description": "Aumenta los atributos de todos los aliados en una cantidad equivalente al 20% del atributo correspondiente de Futaba."
+    },
+    "passive1": {
+      "name": "Programación Pro",
+      "description": "Al inicio del combate, Futaba obtiene un 100% de Progreso de Análisis."
+    },
+    "passive2": {
+      "name": "Rootkit",
+      "description": "Mientras Tormenta de datos esté activa, otorga a todos los aliados un escudo equivalente al 30.0% del Ataque de Futaba durante 3 turnos."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Cyberdeck Pro",
+      "skill_name": "Malware Polimórfico",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cuando Futaba aplica Virus a un enemigo, el objetivo recibe un 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% más de daño durante 2 turnos."
+    },
+    "weapon5-1": {
+      "name": "Technomage Ultra FS",
+      "skill_name": "Una CPU modesta",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Cuando un aliado inflige daño por debilidad, su Ataque aumenta un 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% durante 2 turnos. Cuando Futaba aplica un efecto negativo con una habilidad, el daño crítico que recibe el enemigo aumenta un 7.6%/9.9%/9.9%/12.2%/12.2%/14.5%/14.5% durante 3 turnos. Se acumula hasta 2 veces."
+    }
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el Ataque de todos los navegantes."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el daño crítico de todos los navegantes."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Sobrecarga",
+        "desc": "Reduce en 4 acciones la preparación de ¡Enlace de Datos Establecido! Al usarla, obtiene un 20.0%/30.0%/40.0% de Progreso de Análisis. La habilidad también aumenta el daño del objetivo un 30.0%/45.0%/60.0% y su daño crítico un 30.0%/45.0%/60.0% durante 2 turnos."
+      },
+      {
+        "name": "Red celeste",
+        "desc": "Al inicio del primer turno de los aliados, Futaba usa automáticamente ¡Prueba de intrusión completada! Mientras Tormenta de datos esté activa, cada vez que un mismo aliado inflija daño de 2 elementos distintos con habilidades de Persona, aumenta la amplificación de daño total del equipo un 3.0%/4.5%/6.0% más un 4% por nivel de Conciencia, y su Ataque un 6.0%/9.0%/12.0% más un 8% por nivel de Conciencia. Dura 2 turnos y se acumula hasta 2 veces."
+      }
+    ]
+  },
+  "ritual": {
+    "r0_detail": "Después de que un aliado use una habilidad, Futaba obtiene un 5% de Progreso de Análisis. Además, cuando un aliado inflige daño de debilidad con una habilidad, Resonancia, Destacado o Teúrgia, Futaba obtiene un 20% más de Progreso de Análisis.\nCuando Tormenta de datos está activa, aumenta el daño del equipo en un 10%/15%/20% según el nivel de Futaba (el efecto cambia al Nv. 1/50/70, respectivamente); si se inflige daño de debilidad, se duplica este aumento de daño.",
+    "r1_detail": "Cuando el Progreso de Análisis de Futaba alcanza el 100% o cuando Tormenta de datos está activa, aumenta la probabilidad de crítico de los aliados un 12%.",
+    "r2_detail": "Cuando un aliado ataca a un enemigo que ha sido debilitado por Futaba, aumenta el Ataque en un 25%.\nAdemás, si algún aliado recibe un daño que lo derrotaría, sobrevivirá al ataque con 1 PS y otorgará un escudo a todos los aliados durante 3 turnos equivalente al 20% del Ataque de Futaba. Este efecto se activa una vez por batalla.",
+    "r3_detail": "Aumenta los niveles de habilidad de ¡Enlace de Datos Establecido! y ¡Vulnerabilidad Encontrada! en 3.",
+    "r4_detail": "Cuando un aliado usa un HIGHLIGHT o Teúrgia, Futaba obtiene 1 acumulación de Falla de Seguridad. Se acumula hasta 2 veces.\nCuando Futaba usa ¡Prueba de intrusión completada! o ¡Vulnerabilidad Encontrada!, consume todas las acumulaciones de Falla de Seguridad para aumentar el efecto en un 8% por cada acumulación.",
+    "r5_detail": "Aumenta el nivel de habilidad de ¡Prueba de intrusión completada! en 3.",
+    "r6_detail": "Cuando Futaba usa ¡Enlace de Datos Establecido!, afecta a todos los aliados y también inflige Virus a todos los enemigos según el atributo de un aliado (los Virus del mismo atributo no se acumulan).\nAumenta la duración de Tormenta de datos a 3 turnos, aumenta el daño de debilidad de los aliados en un 10% y el daño infligido en un 25%.",
+    "r0": "Escaneo de Datos",
+    "r1": "Optimización de Carga",
+    "r2": "Redundancia de Almacenamiento",
+    "r3": "Código Elegante",
+    "r4": "Exploit de Día Cero",
+    "r5": "Maestro Descifrador de Códigos",
+    "r6": "Hacker Nivel Mago"
+  }
+}

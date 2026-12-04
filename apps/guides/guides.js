@@ -31,7 +31,7 @@ const Guides = {
         if (!this.searchRequests.has(lang)) {
             const load = this.readData(`search-${lang}.json`).catch(async () => {
                 const rows = await this.fullList();
-                return Object.fromEntries(rows.map(row => [row.id, row.searchContent?.[lang] || row.searchContent?.kr || '']));
+                return Object.fromEntries(rows.map(row => [row.id, row.searchContent?.[lang] || row.searchContent?.[lang === 'es' ? 'en' : 'kr'] || '']));
             }).then(text => this.searchText.set(lang, text)).catch(error => {
                 this.searchRequests.delete(lang);
                 throw error;
@@ -93,7 +93,7 @@ const Guides = {
      * Normalize language value to supported set
      */
     normalizeLang(lang) {
-        const supported = ['kr', 'en', 'jp', 'cn'];
+        const supported = ['kr', 'en', 'jp', 'cn', 'es'];
         const normalized = String(lang || '').toLowerCase();
         return supported.includes(normalized) ? normalized : 'kr';
     },
@@ -102,7 +102,7 @@ const Guides = {
      * Get language from SEO path if present
      */
     getPathLang() {
-        const pathMatch = String(window.location.pathname || '').match(/^\/(kr|en|jp|cn)(\/|$)/i);
+        const pathMatch = String(window.location.pathname || '').match(/^\/(kr|en|jp|cn|es)(\/|$)/i);
         return pathMatch ? pathMatch[1].toLowerCase() : '';
     },
 
@@ -114,7 +114,7 @@ const Guides = {
         const params = new URLSearchParams(window.location.search || '');
         const path = String(window.location.pathname || '/');
         const lowerPath = path.toLowerCase();
-        const supported = ['kr', 'en', 'jp', 'cn'];
+        const supported = ['kr', 'en', 'jp', 'cn', 'es'];
 
         const pathLang = this.getPathLang();
         const queryLang = String(params.get('lang') || '').toLowerCase();
@@ -122,7 +122,7 @@ const Guides = {
 
         const isLegacyView = /^\/article\/view\/?$/.test(lowerPath);
         const legacyDetailMatch = path.match(/^\/article\/([^\/?#]+)\/?$/i);
-        const canonicalDetailMatch = path.match(/^\/(kr|en|jp|cn)\/article\/([^\/?#]+)\/?$/i);
+        const canonicalDetailMatch = path.match(/^\/(kr|en|jp|cn|es)\/article\/([^\/?#]+)\/?$/i);
 
         if (isLegacyView && effectiveLang) {
             const queryGuideId = sanitizeGuideId(params.get('id'));
@@ -166,7 +166,7 @@ const Guides = {
      * Detect current language from i18n service or URL/storage fallback
      */
     detectLanguage() {
-        const supported = ['kr', 'en', 'jp', 'cn'];
+        const supported = ['kr', 'en', 'jp', 'cn', 'es'];
         const pathLang = this.getPathLang();
         if (supported.includes(pathLang)) {
             this.currentLang = pathLang;
@@ -540,7 +540,7 @@ const Guides = {
      * Get filtered and sorted list
      */
     getFilteredList(lang) {
-        let filtered = [...this.list];
+        let filtered = this.list.filter(guide => !guide.published_languages || guide.published_languages.includes(lang));
 
         if (this.activeCategory !== 'all') {
             filtered = filtered.filter((guide) => guide.category === this.activeCategory);
@@ -549,7 +549,7 @@ const Guides = {
         if (this.searchQuery) {
             const query = this.searchQuery.toLowerCase();
             filtered = filtered.filter((guide) => {
-                const title = (guide.titles?.[lang] || guide.titles?.kr || '').toLowerCase();
+                const title = (guide.titles?.[lang] || guide.titles?.[lang === 'es' ? 'en' : 'kr'] || '').toLowerCase();
                 const searchContent = (this.searchText.get(lang)?.[guide.id] || '').toLowerCase();
                 return title.includes(query) || searchContent.includes(query);
             });
@@ -576,7 +576,8 @@ const Guides = {
         }
 
         if (guide.hasPage !== false) {
-            return `/${safeLang}/article/${guideId}/`;
+            const spanishBody = guide.published_languages?.includes('es') ?? guide.spanishBody;
+            return `/${safeLang === 'es' && !spanishBody ? 'en' : safeLang}/article/${guideId}/`;
         }
         return `/article/view/?id=${guideId}`;
     },
@@ -603,8 +604,8 @@ const Guides = {
      */
     renderCard(guide, lang) {
         const untitled = this.getI18nText('untitled', 'Untitled');
-        const title = guide.titles?.[lang] || guide.titles?.kr || guide.title || untitled;
-        const excerpt = guide.excerpts?.[lang] || guide.excerpts?.kr || '';
+        const title = guide.titles?.[lang] || guide.titles?.[lang === 'es' ? 'en' : 'kr'] || guide.title || untitled;
+        const excerpt = guide.excerpts?.[lang] || guide.excerpts?.[lang === 'es' ? 'en' : 'kr'] || '';
         const categoryLabel = this.getCategoryLabel(guide.category, lang);
         const catClass = guide.category ? ` cat-${guide.category}` : '';
         const date = this.formatDate(guide.date, lang);
@@ -628,6 +629,7 @@ const Guides = {
                     ${excerpt ? `<p class="guide-card-excerpt">${excerpt}</p>` : ''}
                     <div class="guide-card-meta">
                         <span class="guide-card-date">${date}</span>
+                        ${lang === 'es' && !guide.published_languages && !guide.spanishBody ? '<span>En inglés</span>' : ''}
                         ${guide.author ? `<span class="guide-card-author">${guide.author}</span>` : ''}
                     </div>
                 </div>
@@ -694,8 +696,8 @@ const Guides = {
 
         const lang = this.currentLang;
         const untitled = this.getI18nText('untitled', 'Untitled');
-        const title = guide.titles?.[lang] || guide.titles?.kr || guide.title || untitled;
-        const content = guide.contents?.[lang] || guide.contents?.kr || '';
+        const title = guide.titles?.[lang] || guide.titles?.[lang === 'es' ? 'en' : 'kr'] || guide.title || untitled;
+        const content = guide.contents?.[lang] || guide.contents?.[lang === 'es' ? 'en' : 'kr'] || '';
         const categoryLabel = this.getCategoryLabel(guide.category, lang);
         const date = this.formatDate(guide.date, lang);
         const author = guide.author || '';
@@ -739,7 +741,7 @@ const Guides = {
                         <div class="nitro-ad-slot-frame">
                             <div id="guide-meta-banner" class="nitro-ad-slot" data-nitro-ad data-nitro-format="leaderboard"></div>
                             <div class="nitro-ad-placeholder" data-nitro-ad-placeholder aria-hidden="true">
-                                <span data-i18n="footer.advertisement">Advertisement</span>
+                                <span data-i18n="footer.advertisement">${lang === 'es' ? 'Publicidad' : 'Advertisement'}</span>
                             </div>
                         </div>
                     </div>
@@ -858,7 +860,7 @@ const Guides = {
 
         if (days < 14) {
             const weeks = Math.floor(days / 7);
-            const weekKey = lang === 'en' && weeks > 1 ? 'dateWeeksAgoPlural' : 'dateWeeksAgoSingular';
+            const weekKey = (lang === 'en' || lang === 'es') && weeks > 1 ? 'dateWeeksAgoPlural' : 'dateWeeksAgoSingular';
             return this.formatTemplate(
                 this.getI18nText(weekKey, '{value} weeks ago'),
                 weeks
@@ -874,7 +876,7 @@ const Guides = {
     getGuideIdFromUrl() {
         const path = String(window.location.pathname || '');
 
-        const canonicalMatch = path.match(/^\/(?:kr|en|jp|cn)\/article\/([^\/?#]+)\/?$/i);
+        const canonicalMatch = path.match(/^\/(?:kr|en|jp|cn|es)\/article\/([^\/?#]+)\/?$/i);
         if (canonicalMatch && canonicalMatch[1]) {
             try {
                 return decodeURIComponent(canonicalMatch[1]);

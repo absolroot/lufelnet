@@ -6,11 +6,12 @@
     let currentMapId = 'palace';
     let currentCategoryId = '';
     let selectedMapItem = null;
+    let selectionRevision = 0;
 
     window.MapSelectPanel = {
         // 언어에 따른 파일 배열 선택 (file_en, file_jp, 폴백은 file)
         getFileForLang(submap, lang) {
-            if (lang === 'en' && submap.file_en && submap.file_en.length > 0) {
+            if ((lang === 'en' || lang === 'es') && submap.file_en && submap.file_en.length > 0) {
                 return submap.file_en;
             } else if (lang === 'jp' && submap.file_jp && submap.file_jp.length > 0) {
                 return submap.file_jp;
@@ -69,6 +70,7 @@
                     tab.classList.add('active');
                     
                     const newMapId = tab.dataset.mapId;
+                    selectionRevision++;
                     
                     // 이전 맵 정보 저장 (다른 탭으로 이동하는 경우)
                     if (currentMapId && currentMapId !== newMapId && currentCategoryId) {
@@ -86,7 +88,7 @@
                     document.getElementById('map-list').innerHTML = '';
                     
                     // 저장된 맵 복원 시도
-                    const restored = await this.restoreSavedMap(currentMapId);
+                    const restored = this.restoreSavedMap(currentMapId);
                     if (!restored) {
                         // 저장된 맵이 없으면 첫 번째 맵 로드
                         await this.loadFirstMap(currentMapId);
@@ -196,6 +198,8 @@
             currentMap.categories.forEach(category => {
                 const option = document.createElement('div');
                 option.className = 'category-option';
+                option.setAttribute('role', 'button');
+                option.tabIndex = 0;
                 option.dataset.value = category.id;
                 
                 const categoryName = window.MapsI18n.getMapName(category, lang);
@@ -203,7 +207,7 @@
                 
                 if (iconPath) {
                     option.innerHTML = `
-                        <img src="${iconPath}" alt="${categoryName}" class="category-icon">
+                        <img src="${iconPath}" alt="" class="category-icon">
                         <span>${categoryName}</span>
                     `;
                 } else {
@@ -211,6 +215,7 @@
                 }
                 
                 option.addEventListener('click', () => {
+                    selectionRevision++;
                     currentCategoryId = category.id;
                     this.updateSelectedOption(category.id, categoryName, iconPath);
                     this.updateMapList();
@@ -269,6 +274,7 @@
             if (optionsContainer) {
                 // console.log('드롭다운 열기');
                 optionsContainer.style.display = 'block';
+                document.querySelector('.selected-category-option')?.setAttribute('aria-expanded', 'true');
             } else {
                 console.warn('optionsContainer를 찾을 수 없습니다.');
             }
@@ -277,8 +283,12 @@
         closeCategoryDropdown() {
             const optionsContainer = document.getElementById('category-options-container');
             if (optionsContainer) {
+                const returnFocus = optionsContainer.contains(document.activeElement);
                 // console.log('드롭다운 닫기');
                 optionsContainer.style.display = 'none';
+                const trigger = document.querySelector('.selected-category-option');
+                trigger?.setAttribute('aria-expanded', 'false');
+                if (returnFocus) trigger?.focus();
             }
         },
 
@@ -367,7 +377,10 @@
             const item = document.createElement('div');
             item.className = hasSubmaps ? 'map-item has-submaps' : 'map-item';
             item.dataset.submapId = submap.id;
-            if (hasFile) {
+            item.setAttribute('role', 'button');
+            item.tabIndex = 0;
+            if (hasSubmaps) item.setAttribute('aria-expanded', 'false');
+            if (hasFile && !hasSubmaps) {
                 // file이 배열인 경우 첫 번째 파일을 dataset.file에 저장하고, 전체 배열을 dataset.files에 JSON으로 저장
                 if (Array.isArray(fileForLang)) {
                     const firstFile = fileForLang[0] || '';
@@ -397,8 +410,10 @@
                 // 서브메뉴는 item 밖에 생성
                 const subList = document.createElement('div');
                 subList.className = 'map-sub-list';
+                subList.inert = true;
                 subList.dataset.parentId = submap.id;
                 
+                if (hasFile) this.renderSubMapItem(subList, { ...submap, submaps: [] }, lang);
                 submap.submaps.forEach(nestedSubmap => {
                     this.renderSubMapItem(subList, nestedSubmap, lang);
                 });
@@ -408,6 +423,8 @@
                     e.stopPropagation();
                     item.classList.toggle('expanded');
                     const isExpanded = item.classList.contains('expanded');
+                    item.setAttribute('aria-expanded', String(isExpanded));
+                    item.nextElementSibling.inert = !isExpanded;
 
                     // 서브메뉴 토글 시 활성화된 항목의 빨간 폴리곤 처리
                     const subList = item.nextElementSibling;
@@ -453,7 +470,10 @@
             const item = document.createElement('div');
             item.className = hasSubmaps ? 'map-sub-item has-submaps' : 'map-sub-item';
             item.dataset.submapId = submap.id;
-            if (hasFile) {
+            item.setAttribute('role', 'button');
+            item.tabIndex = 0;
+            if (hasSubmaps) item.setAttribute('aria-expanded', 'false');
+            if (hasFile && !hasSubmaps) {
                 // file이 배열인 경우 첫 번째 파일을 dataset.file에 저장하고, 전체 배열을 dataset.files에 JSON으로 저장
                 if (Array.isArray(fileForLang)) {
                     const firstFile = fileForLang[0] || '';
@@ -478,8 +498,10 @@
                 // 서브메뉴는 item 밖에 생성
                 const subList = document.createElement('div');
                 subList.className = 'map-sub-list';
+                subList.inert = true;
                 subList.dataset.parentId = submap.id;
                 
+                if (hasFile) this.renderSubMapItem(subList, { ...submap, submaps: [] }, lang);
                 submap.submaps.forEach(nestedSubmap => {
                     this.renderSubMapItem(subList, nestedSubmap, lang);
                 });
@@ -489,6 +511,8 @@
                     e.stopPropagation();
                     item.classList.toggle('expanded');
                     const isExpanded = item.classList.contains('expanded');
+                    item.setAttribute('aria-expanded', String(isExpanded));
+                    item.nextElementSibling.inert = !isExpanded;
 
                     // 서브메뉴 토글 시 활성화된 항목의 빨간 폴리곤 처리
                     const subList = item.nextElementSibling;
@@ -550,7 +574,7 @@
         },
 
         // 저장된 맵 복원
-        async restoreSavedMap(mapId) {
+        restoreSavedMap(mapId) {
             const saved = this.getSavedMapState();
             if (saved && saved.mapId === mapId && saved.mapFile) {
                 // 저장된 카테고리와 맵 파일 확인
@@ -580,21 +604,10 @@
                     // 맵 리스트 업데이트
                     this.updateMapList();
                     
-                    // 저장된 맵 파일이 존재하는지 확인
-                    const fileExists = await window.MapsCore.checkFileExists(
-                        `${window.MapsCore.getPaths().MAP_DATA_PATH}${saved.mapFile}`
-                    );
-                    
-                    if (fileExists) {
-                        // 저장된 맵 로드
-                        setTimeout(() => {
-                            const mapItem = document.querySelector(`[data-file="${saved.mapFile}"]`);
-                            if (mapItem) {
-                                this.selectMapItem(mapItem, saved.mapFile);
-                            } else {
-                                window.MapsCore.loadMap(saved.mapFile);
-                            }
-                        }, 100);
+                    const item = Array.from(document.querySelectorAll('#map-list [data-file]'))
+                        .find(node => node.dataset.file === saved.mapFile);
+                    if (item) {
+                        item.click();
                         return true;
                     }
                 }
@@ -629,18 +642,16 @@
             
             this.updateMapList();
             
+            const revision = selectionRevision;
             const firstMap = await window.MapsCore.findFirstAvailableSubmap(firstCategory.submaps || []);
-            if (firstMap && firstMap.file) {
-                setTimeout(() => {
-                    // file이 배열인 경우 첫 번째 파일로 검색
-                    const searchFile = Array.isArray(firstMap.file) ? firstMap.file[0] : firstMap.file;
-                    const mapItem = document.querySelector(`[data-file="${searchFile}"]`);
-                    if (mapItem) {
-                        this.selectMapItem(mapItem, firstMap.file);
-                    } else {
-                        window.MapsCore.loadMap(firstMap.file);
-                    }
-                }, 100);
+            if (selectionRevision !== revision) return;
+            const item = firstMap && Array.from(document.querySelectorAll('#map-list [data-submap-id]'))
+                .find(node => node.dataset.submapId === firstMap.id && node.dataset.file);
+            if (item) {
+                item.click();
+            } else {
+                const loading = document.getElementById('loading');
+                if (loading) loading.style.display = 'none';
             }
         },
 
@@ -752,7 +763,30 @@
 
         // 맵 아이템 선택
         // fallbackFile: kr 파일 배열 (폴백용, 옵션)
-        selectMapItem(item, file, fallbackFile = null) {
+        async selectMapFromURL(mapInfo) {
+            const file = this.getFileForLang(mapInfo, window.MapsI18n.getCurrentLanguage());
+            if (!file?.length || !mapInfo.parentCategory) return false;
+            currentMapId = mapInfo.parentMap.id;
+            currentCategoryId = mapInfo.parentCategory.id;
+            document.querySelectorAll('.map-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.mapId === currentMapId);
+            });
+            this.updateCategoryDropdown();
+            this.updateMapList();
+            const item = Array.from(document.querySelectorAll('#map-list [data-file]'))
+                .find(node => node.dataset.submapId === mapInfo.id);
+            if (!item) return false;
+            for (let list = item.closest('.map-sub-list'); list; list = list.parentElement.closest('.map-sub-list')) {
+                list.inert = false;
+                list.previousElementSibling?.classList.add('expanded');
+                list.previousElementSibling?.setAttribute('aria-expanded', 'true');
+            }
+            await this.selectMapItem(item, file, mapInfo.file, false);
+            return true;
+        },
+
+        selectMapItem(item, file, fallbackFile = null, updateHistory = true) {
+            selectionRevision++;
             // 모든 active 클래스 제거
             document.querySelectorAll('.map-item.active, .map-sub-item.active').forEach(activeItem => {
                 activeItem.classList.remove('active');
@@ -774,17 +808,19 @@
             // SEO: URL 및 메타 태그 업데이트
             const mapId = item.dataset.submapId;
             if (window.MapsSEO && mapId) {
-                window.MapsSEO.onMapSelected(mapId, currentCategoryId);
+                window.MapsSEO.onMapSelected(mapId, currentCategoryId, updateHistory);
             }
 
             if (window.MapsCore) {
                 // 맵 ID 설정 (위치 저장/복원용)
                 if (mapId) {
-                    window.MapsCore.setCurrentMapId(mapId);
+                    const positionId = currentMapId === 'mementoes' && /^area\d+$/.test(mapId)
+                        ? currentCategoryId + '/' + mapId : mapId;
+                    window.MapsCore.setCurrentMapId(positionId);
                 }
                 // file이 배열이면 배열 전체를 전달, 아니면 단일 파일명 전달
                 // fallbackFile: 폴백용 kr 파일 배열
-                window.MapsCore.loadMap(file, fallbackFile);
+                return window.MapsCore.loadMap(file, fallbackFile);
             }
         },
 
@@ -798,54 +834,7 @@
 
         // 첫 번째 맵 자동 선택
         async autoSelectFirstMap() {
-            if (!window.MapsCore) return;
-            
-            const mapsListData = window.MapsCore.getMapsListData();
-            if (!mapsListData || !mapsListData.maps) {
-                const loadingEl = document.getElementById('loading');
-                if (loadingEl) loadingEl.style.display = 'none';
-                return;
-            }
-            
-            const palaceMap = mapsListData.maps.find(m => m.id === 'palace');
-            if (palaceMap && palaceMap.categories && palaceMap.categories.length > 0) {
-                const firstCategory = palaceMap.categories[0];
-                currentCategoryId = firstCategory.id;
-                
-                const lang = window.MapsI18n.getCurrentLanguage();
-                const categoryName = window.MapsI18n.getMapName(firstCategory, lang);
-                const BASE_URL = typeof window.BASE_URL !== 'undefined' ? window.BASE_URL : '';
-                function normalizePath(base, path) {
-                    const cleanBase = base.replace(/\/+$/, '');
-                    const cleanPath = path.replace(/^\/+/, '');
-                    return cleanBase ? `${cleanBase}/${cleanPath}` : `/${cleanPath}`;
-                }
-                const ICON_PATH = normalizePath(BASE_URL, 'apps/maps/yishijie-icon/');
-                const iconPath = firstCategory.icon ? `${ICON_PATH}${firstCategory.icon}` : '';
-                this.updateSelectedOption(firstCategory.id, categoryName, iconPath);
-                
-                this.updateMapList();
-                
-                const firstMap = await window.MapsCore.findFirstAvailableSubmap(firstCategory.submaps || []);
-                if (firstMap && firstMap.file) {
-                    setTimeout(() => {
-                        // file이 배열인 경우 첫 번째 파일로 검색
-                        const searchFile = Array.isArray(firstMap.file) ? firstMap.file[0] : firstMap.file;
-                        const mapItem = document.querySelector(`[data-file="${searchFile}"]`);
-                        if (mapItem) {
-                            this.selectMapItem(mapItem, firstMap.file);
-                        } else {
-                            window.MapsCore.loadMap(firstMap.file);
-                        }
-                    }, 100);
-                } else {
-                    const loadingEl = document.getElementById('loading');
-                    if (loadingEl) loadingEl.style.display = 'none';
-                }
-            } else {
-                const loadingEl = document.getElementById('loading');
-                if (loadingEl) loadingEl.style.display = 'none';
-            }
+            await this.loadFirstMap('palace');
         },
 
         // UI 번역
@@ -900,6 +889,7 @@
 
                 const closeBtn = document.createElement('button');
                 closeBtn.className = 'bottomsheet-close';
+                closeBtn.setAttribute('aria-label', window.MapsI18n.getCloseLabel());
                 closeBtn.innerHTML = '&times;';
                 closeBtn.addEventListener('click', () => this.closeMobilePanel());
 

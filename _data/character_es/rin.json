@@ -1,0 +1,74 @@
+{
+  "battleEntryStats": "· Guarida de los Ladrones 1 (o superior) / Calificación de la Guarida de los Ladrones / Arma exclusiva",
+  "role": "Especialista en efectos negativos en área",
+  "review": {
+    "review": "Yaoling aplica **efectos negativos a varios enemigos**. Reduce la Defensa, causa Olvido y aumenta el daño que reciben los objetivos.\n\nAl inicio de su turno obtiene acumulaciones de Recuerdo según su Velocidad. También las obtiene con la primera habilidad. Cuando reúne 40, las consume para conseguir Sopa de Meng Po. La sopa permite que la segunda habilidad cause Olvido con una probabilidad base del 100% y duplica el aumento de daño recibido de la tercera. **Dale suficiente Velocidad para obtener la sopa cada 2 turnos de forma fiable.**\n\nOtros personajes también debilitan a varios enemigos, pero pocos pueden causar dolencias mentales. Por eso Yaoling sigue teniendo sitio en algunos equipos.",
+    "pros": [
+      "Reduce la Defensa enemiga y aumenta el daño recibido.",
+      "Puede causar Olvido."
+    ],
+    "cons": [
+      "Requiere mucha Velocidad.",
+      "El aumento de daño recibido de su tercera habilidad y su HIGHLIGHT dura poco."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Ferry del Inframundo",
+      "description": "Inflige daño de Maldición a todos los enemigos equivalente al 73.2%/80.7%/77.7%/85.2% del Ataque. Por cada 10 puntos de Velocidad de Yaoling, reduce la Defensa enemiga un 3% durante 2 turnos, hasta un 49.7%/54.8%/53.5%/58.6%. Obtiene 4 acumulaciones de Recuerdo por cada enemigo atacado."
+    },
+    "skill2": {
+      "name": "Flores de Naihe",
+      "description": "Inflige daño de Maldición a un enemigo equivalente al 97.6%/107.6%/103.6%/113.6% del Ataque. Si el objetivo tiene un efecto negativo, el daño aumenta un 20%. Al consumir Sopa de Meng Po, causa Olvido al objetivo principal durante 2 turnos. Si el objetivo tiene Olvido u otra dolencia mental, el daño que recibe aumenta durante 1 turno un 2% por cada 10 puntos de Velocidad de Yaoling, hasta un 32.3%/32.3%/34.3%/34.3%."
+    },
+    "skill3": {
+      "name": "Danza del León del Olvido",
+      "description": "Inflige daño de Maldición a todos los enemigos equivalente al 78.1%/86.1%/82.9%/90.9% del Ataque y les aplica Lirio araña rojo durante 2 turnos. Al consumir Sopa de Meng Po, se duplica el aumento de daño recibido que otorga Lirio araña rojo.\nLirio araña rojo: los enemigos reciben un 3% más de daño por cada 10 puntos de Velocidad de Yaoling, hasta un 48.5%/53.5%/52.2%/57.2%. Dura 2 turnos o hasta que el objetivo reciba daño 2 veces."
+    },
+    "skill_highlight": {
+      "name": "Highlight",
+      "description": "Inflige daño de Maldición a todos los enemigos equivalente al 146.4%/161.4%/155.4%/170.4% del Ataque y aumenta un 48.8%/53.8%/51.8%/56.8% el daño que reciben. Tiene un 30% de probabilidad de causarles Olvido durante 2 turnos."
+    },
+    "passive1": {
+      "name": "Maestría en Kung Fu",
+      "description": "Cada 2 puntos de Velocidad de Yaoling aumentan su Ataque un 1%, hasta un 90.0%."
+    },
+    "passive2": {
+      "name": "Depende del azar",
+      "description": "Cuando ataca a un enemigo con más del 50% de sus PS, el daño de Maldición que recibe ese enemigo aumenta un 30.0%."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Bastón Solar",
+      "skill_name": "Preparativos de combate",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Tras aplicar un efecto negativo, la Velocidad aumenta en 8/11/11/14/14/17/17 durante 2 turnos. Se acumula hasta 2 veces. Yaoling empieza el combate con 2 acumulaciones."
+    },
+    "weapon5-1": {
+      "name": "Momento infinito",
+      "skill_name": "Signo del Samsara",
+      "description": "Aumenta la Velocidad en 15.0/15.0/20.0/20.0/25.0/25.0/30.0. Tras atacar con una habilidad, aplica Aguas del Olvido al objetivo principal. Durante 1 turno, el daño que recibe el objetivo aumenta un 1.2%/1.6%/1.6%/2.0%/2.0%/2.4%/2.4% por cada 10 puntos de Velocidad de Yaoling. La Velocidad de Yaoling aumenta en 15 durante 2 turnos. Si consume Sopa de Meng Po para usar una habilidad contra un enemigo, aplica este efecto a todos los enemigos."
+    }
+  },
+  "ritual": {
+    "r4_detail": "Mejora el HIGHLIGHT. El aumento de daño recibido se incrementa un 20%. Causa Maldición a todos los enemigos durante 2 turnos.",
+    "r0_detail": "Al actuar Yaoling, obtiene 1 acumulación de Recuerdo por cada 10 puntos de Velocidad (hasta 18 acumulaciones por turno). Cuando Recuerdo alcanza las 40 acumulaciones, se consumen todas para obtener 1 acumulación de Sopa de Meng Po.\nAl usar una habilidad, consume 1 acumulación de Sopa de Meng Po para tener un 50% de probabilidad de infligir Olvido a 1 enemigo durante 1 turno, y potencia los efectos de Flores de Naihe y Danza del León del Olvido.",
+    "r1_detail": "Al comenzar la batalla, obtén 1 acumulación de Sopa de Meng Po.",
+    "r2_detail": "Aumenta el Ataque en un 10% por cada efecto negativo aplicado a los enemigos durante 2 turnos. Se acumula hasta 5 veces.",
+    "r3_detail": "Aumenta los niveles de habilidad de Danza del León del Olvido y Tácticas de Ladrón en 3.",
+    "r5_detail": "Aumenta los niveles de habilidad de Ferry del Inframundo y Flores de Naihe en 3.",
+    "r6_detail": "Al consumir Sopa de Meng Po, aumenta el daño de Maldición del equipo en un 20% durante 1 turno. Además, hay un 60% de probabilidad de obtener 1 acumulación de Sopa de Meng Po. Este efecto no se activará de nuevo en el siguiente turno.",
+    "r0": "Diosa del Olvido",
+    "r1": "Camino al Renacimiento",
+    "r2": "Segador de Almas",
+    "r3": "Más Allá de la Curva",
+    "r4": "Resultados del Entrenamiento",
+    "r5": "Medicina de Meng Po",
+    "r6": "Destellos Carmesí"
+  },
+  "operation": {
+    "note": [
+      "· Ajusta la rotación según la reducción de Defensa aplicada al enemigo."
+    ]
+  }
+}

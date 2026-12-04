@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["잭 오 랜턴"] = {
+  "es_detail_ready": true,
   "id": "111",
   "key": "잭 오 랜턴",
   "name": "잭 오 랜턴",
   "name_en": "Jack-o'-Lantern",
+  "name_es": "Jack-o'-Lantern",
   "name_jp": "ジャックランタン",
   "grade": "1",
   "star": "2",
@@ -24,9 +26,11 @@ window.personaFiles["잭 오 랜턴"] = {
     {
       "name": "트릭커의 기쁨",
       "name_en": "Feast of Fools",
+      "name_es": "Festín de los necios",
       "name_jp": "嘲弄者の狂宴",
       "desc": "공격력이 2.9% 증가한다. 적 다운 시 2턴 동안 주는 화염 속성 대미지가 20% 증가한다.",
       "desc_en": "Increase Attack by 2.9%. After knocking down a foe, increase Fire damage by 20% for 2 turns.",
+      "desc_es": "Aumenta el Ataque un 2.9%. Al derribar a un enemigo, aumenta el daño de Fuego un 20% durante 2 turnos.",
       "desc_jp": "攻撃力が２.９%上昇する。敵をダウンさせた時、２ターンの間、自身の火炎属性の与ダメージが２０%上昇する。",
       "name_cn": "愚弄者的狂欢",
       "desc_cn": "攻击力提升2.9%。造成击倒后，造成的火焰属性伤害提升20%，效果持续2回合。"
@@ -34,9 +38,11 @@ window.personaFiles["잭 오 랜턴"] = {
     {
       "name": "트릭커의 기쁨Ⅰ",
       "name_en": "Feast of Fools I",
+      "name_es": "Festín de los necios I",
       "name_jp": "嘲弄者の狂宴Ⅰ",
       "desc": "공격력이 2.9% 증가한다. 적 다운 시 2턴 동안 주는 화염 속성 대미지가 23% 증가한다.",
       "desc_en": "Increase Attack by 2.9%. After knocking down a foe, increase Fire damage by 23% for 2 turns.",
+      "desc_es": "Aumenta el Ataque un 2.9%. Al derribar a un enemigo, aumenta el daño de Fuego un 23% durante 2 turnos.",
       "desc_jp": "攻撃力が２.９%上昇する。敵をダウンさせた時、２ターンの間、自身の火炎属性の与ダメージが２３%上昇する。",
       "name_cn": "愚弄者的狂欢Ⅰ",
       "desc_cn": "攻击力提升2.9%。造成击倒后，造成的火焰属性伤害提升23%，效果持续2回合。"
@@ -46,9 +52,11 @@ window.personaFiles["잭 오 랜턴"] = {
     {
       "name": "수면 내성Ⅰ",
       "name_en": "Resist Sleep I",
+      "name_es": "Resistencia al Sueño I",
       "name_jp": "睡眠耐性Ⅰ",
       "desc": "수면 효과를 받을 시 효과 저항이 8.8% 증가한다.",
       "desc_en": "Increase Sleep resistance by 8.8%.",
+      "desc_es": "Aumenta la resistencia al Sueño un 8.8%.",
       "desc_jp": "睡眠の抵抗率が８.８%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -59,9 +67,11 @@ window.personaFiles["잭 오 랜턴"] = {
     {
       "name": "화염 강화Ⅰ",
       "name_en": "Fire Boost I",
+      "name_es": "Aumento de Fuego I",
       "name_jp": "火炎ブースタⅠ",
       "desc": "화염 속성 대미지가 4.7% 증가한다.",
       "desc_en": "Increase Fire damage by 4.7%.",
+      "desc_es": "Aumenta el daño de Fuego un 4.7%.",
       "desc_jp": "火炎属性の与ダメージが４.７%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -73,9 +83,11 @@ window.personaFiles["잭 오 랜턴"] = {
   "uniqueSkill": {
     "name": "아기",
     "name_en": "Agi",
+    "name_es": "Agi",
     "name_jp": "アギ",
     "desc": "1명의 적에게 공격력 106.2/111.5/116.8%의 화염 속성 대미지를 주고, 59.0/62.0/64.9%의 기본 확률로 적을 2턴 동안 화상 상태에 빠뜨린다.",
     "desc_en": "Deal Fire damage to 1 foe equal to 106.2/111.5/116.8% of Attack. 59.0/62.0/64.9% chance to inflict Burn for 2 turns.",
+    "desc_es": "Inflige a un enemigo daño de Fuego equivalente al 106.2/111.5/116.8% del Ataque. Tiene un 59.0/62.0/64.9% de probabilidad de aplicar Quemadura durante 2 turnos.",
     "desc_jp": "敵単体に攻撃力106.2/111.5/116.8%の火炎属性ダメージを与える。59.0/62.0/64.9%の確率で敵を２ターンの間、炎上状態にする。",
     "priority": 0,
     "icon": "화염",
@@ -86,9 +98,11 @@ window.personaFiles["잭 오 랜턴"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "1명의 적에게 공격력 360.0%/385.2%/410.4%의 화염 속성 대미지를 준다.",
     "desc_en": "Deal Fire damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
+    "desc_es": "Inflige a un enemigo daño de Fuego equivalente al 360.0%/385.2%/410.4% del Ataque.",
     "desc_jp": "敵単体に攻撃力360.0%/385.2%/410.4%の火炎属性ダメージを与える。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

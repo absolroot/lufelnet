@@ -38,6 +38,7 @@ window.I18N_PAGE_MAPS_JP = {
     enemyUndo: '元に戻す',
     enemyRelativeLevel: '主人公のレベルに応じてモンスターのレベルが変化します。（主人公レベル + {level}）',
     enemyElementFallback: '属性',
+    "elements": {"물리": "物理", "총격": "銃撃", "화염": "火炎", "빙결": "氷結", "전격": "電撃", "질풍": "疾風", "염동": "念動", "핵열": "核熱", "축복": "祝福", "주원": "呪怨"},
     adaptLabels: {
         Weak: { text: '弱', cls: 'weak' },
         Resistant: { text: '耐', cls: 'res' },

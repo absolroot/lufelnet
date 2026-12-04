@@ -1,0 +1,89 @@
+{
+  "role": "Atacante de Maldición contra un objetivo",
+  "review": {
+    "review": "Toshiya inflige daño proporcional a los PS del enemigo mediante el estado Maldición. **Ese daño se calcula según los PS del enemigo y cuenta como daño Todopoderoso.**\n\nPrioriza las bonificaciones al **multiplicador de daño** o usa Ex Machina, el arma de Wonder, para potenciar el daño Todopoderoso.\n\nCada acumulación de **Verso de Odio** que consume Soneto del Destino tiene una probabilidad base del 30% de causar Maldición. La precisión de dolencias puede aumentar esa probabilidad. Repite la primera habilidad para acumular Maldición y aprovecha la pasiva de **Pazuzu** para que el enemigo reciba el daño acumulado.",
+    "pros": [
+      "Puede infligir mucho daño porque el estado Maldición escala con los PS del enemigo."
+    ],
+    "cons": [
+      "La mayoría de los jefes reducen el daño proporcional a sus PS, lo que limita el daño continuo de Toshiya.",
+      "La probabilidad de causar Maldición es relativamente baja.",
+      "Soneto del Destino necesita compañeros que golpeen varias veces."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Tragedia Inesperada",
+      "description": "Inflige 3 golpes de Maldición a un enemigo, cada uno equivalente al 58.6%/64.6%/61.0%/67.0% del Ataque, y obtiene 3 acumulaciones de Verso de Odio. Las próximas acumulaciones de Verso que consiga tienen un 25% de probabilidad de convertirse en Verso de Odio, hasta 2 veces. Cuando Soneto del Destino consume Versos de Odio, cada uno tiene un 30% de probabilidad de causar Maldición."
+    },
+    "skill2": {
+      "name": "Comedia Absurda",
+      "description": "Inflige 2 golpes de Maldición a todos los enemigos, cada uno equivalente al 35.7%/39.3%/37.1%/40.8% del Ataque, y obtiene 2 acumulaciones de Verso de Curación. Las próximas acumulaciones de Verso que consiga tienen un 25% de probabilidad de convertirse en Verso de Curación, hasta 2 veces. Por cada Verso de Curación que consuma Soneto del Destino, el aliado con menos PS recupera una cantidad equivalente al 7.5% del Ataque de Toshiya."
+    },
+    "skill3": {
+      "name": "Tragicomedia del Amor",
+      "description": "Inflige 5 golpes de Maldición a un enemigo, cada uno equivalente al 41.5%/45.7%/43.2%/47.4% del Ataque, y obtiene 5 acumulaciones de Verso de Pasión. Las próximas acumulaciones de Verso que consiga tienen un 25% de probabilidad de convertirse en Verso de Pasión, hasta 2 veces. Por cada Verso de Pasión que consuma Soneto del Destino, inflige daño Todopoderoso adicional equivalente al 7% del Ataque."
+    },
+    "skill_highlight": {
+      "name": "Highlight",
+      "description": "Inflige 3 golpes de Maldición a un enemigo, cada uno equivalente al 96.8%/106.7%/100.8%/110.7% del Ataque. Aumenta un 50.6%/55.7%/52.6%/57.8% el Ataque de Toshiya para las próximas 2 activaciones de Soneto del Destino."
+    },
+    "passive1": {
+      "name": "La Otra Prisión",
+      "description": "Aumenta un 50.0% el daño de Soneto del Destino contra enemigos con el estado Maldición."
+    },
+    "passive2": {
+      "name": "Esta hermosa mujer",
+      "description": "Cada acumulación de Verso de Odio, Verso de Curación o Verso de Pasión que se consuma aumenta un 10.0% el daño de Soneto del Destino."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Cetro escarlata",
+      "skill_name": "Presagio de sangre",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al obtener un Verso de Odio, Curación o Pasión, aumenta el daño durante 1 turno un 2.0%/2.6%/2.6%/3.2%/3.2%/3.8%/3.8% por cada Verso que tenga en ese momento."
+    },
+    "weapon5-1": {
+      "name": "Veredicto de Babel",
+      "skill_name": "Runas del Renacimiento",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0% y el daño de Soneto del Destino un 33.0%/43.0%/43.0%/53.0%/53.0%/63.0%/63.0%. Al obtener un Verso, hay un 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% de probabilidad de conseguir Verso del cénit, que reúne todos los efectos de los Versos de Odio, Curación y Pasión."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Cada vez que un aliado inflige daño, Toshiya obtiene 1 acumulación de Verso. Al reunir al menos 14, activa una Resonancia y consume 14 para atacar al último enemigo al que apuntó. Este ataque de seguimiento inflige daño de Maldición equivalente al 65%/98%/130% de su Ataque en los niveles 1/50/70, respectivamente. Los Versos de Odio, Curación y Pasión también cuentan para este total.",
+    "r1_detail": "Al usar una habilidad, aumenta un 40% el daño de la siguiente activación de Soneto del Destino.",
+    "r2_detail": "Aumenta un 50% el Ataque de Soneto del Destino y causa Maldición a los enemigos alcanzados.",
+    "r3_detail": "Aumenta en 2 los niveles de Tragedia Inesperada y Comedia Absurda.",
+    "r4_detail": "Mejora el HIGHLIGHT. El aumento de daño de Soneto del Destino se aplica a las siguientes 4 activaciones.",
+    "r5_detail": "Aumenta en 2 los niveles de Tragicomedia del Amor y Tácticas de Ladrón.",
+    "r6_detail": "Tras usar una habilidad, el efecto que otorga Verso de Odio, Curación o Pasión puede activarse 3 veces más en el siguiente turno. Si Toshiya tiene al menos 2 tipos de Verso distintos, el daño de Soneto del Destino aumenta un 67%.",
+    "r0": "Soneto del Destino",
+    "r1": "Maestro del Estanque de Pesca",
+    "r2": "Huida y Conflicto",
+    "r3": "Pasión por la Creación",
+    "r4": "Grito Desde el Alma",
+    "r5": "Dolores de la Creación",
+    "r6": "Consejo de Vida"
+  },
+  "party": {
+    "persona": [
+      {
+        "comment": "Coloca una Persona Todopoderosa en la primera posición para que el arma de Wonder potencie ese elemento. El daño continuo del estado Maldición cuenta como daño Todopoderoso."
+      },
+      {
+        "comment": "Causa Maldición al enemigo y usa la pasiva de Pazuzu para activar el daño acumulado. El daño es proporcional a los PS del enemigo."
+      }
+    ],
+    "friends": [
+      {
+        "comment": "Kayo aumenta la precisión de dolencias y, con ella, la probabilidad de causar Maldición."
+      },
+      {
+        "comment": "Tomoko aumenta la precisión de dolencias y, con ella, la probabilidad de causar Maldición."
+      },
+      {
+        "comment": "Minami puede usar objetos para aumentar el daño continuo mediante un multiplicador independiente."
+      }
+    ]
+  }
+}

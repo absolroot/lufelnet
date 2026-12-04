@@ -307,8 +307,12 @@ export class DataLoader {
         return window.revelationData || { main: {}, sub: {}, sub_effects: {} };
     }
 
-    static getNatureDataLang(lang = this.getCurrentLang()) {
-        return ['kr', 'en', 'jp', 'cn'].includes(lang) ? lang : 'kr';
+    static getNatureDisplayLang() {
+        return window.__LUFEL_SPANISH_PAGE__ ? 'es' : this.getCurrentLang();
+    }
+
+    static getNatureDataLang(lang = this.getNatureDisplayLang()) {
+        return ['kr', 'en', 'jp', 'cn', 'es'].includes(lang) ? lang : 'kr';
     }
 
     static normalizeNatureSkillPayload(payload) {
@@ -321,7 +325,7 @@ export class DataLoader {
         ));
     }
 
-    static async loadNatureSkillData(lang = this.getCurrentLang()) {
+    static async loadNatureSkillData(lang = this.getNatureDisplayLang()) {
         const dataLang = this.getNatureDataLang(lang);
         if (window.natureSkillDataByLang && Array.isArray(window.natureSkillDataByLang[dataLang])) {
             return window.natureSkillDataByLang[dataLang];
@@ -330,31 +334,26 @@ export class DataLoader {
             return this._natureSkillPromises.get(dataLang);
         }
 
-        const baseUrl = window.BASE_URL || '';
-        const version = (typeof window.APP_VERSION !== 'undefined' && window.APP_VERSION)
-            ? `?v=${encodeURIComponent(String(window.APP_VERSION))}`
-            : '';
-        const dataPath = `/data/skills/nature_skill_${dataLang}.json`;
-        const url = `${baseUrl}${dataPath}${version}`;
-        const fetcher = typeof window.fetchWithRevalidate === 'function' ? window.fetchWithRevalidate : fetch;
-
-        const promise = fetcher(url, { cache: 'no-cache' })
-            .then(async (response) => {
-                if (!response || !response.ok) {
-                    if (dataLang !== 'kr') return DataLoader.loadNatureSkillData('kr');
-                    throw new Error(`Failed to load ${dataPath}`);
-                }
-                const normalized = DataLoader.normalizeNatureSkillPayload(await response.json());
-                window.natureSkillDataByLang = window.natureSkillDataByLang || {};
-                window.natureSkillDataByLang[dataLang] = normalized;
-                if (!window.natureSkillData) window.natureSkillData = normalized;
-                return normalized;
-            })
-            .catch((error) => {
-                if (dataLang !== 'kr') return DataLoader.loadNatureSkillData('kr');
-                console.error('[DataLoader] Failed to load nature skill data:', error);
-                return [];
-            });
+        const load = async () => {
+            let rows;
+            if (dataLang === 'es') {
+                const mechanics = this.getCurrentLang() === 'kr' ? 'kr' : 'en';
+                const source = await this.loadNatureSkillData(mechanics);
+                const region = source === window.natureSkillDataByLang?.kr ? 'kr-cn' : 'global';
+                rows = await window.NatureSkillData.localize(source, region);
+            } else {
+                rows = this.normalizeNatureSkillPayload(await window.NatureSkillData.fetchData(dataLang));
+            }
+            window.natureSkillDataByLang ||= {};
+            window.natureSkillDataByLang[dataLang] = rows;
+            window.natureSkillData ||= rows;
+            return rows;
+        };
+        const promise = load().catch(error => {
+            console.warn('[DataLoader] Failed to load nature skill data:', error);
+            if (dataLang === 'es') return this.loadNatureSkillData(this.getCurrentLang());
+            return dataLang === 'kr' ? [] : this.loadNatureSkillData('kr');
+        }).finally(() => this._natureSkillPromises.delete(dataLang));
 
         this._natureSkillPromises.set(dataLang, promise);
         return promise;
@@ -391,7 +390,11 @@ export class DataLoader {
         return ordered.concat(source.filter((nature) => !ordered.includes(nature)));
     }
 
-    static getNatureLabel(nature, lang = this.getCurrentLang()) {
+    static getNatureLabel(nature, lang = this.getNatureDisplayLang()) {
+        if (lang === 'es') {
+            const label = window.NatureSkillData.element(nature);
+            if (label) return label;
+        }
         return (DataLoader.NATURE_LABELS_BY_LANG[lang] && DataLoader.NATURE_LABELS_BY_LANG[lang][nature])
             || DataLoader.NATURE_LABELS[nature]
             || nature
@@ -404,7 +407,7 @@ export class DataLoader {
         return `${window.BASE_URL || ''}/assets/img/skill-element/${iconName}${suffix}.png`;
     }
 
-    static getNatureSkillBySn(sn, lang = this.getCurrentLang()) {
+    static getNatureSkillBySn(sn, lang = this.getNatureDisplayLang()) {
         const numericSn = Number(sn);
         if (!numericSn) return null;
         const dataLang = this.getNatureDataLang(lang);
@@ -414,11 +417,11 @@ export class DataLoader {
         return list.find((entry) => Number(entry?.skill?.sn) === numericSn) || null;
     }
 
-    static getNatureSkillsFor(nature, innateType, lang = this.getCurrentLang()) {
+    static getNatureSkillsFor(nature, innateType, lang = this.getNatureDisplayLang()) {
         return DataLoader.getNatureSkillsForNatures([nature], innateType, lang);
     }
 
-    static getNatureSkillsForNatures(natures, innateType, lang = this.getCurrentLang()) {
+    static getNatureSkillsForNatures(natures, innateType, lang = this.getNatureDisplayLang()) {
         const dataLang = this.getNatureDataLang(lang);
         const list = (window.natureSkillDataByLang && window.natureSkillDataByLang[dataLang])
             || window.natureSkillData
@@ -489,7 +492,7 @@ export class DataLoader {
         return typeof nested !== 'undefined' ? nested : flat;
     }
 
-    static getNatureSkillRecommendationNote(recommendation, lang = this.getCurrentLang()) {
+    static getNatureSkillRecommendationNote(recommendation, lang = this.getNatureDisplayLang()) {
         const item = recommendation?.raw;
         if (!item || typeof item !== 'object') return '';
         if (item.notes && typeof item.notes === 'object') {
@@ -500,7 +503,7 @@ export class DataLoader {
         return item[key] ? String(item[key]) : '';
     }
 
-    static resolveNatureSkillRecommendationItem(item, innateType, natures, lang = this.getCurrentLang()) {
+    static resolveNatureSkillRecommendationItem(item, innateType, natures, lang = this.getNatureDisplayLang()) {
         const value = DataLoader.getNatureSkillRecommendationValue(item);
         if (value === null || typeof value === 'undefined' || value === '') return null;
 
@@ -536,7 +539,7 @@ export class DataLoader {
         };
     }
 
-    static async getNatureSkillRecommendationsForCharacter(charName, natures, innateType, lang = this.getCurrentLang()) {
+    static async getNatureSkillRecommendationsForCharacter(charName, natures, innateType, lang = this.getNatureDisplayLang()) {
         await DataLoader.loadNatureSkillData(lang);
         await DataLoader.loadNatureSkillData('kr');
 
@@ -552,7 +555,7 @@ export class DataLoader {
         ));
     }
 
-    static async getFirstRecommendedNatureSkill(charName, natures, innateType, lang = this.getCurrentLang()) {
+    static async getFirstRecommendedNatureSkill(charName, natures, innateType, lang = this.getNatureDisplayLang()) {
         const recommendations = await DataLoader.getNatureSkillRecommendationsForCharacter(charName, natures, innateType, lang);
         return recommendations.length ? recommendations[0].entry : null;
     }
@@ -645,6 +648,7 @@ export class DataLoader {
     }
 
     static getCurrentLang() {
+        if (window.__LUFEL_SPANISH_PAGE__) return window.__LUFEL_SPANISH_PAGE__.dataLanguage;
         if (window.I18nService && typeof window.I18nService.getCurrentLanguage === 'function') {
             return window.I18nService.getCurrentLanguage();
         }
@@ -731,6 +735,9 @@ export class DataLoader {
             const displayCodename = (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function')
                 ? window.CharacterDataUtils.getDisplayCodename(charData, 'en')
                 : (charData.codename_en || charData.codename || '');
+            if (window.__LUFEL_SPANISH_PAGE__) {
+                return window.LufelSpanishNames.codename(displayCodename) || window.LufelSpanishNames.character(charData.name_en || charData.name || charName);
+            }
             return displayCodename || charData.name_en || charData.name || charName;
         } else if (lang === 'jp') {
             return charData.name_en || charData.name || charName;
@@ -744,6 +751,7 @@ export class DataLoader {
      * Get weapon display name (with translation)
      */
     static getWeaponDisplayName(weaponName) {
+        if (window.tacticSpanishNames?.weapons[weaponName]) return window.tacticSpanishNames.weapons[weaponName].name;
         const weaponData = this.getWeaponList()[weaponName];
         if (!weaponData) return weaponName;
 
@@ -762,6 +770,7 @@ export class DataLoader {
      * Get persona display name
      */
     static getPersonaDisplayName(personaName) {
+        if (window.tacticSpanishNames?.personas[personaName]) return window.tacticSpanishNames.personas[personaName];
         const personaData = this.getPersonaList()[personaName];
         if (!personaData) return personaName;
 
@@ -783,6 +792,7 @@ export class DataLoader {
         const skillList = this.getSkillList();
         const skillData = skillList[skillName];
         if (!skillData) return skillName;
+        if (window.__LUFEL_SPANISH_PAGE__ && skillData.name_es) return skillData.name_es;
 
         const lang = this.getCurrentLang();
         if (lang === 'en') {
@@ -858,6 +868,14 @@ export class DataLoader {
      * Load revelation translations for current language
      */
     static async loadRevelationMapping() {
+        if (window.esRevelationText) {
+            const es = window.esRevelationText;
+            DataLoader._revelationMapping = Object.fromEntries(Object.entries(es.cards).map(([key, card]) => [key, card.name]));
+            DataLoader._localizedSubEffects = es.catalog.sub_effects;
+            DataLoader._localizedSetEffects = es.catalog.set_effects;
+            DataLoader._revelationMappingLoaded = true;
+            return;
+        }
         const lang = DataLoader.getCurrentLang();
         console.log('[DataLoader] loadRevelationMapping called. Lang:', lang);
 
@@ -977,6 +995,7 @@ export class DataLoader {
     }
 
     static getRevelationName(rawRev) {
+        if (window.esRevelationText?.names[rawRev]) return window.esRevelationText.names[rawRev];
         if (!rawRev) return '';
 
         const lang = DataLoader.getCurrentLang();
@@ -989,7 +1008,7 @@ export class DataLoader {
             if (DataLoader._revelationMapping && DataLoader._revelationMapping[rawRev]) {
                 const translated = DataLoader._revelationMapping[rawRev];
                 // console.log('[DataLoader] Found translation:', rawRev, '->', translated);
-                return translated;
+                return window.esRevelationText?.names?.[translated] || translated;
             } else {
                 console.log('[DataLoader] No translation found for:', rawRev);
             }

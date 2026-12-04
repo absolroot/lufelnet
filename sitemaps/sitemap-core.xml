@@ -11,7 +11,7 @@ sitemap:
     {% if page.layout and page.layout != "null" %}
       {% unless page.sitemap == false or page.sitemap == "false" or page.sitemap.exclude == true %}
         {% unless page.url contains ".xml" or page.url contains "assets" or page.url contains "?" %}
-          {% unless first_segment == "kr" or first_segment == "en" or first_segment == "jp" or first_segment == "cn" %}
+          {% unless first_segment == "kr" or first_segment == "en" or first_segment == "jp" or first_segment == "cn" or first_segment == "es" %}
             {% include sitemap-url-entry.xml page=page %}
           {% endunless %}
         {% endunless %}

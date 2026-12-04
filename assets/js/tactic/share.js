@@ -259,8 +259,9 @@ function processSharedData(sharedData) {
     
     //console.log('After initial decompression:', compressed);
 
+    const currentFormat = compressed.v === 2;
     const decompressed = {
-      title: compressed.h || "P5X Tactic Maker",
+      title: compressed.h || getShareI18nText('pageTitle', 'P5X Tactic Maker'),
       w: compressed.w?.map(p => CODE_TO_PERSONA[p] || p) || [],
       weapon: compressed.wp ? CODE_TO_WEAPON[compressed.wp] || compressed.wp : "",
       personaSkills: compressed.ps?.map(skill => 
@@ -277,14 +278,14 @@ function processSharedData(sharedData) {
       t: compressed.t.map(turn => {
         const processed = {
           turn: turn.n,
+          customName: turn.label,
           actions: turn.a.map(action => {
             const result = {
-            //  type: action.m ? 'manual' : 'auto',
-              type: 'manual',
+            type: currentFormat && !action.m ? 'auto' : 'manual',
               character: CODE_TO_CHAR[action.c] || action.c,
               wonderPersona: action.w ? CODE_TO_PERSONA[action.w] || action.w : "",
-              action: action.a ? CODE_TO_ACTION[action.a] || action.a : "" || "empty", 
-              memo: action.mm ? action.mm.split(' ').map(word => CODE_TO_TEXT[word] || word).join(' ') : ""
+              action: action.a ? CODE_TO_ACTION[action.a] || action.a : "",
+              memo: currentFormat ? (action.memo || '') : action.mm ? action.mm.split(' ').map(word => CODE_TO_TEXT[word] || word).join(' ') : ""
             };
             return result;
           })
@@ -314,9 +315,10 @@ function shareURL() {
   });
 
   const data = {
-    h: document.querySelector('.title-input').value.slice(0, 20),
-    w: wonderPersonas.filter(p => p).map(p => PERSONA_TO_CODE[p] || p),
-    wp: WEAPON_TO_CODE[document.querySelector(".wonder-weapon-input").value] || undefined,
+    v: 2,
+    h: document.querySelector('.title-input').value,
+    w: wonderPersonas.map(p => PERSONA_TO_CODE[p] || p),
+    wp: document.querySelector(".wonder-weapon-input").value || undefined,
     p: partyMembers.map((pm, idx) => {
       const obj = { n: CHAR_TO_CODE[pm.name] || pm.name };
       if (pm.order !== "") obj.o = pm.order;
@@ -328,23 +330,20 @@ function shareURL() {
       // 디버깅 로그 추가 - 모든 계시 값 확인
       //console.log(`[DEBUG] Party Member ${idx} - mainRev: "${mainRev}", subRev: "${subRev}"`);
       
-      if (mainRev) obj.mr = MAIN_REV_TO_CODE[mainRev];
-      if (subRev) obj.sr = SUB_REV_TO_CODE[subRev];
+      if (mainRev) obj.mr = MAIN_REV_TO_CODE[mainRev] || mainRev;
+      if (subRev) obj.sr = SUB_REV_TO_CODE[subRev] || subRev;
       
       return obj;
     }),
     t: turns.map(turn => ({
       n: turn.turn,
+      label: turn.customName || undefined,
       a: turn.actions.map(action => {
            const obj = { c: CHAR_TO_CODE[action.character] || action.character };
-           //if (action.type === 'manual') obj.m = 1;
-           if (action.wonderPersona) obj.w = PERSONA_TO_CODE[action.wonderPersona];
-           if (action.action) obj.a = ACTION_TO_CODE[action.action];
-           if (action.memo) {
-             const words = action.memo.split(' ');
-             const convertedWords = words.map(word => TEXT_TO_CODE[word] || word);
-             obj.mm = convertedWords.join(' ');
-           }
+           if (action.type === 'manual') obj.m = 1;
+           if (action.wonderPersona) obj.w = PERSONA_TO_CODE[action.wonderPersona] || action.wonderPersona;
+           if (action.action) obj.a = ACTION_TO_CODE[action.action] || action.action;
+           if (action.memo) obj.memo = action.memo;
            return obj;
          })
     })),
@@ -359,18 +358,10 @@ function shareURL() {
 
   //console.log(data);
 
-  const jsonString = JSON.stringify(data)
-    .replace(/":"/g, '$')
-    .replace(/","/g, '@')
-    .replace(/"},{"/g, '¤')
-    .replace(/{"n":1,"a":\[{"/g, '§1')  // 턴 1 시작 패턴
-    .replace(/{"n":2,"a":\[{"/g, '§2')  // 턴 2 시작 패턴
-    .replace(/{"n":3,"a":\[{"/g, '§3')  // 턴 3 시작 패턴
-    .replace(/{"n":4,"a":\[{"/g, '§4')  // 턴 4 시작 패턴
-    .replace(/{"n":5,"a":\[{"/g, '§5')  // 턴 5 시작 패턴
-    .replace(/{"n":6,"a":\[{"/g, '§6')  // 턴 6 시작 패턴
-    .replace(/m":1,"/g, '¶');           // manual 타입 패턴
-
+  // Escape the legacy compression delimiters inside user-authored strings.
+  const jsonString = JSON.stringify(data).replace(/[$@¤§¶]/g, char =>
+    '\\u' + char.charCodeAt(0).toString(16).padStart(4, '0')
+  );
   const compressedData = LZString.compressToEncodedURIComponent(jsonString);
   const shareURL = new URL(getBaseUrl());
   shareURL.searchParams.set('data', compressedData);

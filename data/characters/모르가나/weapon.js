@@ -39,6 +39,7 @@ window.enCharacterWeaponData["모르가나"] = {
     "health": 1744.19,
     "attack": 581.37,
     "defense": 341.44,
+    "skill_name": "Thief in the Night",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. When healing an ally with 80% or more HP, grant Moonlight. Moonlight: Increase HP by 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% and Attack by 4.0%/5.3%/5.3%/6.7%/6.7%/8.0%/8.0% for 2 turns."
   },
   "weapon4-2": {
@@ -46,6 +47,7 @@ window.enCharacterWeaponData["모르가나"] = {
     "health": 1902.74,
     "attack": 539.4,
     "defense": 341.44,
+    "skill_name": "Watch It!",
     "description": "Increase critical rate by 5.9%/5.9%/7.6%/7.6%/9.3%/9.3%/11.0%. When attacking with a skill, restore HP equal to 6.3%/8.0%/8.0%/9.7%/9.7%/11.4%/11.4% of Attack to the ally with the lowest HP. Also, 2.0%/3.0%/3.0%/4.0%/4.0%/5.0%/5.0% chance to inflict Forget on the target foe for 1 turn."
   },
   "weapon5-1": {
@@ -53,17 +55,19 @@ window.enCharacterWeaponData["모르가나"] = {
     "health": 2180.22,
     "attack": 726.72,
     "defense": 427.25,
+    "skill_name": "All Mine!",
     "description": "Increase critical rate by 18.0%/18.0%/23.4%/23.4%/28.8%/28.8%/34.2%. If a foe is critically hit with a skill, deal 10.0%/13.3%/13.3%/16.7%/16.7%/20.0%/20.0% of max HP as bonus damage (up to 100.0%/133.3%/133.3%/166.7%/166.7%/200.0%/200.0% of Attack). When using a healing skill, restore 9.0%/11.8%/11.8%/14.6%/14.6%/17.4%/17.4% of the target's max HP. If a skill misses, immediately gain Chivalry."
   }
 };
 
 window.jpCharacterWeaponData["모르가나"] = {
-  "name": "모르가나",
+  "name": "モルガナ",
   "weapon4-1": {
     "name": "シャムシール",
     "health": 1744.19,
     "attack": 581.37,
     "defense": 341.44,
+    "skill_name": "月夜の怪盗",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。自身の回復を受けた味方のＨＰが８０%以上の場合は、『月隠り』を付与する。『月隠り』状態：２ターンの間、ＨＰが10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%上昇し、攻撃力が4.0%/5.3%/5.3%/6.7%/6.7%/8.0%/8.0%上昇する。"
   },
   "weapon4-2": {
@@ -71,6 +75,7 @@ window.jpCharacterWeaponData["모르가나"] = {
     "health": 1902.74,
     "attack": 539.4,
     "defense": 341.44,
+    "skill_name": "喝！",
     "description": "クリティカル率が5.9%/5.9%/7.6%/7.6%/9.3%/9.3%/11.0%上昇する。スキルで敵を攻撃した時、残りＨＰの割合が最も低い味方を、自身の攻撃力の6.3%/8.0%/8.0%/9.7%/9.7%/11.4%/11.4%分、回復する。同時に2.0%/3.0%/3.0%/4.0%/4.0%/5.0%/5.0%の確率で対象の敵を、１ターンの間、忘却状態にする。"
   },
   "weapon5-1": {
@@ -78,6 +83,7 @@ window.jpCharacterWeaponData["모르가나"] = {
     "health": 2180.22,
     "attack": 726.72,
     "defense": 427.25,
+    "skill_name": "オタカライタダキ",
     "description": "クリティカル率が18.0%/18.0%/23.4%/23.4%/28.8%/28.8%/34.2%上昇する。敵に対してスキルでクリティカルが発生した時、最大ＨＰ10.0%/13.3%/13.3%/16.7%/16.7%/20.0%/20.0%の追加ダメージ（最大で攻撃力の100.0%/133.3%/133.3%/166.7%/166.7%/200.0%/200.0%）を与える。回復スキルを使用する時、選択した対象の最大ＨＰの9.0%/11.8%/11.8%/14.6%/14.6%/17.4%/17.4%を回復する。スキルが命中しなかった場合は、ただちに『義賊魂』を付与する。"
   }
 };

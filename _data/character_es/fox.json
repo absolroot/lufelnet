@@ -1,0 +1,119 @@
+{
+  "role": "Atacante de Hielo mediante contraataques",
+  "review": {
+    "review": "Yusuke basa el daño de sus **contraataques en la Defensa**. Aguanta bien los golpes y funciona bien en combate automático.\n\nSu probabilidad base de contraatacar es del **65%**. Sin su tercera habilidad o el HIGHLIGHT para garantizarlo, puede hacer falta repetir el combate para conseguir la puntuación más alta. Como la mayoría de los personajes de apoyo aumentan el Ataque, tiene menos opciones para potenciar su daño. **Colócalo en la primera posición** para aprovechar la duración de los efectos durante los contraataques.\n\nSus pasivas y su Conciencia 6 le dan perforación, pero Surt y Jack-o’-Lantern tienen una Defensa base baja, lo que limita el beneficio que aportan.\n\n---\n\n**Con la ampliación al nivel 100**, el núcleo de Mindscape convierte hasta el 90% de su Ataque en Defensa. Así puede aprovechar las mejoras de Ataque, potenciar sus contraataques y reforzar a todo el equipo de Hielo con sus acumulaciones. Miyu Atrapaolas ayuda a generarlas rápidamente.\n\nEn KR/CN, Yusuke pasó al grupo permanente en la versión 5.0.",
+    "pros": [
+      "Su Defensa alta permite afrontar los combates con estabilidad."
+    ],
+    "cons": [
+      "Su atributo principal es la Defensa.",
+      "Hay pocos apoyos que aumenten la Defensa.",
+      "Varios efectos dependen del azar.",
+      "Desbloquear el núcleo de Mindscape compensa las limitaciones de su escalado con Defensa."
+    ]
+  },
+  "operation": {
+    "note": [
+      "· Coloca a Yusuke primero en el orden de actuación para aprovechar al máximo la duración de las mejoras."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Otorga escudos y aumenta la Defensa, dos efectos que potencian los contraataques de Yusuke."
+      },
+      {
+        "comment": "Protege a Yusuke con escudos y aumenta la Defensa en la que se basa su daño."
+      },
+      {
+        "comment": "Reduce la Defensa de todos los enemigos para aumentar el daño del equipo."
+      },
+      {
+        "comment": "Activa el HIGHLIGHT de Yusuke para que su probabilidad de contraatacar alcance el 100%."
+      },
+      {
+        "comment": "Otorga escudos resistentes y una mejora de Defensa que aumenta el daño de Yusuke."
+      }
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Presencia Congelada",
+      "description": "Inflige daño de Hielo a todos los enemigos equivalente al 72.1%/79.5%/76.6%/84.0% de la Defensa de Yusuke. Causa Congelación al objetivo principal durante 2 turnos."
+    },
+    "skill2": {
+      "name": "Frío Escalofriante",
+      "description": "Inflige 5 golpes de Hielo equivalentes al 92.9%/102.4%/98.6%/108.1% de la Defensa de Yusuke. Si Yusuke tiene un escudo, el daño aumenta un 30%. A partir del segundo golpe da prioridad a objetivos nuevos. Cada golpe repetido contra un mismo objetivo reduce el daño un 60%, hasta un mínimo del 20% de la Defensa."
+    },
+    "skill3": {
+      "name": "Ojo agudo",
+      "description": "La próxima vez que se active Inspiración, se convierte en Imaginación.\nImaginación eleva la probabilidad de contraatacar al 100%, aumenta el daño en una cantidad equivalente al 78.1%/86.1%/82.9%/90.9% de la Defensa y golpea a todos los enemigos. Si no se activa antes de la siguiente acción de Yusuke, se activa automáticamente.\nDurante 2 turnos, Yusuke obtiene un escudo equivalente al 19.5%/19.5%/20.7%/20.7% de su Defensa + 555/555/683/683, aumenta su resistencia a Fuego y se vuelve inmune a las dolencias mentales. También provoca a todos los enemigos durante 2 turnos.\nTiempo de espera: 1 turno."
+    },
+    "skill_highlight": {
+      "description": "Inflige daño de Hielo a todos los enemigos equivalente al 178.1%/196.4%/189.1%/207.3% de la Defensa de Yusuke. Durante 3 turnos aumenta un 35% la probabilidad de activar los contraataques de Inspiración."
+    },
+    "passive1": {
+      "name": "Enfoque del pintor",
+      "description": "Cada vez que Yusuke obtiene un escudo, aumenta un 7.5% el daño que inflige durante 2 turnos. Se acumula hasta 6 veces."
+    },
+    "passive2": {
+      "name": "Intuición del artista",
+      "description": "Cuando Yusuke obtiene un escudo con sus habilidades, su tasa de perforación aumenta un 20.0% durante 1 turno."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Jagato",
+      "skill_name": "Golpe iluminado",
+      "description": "Aumenta la Defensa un 18.0%/18.0%/23.5%/23.5%/29.0%/29.0%/34.5%. Cada contraataque aumenta el daño de Hielo un 7.4%/9.6%/9.6%/11.8%/11.8%/14.0%/14.0% durante 2 turnos. Se acumula hasta 2 veces."
+    },
+    "weapon5-1": {
+      "name": "Asesino Sombrío",
+      "skill_name": "Exhibición Escalofriante",
+      "description": "Aumenta la Defensa un 45.0%/45.0%/59.0%/59.0%/73.0%/73.0%/87.0%. Al empezar el combate, aumenta el daño de contraataque un 30.0%/39.0%/39.0%/48.0%/48.0%/57.0%/57.0%. Cada vez que obtiene un escudo, gana 1 acumulación de Espíritu de la Hoja. Cada acumulación aumenta el daño de contraataque un 2%. Al alcanzar 6, aumenta ese daño un 30.0%/40.0%/40.0%/50.0%/50.0%/60.0%/60.0%. Este efecto es permanente."
+    }
+  },
+  "ritual": {
+    "r0": "Inspiración",
+    "r0_detail": "Al recibir daño de una habilidad enemiga, Yusuke tiene un 65% de probabilidad de activar una Resonancia y contraatacar. Inflige daño de Hielo equivalente al 88% de su Defensa. Puede convertir este efecto en Imaginación al usar su habilidad.",
+    "r1": "Talento Natural",
+    "r1_detail": "Cada 2 usos de Ojo agudo, activa Imaginación una vez como ataque de seguimiento. Los contraataques que se activan de este modo infligen el 70% del daño original.",
+    "r2": "Belleza y Vicio",
+    "r2_detail": "Mientras le quede más del 70% de sus PS, el daño de los contraataques de Yusuke aumenta un 35%.",
+    "r3": "Una Vista Impresionante",
+    "r3_detail": "Aumenta en 3 los niveles de Ojo agudo y Tácticas de Ladrón.",
+    "r4": "Naturaleza Muerta",
+    "r4_detail": "Mejora el HIGHLIGHT. Después de usarlo, el daño de los contraataques aumenta un 30% durante 3 turnos.",
+    "r5": "Con un Solo Trazo",
+    "r5_detail": "Aumenta en 3 los niveles de Presencia Congelada y Frío Escalofriante.",
+    "r6": "Toques Finales",
+    "r6_detail": "Inspiración e Imaginación se convierten en Visión y Emoción y Creación, respectivamente. Cada contraataque golpea 2 veces seguidas. Cada golpe inflige el 90% del daño original y la tasa de perforación del contraataque aumenta un 30%."
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de todos los aliados de Hielo."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el multiplicador de daño de Hielo de todos los aliados de ese elemento."
+        },
+        {
+          "desc": "Reduce el daño de Hielo que reciben los aliados de ese elemento."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Pincelada apasionada",
+        "desc": "Aumenta la Defensa en una cantidad equivalente al 45.0%/67.5%/90.0% del Ataque. El daño de la próxima activación de Inspiración o Imaginación aumenta un 37.5%/56.2%/75.0%."
+      },
+      {
+        "name": "Danza de copos de nieve",
+        "desc": "Cuando Yusuke o un aliado inflige daño de Hielo con una habilidad, Resonancia, HIGHLIGHT o Teúrgia, Yusuke gana 1 acumulación de «Flor de nieve» durante 2 turnos. Se acumula hasta 20 veces.\nAl empezar su turno, las acumulaciones activan efectos que duran hasta el comienzo del siguiente turno de Yusuke.\nCon 10 acumulaciones: el daño de todos los aliados de Hielo aumenta un 20.0%/30.0%/40.0%, más un 7.5% por nivel de Conciencia de Yusuke. Su daño crítico aumenta un 20.0%/30.0%/40.0%, más un 7.5% por nivel.\nCon 20 acumulaciones: la amplificación del daño final de esos aliados aumenta un 10.0%/15.0%/20.0%, más un 6% por nivel de Conciencia de Yusuke."
+      }
+    ]
+  }
+}

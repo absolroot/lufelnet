@@ -1,0 +1,93 @@
+{
+  "battleEntryStats": "· Guarida de los Ladrones 1 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Especialista en derribos y efectos negativos en área",
+  "review": {
+    "review": "Katayama **reduce los puntos de derribo sin depender de las debilidades enemigas y aumenta el daño que reciben los enemigos derribados**.\n\n- Habilidad 1: reduce la Defensa, aumenta el daño recibido durante 2 turnos y desbloquea la tercera habilidad.\n- Habilidad 3: **quita 5 puntos de derribo**, aumenta durante 1 turno tanto la bonificación contra objetivos derribados como el daño que reciben y **potencia el siguiente uso de la segunda habilidad**.\n- Habilidad 2: cuando está potenciada, quita 4 puntos de derribo y aplica un efecto negativo durante 1 turno.\n\nLa bonificación contra enemigos derribados se calcula con un multiplicador independiente y puede combinarse con otras mejoras. Ten en cuenta estas limitaciones:\n\n- Los jefes que se enfrentan en grupo empiezan con 5 puntos de derribo. Antes de A1, la segunda habilidad por sí sola no garantiza el derribo. Los jefes individuales tienen aún más puntos.\n- Aunque Katayama puede potenciarse a sí misma, los enemigos se levantan al final de su turno y pierden los efectos negativos, lo que dificulta que ella aproveche todo su potencial.\n- Parte de la reducción de Defensa requiere usar el HIGHLIGHT.\n- Su arma de 4★ se activa al derribar enemigos y pierde eficacia antes de A1. En ese caso, el **arma de 3★** es una alternativa razonable.\n\nSu uso en combates de alto nivel aumentó al descubrirse lo bien que encaja su rotación con la de Fuuka en A6.",
+    "pros": [
+      "Derriba enemigos independientemente de sus debilidades.",
+      "Aumenta el daño recibido durante el derribo."
+    ],
+    "cons": [
+      "Pierde mucha eficacia contra enemigos que no consigue derribar.",
+      "Incluso con sus propias mejoras, inflige poco daño."
+    ]
+  },
+  "skill": {
+    "passive2": {
+      "name": "Vector de Alta Velocidad",
+      "description": "Durante el combate, cada punto de Velocidad de Katayama por encima de 100 aumenta su Ataque en 24, hasta un máximo de 1920."
+    },
+    "skill1": {
+      "name": "Engranaje de Descarga",
+      "description": "Inflige daño Eléctrico a todos los enemigos equivalente al 101.7%/112.1%/108.0%/118.4% del Ataque e inflige Golpes Fuertes durante 3 turnos. Cuando está en estado Patadas Relámpago, también aumenta el daño de esta habilidad un 35%.\nAdemás, Técnica Secreta: Patadas Relámpago se puede usar 1 vez.\nGolpes Fuertes: Reduce la Defensa un 9.8%/10.8%/10.4%/11.4% (por cada 10 puntos de Velocidad, aumenta un 2.22% más, hasta un máximo de 39.0%/43.0%/41.4%/45.4%). Además, aumenta el daño recibido un 7.8%/8.6%/8.3%/9.1% (por cada 10 puntos de Velocidad, aumenta un 1.78% más, hasta un máximo de 31.2%/34.4%/33.2%/36.4%)."
+    },
+    "skill2": {
+      "name": "Furia del Relámpago",
+      "description": "Inflige daño Eléctrico a todos los enemigos equivalente al 135.5%/149.3%/143.8%/157.7% del Ataque. Reduce los Puntos de Derribo de todos los objetivos que reciban daño en 1 independientemente de la afinidad Eléctrica e inflige Golpes Fuertes durante 1 turno. Cuando está en estado Patadas Relámpago, reduce los Puntos de Derribo de todos los objetivos que reciban daño en 3 más e inflige Detención durante 1 turno.\nGolpes Fuertes: Reduce la Defensa un 9.8%/10.8%/10.4%/11.4% (por cada 10 puntos de Velocidad de Katayama, aumenta un 2.22% más, hasta un máximo de 39.0%/43.0%/41.4%/45.4%). Además, aumenta el daño recibido un 7.8%/8.6%/8.3%/9.1% (por cada 10 puntos de Velocidad de Katayama, aumenta un 1.78% más, hasta un máximo de 31.2%/34.4%/33.2%/36.4%).\nDetención: Aumenta el daño recibido mientras está derribado un 0.56% por cada 10 puntos de Velocidad de Katayama (hasta un máximo de 9.8%/10.8%/10.4%/11.4%). Además, aumenta el daño recibido un 6.8%/7.5%/7.3%/8.0% (por cada 10 puntos de Velocidad de Katayama, aumenta un 1.55% más, hasta un máximo de 27.3%/30.1%/29.0%/31.8%)."
+    },
+    "skill3": {
+      "name": "Técnica Secreta: Patadas Relámpago",
+      "description": "Inflige daño Eléctrico a todos los enemigos equivalente al 141.9%/156.5%/150.6%/165.2% del Ataque. Cuando los objetivos reciben daño, reduce los Puntos de Derribo en 5 independientemente de la afinidad Eléctrica e inflige Detención durante 1 turno.\nCuando esta habilidad derriba a cualquier objetivo, obtiene Patadas Relámpago durante 2 turnos.\nDetención: Aumenta el daño recibido mientras está derribado un 0.56% por cada 10 puntos de Velocidad de Katayama (hasta un máximo de 9.8%/10.8%/10.4%/11.4%). Además, aumenta el daño recibido un 6.8%/7.5%/7.3%/8.0% (por cada 10 puntos de Velocidad, aumenta un 1.55% más, hasta un máximo de 27.3%/30.1%/29.0%/31.8%).\nPatadas Relámpago: Mejora los efectos de habilidad del próximo Engranaje de Descarga o Furia del Relámpago utilizado."
+    },
+    "skill_highlight": {
+      "name": "Highlight",
+      "description": "Inflige daño Eléctrico a todos los enemigos equivalente al 317.6%/350.1%/337.1%/369.7% del Ataque y tiene un 50% de probabilidad de infligir Mareo a los enemigos durante 1 turno. Además, reduce de forma permanente la Defensa del objetivo un 29.3%/32.3%/31.1%/34.1% (este efecto no se acumula). También aumenta el daño recibido un 19.5%/21.5%/20.7%/22.7% durante 3 turnos."
+    },
+    "passive1": {
+      "name": "Responde al Llamado",
+      "description": "Cuando un aliado ataca a un enemigo derribado, aumenta el Ataque un 36.0%."
+    }
+  },
+  "weapon": {
+    "weapon3-1": {
+      "name": "Botas de combate",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Combat Boots",
+      "skill_name": "Patada de Pinchos de Acero",
+      "description": "Mientras la portadora tiene Super Limit, su Velocidad aumenta en 7.4/8.5/9.6/10.7/11.8/12.9/14.0."
+    },
+    "weapon4-1": {
+      "name": "Estallido Blitzkrieg",
+      "skill_name": "Patada Destello",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nCuando Katayama derriba enemigos, aumenta el Ataque un 7.5%/9.8%/9.8%/12.0%/12.0%/14.2%/14.2% por cada enemigo derribado (hasta un máximo de 22.5%/29.2%/29.2%/36.0%/36.0%/42.7%/42.7%). Dura 1 turno."
+    },
+    "weapon5-1": {
+      "name": "Jinetes del Rayo",
+      "skill_name": "Especial de la Vanguardista",
+      "description": "Aumenta la Velocidad en 15.0/15.0/20.0/20.0/25.0/25.0/30.0.\nTras usar Técnica Secreta: Patadas Relámpago, aumenta la probabilidad de crítico de Katayama un 9.0%/11.7%/11.7%/14.3%/14.3%/17.0%/17.0% durante 2 turnos.\nSi algún enemigo es derribado mientras Katayama está presente, aumenta el daño crítico recibido por el objetivo un 30.6%/39.8%/39.8%/49.0%/49.0%/58.2%/58.2% durante 1 turno."
+    }
+  },
+  "operation": {
+    "basic": [
+      {
+        "value": "1 › 3 › 2 › 1 › 3 › 2"
+      },
+      {
+        "value": "1 › Mejora+3 › Mejora+2 › 1 › Mejora+3 › Mejora+2"
+      }
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Con las habilidades 1 y 3, Katayama puede derribar enemigos en los turnos en que el equipo concentra el daño. Reduce la Defensa en área, causa Electrocución y aumenta el daño que reciben los enemigos derribados."
+      }
+    ]
+  },
+  "ritual": {
+    "r0_detail": "Cuando Katayama usa Engranaje de Descarga, la Técnica Secreta: Patadas Relámpago se desbloquea y se puede usar 1 vez.\nCuando Técnica Secreta: Patadas Relámpago inflige daño, reduce enormemente los Puntos de Derribo del objetivo independientemente de la afinidad Eléctrica. Además, aumenta el efecto de reducción de Defensa de Golpes Fuertes un 10% durante 2 turnos (por cada 10 puntos de Velocidad, aumenta un 2.22% más, hasta un bonificador máximo del 40%).",
+    "r1_detail": "Cuando Katayama derriba a un enemigo, reduce de forma permanente el máximo de Puntos de Derribo del objetivo en 1.\nCuando un objetivo sufre Detención, aumenta el daño crítico recibido un 30% más durante 1 turno.\nCuando Katayama inflige daño Eléctrico, inflige Electrocución al objetivo.",
+    "r2_detail": "Cuando Katayama derribe a un enemigo con una habilidad, el daño que reciba mientras esté derribado aumentará un 10% más durante 1 turno. Además, aumenta permanentemente el Ataque del grupo en un 10% (se puede acumular hasta 3 veces).",
+    "r3_detail": "Aumenta los niveles de habilidad de Engranaje de Descarga y Furia del Relámpago en 3.",
+    "r4_detail": "HIGHLIGHT mejorado: Tras activar un HIGHLIGHT, la próxima vez que Katayama derribe a un enemigo, aumenta de forma permanente el daño recibido por el objetivo un 20% más. Este efecto no se acumula.",
+    "r5_detail": "Aumenta los niveles de habilidad de Técnica Secreta: Patadas Relámpago y Tácticas de Ladrón en 3.",
+    "r6_detail": "Al comienzo de la batalla, obtiene 2 acumulaciones de Alas de la Guía. Obtiene 1 acumulación de Alas de la Guía por cada 2 habilidades usadas. Alas de la Guía se acumula hasta 3 veces.\nAl comienzo del turno de Katayama, consume 1 acumulación de Alas de la Guía para obtener las siguientes mejoras durante 1 turno: aumenta el Ataque de Katayama un 50%, la probabilidad de crítico un 10%, el daño crítico un 30% y permite que su Destacado aseste golpes críticos. Además, aumenta el daño recibido por los enemigos con Golpes Fuertes un 30% más y aumenta el daño recibido por los enemigos derribados con Detención un 20% más.\nCuando Katayama recibe daño fatal, si tiene Alas de la Guía, consume 1 acumulación de Alas de la Guía para evadir ese daño (este efecto se activa una vez por batalla y no afecta a ciertas habilidades).",
+    "r0": "Profesora Tenaz",
+    "r1": "Catedrática Fulminante",
+    "r2": "Modelo a Seguir",
+    "r3": "Ciclo Eléctrico",
+    "r4": "Clase en Curso",
+    "r5": "Luz Imparable",
+    "r6": "Amor incondicional"
+  }
+}

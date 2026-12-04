@@ -60,7 +60,7 @@
             set('.skills-card h2', 'characterDetailSkills', { kr: '스킬', en: 'Skills', jp: 'スキル', cn: '技能' });
             set('.ritual-card h2', 'characterDetailRitual', { kr: '의식', en: 'Awareness', jp: '意識', cn: '意识' });
             set('.weapons-card h2', 'characterDetailWeapon', { kr: '전용 무기', en: 'Exclusive Weapon', jp: '専用武器', cn: '专属武器' });
-            set('.revelation-settings h3', 'gameTerms.revelation', { kr: '계시', en: 'Revelation', jp: '啓示', cn: '启示' }, 'revelation');
+            set('.revelation-settings h3', getLangSafe() === 'es' ? 'nav.revelations' : 'gameTerms.revelation', { kr: '계시', en: 'Revelation', jp: '啓示', cn: '启示', es: 'Revelaciones' }, 'revelation');
             set('.revelation-settings .setting-section:nth-child(2) h3', 'characterDetailMainOption', { kr: '주 옵션', en: 'Main Option', jp: '主オプション', cn: '主属性' }, 'main-option');
             set('.revelation-settings .setting-section:nth-child(3) h3', 'characterDetailSubOption', { kr: '부 옵션', en: 'Sub Option', jp: '副オプション', cn: '副属性' }, 'sub-option');
             set('.stats-requirements h3:first-child', 'characterDetailRecommendedStats', { kr: '권장 육성 스탯', en: 'Recommended Stats', jp: '推奨育成ステータス', cn: '推荐养成属性' }, 'recommended-stats');

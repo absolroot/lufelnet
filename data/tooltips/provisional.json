@@ -1,4 +1,75 @@
 {
+  "122": {
+    "en": {
+      "description": "At the start of the turn, the ally gains 1 Blessing. Lasts for 2 turns.",
+      "phrases": []
+    },
+    "jp": {
+      "description": "2ターンの間、ターン開始時に味方が祝印を1つ獲得する。",
+      "phrases": []
+    }
+  },
+  "149": {
+    "en": {
+      "description": "Sparky Surprise grants this effect, increasing its holder’s Attack and critical rate.",
+      "phrases": [
+        "Rascally Sort"
+      ]
+    },
+    "jp": {
+      "description": "『サプライズプレゼント』で付与される効果。所持者の攻撃力とクリティカル率が上昇する。",
+      "phrases": [
+        "やんちゃな種"
+      ]
+    }
+  },
+  "152": {
+    "en": {
+      "description": "A skill effect from Haru Okumura’s Awareness 0.",
+      "phrases": []
+    },
+    "jp": {
+      "description": "奥村春の意識0によるスキル効果。",
+      "phrases": []
+    }
+  },
+  "220": {
+    "en": {
+      "description": "Temporarily raises base critical rate from 5% to 100%.",
+      "phrases": [
+        "guarantee a critical hit",
+        "a guaranteed critical hit",
+        "guaranteed to be a critical hit"
+      ]
+    },
+    "jp": {
+      "description": "基礎クリティカル率が一時的に5%から100%に上昇する。",
+      "phrases": [
+        "必ずクリティカルが発生",
+        "確定でクリティカルが発生"
+      ]
+    }
+  },
+  "234": {
+    "en": {
+      "description": "Returns buffs and debuffs to their state immediately before the skill was used on the previous turn. Effects gained after that skill are not restored.",
+      "phrases": []
+    },
+    "jp": {
+      "description": "強化・弱体効果を前のターンにスキルを使う直前の状態に戻す。そのスキルを使った後に付与された効果は復元されない。",
+      "phrases": []
+    }
+  },
+  "242": {
+    "en": {
+      "description": "Increases total damage taken while Down. This bonus is calculated separately.",
+      "phrases": []
+    },
+    "jp": {
+      "description": "ダウン中の敵が受ける最終ダメージが増加する。この効果はほかの補正とは別に計算される。",
+      "phrases": []
+    }
+  },
   "284": {
     "en": {
       "description": "Each stack grants 5% final damage for 2 turns, up to 4 stacks. At 4 stacks, gain an additional 20% final damage.",
@@ -10,6 +81,20 @@
       "description": "1スタックにつき最終ダメージが5%上昇する。2ターン持続し、最大4スタック。4スタックに達すると最終ダメージがさらに20%上昇する。",
       "phrases": [
         "『第六感』"
+      ]
+    }
+  },
+  "285": {
+    "en": {
+      "description": "The damage multiplier of the skill itself. Skill damage bonuses are calculated separately.",
+      "phrases": [
+        "skill damage"
+      ]
+    },
+    "jp": {
+      "description": "スキル自体のダメージ倍率。スキルダメージ上昇効果は別に計算される。",
+      "phrases": [
+        "スキルダメージ"
       ]
     }
   },

@@ -1,0 +1,97 @@
+{
+  "role": "Atacante de Electricidad en área contra enemigos derribados",
+  "review": {
+    "review": "Akihiko, de Persona 3, es un atacante de Electricidad que **consume todas sus acumulaciones para infligir daño en área**. Reúne recursos con sus dos primeras habilidades y su habilidad especial. Después, usa la tercera para concentrar el daño en un solo ataque.\n\nSu rotación ya funciona por completo en **A0R0**. Necesita tres turnos para poder usar la tercera habilidad, de modo que tarda en rendir en combates que interesa terminar cuanto antes.\n\nLa bonificación de derribo aumenta el daño total al atacar a un enemigo derribado y se calcula como un multiplicador independiente.",
+    "pros": [
+      "Puede infligir mucho daño a todos los enemigos a la vez.",
+      "Su kit funciona por completo en A0R0."
+    ],
+    "cons": [
+      "Necesita varios turnos de preparación."
+    ]
+  },
+  "skill": {
+    "skill_highlight": {
+      "name": "Saque tronador",
+      "description": "Requiere 140 puntos de Teúrgia. Inflige daño Eléctrico a todos los enemigos equivalente al 255.4%/281.6%/271.1%/297.3% del Ataque. Esta Teúrgia siempre asesta un golpe crítico. Su daño crítico se sitúa entre el 250% y el 350%."
+    },
+    "skill_support": {
+      "name": "Asistencia",
+      "description": "Aumenta el daño crítico de un aliado un 20% durante 1 turno."
+    },
+    "skill1": {
+      "name": "Guerra Relámpago",
+      "description": "Obtiene 1 acumulación de Determinación. Inflige daño Eléctrico equivalente al 122.8%/135.4%/130.3%/142.9% del Ataque a todos los enemigos.\nAdemás, aumenta el daño crítico de Sanada en un 23.4%/25.8%/24.9%/27.3% durante 3 turnos."
+    },
+    "skill2": {
+      "name": "Impacto Eléctrico",
+      "description": "Obtiene 1 acumulación de Determinación. Inflige daño Eléctrico equivalente al 92.1%/101.6%/97.8%/107.2% del Ataque a todos los enemigos. Además, obtiene 2 acumulaciones de Bravura."
+    },
+    "skill3": {
+      "name": "Puño de Rayo",
+      "description": "Inflige daño Eléctrico equivalente al 136.4%/150.4%/144.8%/158.8% del Ataque a todos los enemigos.\nSi la Determinación tiene 2 acumulaciones o más, consume todas las acumulaciones de Determinación y aumenta el multiplicador de esta habilidad en un 48.8%/53.8%/51.8%/56.8% por cada acumulación."
+    },
+    "passive1": {
+      "name": "Sin Reglas",
+      "description": "Al infligir daño a enemigos derribados, aumenta el daño en un 30.0%."
+    },
+    "passive2": {
+      "name": "Combo Brutal",
+      "description": "Cuando Sanada asesta un golpe crítico, aumenta el Ataque en un 13.5% durante 3 turnos. Se acumula hasta 3 veces."
+    }
+  },
+  "operation": {
+    "basic": [
+      {
+        "value": "1 › 2 › Puñetazo+3 › 1 › 2 › Puñetazo+3"
+      },
+      {
+        "value": "2 › 1 › Puñetazo+3 › 2 › 1 › Puñetazo+3"
+      }
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Mayumi aumenta el Ataque y el multiplicador de daño, y otorga una potente mejora de perforación."
+      },
+      {
+        "comment": "Katayama puede reducir los puntos de derribo sin depender de las debilidades enemigas. Así Akihiko aprovecha el daño adicional contra enemigos derribados que obtiene en A2."
+      },
+      {
+        "comment": "Koromaru puede potenciar la debilidad de todos los enemigos a Electricidad, causar Electrocución y aumentar el daño del equipo."
+      }
+    ]
+  },
+  "ritual": {
+    "r0_detail": "Al comienzo de la batalla, obtienes 2 acumulaciones de Bravura. Además, al infligir daño eléctrico con una habilidad o Teúrgia, obtienes 1 acumulación de Bravura. Se acumula hasta 12 veces.\nAl comienzo del turno de Sanada, puede gastar 6 acumulaciones de Bravura para activar Golpe Relámpago 1 vez.\nGolpe Relámpago: Inflige daño físico a todos los enemigos equivalente al 55.9% del Ataque, y aumenta el daño recibido de los enemigos derribados en un 8% durante 1 turno. Esta habilidad se considera una Resonancia. Además, obtienes 1 acumulación de Determinación.\nDeterminación: Aumenta la tasa de perforación en un 4%. Se acumula hasta 3 veces.",
+    "r1_detail": "Al comienzo de la batalla, aumenta el indicador de Teúrgia en 70.\nAl obtener acumulaciones de Determinación, aumenta la probabilidad crítica en un 20%.",
+    "r2_detail": "Al infligir daño a enemigos derribados, aumenta el Bono de Derribo en un 10%.\nDespués de gastar acumulaciones de Bravura para activar Golpe Relámpago, aumenta el daño de Sanada en un 30% durante 3 turnos.",
+    "r3_detail": "Aumenta los niveles de habilidad de Impacto Eléctrico y Puño de Rayo en 3.",
+    "r4_detail": "Al activar una Teúrgia, aumenta el daño crítico en un 50% (entre un mínimo de 300% y un máximo de 400%).",
+    "r5_detail": "Aumenta los niveles de habilidad de Guerra Relámpago y Táctica de Combate en 3.",
+    "r6_detail": "Al comienzo de la batalla, obtienes 6 acumulaciones de Bravura. El número máximo de acumulaciones de Bravura aumenta a 18. Además, por cada acumulación de Determinación obtenida, aumenta el daño de Sanada en un 8%. El número máximo de acumulaciones de Determinación aumenta a 4.\nAl gastar Determinación para usar Puño relámpago, también se activa Golpe de Gracia 1 vez.\nGolpe de Gracia: Según la cantidad de acumulaciones de Determinación gastadas durante el turno de Sanada, inflige daño eléctrico a todos los enemigos equivalente al 13.5% del Ataque por cada acumulación, con Ignorar Defensa. Esta habilidad se considera una Resonancia, y se garantiza que active un golpe crítico. Además, obtienes 1 acumulación de Determinación.",
+    "r0": "Motivo para Luchar",
+    "r1": "Capitán del Equipo de Boxeo",
+    "r2": "Puño Guardián",
+    "r3": "Corazón Estoico",
+    "r4": "Frutos del Entrenamiento",
+    "r5": "Emociones Ocultas",
+    "r6": "Búsqueda del poder"
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Cestus perverso",
+      "nameSource": "Persona 3 Reload",
+      "nameOriginal": "Wicked Cestus",
+      "namePatch": "Cesto Maligno",
+      "skill_name": "Gigapuñetazo",
+      "description": "Aumenta el Ataque en un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nAdemás, cuando la Determinación tiene 2 o más acumulaciones, aumenta el Ataque en un 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%."
+    },
+    "weapon5-1": {
+      "name": "Sabazios",
+      "skill_name": "Puñetazo de K.O.",
+      "description": "Aumenta el daño crítico en un 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%.\nAl obtener acumulaciones de Bravura, aumenta la probabilidad de crítico en un 8.2%/10.7%/10.7%/13.2%/13.2%/15.7%/15.7% durante 2 turnos. Este efecto se acumula hasta 2 veces.\nCuando Sanada asesta un golpe crítico con una habilidad, Teúrgia o Resonancia, aumenta ese daño en un 34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0%."
+    }
+  }
+}

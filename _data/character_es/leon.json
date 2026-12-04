@@ -1,0 +1,38 @@
+{
+  "battleEntryStats": "· Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Apoyo nuclear para un aliado",
+  "review": {
+    "review": "Leo es un apoyo de 4★ que concentra sus mejoras de Ataque y daño crítico en un solo aliado. Puede aportar más de 2500 de Ataque y más de un 100% de daño crítico.\n\nLa segunda habilidad consume el 30% de los PS que le queden al objetivo. **Para aprovechar al máximo todas las mejoras, conviene que ese aliado baje al 60% de sus PS o menos**. Si parte con los PS completos, necesitará recibir daño adicional.",
+    "pros": ["Otorga mejoras considerables de Ataque y daño crítico.", "Combina bien con personajes que ganan potencia al perder PS."],
+    "cons": ["El aliado elegido necesita recibir daño para aprovechar al máximo las mejoras.", "En algunas composiciones puede resultar contraproducente subir el nivel de la segunda habilidad."]
+  },
+  "operation": {"note": ["· Las mejoras alcanzan su máxima eficacia cuando al aliado le queda el 60% de sus PS o menos."]},
+  "skill": {
+    "skill1": {"name": "Golpe Atómico", "description": "Inflige daño nuclear a un enemigo equivalente al 170.8%/188.3%/177.8%/195.3% del Ataque. El daño aumenta un 10% por cada acumulación de Poder de la amistad que tenga el equipo."},
+    "skill2": {"name": "Barrera de la Justicia", "description": "Consume el 30% de los PS actuales de otro aliado y le otorga un escudo durante 2 turnos. Su valor equivale al 80% de los PS consumidos + el 31.6%/31.6%/32.9%/32.9% del Ataque de Leo + 900/1095/1035/1230. También le otorga 1 acumulación de Poder de la amistad."},
+    "skill3": {"name": "Potenciador Última", "description": "Aumenta el Ataque de otro aliado un 19.5%/19.5%/20.3%/20.3% durante 2 turnos. Por cada acumulación de Poder de la amistad del objetivo, su Ataque aumenta además en una cantidad equivalente al 20% del Ataque de Leo (hasta 1516.7/1672.1/1578.9/1734.3)."},
+    "skill_highlight": {"description": "Otorga a otro aliado el máximo de acumulaciones de Poder de la amistad durante 2 turnos. Si le queda menos del 60% de sus PS, lo cura hasta alcanzar el 60%, con un límite de curación equivalente al 200% del Ataque de Leo. Durante 2 turnos, su Ataque aumenta en una cantidad equivalente al 15% del Ataque de Leo (hasta 585.6/645.6/609.6/669.6)."},
+    "passive1": {"name": "Recarga de energía", "description": "Cuando termina Barrera de la Justicia, restaura PS equivalentes al 100.0% del escudo restante."},
+    "passive2": {"name": "¡A toda potencia!", "description": "Los aliados con 2 acumulaciones de Poder de la amistad obtienen un 45.0% de daño crítico."}
+  },
+  "weapon": {
+    "weapon4-1": {"name": "Lanza de Justicia", "skill_name": "Legado de la voluntad", "description": "Aumenta la eficacia de los escudos un 8.8%/8.8%/11.4%/11.4%/14.0%/14.0%/16.6%. Después de usar una habilidad en un aliado, el Ataque aumenta un 9.0%/11.7%/11.7%/14.4%/14.4%/17.1%/17.1% durante 1 turno. Por cada 20% de PS que haya perdido el objetivo, el Ataque aumenta un 20%."},
+    "weapon5-1": {"name": "Golpe final", "skill_name": "Aura del héroe", "description": "Aumenta el Ataque un 30.0/30.0/39.0/39.0/48.0/48.0/57.0%. Después de usar una habilidad en un aliado, otorga al objetivo una de estas mejoras durante 1 turno.\nAumento de Ataque del 16.0/21.0/21.0/26.0/26.0/31.0/31.0%.\nAumento de daño crítico del 16.0/21.0/21.0/26.0/26.0/31.0/31.0%.\nSi el objetivo tiene 2 acumulaciones de Poder de la amistad o más, obtiene ambas mejoras y los escudos que otorga Leo aumentan un 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% adicional durante 1 turno."}
+  },
+  "ritual": {
+    "r0": "¡Hora del Súper Héroe!",
+    "r0_detail": "Otorga 1 acumulación de Poder de la amistad a los aliados cuando sus PS bajan al 75% o menos. Se acumula hasta 2 veces.\nLos aliados con Poder de la amistad aumentan su Ataque durante 1 turno en una cantidad equivalente al 6% del Ataque de Leo (hasta 120/180/240 en los niveles 1/50/70, respectivamente).",
+    "r1": "Enlace Intenso",
+    "r1_detail": "Los aliados con Poder de la amistad obtienen un 10% de Defensa.",
+    "r2": "Justicia Eterna",
+    "r2_detail": "Cuando Leo usa una habilidad en un aliado, su propio Ataque aumenta un 25%.",
+    "r3": "Acción Seria",
+    "r3_detail": "Aumenta en 2 los niveles de Golpe Atómico y Barrera de la Justicia.",
+    "r4": "El Regreso del Héroe",
+    "r4_detail": "Mejora el HIGHLIGHT. El daño crítico del objetivo aumenta un 25% durante 2 turnos.",
+    "r5": "Autodisciplina",
+    "r5_detail": "Aumenta en 2 los niveles de Potenciador Última y Tácticas de Ladrón.",
+    "r6": "Invertir los Papeles",
+    "r6_detail": "Al usar una habilidad en un aliado al que le quede menos del 60% de sus PS, aumenta el daño crítico un 25% durante 1 turno."
+  }
+}

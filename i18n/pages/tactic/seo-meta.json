@@ -70,5 +70,23 @@
       "title": "战术库 - 女神异闻录5: 夜幕魅影 路菲尔网",
       "description": "查看《女神异闻录5: 夜幕魅影》的战术投稿与攻略。"
     }
+  },
+  "es": {
+    "tactics": {
+      "title": "Biblioteca de tácticas | LufelNet",
+      "description": "Busca tácticas compartidas por la comunidad y filtra por personaje, servidor o tipo de combate."
+    },
+    "upload": {
+      "title": "Publicar una táctica | LufelNet",
+      "description": "Comparte tu táctica con la comunidad a partir de un archivo exportado desde el editor."
+    },
+    "maker": {
+      "title": "Editor de tácticas | LufelNet",
+      "description": "Organiza tu equipo y planifica sus acciones turno a turno."
+    },
+    "share": {
+      "title": "Tácticas compartidas | LufelNet",
+      "description": "Consulta las tácticas que ha compartido la comunidad."
+    }
   }
 }

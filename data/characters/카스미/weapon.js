@@ -31,7 +31,7 @@ window.enCharacterWeaponData["카스미"] = {
     "health": 1791.59,
     "attack": 613.28,
     "defense": 296.11,
-    "skill_name": "Blessing",
+    "skill_name": "Inscribed Sword",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nWith 2 or more Step stacks, increase damage by 24.0%/31.0%/31.0%/38.0%/38.0%/45.0%/45.0%."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["카스미"] = {
     "health": 2239.65,
     "attack": 766.41,
     "defense": 370,
-    "skill_name": "Sunrise",
+    "skill_name": "Majestic Sword",
     "description": "Increase critical damage by 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%.\nWhen gaining a Step stack, increase Attack by 21.0%/27.0%/27.0%/33.0%/33.0%/39.0%/39.0% for 2 turns. This effect does not stack.\nWhen an ally activates a Highlight or Theurgy, gain 1 Glass Slipper stack, and increase Kasumi's damage by 8.4%/11.1%/11.1%/13.8%/13.8%/16.5%/16.5% for 3 turns. Stacks up to 2 times.\nWhen Glass Slipper is at 2 stacks, increase Kasumi's Highlight damage by 30.0%/39.0%/39.0%/48.0%/48.0%/57.0%/57.0% more."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["카스미"] = {
     "health": 1791.59,
     "attack": 613.28,
     "defense": 296.11,
-    "skill_name": "祝福",
+    "skill_name": "聖刻の印",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n『ステップ』を２つ以上獲得している時、与ダメージが24.0%/31.0%/31.0%/38.0%/38.0%/45.0%/45.0%上昇する。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["카스미"] = {
     "health": 2239.65,
     "attack": 766.41,
     "defense": 370,
-    "skill_name": "朝日",
+    "skill_name": "王妃の印",
     "description": "クリティカルダメージが36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%上昇する。\n『ステップ』を獲得した時、２ターンの間、攻撃力が21.0%/27.0%/27.0%/33.0%/33.0%/39.0%/39.0%上昇する。この効果は累積しない。\n味方がハイライト／テウルギアを発動した時、『ガラスのくつ』を１つ獲得し、３ターンの間、自身の与ダメージが8.4%/11.1%/11.1%/13.8%/13.8%/16.5%/16.5%上昇する。この効果は最大２つまで累積できる。\n『ガラスのくつ』を２つ獲得している時、自身のハイライトダメージが追加で30.0%/39.0%/39.0%/48.0%/48.0%/57.0%/57.0%上昇する。"
   }
 };

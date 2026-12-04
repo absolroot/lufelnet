@@ -4,6 +4,8 @@ window.personaFiles["바이콘"] = {
   "key": "바이콘",
   "name": "바이콘",
   "name_en": "Bicorn",
+  "name_es": "Bicornio",
+  "es_detail_ready": true,
   "name_jp": "バイコーン",
   "grade": "1",
   "star": "2",
@@ -24,6 +26,8 @@ window.personaFiles["바이콘"] = {
     {
       "name": "풍행의 부토",
       "name_en": "Dance of the Wind",
+      "name_es": "Danza del viento",
+      "desc_es": "Aumenta el Ataque un 2,9 %. Al derribar a un enemigo, aumenta el daño de Viento un 20 % durante 2 turnos.",
       "name_jp": "風の舞踏",
       "desc": "공격력이 2.9% 증가한다. 적 다운 시 2턴 동안 주는 질풍 속성 대미지가 20% 증가한다.",
       "desc_en": "Increase Attack by 2.9%. After knocking down a foe, increase Wind damage by 20% for 2 turns.",
@@ -34,6 +38,8 @@ window.personaFiles["바이콘"] = {
     {
       "name": "풍행의 부토Ⅰ",
       "name_en": "Dance of the Wind I",
+      "name_es": "Danza del viento I",
+      "desc_es": "Aumenta el Ataque un 2,9 %. Al derribar a un enemigo, aumenta el daño de Viento un 23 % durante 2 turnos.",
       "name_jp": "風の舞踏Ⅰ",
       "desc": "공격력이 2.9% 증가한다. 적 다운 시 2턴 동안 주는 질풍 속성 대미지가 23% 증가한다.",
       "desc_en": "Increase Attack by 2.9%. After knocking down a foe, increase Wind damage by 23% for 2 turns.",
@@ -46,6 +52,8 @@ window.personaFiles["바이콘"] = {
     {
       "name": "민첩의 마음가짐Ⅰ",
       "name_en": "Agility Master I",
+      "name_es": "Maestro de Agilidad I",
+      "desc_es": "Aumenta la Velocidad en 6.",
       "name_jp": "敏捷の心得Ⅰ",
       "desc": "속도가 6포인트 증가한다.",
       "desc_en": "Increase Speed by 6.",
@@ -59,6 +67,8 @@ window.personaFiles["바이콘"] = {
     {
       "name": "어드바이스Ⅰ",
       "name_en": "Apt Pupil I",
+      "name_es": "Alumno hábil I",
+      "desc_es": "Aumenta la probabilidad de crítico un 3,5 %.",
       "name_jp": "アドバイスⅠ",
       "desc": "크리티컬 확률이 3.5% 증가한다.",
       "desc_en": "Increase critical rate by 3.5%.",
@@ -73,6 +83,8 @@ window.personaFiles["바이콘"] = {
   "uniqueSkill": {
     "name": "갈",
     "name_en": "Garu",
+    "name_es": "Garu",
+    "desc_es": "Inflige a un enemigo daño de Viento equivalente al 106.2/111.5/116.8% del Ataque. Tiene un 59.0/62.0/64.9% de probabilidad de aplicar Azotado por el Viento durante 2 turnos.",
     "name_jp": "ガル",
     "desc": "1명의 적에게 공격력 106.2/111.5/116.8%의 질풍 속성 대미지를 주고, 59.0/62.0/64.9%의 기본 확률로 적을 2턴 동안 풍습 상태에 빠뜨린다.",
     "desc_en": "Deal Wind damage to 1 foe equal to 106.2/111.5/116.8% of Attack. 59.0/62.0/64.9% chance to inflict Windswept for 2 turns.",
@@ -86,6 +98,8 @@ window.personaFiles["바이콘"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
+    "desc_es": "Inflige a un enemigo daño de Viento equivalente al 360.0%/385.2%/410.4% del Ataque.",
     "name_jp": "ハイライト",
     "desc": "1명의 적에게 공격력 360.0%/385.2%/410.4%의 질풍 속성 대미지를 준다.",
     "desc_en": "Deal Wind damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",

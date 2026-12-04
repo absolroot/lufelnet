@@ -29,7 +29,7 @@ window.enCharacterWeaponData["J&C"] = {
     "health": 2378.39,
     "attack": 660.68,
     "defense": 440.46,
-    "skill_name": "",
+    "skill_name": "One-Winged Butterfly",
     "description": "Increase Attack by 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%.\nWhen Two Masks as One is activated, increase Desire Level by 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%.\nWhen a Facade is gained, increase party's critical damage by 13.0%/17.0%/17.0%/21.0%/21.0%/25.0%/25.0% and damage dealt by 13.0%/17.0%/17.0%/21.0%/21.0%/25.0%/25.0% for 2 turns. Stacks up to 2 times."
   },
   "weapon4-1": {
@@ -37,7 +37,7 @@ window.enCharacterWeaponData["J&C"] = {
     "health": 1902.74,
     "attack": 528.55,
     "defense": 352.36,
-    "skill_name": "",
+    "skill_name": "Light of Rehabilitation",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nWhen Two Masks as One is activated, increase Attack by 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0% for 2 turns."
   }
 };
@@ -48,7 +48,7 @@ window.jpCharacterWeaponData["J&C"] = {
     "health": 2378.39,
     "attack": 660.68,
     "defense": 440.46,
-    "skill_name": "",
+    "skill_name": "片羽の蝶",
     "description": "攻撃力が30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%上昇する。\n『二者合一の仮面』を発動する時、『デザイアレベル』が10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%上昇する。\nいずれかの『相貌』を獲得した時、２ターンの間、味方全体のクリティカルダメージが13.0%/17.0%/17.0%/21.0%/21.0%/25.0%/25.0%上昇し、与ダメージが13.0%/17.0%/17.0%/21.0%/21.0%/25.0%/25.0%上昇する。この効果は最大２つまで累積できる。"
   },
   "weapon4-1": {
@@ -56,7 +56,7 @@ window.jpCharacterWeaponData["J&C"] = {
     "health": 1902.74,
     "attack": 528.55,
     "defense": 352.36,
-    "skill_name": "",
+    "skill_name": "更生に導く光",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n『二者合一の仮面』を発動した時、２ターンの間、自身の攻撃力が22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%上昇する。"
   }
 };

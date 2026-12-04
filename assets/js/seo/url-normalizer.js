@@ -3,7 +3,7 @@
 
   function normalizeLang(raw) {
     var value = String(raw || '').toLowerCase();
-    if (value === 'en' || value === 'jp' || value === 'cn' || value === 'kr') return value;
+    if (value === 'en' || value === 'jp' || value === 'cn' || value === 'es' || value === 'kr') return value;
     return 'kr';
   }
 

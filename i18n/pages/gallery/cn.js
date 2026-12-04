@@ -1,4 +1,9 @@
 window.I18N_PAGE_GALLERY_CN = {
+    searchLabel: "搜索",
+    categoryLabel: "分类",
+    tagLabel: "标签",
+    sortLabel: "排序",
+    viewerLabel: "图片查看器",
     "pageTitle": "画廊",
     "pageDescription": "查看游戏内插画、过场与各类图片。",
     "navCurrent": "画廊",
@@ -22,11 +27,17 @@ window.I18N_PAGE_GALLERY_CN = {
     "seoTitle": "画廊 - P5X 路菲尔网",
     "seoDescription": "P5X 画廊。点击缩略图可查看原图大图。",
     "tags": {
+        "원더": "WONDER",
         "메로페": "梅洛普",
         "아란": "亚兰",
         "이고르": "伊戈尔"
     },
     "categories": {
+        collaboration: "联动",
+        illust: "插画",
+        story: "剧情",
+        summer: "夏日",
+        allout: "总攻击",
         "group": "分组"
     }
 };

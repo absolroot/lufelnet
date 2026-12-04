@@ -31,7 +31,7 @@ window.enCharacterWeaponData["미유·여름"] = {
     "health": 1807.87,
     "attack": 623.35,
     "defense": 313.75,
-    "skill_name": "",
+    "skill_name": "Big Wave Tailslide",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nWhen Surf is active, increase Attack by 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["미유·여름"] = {
     "health": 2259.46,
     "attack": 779.61,
     "defense": 391.98,
-    "skill_name": "",
+    "skill_name": "Deep Blue Tuberide",
     "description": "Increase critical damage by 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0% and Resonance critical rate by 16.4%/21.4%/21.4%/26.4%/26.4%/31.4%/31.4%.\nWhen spending SP to activate a skill or Resonance, increase Wavecatcher Miyu's damage by 6.8%/8.8%/8.8%/10.8%/10.8%/12.8%/12.8%. This effect is permanent and stacks up to 5 times."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["미유·여름"] = {
     "health": 1807.87,
     "attack": 623.35,
     "defense": 313.75,
-    "skill_name": "",
+    "skill_name": "大波テールスライド",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n『サーフ』状態の時、攻撃力が22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%上昇する。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["미유·여름"] = {
     "health": 2259.46,
     "attack": 779.61,
     "defense": 391.98,
-    "skill_name": "",
+    "skill_name": "群青チューブライド",
     "description": "クリティカルダメージが36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%上昇し、意識奏功のクリティカル率が16.4%/21.4%/21.4%/26.4%/26.4%/31.4%/31.4%上昇する。\nスキル／意識奏功でＳＰを消費した時、自身の与ダメージが6.8%/8.8%/8.8%/10.8%/10.8%/12.8%/12.8%上昇する。この効果は永続し、最大５つまで累積できる。"
   }
 };

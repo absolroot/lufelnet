@@ -180,13 +180,14 @@
     function getCurrentLanguage() {
         const urlParams = new URLSearchParams(window.location.search);
         const urlLang = urlParams.get('lang');
-        if (urlLang && ['kr', 'en', 'jp', 'cn'].includes(urlLang)) {
+        if (urlLang && ['kr', 'en', 'jp', 'cn', 'es'].includes(urlLang)) {
             return urlLang;
         }
         try {
             const htmlLang = document.documentElement.lang || document.querySelector('html')?.getAttribute('lang');
             if (htmlLang) {
                 if (htmlLang.startsWith('ko') || htmlLang.startsWith('kr')) return 'kr';
+                if (htmlLang.startsWith('es')) return 'es';
                 if (htmlLang.startsWith('en')) return 'en';
                 if (htmlLang.startsWith('ja') || htmlLang.startsWith('jp')) return 'jp';
                 if (htmlLang.startsWith('zh') || htmlLang.startsWith('cn')) return 'cn';

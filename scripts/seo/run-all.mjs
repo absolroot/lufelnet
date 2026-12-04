@@ -1,13 +1,6 @@
 #!/usr/bin/env node
 
-import { spawnSync } from 'child_process';
-import path from 'path';
-import process from 'process';
-import { fileURLToPath } from 'url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT = path.resolve(__dirname, '..', '..');
+import process from 'node:process';
 
 const SCRIPT_TARGETS = [
   'home',
@@ -51,48 +44,15 @@ function parseArgs(argv) {
   return { check: args.has('--check') };
 }
 
-function runScript(scriptName) {
-  const npmExecPath = process.env.npm_execpath;
-  let command;
-  let args;
+const { check } = parseArgs(process.argv);
+const action = check ? 'check' : 'generate';
 
-  if (npmExecPath) {
-    command = process.execPath;
-    args = [npmExecPath, 'run', scriptName];
-  } else if (process.platform === 'win32') {
-    command = process.env.ComSpec || 'cmd.exe';
-    args = ['/d', '/s', '/c', 'npm', 'run', scriptName];
-  } else {
-    command = 'npm';
-    args = ['run', scriptName];
-  }
-
-  const result = spawnSync(command, args, {
-    cwd: ROOT,
-    stdio: 'inherit'
-  });
-
-  if (typeof result.status === 'number' && result.status !== 0) {
-    process.exit(result.status);
-  }
-
-  if (result.error) {
-    console.error(`Failed to run ${scriptName}: ${result.error.message}`);
-    process.exit(1);
-  }
+// The page generators read their own module-relative inputs and share the
+// --check flag. Run them in order without starting npm for every target.
+for (const target of SCRIPT_TARGETS) {
+  console.log(`\n> seo:${target}:${action}`);
+  if (target === 'character') await import('./sync-character-slugs.mjs');
+  await import(`./generate-${target}-pages.mjs`);
 }
 
-function main() {
-  const mode = parseArgs(process.argv);
-  const action = mode.check ? 'check' : 'generate';
-
-  for (const target of SCRIPT_TARGETS) {
-    const scriptName = `seo:${target}:${action}`;
-    console.log(`\n> ${scriptName}`);
-    runScript(scriptName);
-  }
-
-  console.log(`\nSEO ${action} finished for ${SCRIPT_TARGETS.length} targets.`);
-}
-
-main();
+console.log(`\nSEO ${action} finished for ${SCRIPT_TARGETS.length} targets.`);

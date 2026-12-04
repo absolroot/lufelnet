@@ -1,0 +1,91 @@
+{
+  "role": "Atacante de Viento en área y apoyo de HIGHLIGHT",
+  "skill": {
+    "skill1": {
+      "name": "Concierto celeste",
+      "description": "Inflige daño de Viento equivalente al 330.9%/364.8%/351.2%/385.1% del Ataque a todos los enemigos. Abre Manto estelar de verano, aumenta permanentemente el daño de Ayaka un 39.0%/43.0%/41.4%/45.4% y recupera un 100% de energía de HIGHLIGHT. Una vez abierto el campo, no puede volver a usar esta habilidad. Antes de terminar cada turno de Ayaka, el campo inflige a todos los enemigos daño de Viento equivalente al 41.4%/45.6%/43.9%/48.2% del Ataque. Este daño cuenta como Resonancia."
+    },
+    "skill2": {
+      "name": "Canción inacabada",
+      "description": "Inflige daño de Viento equivalente al 173.7%/191.5%/184.4%/202.2% del Ataque a todos los enemigos. Obtiene Canción improvisada durante 2 turnos. Al final de cada turno de Ayaka recupera un 32% adicional de energía de HIGHLIGHT. El primer uso de Canción inacabada también activa inmediatamente esta recuperación."
+    },
+    "skill3": {
+      "name": "Melodía a barlovento",
+      "description": "Inflige daño de Viento equivalente al 105.1%/115.9%/111.6%/122.3% del Ataque a todos los enemigos en 2 golpes. Si Manto estelar de verano está abierto, consume todas las acumulaciones de Deseo estelar y activa el campo una vez por acumulación. Si consume 3, aumenta el daño de habilidad del campo un 100%."
+    },
+    "skill_highlight": {
+      "name": "HIGHLIGHT",
+      "description": "Obtiene 1 acumulación de Deseo estelar y aumenta el daño crítico de Manto estelar de verano un 24.4%/26.9%/25.9%/28.4% durante 1 turno. Una vez gastado el primer 100% de energía de HIGHLIGHT, cada 50% adicional otorga 1 acumulación más de Deseo estelar y aumenta el daño crítico del campo otro 12.2%/13.4%/13.0%/14.2%. Las bonificaciones de daño crítico de activaciones separadas del HIGHLIGHT no se acumulan."
+    },
+    "passive1": {
+      "name": "Tarareo suave",
+      "description": "Aumenta el daño de Manto estelar de verano un 36,0%. El campo puede eliminar 1 mejora enemiga por turno."
+    },
+    "passive2": {
+      "name": "Dúo",
+      "description": "Cuando un aliado usa un HIGHLIGHT o una Teúrgia, aumenta el Ataque de Ayaka un 21,0% durante 2 turnos, hasta 2 veces."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Canto de la marea",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Tidal Chant",
+      "skill_name": "Eco de la marea",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cada Deseo estelar obtenido aumenta el daño un 5.8%/7.7%/7.7%/9.6%/9.6%/11.5%/11.5% durante 1 turno, hasta 3 veces."
+    },
+    "weapon5-1": {
+      "name": "Ecos del océano",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Ocean Echoes",
+      "skill_name": "Canción de amor azul",
+      "description": "Aumenta la probabilidad de crítico un 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%. Tras abrir Manto estelar de verano, aumenta permanentemente el daño crítico un 32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8%. Tras usar su HIGHLIGHT, aumenta la amplificación de daño de Resonancia un 12.0%/15.6%/15.6%/19.2%/19.2%/22.8%/22.8% durante 2 turnos."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Ayaka controla la activación de los HIGHLIGHT de todos los aliados y acorta sus recargas en 1 turno. Los aliados ya no pueden activarlos mediante energía ni mediante sus recursos habituales. Al comenzar su turno, Ayaka puede usar Concierto del tiempo para activar gratis el HIGHLIGHT de un aliado. Mientras está presente, la energía de HIGHLIGHT puede llegar al 250%. Su propio HIGHLIGHT otorga Deseo estelar para potenciar Melodía a barlovento.",
+    "r1_detail": "Si Manto estelar de verano está abierto, cuando un aliado usa HIGHLIGHT, activa inmediatamente el campo una vez con un 100% más de daño de habilidad. Tras activar el campo, aumenta el daño crítico de Ayaka un 5% durante 2 turnos, hasta 6 veces.",
+    "r2_detail": "Tras usar Concierto del tiempo, aumenta el Ataque un 30% durante 1 turno y recupera inmediatamente un 25% de energía de HIGHLIGHT. El máximo de energía aumenta al 300%.",
+    "r3_detail": "Aumenta en 3 los niveles de Melodía a barlovento y Tácticas de Ladrón.",
+    "r4_detail": "HIGHLIGHT mejorado: aumenta el daño de Ayaka un 30% durante 1 turno.",
+    "r5_detail": "Aumenta en 3 los niveles de Concierto celeste y Canción inacabada.",
+    "r6_detail": "Aumenta la amplificación de daño de Resonancia de Ayaka un 20%. Todas sus habilidades de Persona cuentan como Resonancia. Al abrir Manto estelar de verano, obtiene Canción improvisada de forma permanente. Al activar el campo, recupera un 25% de energía de HIGHLIGHT.",
+    "r0": "Los días de verano que me regalaste",
+    "r1": "El azul del mar de aquel día",
+    "r2": "En busca de lo que perdura",
+    "r3": "Corazón inquebrantable",
+    "r4": "Fragmentos de un sueño",
+    "r5": "Sentimientos desbordantes",
+    "r6": "Hasta que te llegue esta canción"
+  },
+  "review": {
+    "review": "Ayaka de verano inflige daño de Viento en área. Sus aliados ya no pueden activar directamente sus HIGHLIGHT. En su lugar, **al comienzo de cada turno Ayaka puede activar gratis el HIGHLIGHT de un compañero**.\n\nSu fuente principal de daño es Manto estelar de verano. Abre el campo con la habilidad 1 en el primer turno para que ataque al final de cada turno de Ayaka. Su HIGHLIGHT acumula Deseo estelar, y la habilidad 3 consume todos los puntos y activa el campo una vez por cada uno. La habilidad 2 recupera energía de HIGHLIGHT al final del turno durante dos turnos.\n\nEl HIGHLIGHT de Ayaka no inflige daño por sí solo, así que puede usarlo antes de su turno. Si falta energía para la rotación, un conjunto de Revelación que recupere un 25% al iniciar el combate puede ayudar. Las acciones que finalizan el turno cargan energía una sola vez: 21 al atacar una debilidad y 17 en los demás casos.",
+    "pros": [
+      "Puede activar gratis el HIGHLIGHT de un aliado cada turno.",
+      "La combinación de HIGHLIGHT y habilidad 3 acumula mucho daño en área."
+    ],
+    "cons": [
+      "Los aliados no pueden elegir libremente cuándo activar su HIGHLIGHT."
+    ]
+  },
+  "operation": {
+    "note": [
+      "· HL(n) indica una sola activación mejorada que consume n × 100% de energía de HIGHLIGHT de una vez.",
+      "· El nivel de mejora puede variar según las Revelaciones, las habilidades y los golpes a debilidades que afecten a la barra.",
+      "· Si la barra alcanza el máximo, usa el HIGHLIGHT antes del turno de Ayaka para aprovechar la energía posterior."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Reduce la Defensa total de todos los enemigos, potencia el daño de Viento y activa la sinergia de la imagen mental elemental."
+      },
+      {
+        "comment": "Aumenta el daño crítico y el Ataque. Su imagen mental elemental amplifica considerablemente el daño de Viento."
+      },
+      {
+        "comment": "Puede luchar junto a su variante de verano. Con la barra al 250%, la habilidad 3 activa el efecto correspondiente a ese nivel de energía."
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "battleEntryStats": "<b>Ataque</b>/ Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones <b>Probabilidad de crítico</b>/ Mejora de atributos del Elucidador / Guarida de los Ladrones: 1 % (o superior)",
+  "role": "Apoyo de Viento que reduce la Defensa total",
+  "skill": {
+    "skill1": {
+      "name": "Fiesta itinerante",
+      "description": "Inflige daño de Viento equivalente al 128.8%/142.0%/136.8%/150.0% del Ataque a todos los enemigos. Al infligir daño de Viento, todos los aliados obtienen permanentemente un 17.6%/19.4%/18.6%/20.4% de Ataque, con hasta un 70.3%/77.5%/74.6%/81.8% adicional si Morgana alcanza 3904/4304/4144/4544 de Ataque. Duplica permanentemente las acumulaciones de Erosión eólica que aplica Morgana."
+    },
+    "skill2": {
+      "name": "Sello de caballero",
+      "description": "Inflige daño de Viento equivalente al 130.9%/144.3%/138.9%/152.3% del Ataque a todos los enemigos. La primera vez, aumenta permanentemente el daño recibido por los objetivos un 13.7%/15.1%/14.5%/15.9%, con hasta un 54.7%/60.3%/58.0%/63.6% adicional si Morgana alcanza 3904/4304/4144/4544 de Ataque, y aplica 1 acumulación permanente de Erosión eólica. Mientras Morgana está presente, estos efectos también se aplican inmediatamente a los enemigos que entran en combate."
+    },
+    "skill3": {
+      "name": "Vals del torbellino",
+      "description": "Inflige a todos los enemigos daño Físico equivalente al 32.3%/35.6%/34.3%/37.6% del Ataque y daño de Viento equivalente al 32.3%/35.6%/34.3%/37.6%. Aplica 2 acumulaciones de Erosión eólica y entra en Meowtor Charge. La primera mejora cuesta 2 Pulso rapsódico, eleva los multiplicadores de daño Físico y de Viento al 64.7%/71.3%/68.7%/75.3% y al 64.7%/71.3%/68.7%/75.3%, respectivamente, y elimina 1 mejora enemiga. La segunda cuesta 1, eleva los multiplicadores al 97.0%/107.0%/103.0%/112.9% y al 97.0%/107.0%/103.0%/112.9% y elimina 2 mejoras.\nMeowtor Charge habilita Crash!, que cuenta como habilidad de Persona y es la única que Morgana puede usar en ese estado. Tras usarla, inflige daño de Viento adicional equivalente al 40.4%/44.5%/42.9%/47.0%/80.9%/89.2%/85.9%/94.2%/121.3%/133.7%/128.8%/141.2% del Ataque según el número de mejoras.\nCrash! inflige a todos los enemigos daño Físico equivalente al 40.4%/44.5%/42.9%/47.0% del Ataque. Un crítico eleva el daño a puntos de Derribo a 6, aumenta el daño recibido por los objetivos derribados un 4.9%/5.4%/5.2%/5.7% (el doble para el daño de Viento) y aplica 2 acumulaciones de Erosión eólica. La primera mejora cuesta 2 Pulso rapsódico, eleva el multiplicador Físico al 80.9%/89.2%/85.9%/94.2% y la bonificación de daño contra objetivos derribados al 9.8%/10.8%/10.4%/11.4%, y elimina 1 mejora. La segunda cuesta 1, eleva el multiplicador al 121.3%/133.7%/128.8%/141.2% y la bonificación al 14.6%/16.1%/15.5%/17.0%, y elimina 2 mejoras."
+    },
+    "skill_highlight": {
+      "name": "HIGHLIGHT",
+      "description": "Inflige daño de Viento equivalente al 207.9%/229.2%/220.7%/242.0% del Ataque a todos los enemigos. Durante 3 turnos, aumenta el daño que reciben un 29.3%/32.3%/31.1%/34.1% y el daño de Viento que reciben otro 29.3%/32.3%/31.1%/34.1%. Todos los aliados recuperan PS equivalentes al 19.5%/21.5%/20.7%/22.7% del Ataque + 1250/1648/1537/1955."
+    },
+    "passive1": {
+      "name": "Viento ascendente",
+      "description": "Al atacar a enemigos con Erosión eólica, hay una probabilidad fija del 100,0% de duplicar la probabilidad de crítico del ataque de Morgana."
+    },
+    "passive2": {
+      "name": "Bruma impetuosa",
+      "description": "Mientras Morgana está presente, todos los aliados infligen un 24,0% más de daño a los enemigos cuya Defensa se ha reducido a 1. Su daño de Viento aumenta además según la penetración del atacante × 125,0% más la reducción porcentual de Defensa del objetivo × 50,0%, excluyendo Azotado por el Viento. Esta bonificación alcanza un máximo del 60,0%."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Sable pesado",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Heavy Saber",
+      "skill_name": "Ciclón de cuchillas",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al atacar a un enemigo con Erosión eólica, aumenta el daño un 17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4%."
+    },
+    "weapon5-1": {
+      "name": "Juerguista de caramelo",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Candy Reveler",
+      "skill_name": "Variación de carnaval",
+      "description": "Aumenta el daño crítico un 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%. Al entrar en Meowtor Charge, aumenta permanentemente el Ataque de todos los aliados un 22.6%/29.4%/29.4%/36.2%/36.2%/43.0%/43.0%. Cuando un aliado ataca a un enemigo con Erosión eólica, aumenta su daño crítico un 18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3%."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Tras usar una habilidad de Persona, Morgana aplica a sus objetivos 2 acumulaciones adicionales de Erosión eólica, una vez por turno. El efecto tiene 1 turno de recarga al comenzar el combate y tras activarse. Con otro aliado de Viento desaparece la recarga. Erosión eólica reduce la Defensa total un 10% durante 1 turno, se acumula hasta 10 veces y cuenta como Azotado por el Viento.",
+    "r1_detail": "Al inicio del primer turno de Morgana, activa Fiesta itinerante automáticamente y aumenta permanentemente el daño crítico de todos los aliados un 30%.",
+    "r2_detail": "Tras derribar enemigos con una habilidad de Persona, aumenta el Ataque de todos los aliados un 50% y su daño crítico un 20% durante 1 turno.",
+    "r3_detail": "Aumenta en 3 los niveles de Vals del torbellino y Tácticas de Ladrón.",
+    "r4_detail": "El HIGHLIGHT aumenta el daño recibido por los objetivos otro 10% y el de Viento otro 10%. Sus penalizaciones pasan a ser permanentes. Su curación puede asestar un crítico, que duplica los PS recuperados.",
+    "r5_detail": "Aumenta en 3 los niveles de Fiesta itinerante y Sello de caballero.",
+    "r6_detail": "Al final del turno de Morgana se activa Sello de caballero automáticamente. Al entrar en Meowtor Charge, evoluciona a Sello de caballero·Fever. Durante 1 turno, aumenta además el daño recibido por los objetivos derribados un 20% y la amplificación de daño total de Viento que reciben un 20%.",
+    "r0": "Viento danzante",
+    "r1": "Entrada triunfal",
+    "r2": "¡Sube el volumen!",
+    "r3": "Espíritu libre",
+    "r4": "¡Aún me queda baile!",
+    "r5": "Danza fluida",
+    "r6": "Actuación cambiante"
+  },
+  "review": {
+    "review": "Morgana, de Persona 5: Dancing in Starlight, puede reducir por sí solo la Defensa total del enemigo un 100%. Sus efectos permanentes recuperan valor contra oleadas y enemigos que reaparecen. Cada acumulación de Erosión eólica reduce la Defensa total un 10%, dura un turno y cuenta como Azotado por el Viento.\n\nCon otro aliado de Viento, en A0/A1 alcanza diez acumulaciones desde los turnos 3/2, respectivamente. Sin otro aliado de Viento, la secuencia habitual lo consigue desde los turnos 4/2 y después en los turnos pares. Su pasiva convierte el exceso de penetración y reducción de Defensa en daño de Viento, hasta un límite. Puede apoyar equipos de otros elementos, pero rinde mejor con Viento.\n\n**Usa primero las habilidades 1 y 2 para activar sus efectos permanentes. Después usa la 3 para transformar a Morgana y atacar con Crash!** El impacto físico y su efecto adicional sobre los puntos de Derribo facilitan derribar al enemigo con un crítico. La pasiva duplica la probabilidad de crítico contra objetivos con Erosión eólica, de modo que basta alcanzar un 50% en combate.\n\nLos personajes Starlight comparten Pulso rapsódico. Cada uno recupera 1 al inicio de su turno, hasta 8, y puede consumirlo para potenciar habilidades.",
+    "pros": [
+      "Aplica penalizaciones permanentes.",
+      "Reduce la Defensa total hasta un 100% por sí solo.",
+      "Sus críticos facilitan los derribos.",
+      "Puede eliminar mejoras enemigas."
+    ],
+    "cons": [
+      "Pierde eficacia sin otro aliado de Viento."
+    ]
+  },
+  "operation": {
+    "note": [
+      "· ↺ indica uso automático."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Aumenta la probabilidad de crítico de Morgana y permite recuperar más Pulso rapsódico."
+      },
+      {
+        "comment": "Como atacante de Viento, aprovecha todas las mejoras de Morgana."
+      }
+    ]
+  }
+}

@@ -30,6 +30,7 @@ window.enCharacterWeaponData["야오링"] = {
     "health": 1680.44,
     "attack": 575.95,
     "defense": 334.73,
+    "skill_name": "Battle Preparations",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. After inflicting a debuff, increase Speed by 8/11/11/14/14/17/17 for 2 turns. Stacks up to 2 times. Gain 2 stacks at the start of battle."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["야오링"] = {
     "health": 2100.91,
     "attack": 720.11,
     "defense": 418.4,
+    "skill_name": "Sign of Samsara",
     "description": "Increase Speed by 15.0/15.0/20.0/20.0/25.0/25.0/30.0. After attacking a foe with a skill, inflict Waters of Oblivion on the main target. Waters of Oblivion: Increase foe's damage taken by 1.2%/1.6%/1.6%/2.0%/2.0%/2.4%/2.4% for every 10 of Yaoling's Speed for 1 turn. Increase Yaoling's Speed by 15 for 2 turns. After spending Meng Po Soup to use a skill on a foe, inflict this effect on all foes."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["야오링"] = {
     "health": 1680.44,
     "attack": 575.95,
     "defense": 334.73,
+    "skill_name": "臨戦態勢",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。弱体効果を付与した時、２ターンの間、自身の速さが8/11/11/14/14/17/17上昇する。この効果は最大２つまで累積し、戦闘開始時に２つ付与する。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["야오링"] = {
     "health": 2100.91,
     "attack": 720.11,
     "defense": 418.4,
+    "skill_name": "輪廻の先触れ",
     "description": "速さが15.0/15.0/20.0/20.0/25.0/25.0/30.0上昇する。スキルで敵を攻撃した時、選択した対象に『忘川水』を付与する：１ターンの間、自身の速さが１０ごとに敵の被ダメージが1.2%/1.6%/1.6%/2.0%/2.0%/2.4%/2.4%上昇する。また２ターンの間、自身の速さが１５上昇する。『孟婆湯』を消費して敵にスキルを使用した場合、この効果を敵全体に付与する。"
   }
 };

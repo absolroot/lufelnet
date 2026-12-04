@@ -1,10 +1,13 @@
 {% assign translation_lang = page.language | default: 'kr' %}
+{% if translation_lang == 'es' %}
+<script>window.spanishCharacterSlugs = window.__LUFEL_SPANISH_PAGE__.characterSlugs;</script>
+{% endif %}
 {% assign translation_path = '/i18n/pages/character/' | append: translation_lang | append: '.js' %}
-{% if site.data.asset_versions.files[translation_path] %}
+{% if translation_lang != 'es' and site.data.asset_versions.files[translation_path] %}
 <script defer src="{{ site.baseurl }}{{ translation_path }}?h={{ site.data.asset_versions.files[translation_path] }}"></script>
 {% endif %}
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/spoiler-checkbox.css?h={{ site.data.asset_versions.files['/assets/css/default/spoiler-checkbox.css'] }}">
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -14,7 +17,6 @@
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 {% include character-initial-resource-hashes.html %}
 <script defer src="{{ site.baseurl }}/assets/js/character/character-card-hover.js?h={{ site.data.asset_versions.files['/assets/js/character/character-card-hover.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/assets/js/gsap-loader.js?h={{ site.data.asset_versions.files['/assets/js/gsap-loader.js'] }}" data-gsap-src="{{ site.baseurl }}/assets/js/gsap.min.js?h={{ site.data.asset_versions.files['/assets/js/gsap.min.js'] }}"></script>
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <script>
 window.LufelPageLifecycle?.hold('character-list');
@@ -28,7 +30,7 @@ window.LufelPageLifecycle?.hold('character-list');
   if (!lang) return;
   var path = window.location.pathname;
   // Only rewrite from /character/ (not from /{lang}/character/ which is already path-based)
-  if (/^\/(kr|en|jp|cn)\//.test(path)) return;
+  if (/^\/(kr|en|jp|cn|es)\//.test(path)) return;
   if (['kr','en','jp','cn'].indexOf(lang) === -1) return;
   // Set SEO flag so LanguageRouter skips redirect logic after replaceState
   window.__SEO_PATH_LANG__ = lang;
@@ -36,7 +38,7 @@ window.LufelPageLifecycle?.hold('character-list');
   params.delete('lang');
   params.delete('v');
   var remaining = params.toString();
-  history.replaceState(null, '', newPath + (remaining ? '?' + remaining : ''));
+  history.replaceState(null, '', newPath + (remaining ? '?' + remaining : '') + location.hash);
 })();
 </script>
 
@@ -52,9 +54,9 @@ window.LufelPageLifecycle?.hold('character-list');
             <div class="navigation-path">
                 <a href="../" id="nav-home">-</a>
                 <span class="separator">/</span>
-                <span class="current-page" id="nav-current">-</span>
+                <span class="current-page" id="nav-current">{{ page.initial_labels.navCurrent | default: '-' | escape }}</span>
             </div>
-            <h1 id="page-title">-</h1>
+            <h1 id="page-title">{{ page.initial_labels.pageTitle | default: '-' | escape }}</h1>
         </div>
     </div>
     <!-- Filter section -->
@@ -72,7 +74,7 @@ window.LufelPageLifecycle?.hold('character-list');
         <div class="filter-content" style="display: block; visibility: hidden;">
             <!-- Element filter -->
             <div class="filter-group">
-                <h3>속성</h3>
+                <h3>{{ page.initial_labels.filterElement | default: '속성' | escape }}</h3>
                 <div class="filter-options">
                     <label>
                         <input type="checkbox" name="element" value="물리">
@@ -134,7 +136,7 @@ window.LufelPageLifecycle?.hold('character-list');
 
             <!-- Position filter -->
             <div class="filter-group">
-                <h3>직업</h3>
+                <h3>{{ page.initial_labels.filterPosition | default: '직업' | escape }}</h3>
                 <div class="filter-options">
                     <label>
                         <input type="checkbox" name="position" value="지배">
@@ -173,7 +175,7 @@ window.LufelPageLifecycle?.hold('character-list');
 
             <!-- Rarity filter -->
             <div class="filter-group">
-                <h3>유형</h3>
+                <h3>{{ page.initial_labels.filterType | default: '유형' | escape }}</h3>
                 <div class="filter-options tag-options">
                     <label>
                         <input type="checkbox" name="rarity" value="5" hidden>
@@ -200,7 +202,7 @@ window.LufelPageLifecycle?.hold('character-list');
                             {% include responsive-image-attributes.html path='/assets/img/pay/미래의 운명.png' sizes='22px' %} alt="통상"></label>
                     <label class="normal-asia-filter"><input type="checkbox" name="tag" value="normalAsia"><img
                             {% include responsive-image-attributes.html path='/assets/img/pay/미래의 운명 ASIA.png' sizes='22px' %} alt="Standard ASIA"></label>
-                    <label class="icon-only-tag mindscape-core-filter"><input type="checkbox" name="tag" value="mindscapeCore"><img class="tag-icon" {% include responsive-image-attributes.html path='/assets/img/character-detail/innate/core.png' sizes='22px' %} alt="" aria-hidden="true"><span data-i18n="characterFilterMindscapeCore">심상 코어</span></label>
+                    <label class="icon-only-tag mindscape-core-filter"><input type="checkbox" name="tag" value="mindscapeCore"><img class="tag-icon" {% include responsive-image-attributes.html path='/assets/img/character-detail/innate/core.png' sizes='22px' %} alt="" aria-hidden="true"><span data-i18n="characterFilterMindscapeCore">{{ page.initial_labels.characterFilterMindscapeCore | default: '심상 코어' | escape }}</span></label>
                     <label><input type="checkbox" name="tag" value="p5x"><img {% include responsive-image-attributes.html path='/assets/img/etc/p5x.png' sizes='22px' %} alt="P5X"></label>
                     <label><input type="checkbox" name="tag" value="페르소나5"><img {% include responsive-image-attributes.html path='/assets/img/etc/p5r.png' sizes='22px' %} alt="P5R"></label>
                     <label><input type="checkbox" name="tag" value="페르소나3"><img {% include responsive-image-attributes.html path='/assets/img/etc/p3r.png' sizes='22px' %} alt="P3R & P3P"></label>
@@ -210,7 +212,7 @@ window.LufelPageLifecycle?.hold('character-list');
 
             <!-- Tag filter -->
             <div class="filter-group">
-                <h3>태그</h3>
+                <h3>{{ page.initial_labels.filterTag | default: '태그' | escape }}</h3>
                 <div class="filter-options tag-options">
                     <label class="icon-only-tag"><input type="checkbox" name="tag" value="크리티컬확률"><img class="tag-icon" {% include responsive-image-attributes.html path='/assets/img/stat-icon/크리티컬 확률.png' sizes='22px' %} alt="" aria-hidden="true"><span>크리티컬 확률</span></label>
                     <label class="icon-only-tag"><input type="checkbox" name="tag" value="방어력감소"><img class="tag-icon" {% include responsive-image-attributes.html path='/assets/img/stat-icon/방어력 감소.png' sizes='22px' %} alt="" aria-hidden="true"><span>방어력 감소</span></label>
@@ -237,14 +239,14 @@ window.LufelPageLifecycle?.hold('character-list');
     <!-- Search section below filter section -->
     <div class="search-section">
         <div class="search-container">
-            <input type="text" id="characterSearch" data-lufel-search data-lufel-search-results="searchDropdown" placeholder="캐릭터 검색..." autocomplete="off">
+            <input type="text" id="characterSearch" data-lufel-search data-lufel-search-results="searchDropdown" placeholder="{{ page.initial_labels.searchPlaceholder | default: '캐릭터 검색...' | escape }}" autocomplete="off">
             <div id="searchDropdown" class="search-dropdown"></div>
         </div>
-        <div class="search-count"></div>
+        <div class="search-count" role="status"></div>
         <div class="spoiler-toggle-container">
             <label class="spoiler-toggle-label">
                 <input type="checkbox" id="spoilerToggle" class="spoiler-toggle-checkbox">
-                <span class="spoiler-toggle-text" id="spoilerToggleText">Show Spoilers</span>
+                <span class="spoiler-toggle-text" id="spoilerToggleText">{{ page.initial_labels.showSpoilers | default: 'Show Spoilers' | escape }}</span>
             </label>
         </div>
     </div>

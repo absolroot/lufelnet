@@ -49,11 +49,11 @@
 
     function getGuideTitle(guide, lang) {
         const untitled = getI18nText('untitled', 'Untitled');
-        return guide?.titles?.[lang] || guide?.titles?.kr || guide?.title || untitled;
+        return guide?.titles?.[lang] || guide?.titles?.[lang === 'es' ? 'en' : 'kr'] || guide?.title || untitled;
     }
 
     function getGuideExcerpt(guide, lang) {
-        return guide?.excerpts?.[lang] || guide?.excerpts?.kr || '';
+        return guide?.excerpts?.[lang] || guide?.excerpts?.[lang === 'es' ? 'en' : 'kr'] || '';
     }
 
     function getCategoryLabel(guide, lang) {
@@ -185,7 +185,7 @@
         return guidesListPromise;
     }
 
-    function buildRecommendations(currentGuide, list) {
+    function buildRecommendations(currentGuide, list, lang) {
         const currentId = normalizeGuideId(currentGuide?.id);
         if (!currentId || !Array.isArray(list)) return [];
 
@@ -193,6 +193,7 @@
             const id = normalizeGuideId(item?.id);
             if (!id || id === currentId) return false;
             if (item?.hasPage === false) return false;
+            if (item.published_languages && !item.published_languages.includes(lang)) return false;
             return true;
         });
 
@@ -259,7 +260,7 @@
 
         loadGuidesList()
             .then((list) => {
-                const recommendations = buildRecommendations(guide, list);
+                const recommendations = buildRecommendations(guide, list, lang);
                 if (recommendations.length === 0) {
                     renderEmpty();
                     return;
@@ -300,6 +301,7 @@
                                     <h3 class="guide-related-item-title">${escapeHtml(title)}</h3>
                                 </div>
                                 ${excerpt ? `<p class="guide-related-excerpt">${escapeHtml(excerpt)}</p>` : ''}
+                                ${lang === 'es' && !item.published_languages && !item.spanishBody ? '<span class="guide-related-meta">En inglés</span>' : ''}
                                 ${date ? `<div class="guide-related-meta"><span class="guide-related-date">${escapeHtml(date)}</span></div>` : ''}
                             </div>
                         </a>

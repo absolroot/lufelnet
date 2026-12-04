@@ -82,7 +82,7 @@ export class TacticUI {
         this.sortedChars = [];
 
         // Track loaded skill scripts
-        this.loadedSkillScripts = new Set();
+        this.skillRequests = new Map();
 
         // One-shot focus target for newly-created note memo textareas.
         this.pendingMemoFocusKey = null;
@@ -232,38 +232,33 @@ export class TacticUI {
     async loadSkillData(charName) {
         if (!charName || charName === '원더') return;
 
-        // Skip if already loaded
-        if (this.loadedSkillScripts.has(charName)) return;
-        if (window.characterSkillsData?.[charName]) {
-            this.loadedSkillScripts.add(charName);
-            return;
+        if (window.__LUFEL_SPANISH_PAGE__ && !this.spanishSkills) {
+            this.spanishSkillsRequest ??= fetch(this.baseUrl + '/data/es/tactic/character-skills.json', { cache: 'no-cache' })
+                .then(response => response.ok ? response.json() : null)
+                .catch(() => null);
+            this.spanishSkills = await this.spanishSkillsRequest;
+            this.spanishSkillsRequest = null;
         }
 
-        // Initialize global object
-        window.characterSkillsData = window.characterSkillsData || {};
-
-        try {
-            const scriptUrl = `${this.baseUrl}/data/characters/${encodeURIComponent(charName)}/skill.js`;
-
-            return new Promise((resolve, reject) => {
-                const script = document.createElement('script');
-                script.src = scriptUrl;
-                script.onload = () => {
-                    this.loadedSkillScripts.add(charName);
-                    resolve();
-                };
-                script.onerror = () => {
-                    console.warn(`[TacticUI] Failed to load skill data for: ${charName}`);
-                    resolve(); // Don't reject, just warn
-                };
-                document.head.appendChild(script);
-            });
-        } catch (err) {
-            console.warn(`[TacticUI] Error loading skill data for: ${charName}`, err);
-        }
+        if (window.characterSkillsData?.[charName]) return;
+        if (this.skillRequests.has(charName)) return this.skillRequests.get(charName);
+        window.characterSkillsData ??= {};
+        const request = new Promise(resolve => {
+            const script = document.createElement('script');
+            script.src = `${this.baseUrl}/data/characters/${encodeURIComponent(charName)}/skill.js`;
+            script.onload = resolve;
+            script.onerror = () => {
+                console.warn(`[TacticUI] Failed to load skill data for: ${charName}`);
+                resolve();
+            };
+            document.head.appendChild(script);
+        }).finally(() => this.skillRequests.delete(charName));
+        this.skillRequests.set(charName, request);
+        return request;
     }
 
     getCurrentLang() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'en';
         if (window.I18nService && typeof window.I18nService.getCurrentLanguage === 'function') {
             return window.I18nService.getCurrentLanguage();
         }
@@ -314,6 +309,7 @@ export class TacticUI {
         // KR: use charKey (short name like "렌", "안") - same as slot-name-text
         // EN: use CODENAME (charData.codename) or name_en
         // JP: use name_jp or fallback
+        if (window.__LUFEL_SPANISH_PAGE__) return DataLoader.getCharacterDisplayName(charKey);
         if (lang === 'kr') {
             return charKey;
         } else if (lang === 'en') {
@@ -1373,7 +1369,7 @@ export class TacticUI {
         } else {
             skillsData = window.characterSkillsData?.[charName];
         }
-        if (!skillsData) return '';
+        if (!skillsData && !this.spanishSkills?.[window.__CHARACTER_SLUG_MAP?.[charName]?.slug]) return '';
 
         // Resolve actual skill key (J&C special handling)
         let actualKey = baseKey;
@@ -1392,7 +1388,8 @@ export class TacticUI {
             }
         }
 
-        const skillData = skillsData[actualKey];
+        const slug = window.__CHARACTER_SLUG_MAP?.[charName]?.slug;
+        const skillData = this.spanishSkills?.[slug]?.[actualKey] || skillsData?.[actualKey];
         if (!skillData?.description) return '';
 
         let desc = skillData.description;
@@ -1542,9 +1539,10 @@ export class TacticUI {
                 const uniqueNameJp = unique.name_jp || '';
                 const uniqueNameCn = unique.name_cn || '';
 
-                if (skillName === uniqueNameKr || skillName === uniqueNameEn || skillName === uniqueNameJp || skillName === uniqueNameCn) {
+                if ([uniqueNameKr, uniqueNameEn, uniqueNameJp, uniqueNameCn, unique.name_es].includes(skillName)) {
                     let desc = '';
-                    if (lang === 'en' && unique.desc_en) desc = unique.desc_en;
+                    if (window.__LUFEL_SPANISH_PAGE__ && unique.desc_es) desc = unique.desc_es;
+                    else if (lang === 'en' && unique.desc_en) desc = unique.desc_en;
                     else if (lang === 'jp' && unique.desc_jp) desc = unique.desc_jp;
                     else if (lang === 'cn' && unique.desc_cn) desc = unique.desc_cn;
                     else desc = unique.desc || '';
@@ -1558,7 +1556,8 @@ export class TacticUI {
         const skillData = (window.personaSkillList || {})[skillName];
         if (skillData) {
             let desc = '';
-            if (lang === 'en' && skillData.description_en) desc = skillData.description_en;
+            if (window.__LUFEL_SPANISH_PAGE__ && skillData.description_es) desc = skillData.description_es;
+            else if (lang === 'en' && skillData.description_en) desc = skillData.description_en;
             else if (lang === 'jp' && skillData.description_jp) desc = skillData.description_jp;
             else if (lang === 'cn' && skillData.description_cn) desc = skillData.description_cn;
             else desc = skillData.description || '';
@@ -1599,13 +1598,15 @@ export class TacticUI {
 
                         const isUnique = !!(uniqueSkill && uniqueBaseName && (
                             skill === uniqueBaseName ||
+                            (uniqueSkill.name_es && skill === uniqueSkill.name_es) ||
                             (uniqueSkill.name_en && skill === uniqueSkill.name_en) ||
                             (uniqueSkill.name_jp && skill === uniqueSkill.name_jp) ||
                             (uniqueSkill.name_cn && skill === uniqueSkill.name_cn)
                         ));
 
                         if (isUnique) {
-                            if (lang === 'en') dispSkill = uniqueSkill.name_en || uniqueSkill.name || dispSkill;
+                            if (window.__LUFEL_SPANISH_PAGE__ && uniqueSkill.name_es) dispSkill = uniqueSkill.name_es;
+                            else if (lang === 'en') dispSkill = uniqueSkill.name_en || uniqueSkill.name || dispSkill;
                             else if (lang === 'jp') dispSkill = uniqueSkill.name_jp || uniqueSkill.name_en || uniqueSkill.name || dispSkill;
                             else if (lang === 'cn') dispSkill = uniqueSkill.name_cn || uniqueSkill.name || dispSkill;
                             else dispSkill = uniqueSkill.name || dispSkill;
@@ -2352,7 +2353,7 @@ export class TacticUI {
         const names = [];
         const addNames = (skill) => {
             if (!skill) return;
-            ['name', 'name_en', 'name_jp', 'name_cn'].forEach(key => {
+            ['name', 'name_en', 'name_jp', 'name_cn', 'name_es'].forEach(key => {
                 if (skill[key]) names.push(skill[key]);
             });
         };
@@ -2950,13 +2951,15 @@ export class TacticUI {
 
                         const isUnique = !!(uniqueSkill && uniqueBaseName && (
                             skill === uniqueBaseName ||
+                            (uniqueSkill.name_es && skill === uniqueSkill.name_es) ||
                             (uniqueSkill.name_en && skill === uniqueSkill.name_en) ||
                             (uniqueSkill.name_jp && skill === uniqueSkill.name_jp) ||
                             (uniqueSkill.name_cn && skill === uniqueSkill.name_cn)
                         ));
 
                         if (isUnique) {
-                            if (lang === 'en') dispSkill = uniqueSkill.name_en || uniqueSkill.name || dispSkill;
+                            if (window.__LUFEL_SPANISH_PAGE__ && uniqueSkill.name_es) dispSkill = uniqueSkill.name_es;
+                            else if (lang === 'en') dispSkill = uniqueSkill.name_en || uniqueSkill.name || dispSkill;
                             else if (lang === 'jp') dispSkill = uniqueSkill.name_jp || uniqueSkill.name_en || uniqueSkill.name || dispSkill;
                             else if (lang === 'cn') dispSkill = uniqueSkill.name_cn || uniqueSkill.name || dispSkill;
                             else dispSkill = uniqueSkill.name || dispSkill;

@@ -10,7 +10,8 @@
  *   node scripts/seo/generate-tier-pages.mjs --check
  */
 
-import fs from 'fs';
+import { normalizeNewline, parseMode, readJson, runCheck, runGenerate, toPosix, yamlQuote } from './page-files.mjs';
+import { initialPageLabels } from './localized-pages.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -19,28 +20,11 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..', '..');
 
 const OUTPUT_DIR = path.join(ROOT, 'pages', 'tier');
-const LANGS = ['kr', 'en', 'jp', 'cn'];
+const LANGS = ['kr', 'en', 'jp', 'cn', 'es'];
 const IMAGE_PATH = '/assets/img/logo/lufel.png';
 const MODES = ['list', 'maker'];
 
 const seoMetaPath = path.join(ROOT, 'i18n', 'pages', 'tier', 'seo-meta.json');
-
-function normalizeNewline(text) {
-  return String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-}
-
-function yamlQuote(value) {
-  return `"${String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-}
-
-function toPosix(relPath) {
-  return relPath.split(path.sep).join('/');
-}
-
-function readJson(filePath) {
-  const raw = fs.readFileSync(filePath, 'utf8');
-  return JSON.parse(raw);
-}
 
 function ensureSeoMetaShape(meta) {
   for (const lang of LANGS) {
@@ -71,13 +55,14 @@ function renderLegacyTierRedirectPage(lang) {
     'layout: null',
     `permalink: /${lang}/tier/position-tier/`,
     'sitemap: false',
+    ...(lang === 'es' ? [`redirect_path: ${yamlQuote(fallback)}`] : []),
     '---',
     '<!doctype html>',
-    '<html lang="en">',
+    `<html lang="${lang === 'es' ? 'es' : 'en'}">`,
     '<head>',
     '  <meta charset="utf-8">',
     '  <meta name="robots" content="noindex,nofollow">',
-    '  <title>Redirecting...</title>',
+    `  <title>${lang === 'es' ? 'Redirigiendo…' : 'Redirecting...'}</title>`,
     '</head>',
     '<body>',
     '  <script>',
@@ -89,11 +74,11 @@ function renderLegacyTierRedirectPage(lang) {
     '      params.delete("v");',
     '      params.delete("list");',
     '      var query = params.toString();',
-    '      window.location.replace(target + (query ? ("?" + query) : ""));',
+    '      window.location.replace(target + (query ? ("?" + query) : "") + window.location.hash);',
     '    })();',
     '  </script>',
     `  <noscript><meta http-equiv="refresh" content="0; url=${fallback}"></noscript>`,
-    `  <a href="${fallback}">Continue</a>`,
+    `  <a href="${fallback}">${lang === 'es' ? 'Continuar' : 'Continue'}</a>`,
     '</body>',
     '</html>',
     ''
@@ -118,11 +103,16 @@ function renderTierPage({ lang, title, description, mode }) {
     `image: ${yamlQuote(IMAGE_PATH)}`,
     `language: ${lang}`,
     `tier_mode: ${mode}`,
+    ...initialPageLabels('tier', lang, ['tierListTitle', 'tierMakerTitle', 'pageDescription']),
     `permalink: ${permalink}`,
+    'i18n_scope: tier',
+    'spanish_alternate: true',
+    ...(lang === 'es' ? ['spanish_nav: true'] : []),
     'alternate_urls:',
     `  ko: ${altKo}`,
     `  en: ${altEn}`,
-    `  jp: ${altJp}`,
+    `  ja: ${altJp}`,
+    `  es: ${getPermalink('es', mode)}`,
     `  'zh-CN': ${altCn}`,
     '---',
     '{% include tier-position-body.html %}',
@@ -158,92 +148,6 @@ function buildExpectedFiles(seoMeta) {
   return expected;
 }
 
-function listExistingFiles(rootDir) {
-  const files = [];
-  if (!fs.existsSync(rootDir)) return files;
-
-  const walk = (currentDir) => {
-    for (const entry of fs.readdirSync(currentDir, { withFileTypes: true })) {
-      const fullPath = path.join(currentDir, entry.name);
-      if (entry.isDirectory()) {
-        walk(fullPath);
-      } else {
-        files.push(fullPath);
-      }
-    }
-  };
-
-  walk(rootDir);
-  return files;
-}
-
-function runCheck(expectedFiles) {
-  const missing = [];
-  const changed = [];
-
-  for (const [relativePath, expectedContent] of expectedFiles.entries()) {
-    const fullPath = path.join(ROOT, relativePath);
-    if (!fs.existsSync(fullPath)) {
-      missing.push(relativePath);
-      continue;
-    }
-    const actualContent = normalizeNewline(fs.readFileSync(fullPath, 'utf8'));
-    if (actualContent !== expectedContent) {
-      changed.push(relativePath);
-    }
-  }
-
-  const expectedSet = new Set(expectedFiles.keys());
-  const existingFiles = listExistingFiles(OUTPUT_DIR)
-    .map((fullPath) => toPosix(path.relative(ROOT, fullPath)));
-  const extra = existingFiles.filter((relativePath) => !expectedSet.has(relativePath));
-
-  if (missing.length || changed.length || extra.length) {
-    console.error('Tier SEO pages are out of date.');
-    if (missing.length) {
-      console.error(`- Missing (${missing.length}):`);
-      for (const file of missing) console.error(`  - ${file}`);
-    }
-    if (changed.length) {
-      console.error(`- Changed (${changed.length}):`);
-      for (const file of changed) console.error(`  - ${file}`);
-    }
-    if (extra.length) {
-      console.error(`- Extra (${extra.length}):`);
-      for (const file of extra) console.error(`  - ${file}`);
-    }
-    process.exit(1);
-  }
-
-  console.log(`Tier SEO pages are up to date (${expectedFiles.size} files).`);
-}
-
-function runGenerate(expectedFiles) {
-  if (fs.existsSync(OUTPUT_DIR)) {
-    fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
-  }
-
-  for (const [relativePath, content] of expectedFiles.entries()) {
-    const fullPath = path.join(ROOT, relativePath);
-    fs.mkdirSync(path.dirname(fullPath), { recursive: true });
-    fs.writeFileSync(fullPath, content, 'utf8');
-  }
-
-  console.log(`Generated ${expectedFiles.size} tier SEO files in ${toPosix(path.relative(ROOT, OUTPUT_DIR))}`);
-}
-
-function parseMode() {
-  const args = process.argv.slice(2);
-  const known = new Set(['--check']);
-  for (const arg of args) {
-    if (!known.has(arg)) {
-      console.error(`Unknown argument: ${arg}`);
-      process.exit(1);
-    }
-  }
-  return { check: args.includes('--check') };
-}
-
 function main() {
   const mode = parseMode();
 
@@ -253,11 +157,11 @@ function main() {
   const expectedFiles = buildExpectedFiles(seoMeta);
 
   if (mode.check) {
-    runCheck(expectedFiles);
+    runCheck(expectedFiles, OUTPUT_DIR, 'Tier');
     return;
   }
 
-  runGenerate(expectedFiles);
+  runGenerate(expectedFiles, OUTPUT_DIR, 'tier');
 }
 
 main();

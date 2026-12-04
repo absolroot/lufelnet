@@ -1,0 +1,89 @@
+{
+  "role": "Atacante de Bendición en área que consume PS",
+  "skill": {
+    "skill1": {
+      "name": "Filo del alba",
+      "description": "Inflige daño de Bendición equivalente al 125.1%/137.9%/132.8%/145.6% del Ataque a todos los enemigos y aumenta el daño crítico de Shoki un 48.8%/53.8%/51.8%/56.8% durante 2 turnos. Obtiene 2 acumulaciones de Bendición nocturna. Si tiene menos del 40% de sus PS, obtiene 3 más."
+    },
+    "skill2": {
+      "name": "Juramento firme",
+      "description": "Otorga un escudo equivalente al 9.8%/10.8%/10.4%/11.4% del Ataque + 1875/2472/2305/2933 durante 2 turnos, hasta un 40% de sus PS máximos por uso. Obtiene 1 Stellato. Shoki puede utilizar otra habilidad ese mismo turno. No cuenta como habilidad normal y consume PS en lugar de PE. Cada Stellato aumenta el daño un 9.8%/10.8%/10.4%/11.4% y se consume al usar Scolpire para potenciarla. Se acumula hasta 8 veces."
+    },
+    "skill3": {
+      "name": "Scolpire",
+      "description": "Inflige daño de Bendición equivalente al 256.7%/283.0%/272.5%/298.8% del Ataque a todos los enemigos. Con al menos 5 Bendición nocturna, asesta otro golpe de Bendición equivalente al 45.3%/49.9%/48.1%/52.7% del Ataque. Cada Stellato aumenta el daño de habilidad un 12%. Después consume todos los Stellato y recupera PS equivalentes al 20% de sus PS máximos por cada Bendición nocturna."
+    },
+    "skill_highlight": {
+      "description": "Inflige daño de Bendición equivalente al 286.0%/315.3%/303.5%/332.8% del Ataque a todos los enemigos. El daño del HIGHLIGHT aumenta según los PS perdidos, hasta un 60% con un 40% de PS o menos."
+    },
+    "passive1": {
+      "name": "Luz estelar del atardecer",
+      "description": "Por cada Bendición nocturna, aumenta el Ataque un 6,0%."
+    },
+    "passive2": {
+      "name": "Luz estelar de la mañana",
+      "description": "Aumenta la penetración según los PS perdidos, hasta un 15,0% con un 40% de PS o menos."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Espada de la venganza",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Spada Vendetta",
+      "skill_name": "Hoja bendita",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cuando obtiene Bendición nocturna, aumenta el daño de Shoki un 3.5%/4.5%/4.5%/5.5%/5.5%/6.5%/6.5% durante 2 turnos, hasta 5 veces."
+    },
+    "weapon5-1": {
+      "name": "Espada de la vida",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Spada della Vita",
+      "skill_name": "Hoja vital",
+      "description": "Aumenta el daño crítico un 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%. Al obtener Stellato, aumenta el Ataque un 42.5%/55.0%/55.0%/67.5%/67.5%/80.0%/80.0%. Cuando gasta sus propios PS para usar una habilidad, aumenta la probabilidad de crítico un 16.4%/21.4%/21.4%/26.4%/26.4%/31.4%/31.4% durante 2 turnos."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Shoki puede consumir sus PS para obtener Stellato y potenciar Scolpire. Las acumulaciones de Bendición que obtiene se convierten en Bendición nocturna. Cada acumulación cuenta como una Bendición especial y al final del turno concede un escudo equivalente al 2% de los PS máximos durante 2 turnos. Puede acumular hasta 10.",
+    "r1_detail": "Al empezar el combate, obtiene Luz estelar imperecedera. La primera vez que sus PS bajan de cero, consume el estado para recuperar el 63% de sus PS máximos, quedándose con al menos 1 PS. Aumenta su Ataque un 30% durante 2 turnos. Con el estado activo, Juramento firme puede llevarlo por debajo de cero. En el turno en que se consume el estado, 2 Stellato obtenidos pueden superar el límite. Cada vez que obtiene Stellato, aumenta también su probabilidad de crítico y su daño un 5% durante 2 turnos, hasta 3 veces.",
+    "r2_detail": "Reduce un 25% el coste en PS de Juramento firme y aumenta el Ataque un 25% durante 2 turnos. El máximo de Stellato aumenta en 3.",
+    "r3_detail": "Aumenta en 3 los niveles de Juramento firme y Scolpire.",
+    "r4_detail": "HIGHLIGHT mejorado: aumenta el Ataque un 35% durante 4 turnos.",
+    "r5_detail": "Aumenta en 3 los niveles de Filo del alba y Tácticas de Ladrón.",
+    "r6_detail": "Al llegar a 0 PS, Shoki sigue luchando con PS negativos, hasta el equivalente al 100% de sus PS máximos por debajo de cero. Este límite pasa a determinar la activación de Luz estelar imperecedera y la recuperación mínima de PS. Con PS negativos entra en Nightlord: aumenta su daño y daño crítico un 35%, y la mejora de Scolpire por cada Stellato pasa al 125% de su efecto habitual. Aumenta el máximo de Stellato en 3. Al comenzar el combate, obtiene 5 Bendición nocturna permanentes que pueden superar el límite.",
+    "r0": "Resplandor nocturno",
+    "r1": "Luz estelar imperecedera",
+    "r2": "Escenario deslumbrante",
+    "r3": "Desafío a la oscuridad",
+    "r4": "Voluntad de abrir camino",
+    "r5": "Filo contra la arrogancia",
+    "r6": "Las Máscaras que Llevamos"
+  },
+  "review": {
+    "review": "Shoki inflige daño de Bendición en área y rinde mejor con pocos PS. Las habilidades 1 y 2 preparan la 3. **Cuando las mejoras alcanzan el máximo, puede concentrar mucho daño en un turno.** La habilidad 2 consume sus PS sin gastar el turno. Conviene mantenerlos por debajo del 40% y planificar la curación para que no interrumpa la rotación.\n\n<section class=\"shoki-stellato-chart\" aria-label=\"Acumulaciones de Stellato según el equipo\">\n<h3>Acumulaciones de Stellato según el equipo</h3>\n<p class=\"shoki-stellato-intro\">Shun Pionero puede asumir el coste en PS para que Shoki use Juramento firme más veces.</p>\n<table>\n<thead><tr><th scope=\"col\">Shoki Notte</th><th scope=\"col\">Acumulaciones propias</th><th scope=\"col\">Adicionales con Shun A0</th><th scope=\"col\">Adicionales con Shun A1<small>Además de las de Shun A0</small></th></tr></thead>\n<tbody><tr><th scope=\"row\">A0</th><td data-label=\"Solo\"><span class=\"shoki-stellato-icons\" aria-label=\"2\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span><span class=\"shoki-stellato-stage\">Total <strong>2</strong></span><span class=\"shoki-stellato-mobile\">Propias: 2<strong>= 2</strong></span></td><td data-label=\"+ Shun A0\"><span class=\"shoki-stellato-icons\" aria-label=\"+2\"><span class=\"shoki-stellato-plus\">+</span><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span><span class=\"shoki-stellato-stage\">Total <strong>4</strong></span><span class=\"shoki-stellato-mobile\">Propias: 2 + Shun 2<strong>= 4</strong></span></td><td data-label=\"+ Shun A1 o superior\"><span class=\"shoki-stellato-icons\" aria-label=\"+2\"><span class=\"shoki-stellato-plus\">+</span><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span><span class=\"shoki-stellato-stage\">Total <strong>6</strong></span><span class=\"shoki-stellato-mobile\">Propias: 2 + Shun 4<strong>= 6</strong></span></td></tr><tr><th scope=\"row\">A2</th><td data-label=\"Solo\"><span class=\"shoki-stellato-icons\" aria-label=\"3\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span><span class=\"shoki-stellato-stage\">Total <strong>3</strong></span><span class=\"shoki-stellato-mobile\">Propias: 3<strong>= 3</strong></span></td><td data-label=\"+ Shun A0\"><span class=\"shoki-stellato-icons\" aria-label=\"+2\"><span class=\"shoki-stellato-plus\">+</span><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span><span class=\"shoki-stellato-stage\">Total <strong>5</strong></span><span class=\"shoki-stellato-mobile\">Propias: 3 + Shun 2<strong>= 5</strong></span></td><td data-label=\"+ Shun A1 o superior\"><span class=\"shoki-stellato-icons\" aria-label=\"+3\"><span class=\"shoki-stellato-plus\">+</span><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span><span class=\"shoki-stellato-stage\">Total <strong>8</strong></span><span class=\"shoki-stellato-mobile\">Propias: 3 + Shun 5<strong>= 8</strong></span></td></tr><tr><th scope=\"row\">A6</th><td data-label=\"Solo\"><span class=\"shoki-stellato-icons\" aria-label=\"6\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span><span class=\"shoki-stellato-stage\">Total <strong>6</strong></span><span class=\"shoki-stellato-mobile\">Propias: 6<strong>= 6</strong></span></td><td data-label=\"+ Shun A0\"><span class=\"shoki-stellato-icons\" aria-label=\"+2\"><span class=\"shoki-stellato-plus\">+</span><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span><span class=\"shoki-stellato-stage\">Total <strong>8</strong></span><span class=\"shoki-stellato-mobile\">Propias: 6 + Shun 2<strong>= 8</strong></span></td><td data-label=\"+ Shun A1 o superior\"><span class=\"shoki-stellato-icons\" aria-label=\"+3\"><span class=\"shoki-stellato-plus\">+</span><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span><span class=\"shoki-stellato-stage\">Total <strong>11</strong></span><span class=\"shoki-stellato-mobile\">Propias: 6 + Shun 5<strong>= 11</strong></span></td></tr></tbody>\n</table>\n<p class=\"shoki-stellato-condition\">PS iniciales al 100% · Insignia de Shun disponible · Shun tiene PS suficientes para asumir los costes</p>\n<div class=\"shoki-stellato-note\"><div class=\"shoki-stellato-bonus\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><img src=\"/data/characters/쇼키·암야/stellato.webp\" width=\"32\" height=\"32\" alt=\"\" loading=\"lazy\" decoding=\"async\"><strong>Shoki A1 · una vez por combate</strong></div><p>En el turno en que Juramento firme consume Luz estelar imperecedera, dos acumulaciones de Stellato pueden superar el límite. La tabla excluye este efecto y la curación adicional.</p></div>\n</section>",
+    "pros": [
+      "En A0 ya dispone de casi todo lo necesario para su rotación.",
+      "Puede concentrar mucho daño en una rotación corta."
+    ],
+    "cons": [
+      "Necesita un compañero concreto para alcanzar el máximo de acumulaciones."
+    ]
+  },
+  "operation": {
+    "note": [
+      "· Ajusta el uso de la habilidad 2 según sus PS.",
+      "· Si recibe curación, puede volver a usar la habilidad 2."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Puede asumir el coste en PS de Shoki, lo que permite obtener más acumulaciones con la habilidad 2."
+      },
+      {
+        "comment": "Al retroceder el turno, permite volver a atacar después de acumular Stellato con la habilidad 2."
+      },
+      {
+        "comment": "Aporta mejoras y efectos de Bendición, y puede curar con objetos."
+      }
+    ]
+  }
+}

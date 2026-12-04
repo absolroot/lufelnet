@@ -4,21 +4,21 @@
     var path = String(window.location.pathname || '/');
     var lowerPath = path.toLowerCase();
 
-    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn)(\/|$)/);
+    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     var pathLang = pathLangMatch ? pathLangMatch[1] : '';
     var queryLang = String(params.get('lang') || '').toLowerCase();
-    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn'].indexOf(queryLang) !== -1 ? queryLang : '');
+    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn', 'es'].indexOf(queryLang) !== -1 ? queryLang : '');
 
     var isLegacyRoot = /^\/tactic\/tactic-upload(?:\.html)?\/?$/.test(lowerPath);
-    var isCanonicalPath = /^\/(kr|en|jp|cn)\/tactic\/tactic-upload(?:\.html)?\/?$/.test(lowerPath);
+    var isCanonicalPath = /^\/(kr|en|jp|cn|es)\/tactic\/tactic-upload(?:\.html)?\/?$/.test(lowerPath);
 
     if (isLegacyRoot && effectiveLang) {
         window.__SEO_PATH_LANG__ = effectiveLang;
         params.delete('lang');
         params.delete('v');
         var remainingLegacy = params.toString();
-        var canonicalFromLegacy = '/' + effectiveLang + '/tactic/tactic-upload.html';
-        history.replaceState(null, '', canonicalFromLegacy + (remainingLegacy ? '?' + remainingLegacy : ''));
+        var canonicalFromLegacy = effectiveLang === 'es' ? '/es/tactic/upload/' : '/' + effectiveLang + '/tactic/tactic-upload.html';
+        history.replaceState(null, '', canonicalFromLegacy + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -28,9 +28,9 @@
         params.delete('lang');
         params.delete('v');
         var remainingCanonical = params.toString();
-        var canonicalPath = '/' + pathLang + '/tactic/tactic-upload.html';
+        var canonicalPath = pathLang === 'es' ? '/es/tactic/upload/' : '/' + pathLang + '/tactic/tactic-upload.html';
         if (path !== canonicalPath || before !== remainingCanonical) {
-            history.replaceState(null, '', canonicalPath + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', canonicalPath + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -38,11 +38,11 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/tactic/tactic-upload.html' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/tactic/tactic-upload.html' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -56,12 +56,12 @@
 <div class="main-wrapper tactic-upload-page">
     <div class="tactic-upload-shell">
         <div class="navigation-path page-entrance-part">
-            <a id="nav-home" href="../../">홈</a>
+            <a id="nav-home" href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}../../{% endif %}">홈</a>
             <span class="separator" aria-hidden="true">/</span>
             <span class="current-page" id="nav-current" aria-current="page">택틱 / 택틱 업로드</span>
         </div>
         <header class="header-container tactic-upload-header page-entrance-part">
-            <h1 id="page-title">택틱 업로드</h1>
+            <h1 id="page-title">{% if page.language == 'es' %}Publicar táctica{% else %}택틱 업로드{% endif %}</h1>
             <div id="userInfoBar" class="tactic-upload-account" hidden>
                 <span class="tactic-upload-identity">
                     <span data-i18n="signed_in_as">로그인:</span>

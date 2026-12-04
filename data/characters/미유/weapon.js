@@ -30,6 +30,7 @@ window.enCharacterWeaponData["미유"] = {
     "health": 1870.83,
     "attack": 512.99,
     "defense": 380.85,
+    "skill_name": "Echo Barrier",
     "description": "Increase shield by 8.7%/8.7%/11.3%/11.3%/13.9%/13.9%/16.5%. Increase Defense of shielded allies by 24.0%/31.0%/31.0%/38.0%/38.0%/45.0%/45.0%."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["미유"] = {
     "health": 2338.77,
     "attack": 640.87,
     "defense": 475.65,
+    "skill_name": "Call of the Deep",
     "description": "Increase Defense by 45.0%/45.0%/59.0%/59.0%/73.0%/73.0%/87.0%. After using a skill, grant 1 Seashell stack to the main target. For every stack of Seashell granted, increase Attack by 3.0%/4.0%/4.0%/5.0%/5.0%/6.0%/6.0% and Defense by 3.0%/4.0%/4.0%/5.0%/5.0%/6.0%/6.0% for 2 turns."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["미유"] = {
     "health": 1870.83,
     "attack": 512.99,
     "defense": 380.85,
+    "skill_name": "エコーバリア",
     "description": "シールドが8.7%/8.7%/11.3%/11.3%/13.9%/13.9%/16.5%上昇する。シールド状態の味方の防御力が24.0%/31.0%/31.0%/38.0%/38.0%/45.0%/45.0%上昇する。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["미유"] = {
     "health": 2338.77,
     "attack": 640.87,
     "defense": 475.65,
+    "skill_name": "海の呼び声",
     "description": "防御力が45.0%/45.0%/59.0%/59.0%/73.0%/73.0%/87.0%上昇する。自身がスキルを使用した時、選択した対象に『ネレイスガード』を１つ付与する。付与されている『ネレイスガード』１つ毎に、２ターンの間、攻撃力が3.0%/4.0%/4.0%/5.0%/5.0%/6.0%/6.0%、防御力が3.0%/4.0%/4.0%/5.0%/5.0%/6.0%/6.0%上昇する。"
   }
 };

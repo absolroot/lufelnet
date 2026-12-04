@@ -1,3 +1,6 @@
+{% if page.language == 'es' %}
+<script src="{{ site.baseurl }}/i18n/pages/calculator-rows-es.js?h={{ site.data.asset_versions.files['/i18n/pages/calculator-rows-es.js'] }}"></script>
+{% endif %}
 <script>
 (function () {
     var params = new URLSearchParams(window.location.search || '');
@@ -17,7 +20,7 @@
         params.delete('lang');
         params.delete('v');
         var remainingLegacy = params.toString();
-        history.replaceState(null, '', '/' + effectiveLang + '/defense-calc/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', '/' + effectiveLang + '/defense-calc/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -28,7 +31,7 @@
         params.delete('v');
         var remainingCanonical = params.toString();
         if (before !== remainingCanonical) {
-            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -36,7 +39,7 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/defense-calc/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/defense-calc/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
@@ -57,7 +60,7 @@
   document.addEventListener('DOMContentLoaded', () => window.ensurePersonaFilesLoaded?.(), { once: true });
 </script>
 
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -70,7 +73,7 @@
     <div class="header-container header-container--with-ad">
         <div class="header-title page-entrance-part">
             <div class="navigation-path">
-                <a href="../../" id="nav-home">-</a>
+                <a href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}../../{% endif %}" id="nav-home">-</a>
                 <span class="separator">/</span>
                 <span class="current-page" id="nav-current">-</span>
             </div>
@@ -97,11 +100,11 @@
                 <div class="boss-select-container">
                     <div class="boss-type-tabs">
                         <button class="boss-type-tab active" data-type="sea" id="bossTypeSea">
-                            <img src="{{ site.baseurl }}/assets/img/ui/바다.png" alt="바다" class="boss-type-icon">
+                            <img src="{{ site.baseurl }}/assets/img/ui/바다.png" alt="{% if page.language == 'es' %}Mar de almas{% else %}바다{% endif %}" class="boss-type-icon">
                             <span>바다</span>
                         </button>
                         <button class="boss-type-tab" data-type="nightmare" id="bossTypeNightmare">
-                            <img src="{{ site.baseurl }}/assets/img/ui/흉몽.png" alt="흉몽" class="boss-type-icon">
+                            <img src="{{ site.baseurl }}/assets/img/ui/흉몽.png" alt="{% if page.language == 'es' %}Portal de la Pesadilla{% else %}흉몽{% endif %}" class="boss-type-icon">
                             <span>흉몽</span>
                         </button>
                         <span class="tooltip-icon" id="bossInfoTooltip"
@@ -130,7 +133,7 @@
                 <!-- 1행: 관통 (합계/목표/남은 수치를 3열로) -->
                 <div class="unified-stat-row" id="cardPierce">
                     <h2 id="penetrate-total-title">
-                        <img {% include responsive-image-attributes.html path='/assets/img/stat-icon/관통.png' sizes='(max-width: 720px) 18px, 20px' %} alt="관통" class="stat-icon">
+                        <img {% include responsive-image-attributes.html path='/assets/img/stat-icon/관통.png' sizes='(max-width: 720px) 18px, 20px' %} alt="{% if page.language == 'es' %}Perforación{% else %}관통{% endif %}" class="stat-icon">
                         <span class="tooltip-icon" id="penetrateTooltip"
                             data-tooltip="※ 방어 계수= 보스 방어 계수 × (100-관통)%">
                             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -164,7 +167,7 @@
                 <!-- 2행: 방어력 감소 (합계/목표/남은 수치를 3열로) -->
                 <div class="unified-stat-row" id="cardReduce">
                     <h2 id="defense-reduce-total-title">
-                        <img {% include responsive-image-attributes.html path='/assets/img/stat-icon/방어력 감소.png' sizes='(max-width: 720px) 18px, 20px' %} alt="방어력 감소" class="stat-icon">
+                        <img {% include responsive-image-attributes.html path='/assets/img/stat-icon/방어력 감소.png' sizes='(max-width: 720px) 18px, 20px' %} alt="{% if page.language == 'es' %}Reducción de Defensa{% else %}방어력 감소{% endif %}" class="stat-icon">
                         <span class="tooltip-icon" id="defenseReduceTooltip"
                             data-tooltip="※ 방어 계수= 관통 적용 방어 계수 - 방어력 감소">
                             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -198,7 +201,7 @@
                 <!-- 3행: 방어력 수치 (3열: 최종 방어 계수, 보스 방어 계수, 보스 기본 방어력) -->
                 <div class="unified-stat-row" id="cardDefenseCoef">
                     <h2 id="defense-coef-title">
-                        <img src="{{ site.baseurl }}/assets/img/stat-icon/방어력.png" alt="방어력" class="stat-icon">
+                        <img src="{{ site.baseurl }}/assets/img/stat-icon/방어력.png" alt="{% if page.language == 'es' %}Defensa{% else %}방어력{% endif %}" class="stat-icon">
                     </h2>
                     <div class="defense-stats-table">
                         <div class="defense-stat-cell">
@@ -226,7 +229,7 @@
                 <!-- 4행: 최종 대미지 증가 (3열: 최종 증가, 기존 대미지 배수, 최종 대미지 배수) -->
                 <div class="unified-stat-row">
                     <h2 id="final-damage-increase-title">
-                        <img src="{{ site.baseurl }}/assets/img/stat-icon/최종 대미지.png" alt="최종 대미지" class="stat-icon">
+                        <img src="{{ site.baseurl }}/assets/img/stat-icon/최종 대미지.png" alt="{% if page.language == 'es' %}Daño final{% else %}최종 대미지{% endif %}" class="stat-icon">
                         <span class="tooltip-icon" id="finalDamageTooltip"
                             data-tooltip="대미지 배수 : 1 - [방어력 × 방어 계수 / (방어력× 방어 계수 + 1400)]">
                             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -262,11 +265,11 @@
     <div class="table-tabs card-style section-card-cut">
         <div class="tab-buttons">
             <button class="tab-button active" data-tab="penetrate">
-                <img {% include responsive-image-attributes.html path='/assets/img/stat-icon/관통.png' sizes='(max-width: 720px) 16px, 18px' %} alt="관통" class="tab-icon">
+                <img {% include responsive-image-attributes.html path='/assets/img/stat-icon/관통.png' sizes='(max-width: 720px) 16px, 18px' %} alt="{% if page.language == 'es' %}Perforación{% else %}관통{% endif %}" class="tab-icon">
                 관통
             </button>
             <button class="tab-button" data-tab="defense">
-                <img {% include responsive-image-attributes.html path='/assets/img/stat-icon/방어력 감소.png' sizes='(max-width: 720px) 16px, 18px' %} alt="방어력 감소" class="tab-icon">
+                <img {% include responsive-image-attributes.html path='/assets/img/stat-icon/방어력 감소.png' sizes='(max-width: 720px) 16px, 18px' %} alt="{% if page.language == 'es' %}Reducción de Defensa{% else %}방어력 감소{% endif %}" class="tab-icon">
                 방어력 감소
             </button>
         </div>
@@ -276,7 +279,7 @@
             <div class="penetrate-input-container">
                 <div class="penetrate-input-group">
                     <label id="revelationPenetrateLabel">
-                        <img {% include responsive-image-attributes.html path='/assets/img/nav/qishi.png' sizes='18px' %} alt="계시" class="input-label-icon">
+                        <img {% include responsive-image-attributes.html path='/assets/img/nav/qishi.png' sizes='18px' %} alt="{% if page.language == 'es' %}Revelación{% else %}계시{% endif %}" class="input-label-icon">
                         계시 관통 합계
                     </label>
                     <input type="number" id="revelationPenetrate" min="0" step="0.1" value="0">
@@ -284,7 +287,7 @@
                 </div>
                 <div class="penetrate-input-group">
                     <label id="explanationPowerLabel">
-                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/직업_해명.png' sizes='18px' %} alt="해명" class="input-label-icon">
+                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/직업_해명.png' sizes='18px' %} alt="{% if page.language == 'es' %}Elucidador{% else %}해명{% endif %}" class="input-label-icon">
                         해명의 힘
                     </label>
                     <input type="number" id="explanationPower" min="0" step="0.1" value="0">
@@ -333,7 +336,7 @@
             <div class="reduce-input-container">
                 <div class="reduce-input-group">
                     <label id="otherReduceLabel">
-                        <img src="{{ site.baseurl }}/assets/img/stat-icon/방어력.png" alt="방어력" class="input-label-icon">
+                        <img src="{{ site.baseurl }}/assets/img/stat-icon/방어력.png" alt="{% if page.language == 'es' %}Defensa{% else %}방어력{% endif %}" class="input-label-icon">
                         기타 방어력 감소
                     </label>
                     <input type="number" id="otherReduce" min="0" step="0.1" value="0">
@@ -342,7 +345,7 @@
                 <div class="reduce-input-group windswept-group">
                     <label>
                         <input type="checkbox" id="windsweptCheckbox">
-                        <img src="{{ site.baseurl }}/assets/img/persona/속성_질풍.png" alt="질풍" class="windswept-icon">
+                        <img src="{{ site.baseurl }}/assets/img/persona/속성_질풍.png" alt="{% if page.language == 'es' %}Viento{% else %}질풍{% endif %}" class="windswept-icon">
                         <span id="windsweptText" class="windswept-text">풍습</span>
                         <span class="tooltip-icon" id="windsweptTooltip">
                             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -401,6 +404,7 @@
 <script src="{{ site.baseurl }}/i18n/pages/defense-calc/cn.js?h={{ site.data.asset_versions.files['/i18n/pages/defense-calc/cn.js'] }}"></script>
 <script>
     function detectDefenseCalcLang() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'es';
         const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)(\/|$)/i);
         if (pathMatch) {
             return pathMatch[1].toLowerCase();
@@ -474,6 +478,7 @@
 
     // 언어별 SEO 설정
     function updateSEOContent(lang) {
+        if (window.__LUFEL_SPANISH_PAGE__) return;
         const currentLang = String(lang || detectDefenseCalcLang()).toLowerCase();
         if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
             window.SeoEngine.setContextHint({

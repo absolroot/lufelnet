@@ -48,8 +48,11 @@ class TacticPreview {
                     const charImg = document.createElement('img');
                     charImg.className = 'character-img';
                     charImg.src = `${BASE_URL}/assets/img/character-half/${member.name}.webp`;
-                    charImg.alt = member.name;
-                    charImg.title = member.name;
+                    const displayName = window.__LUFEL_SPANISH_PAGE__
+                ? window.LufelSpanishNames.character(characterData[member.name]?.name_en || member.name)
+                : member.name;
+            charImg.alt = displayName;
+                    charImg.title = displayName;
                     container.appendChild(charImg);
                 }
 
@@ -59,7 +62,7 @@ class TacticPreview {
                     const ritualImg = document.createElement('img');
                     ritualImg.className = 'ritual-img';
                     ritualImg.src = `${BASE_URL}/assets/img/ritual/num${ritualLevel}.png`;
-                    ritualImg.alt = `의식 ${ritualLevel}`;
+                    ritualImg.alt = window.__LUFEL_SPANISH_PAGE__ ? `Conciencia ${ritualLevel}` : `의식 ${ritualLevel}`;
                     container.appendChild(ritualImg);
                 }
 

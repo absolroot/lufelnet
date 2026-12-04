@@ -1,0 +1,128 @@
+{
+  "role": "Atacante nuclear contra un objetivo",
+  "review": {
+    "review": "Makoto inflige mucho daño nuclear a un solo enemigo. El elemento Nuclear, que se incorporó en Persona 5, le permite explotar debilidades que otros atacantes no cubren.\n\nSus habilidades dependen de las dolencias elementales, por lo que **VINO encaja bien en su equipo**. Aunque Makoto puede activar daño técnico, sus efectos no se benefician de la precisión técnica incorporada más tarde.\n\nUna vez aplicadas las dolencias, su rotación es sencilla: usa la habilidad 3 para infligir daño.",
+    "pros": [
+      "Puede infligir repetidamente mucho daño a un solo objetivo."
+    ],
+    "cons": [
+      "El equipo necesita aplicar dolencias elementales de forma constante."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Reduce la Defensa del objetivo y le aplica las dolencias elementales que necesita Makoto."
+      },
+      {
+        "comment": "Comparte el elemento Nuclear con Makoto, por lo que puede activar la Sonata. También aumenta el Ataque y el daño crítico."
+      },
+      {
+        "comment": "Su daño nuclear facilita preparar cócteles nucleares junto a VINO."
+      },
+      {
+        "comment": "Permite que Makoto use su HIGHLIGHT con más frecuencia."
+      }
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Deriva Sancionada",
+      "description": "Asesta 5 golpes de daño nuclear equivalentes al 83.0%/91.5%/88.1%/96.6% del Ataque. A partir del segundo golpe da prioridad a objetivos nuevos. Los impactos repetidos en un mismo objetivo infligen el 20% del daño. Cada golpe aplica una dolencia elemental al azar y da prioridad a las que el objetivo aún no tenga.\nSi el objetivo tiene una dolencia elemental, activa daño técnico e inflige daño nuclear adicional equivalente al 29.3%/29.3%/31.1%/31.1% del Ataque.\nAplica Radiación al objetivo principal durante 2 turnos."
+    },
+    "skill2": {
+      "name": "Destreza de la presidenta",
+      "description": "Restaura a un aliado PS equivalentes al 52.7%/52.7%/55.9%/55.9% del Ataque de Makoto + 1500/1824/1844/2168. El Ataque de Makoto aumenta un 48.8%/53.8%/51.8%/56.8% durante 2 turnos.\nTambién obtiene 3 acumulaciones de Tenacidad y recibe más por cada dolencia elemental distinta presente en los enemigos."
+    },
+    "skill3": {
+      "name": "Furia Nuclear",
+      "description": "Inflige daño nuclear a un enemigo equivalente al 210.6%/232.2%/223.6%/245.1% del Ataque y obtiene 2 acumulaciones de Tenacidad.\nSi el objetivo principal tiene una dolencia elemental, activa daño técnico e inflige daño nuclear adicional equivalente al 39.0%/43.0%/41.4%/45.4% del Ataque.\nDurante Estallido, esta habilidad se convierte en Furia Termonuclear. Inflige daño nuclear a un enemigo equivalente al 243.6%/268.6%/258.6%/283.5% del Ataque. Por cada dolencia elemental distinta del objetivo, activa daño técnico e inflige daño nuclear adicional equivalente al 34.2%/37.7%/36.3%/39.8% del Ataque (hasta 3 impactos)."
+    },
+    "skill_highlight": {
+      "description": "Inflige daño nuclear a un enemigo equivalente al 468.5%/516.5%/497.3%/545.3% del Ataque y obtiene 2 acumulaciones de Voltaje Frenético.\nConsume 1 acumulación por cada dolencia elemental que aplica al azar, hasta que el enemigo tenga 2 dolencias. Después consume todas las acumulaciones restantes: cada una aumenta el daño de esta habilidad un 20%."
+    },
+    "passive1": {
+      "name": "Estratega jefe",
+      "description": "En combate, el Ataque de Makoto aumenta un 15.0% por cada tipo de dolencia elemental presente en los enemigos."
+    },
+    "passive2": {
+      "name": "Voluntad inquebrantable",
+      "description": "Al empezar el combate, aumenta la reducción de daño un 6.0%. Cada vez que Makoto activa Estallido, aumenta otro 6.0%, hasta un máximo del 18.0%."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Nudillo Omega",
+      "skill_name": "Entereza",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al infligir daño nuclear, el daño aumenta un 4.4%/5.6%/5.6%/6.8%/6.8%/8.0%/8.0% por cada acumulación de Tenacidad obtenida."
+    },
+    "weapon5-1": {
+      "name": "Finalizador nuclear",
+      "skill_name": "Voluntad de la Extinción",
+      "description": "Aumenta el daño nuclear un 24.2%/24.2%/31.5%/31.5%/38.8%/38.8%/46.1%. Al atacar a un enemigo con una dolencia elemental, aumenta el Ataque un 30.0%/39.0%/39.0%/48.0%/48.0%/57.0%/57.0%. Cuando un aliado aplica una dolencia elemental, Makoto obtiene 1 acumulación de Calor. Al activar Estallido, consume todas las acumulaciones. Cada una aumenta el daño de la próxima habilidad nuclear un 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%, hasta un máximo del 60.0%/78.0%/78.0%/96.0%/96.0%/114.0%/114.0%."
+    }
+  },
+  "ritual": {
+    "r0": "Usurpador Enfurecido",
+    "r0_detail": "Al atacar a un enemigo con una habilidad, obtiene 1 acumulación de Tenacidad. Si Estallido está inactivo al terminar la acción, obtiene más acumulaciones según las dolencias elementales aplicadas a los enemigos, incluidos los derrotados durante ese turno.\nSi al empezar su turno tiene 5 acumulaciones, puede activar Estallido. Durante 2 turnos, su Ataque aumenta un 40%, su Defensa aumenta un 20% y Furia Nuclear se convierte en Furia Termonuclear. Cuando termina Estallido, pierde todas las acumulaciones de Tenacidad.",
+    "r1": "Ejecución de la Justicia",
+    "r1_detail": "Empieza el combate con 5 acumulaciones de Tenacidad, lo que le permite activar Estallido. Durante Estallido, su Ataque aumenta un 50% adicional y su daño un 35%.",
+    "r2": "Frío y calor",
+    "r2_detail": "Al activar Estallido, aplica dolencias elementales al azar a los enemigos. Por cada tipo distinto de dolencia elemental, la tasa de perforación de Makoto aumenta un 6%.",
+    "r3": "A Toda Velocidad",
+    "r3_detail": "Aumenta en 3 los niveles de Deriva Sancionada y Furia Nuclear.",
+    "r4": "Puño de la Estrella Fantasma",
+    "r4_detail": "Mejora el HIGHLIGHT. El máximo de acumulaciones de Voltaje Frenético pasa a 4. Puede aplicar hasta 4 dolencias elementales a los enemigos y aumentar el daño de la habilidad hasta 4 veces.",
+    "r5": "Siente mi Ira",
+    "r5_detail": "Aumenta en 3 los niveles de Destreza de la presidenta y Tácticas de Ladrón.",
+    "r6": "¡Puño de la Justicia!",
+    "r6_detail": "Durante Estallido, Makoto puede obtener una acción adicional. Estas acciones no consumen turnos de los efectos de duración limitada.\nEl coste de PE de Furia Termonuclear disminuye un 33%."
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de todos los aliados de elemento Nuclear."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el multiplicador de daño nuclear de todos los aliados de ese elemento."
+        },
+        {
+          "desc": "Reduce el daño nuclear que reciben los aliados de ese elemento."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Ley de hierro",
+        "desc": "Al activar Estallido, prolonga 1 turno todas las dolencias elementales de todos los enemigos. Durante Estallido, el daño de Makoto aumenta un 30.0%/45.0%/60.0% y su daño crítico un 40.0%/60.0%/80.0%."
+      },
+      {
+        "name": "Detonación",
+        "desc": "Al usar Furia Nuclear o Furia Termonuclear, por cada dolencia elemental distinta del objetivo aumenta el daño de la habilidad un 5.0%/7.5%/10.0%, más un 2% por nivel de Conciencia.\nCada vez que Makoto obtiene 1 acumulación de Tenacidad, todos los aliados de elemento Nuclear obtienen durante 3 turnos un 1.0%/1.5%/2.0% de Ataque más un 1% por nivel de Conciencia, un 1.0%/1.5%/2.0% de amplificación de daño total más un 1% por nivel, y un 1.0%/1.5%/2.0% de daño crítico más un 1% por nivel. Se acumula hasta 5 veces."
+      }
+    ]
+  },
+  "operation": {
+    "basic": [
+      {
+        "label": "A0 (VINO)",
+        "value": "3 › Transformación + 3 › 3 › 3 › Transformación + 3 › 3"
+      },
+      {
+        "label": "A0 (un objetivo)",
+        "value": "1 › Transformación + 3 › 1 › 3 › Transformación + 3 › 3"
+      },
+      {
+        "label": "A6 (VINO)",
+        "value": "3 › Transformación + 3 + 3 › 3 › 3 › Transformación + 3 + 3 › 3"
+      },
+      {
+        "label": "A6 (un objetivo)",
+        "value": "1 › Transformación + 3 + 3 › 3 › 1 › Transformación + 3 + 3 › 3"
+      }
+    ]
+  }
+}

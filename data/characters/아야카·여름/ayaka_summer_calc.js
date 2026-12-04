@@ -167,6 +167,67 @@
       inactive: 'None',
       use: 'Use'
     },
+    es: {
+      title: 'Simulador de rotaciones de Ayaka de verano',
+      awareness: 'Conciencia',
+      awareness0: 'Conciencia 0',
+      awareness1: 'Conciencia 1',
+      awareness2: 'Conciencia 2',
+      awareness6: 'Conciencia 6',
+      turnCount: 'Turnos',
+      ayakaOrder: 'Orden de Ayaka',
+      reset: 'Restablecer',
+      expand: 'Expandir',
+      collapse: 'Contraer',
+      turn: 'Turno',
+      slot: 'Acción',
+      ayaka: 'Ayaka',
+      hl: 'HL',
+      starwish: 'Deseo estelar',
+      curtain: 'Manto estelar',
+      notes: 'Canción improvisada',
+      noActions: 'Sin acciones',
+      add: '+',
+      edit: 'Editar',
+      remove: 'Eliminar',
+      moveAction: 'Mover',
+      baseGain: 'Base',
+      weaknessGain: 'Debilidad',
+      custom: 'Personalizado',
+      spend: 'Coste',
+      invalid: 'No disponible',
+      start: 'Inicio',
+      end: 'Fin',
+      eventLog: 'Eventos',
+      summary: 'Resumen',
+      baseAction: 'Ataque básico',
+      skillDamage: 'Habilidad',
+      skill1: 'Habilidad 1',
+      skill2: 'Habilidad 2',
+      skill3: 'Habilidad 3',
+      highlight: 'HL de Ayaka',
+      highlightTimes: 'Repeticiones',
+      timeConcerto: 'Concierto del tiempo',
+      starCurtain: 'Manto estelar de verano',
+      gatheredNotes: 'Canción improvisada',
+      firstSkill2: 'Primer uso de la H2',
+      skill1Once: 'La habilidad 1 solo se puede usar una vez',
+      notEnoughHl: 'Energía de HL insuficiente',
+      maxActions: 'Hasta 6 acciones por casilla',
+      skill1Gain: 'H1',
+      skill2ImmediateGain: 'Primer uso de la H2',
+      skill2EndGain: 'Fin del turno de Ayaka',
+      r6CurtainGain: 'Manto estelar con Conciencia 6',
+      highlightGain: 'Deseo estelar obtenido',
+      skill3Spend: 'Deseo estelar consumido con la H3',
+      skill3Boosted: 'Mejora con 3 acumulaciones',
+      turnEndCurtain: 'Manto estelar al final del turno',
+      cap: 'Límite',
+      deployed: 'Desplegado',
+      active: 'Activo',
+      inactive: 'Ninguno',
+      use: 'Usar'
+    },
     jp: {
       title: '坂井 綾香 夏 操作シミュレーター',
       awareness: '意識',
@@ -345,6 +406,7 @@
       var langParam = params.get('lang');
       if (I18N[langParam]) return langParam;
       var path = window.location.pathname || '';
+      if (path.indexOf('/es/') !== -1) return 'es';
       if (path.indexOf('/en/') !== -1) return 'en';
       if (path.indexOf('/jp/') !== -1) return 'jp';
       if (path.indexOf('/cn/') !== -1) return 'cn';
@@ -379,6 +441,7 @@
 
   function getSkillBucket() {
     var lang = getCurrentLanguage();
+    if (lang === 'es') return { [CHARACTER_NAME]: window.getSpanishCharacterResource?.(CHARACTER_NAME, 'skill') };
     if (lang === 'en') return window.enCharacterSkillsData;
     if (lang === 'jp') return window.jpCharacterSkillsData;
     if (lang === 'cn') return window.cnCharacterSkillsData;

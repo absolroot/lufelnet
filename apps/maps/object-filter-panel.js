@@ -38,6 +38,7 @@
                 jp: 'languageNameJp',
                 cn: 'languageNameCn'
             };
+            if (langCode === 'es') return 'Español (beta)';
             const key = keyMap[langCode] || '';
             if (!key) return langCode || '';
             const fallback = langCode === 'cn' ? '中文(Beta)' : langCode;
@@ -89,21 +90,19 @@
 
             const addCandidate = (fileName) => {
                 if (!fileName) return;
-                const candidate = `${iconPath}${fileName}`;
+                const candidate = window.MapsCore?.getObjectImagePath(fileName) || `${iconPath}${fileName}`;
                 if (!seen.has(candidate)) {
                     seen.add(candidate);
                     candidates.push(candidate);
                 }
             };
 
-            // 기존 규칙을 우선 유지하고, 실패할 때만 원본 파일명으로 fallback
+            addCandidate(imageName);
             if (type) {
                 addCandidate(`yishijie-icon-${type}.png`);
                 addCandidate(`yishijie-${type}.png`);
             }
-            if (imageName) {
-                addCandidate(imageName);
-            }
+
 
             return candidates;
         },
@@ -114,6 +113,8 @@
             if (!container) return;
 
             container.innerHTML = '';
+            const caption = document.getElementById('map-filter-label');
+            if (caption) caption.hidden = true;
 
             // 영어/일본어 사용자에게 안내 메시지 표시 - language-selector 뒤로 이동
 
@@ -233,14 +234,26 @@
                 const icon = document.createElement('img');
                 icon.className = 'filter-icon';
                 icon.src = noneImagePath;
-                icon.alt = 'No objects';
+                icon.alt = ({ kr: '오브젝트 없음', en: 'No objects', jp: 'オブジェクトなし', cn: '没有物件', es: 'Sin objetos' })[this.getCurrentLang()] || 'No objects';
 
                 filterItem.appendChild(icon);
                 container.appendChild(filterItem);
             } else {
                 sortedTypes.forEach(type => {
-                    const filterItem = document.createElement('div');
+                    const filterItem = document.createElement('button');
+                    filterItem.type = 'button';
                     filterItem.className = 'filter-item';
+                    const label = window.mapObjectLabels?.[type] || type;
+                    filterItem.title = label;
+                    filterItem.setAttribute('aria-label', label);
+                    filterItem.setAttribute('aria-pressed', 'true');
+                    const showLabel = () => {
+                        if (!caption) return;
+                        caption.textContent = label;
+                        caption.hidden = false;
+                    };
+                    filterItem.addEventListener('pointerenter', showLabel);
+                    filterItem.addEventListener('focus', showLabel);
                     filterItem.dataset.type = type;
                     filterItem.dataset.checked = 'true';
 
@@ -256,6 +269,7 @@
                     // 아이콘 이미지 (yishijie-icon- 또는 yishijie- 접두사 시도)
                     const icon = document.createElement('img');
                     icon.className = 'filter-icon';
+                    icon.alt = '';
                     const representativeImage = representativeImages[type] || '';
                     const portraitColor = window.MapsCore?.getPortraitColor(representativeImage);
                     if (portraitColor != null) {
@@ -291,7 +305,9 @@
                     // 클릭 이벤트
                     filterItem.addEventListener('click', () => {
                         const isChecked = filterItem.dataset.checked === 'true';
-                        filterItem.dataset.checked = isChecked ? 'false' : 'true';
+                        filterItem.dataset.checked = String(!isChecked);
+                        filterItem.setAttribute('aria-pressed', String(!isChecked));
+                        showLabel();
                         checkMark.style.display = isChecked ? 'none' : 'flex';
                         objectFilters[type] = !isChecked;
                         this.updateObjectVisibility();
@@ -552,7 +568,7 @@
             
             if (flagImg) {
                 flagImg.src = `${BASE_URL}/assets/img/flags/${currentLang}.png`;
-                flagImg.alt = currentLang;
+                flagImg.alt = '';
             }
             if (flagSpan) {
                 flagSpan.textContent = this.getLanguageLabel(currentLang);
@@ -564,7 +580,7 @@
                 const optionFlagImg = option.querySelector('.flag-icon');
                 if (optionFlagImg && lang) {
                     optionFlagImg.src = `${BASE_URL}/assets/img/flags/${lang}.png`;
-                    optionFlagImg.alt = lang;
+                    optionFlagImg.alt = '';
                 }
 
                 const optionLabel = option.querySelector('span');
@@ -585,7 +601,7 @@
                 selectedOption.addEventListener('click', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    optionsContainer.classList.toggle('active');
+                    selectedOption.setAttribute('aria-expanded', String(optionsContainer.classList.toggle('active')));
                 });
                 selectedOption.setAttribute('data-event-bound', 'true');
             }
@@ -608,7 +624,7 @@
             });
             
             // 영어/일본어 사용자에게 안내 메시지 표시 (language-selector 뒤에 추가)
-            if (currentLang === 'en' || currentLang === 'jp' || currentLang === 'cn') {
+            if (currentLang === 'en' || currentLang === 'jp' || currentLang === 'cn' || currentLang === 'es') {
                 const noticeText = this.getMapsText('localizationNotice', '');
                 if (noticeText) {
                     const prevNotice = document.querySelector('#object-filter-panel .localization-notice');
@@ -636,8 +652,10 @@
                 optionsContainer.classList.remove('active');
             }
 
-            localStorage.setItem('preferredLanguage', lang);
-            localStorage.setItem('preferred_language', lang);
+            const dataLanguage = lang === 'es' ? 'en' : lang;
+            localStorage.setItem('preferredDisplayLanguage', lang);
+            localStorage.setItem('preferredLanguage', dataLanguage);
+            localStorage.setItem('preferred_language', dataLanguage);
 
             const currentUrl = new URL(window.location.href);
             const params = new URLSearchParams(currentUrl.search);
@@ -645,7 +663,7 @@
             params.delete('v');
 
             let nextPath = currentUrl.pathname;
-            const langPrefixMatch = nextPath.match(/^\/(kr|en|jp|cn)(\/.*)?$/i);
+            const langPrefixMatch = nextPath.match(/^\/(kr|en|jp|cn|es)(\/.*)?$/i);
             if (langPrefixMatch) {
                 const restPath = langPrefixMatch[2] || '/';
                 nextPath = `/${lang}${restPath}`;
@@ -662,9 +680,10 @@
 
         // ?꾩껜 ?좏깮
         selectAll() {
-            const filterItems = document.querySelectorAll('.filter-item');
+            const filterItems = document.querySelectorAll('.filter-item[data-type]');
             filterItems.forEach(item => {
                 item.dataset.checked = 'true';
+                item.setAttribute('aria-pressed', 'true');
                 const checkMark = item.querySelector('.filter-checkmark');
                 if (checkMark) {
                     checkMark.style.display = 'flex';
@@ -677,9 +696,10 @@
 
         // 필터 초기화
         resetFilters() {
-            const filterItems = document.querySelectorAll('.filter-item');
+            const filterItems = document.querySelectorAll('.filter-item[data-type]');
             filterItems.forEach(item => {
                 item.dataset.checked = 'false';
+                item.setAttribute('aria-pressed', 'false');
                 const checkMark = item.querySelector('.filter-checkmark');
                 if (checkMark) {
                     checkMark.style.display = 'none';
@@ -732,6 +752,7 @@
 
                 const closeBtn = document.createElement('button');
                 closeBtn.className = 'bottomsheet-close';
+                closeBtn.setAttribute('aria-label', window.MapsI18n.getCloseLabel());
                 closeBtn.innerHTML = '&times;';
                 closeBtn.addEventListener('click', () => this.closeMobilePanel());
 

@@ -30,6 +30,7 @@ window.enCharacterWeaponData["카요"] = {
     "health": 1870.83,
     "attack": 554.96,
     "defense": 338.09,
+    "skill_name": "16 Chord Ringtone",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. After using a support skill, 43.0%/56.0%/56.0%/69.0%/69.0%/82.0%/82.0% chance to gain 1 Beat stack."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["카요"] = {
     "health": 2338.77,
     "attack": 693.7,
     "defense": 422.82,
+    "skill_name": "On Trend",
     "description": "Increase Attack by 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. After granting Pulsating Rhythm, 41.0%/54.0%/54.0%/67.0%/67.0%/80.0%/80.0% chance to gain 1 Beat stack. Increase buffs from Pulsating Rhythm by 26.0%/34.0%/34.0%/42.0%/42.0%/50.0%/50.0% more."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["카요"] = {
     "health": 1870.83,
     "attack": 554.96,
     "defense": 338.09,
+    "skill_name": "１６和音着メロ",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。サポートスキルを使用した時、43.0%/56.0%/56.0%/69.0%/69.0%/82.0%/82.0%の確率で『ビートBOX』を１つ獲得する。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["카요"] = {
     "health": 2338.77,
     "attack": 693.7,
     "defense": 422.82,
+    "skill_name": "トレンドの中心",
     "description": "攻撃力が30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%上昇する。自身の『パーリィナイト』を付与した時、41.0%/54.0%/54.0%/67.0%/67.0%/80.0%/80.0%の確率で『ビートBOX』を１つ獲得する。『パーリィナイト』の強化効果がさらに26.0%/34.0%/34.0%/42.0%/42.0%/50.0%/50.0%上昇する。"
   }
 };

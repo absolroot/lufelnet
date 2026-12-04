@@ -19,7 +19,7 @@
         params.delete('lang');
         params.delete('v');
         var remainingLegacy = params.toString();
-        history.replaceState(null, '', '/' + effectiveLang + '/revelations/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', '/' + effectiveLang + '/revelations/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -30,7 +30,7 @@
         params.delete('v');
         var remainingCanonical = params.toString();
         if (before !== remainingCanonical) {
-            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -38,15 +38,12 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/revelations/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/revelations/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
-{% if page.alternate_urls %}
-{% for alt in page.alternate_urls %}
-<link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
-{% endfor %}
-<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] | default: page.alternate_urls.first[1] }}" />
+{% if page.language == 'es' %}
+<script src="{{ site.baseurl }}/data/es/revelations/revelations.js?h={{ site.data.asset_versions.files['/data/es/revelations/revelations.js'] }}"></script>
 {% endif %}
 
 <!-- Main content -->
@@ -58,7 +55,7 @@
 
     <!-- Navigation path -->
     <div class="navigation-path page-entrance-part">
-        <a href="../../" id="nav-home" data-i18n="nav_home">-</a>
+        <a href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}../../{% endif %}" id="nav-home" data-i18n="nav_home">-</a>
         <span class="separator">/</span>
         <span class="current-page" id="nav-current" data-i18n="nav_current">-</span>
     </div>
@@ -264,72 +261,30 @@
 <script src="{{ site.baseurl }}/data/revelations/character-index.js?h={{ site.data.asset_versions.files['/data/revelations/character-index.js'] }}"></script>
 
 <script>
-    // 전역 변수 초기화
-    if (window.revelationData) delete window.revelationData;
-    if (window.tooltipData) delete window.tooltipData;
-
-    // 동적 데이터 로딩 함수 (콘텐츠 데이터)
-    async function loadLanguageData(lang) {
+    function loadLanguageData(lang) {
+        const files = {
+            {% assign native_languages = 'kr,en,jp,cn' | split: ',' %}
+            {% for code in native_languages %}
+            {% assign file = '/data/' | append: code | append: '/revelations/revelations.js' %}
+            {{ code | jsonify }}: "{{ site.baseurl }}{{ file }}?h={{ site.data.asset_versions.files[file] }}",
+            {% endfor %}
+        };
         return new Promise((resolve, reject) => {
-            const dataFiles = {
-                'kr': '/data/kr/revelations/revelations.js',
-                'en': '/data/en/revelations/revelations.js',
-                'jp': '/data/jp/revelations/revelations.js',
-                'cn': '/data/cn/revelations/revelations.js'
+            const script = document.createElement('script');
+            script.src = files[lang] || files.kr;
+            script.onload = () => {
+                if (lang === 'en') window.enRevelationData = enRevelationData;
+                if (lang === 'jp') window.jpRevelationData = jpRevelationData;
+                if (lang === 'cn') window.cnRevelationData = cnRevelationData;
+                resolve();
             };
-
-            const scriptSrc = dataFiles[lang] || dataFiles['kr'];
-
-            // 기존 스크립트 제거 (중복 방지)
-            const existingTooltip = document.querySelector('script[src="/data/kr/tooltip.js"]');
-            if (existingTooltip) existingTooltip.remove();
-
-            // 모든 기존 revelation 스크립트 제거
-            document.querySelectorAll('script[src*="revelations.js"]').forEach(script => script.remove());
-
-            // tooltip.js 로드
-            const tooltipScript = document.createElement('script');
-            tooltipScript.src = '/data/kr/tooltip.js';
-            tooltipScript.onload = () => {
-                // tooltip.js 로드 후 revelations 데이터 로드
-                const dataScript = document.createElement('script');
-                dataScript.src = scriptSrc;
-                dataScript.onload = () => {
-                    // 언어별 전역 변수 설정
-                    (() => {
-                        if (lang === 'en' && typeof enRevelationData !== 'undefined') {
-                            window.enRevelationData = enRevelationData;
-                            //console.log('English revelation data loaded:', enRevelationData);
-                        } else if (lang === 'jp' && typeof jpRevelationData !== 'undefined') {
-                            window.jpRevelationData = jpRevelationData;
-                            //console.log('Japanese revelation data loaded:', jpRevelationData);
-                        } else if (lang === 'cn' && typeof cnRevelationData !== 'undefined') {
-                            window.cnRevelationData = cnRevelationData;
-                            //console.log('Chinese revelation data loaded:', cnRevelationData);
-                        } else if (lang === 'kr' && typeof revelationData !== 'undefined') {
-                            //console.log('Korean revelation data loaded:', revelationData);
-                        } else {
-                            console.warn('No revelation data found for language:', lang);
-                        }
-
-                        // 데이터 로드 후 addTooltips 함수 정의
-                        window.addTooltips = function () {
-                            const tooltips = document.querySelectorAll('[data-tooltip]');
-                            tooltips.forEach(element => {
-                                const tooltipText = element.getAttribute('data-tooltip');
-                                // 툴팁 로직 구현
-                                element.title = tooltipText;
-                            });
-                        };
-                        resolve();
-                    })();
-                };
-                dataScript.onerror = () => reject(new Error(`Failed to load ${scriptSrc}`));
-                document.head.appendChild(dataScript);
-            };
-            tooltipScript.onerror = () => reject(new Error('Failed to load tooltip.js'));
-            document.head.appendChild(tooltipScript);
+            script.onerror = () => reject(new Error('Failed to load Revelation cards: ' + script.src));
+            document.head.appendChild(script);
         });
+    }
+
+    function revelationLabel(name) {
+        return window.esRevelationText?.names[name] || name;
     }
 
     // 캐릭터 데이터 로더 (KR 데이터 사용)
@@ -345,70 +300,25 @@
         });
     }
 
-    // 모든 캐릭터의 setting.js 파일 로드
-    async function loadAllCharacterSettings() {
-        if (typeof characterData === 'undefined') {
-            console.warn('characterData not loaded yet');
-            return;
-        }
-
-        // characterSetting 초기화
-        if (!window.characterSetting) {
-            window.characterSetting = {};
-        }
-
-        // 모든 캐릭터 이름 가져오기
-        const characterNames = Object.keys(characterData);
-
-        // 각 캐릭터의 setting.js 로드 (병렬 처리)
-        const loadPromises = characterNames.map(charName => {
-            return new Promise((resolve) => {
-                // 이미 로드된 경우 스킵
-                if (window.characterSetting[charName]) {
-                    resolve();
-                    return;
-                }
-
-                // setting.js 파일 경로
-                const scriptSrc = `/data/characters/${encodeURIComponent(charName)}/setting.js`;
-
-                // 중복 로딩 방지: 이미 같은 스크립트가 로드 중이거나 로드된 경우
-                const existingScript = document.querySelector(`script[src="${scriptSrc}"]`);
-                if (existingScript) {
-                    resolve();
-                    return;
-                }
-
-                const script = document.createElement('script');
-                script.src = scriptSrc;
-                script.onload = () => {
-                    // characterSetting에 데이터가 로드되었는지 확인
-                    if (window.characterSetting && window.characterSetting[charName]) {
-                        resolve();
-                    } else {
-                        // 로드 실패해도 계속 진행 (해당 캐릭터만 스킵)
-                        console.warn(`Failed to load setting for ${charName}`);
-                        resolve();
-                    }
-                };
-                script.onerror = () => {
-                    // 로드 실패해도 계속 진행
-                    console.warn(`Setting file not found for ${charName}`);
-                    resolve();
-                };
-                document.head.appendChild(script);
-            });
-        });
-
-        await Promise.all(loadPromises);
-    }
-
     // 다국어 지원 함수
     async function updateLanguageContent() {
         const currentLang = I18nService.getCurrentLanguage();
         I18nService.updateDOM();
 
         // 필터 카운트 텍스트 업데이트를 위한 전역 변수 설정
+        if (window.esRevelationText) {
+            document.querySelectorAll('input[name="element"]').forEach(input => {
+                const icon = input.parentElement.querySelector('img');
+                const label = I18nService.translateTerm(input.value);
+                icon.alt = label;
+                icon.title = label;
+            });
+            const keys = ['tab_uni', 'tab_sun', 'tab_moon', 'tab_star', 'tab_sky'];
+            document.querySelectorAll('input[name="type"] ~ img, input[name="type"] ~ .sub-icons img').forEach((icon, i) => {
+                icon.alt = I18nService.t(keys[i]);
+            });
+            document.querySelectorAll('.rev-tab img').forEach(icon => { icon.alt = ''; });
+        }
         window.i18nFilteredCount = I18nService.t('filtered_count');
         window.i18nCountUnit = I18nService.t('count_unit');
         window.i18nSetEffect2 = I18nService.t('set_effect_2');
@@ -547,6 +457,10 @@
         return keys.some(key => I18nService.t(key) === label);
     }
 
+    function displayStatValue(value) {
+        return window.esRevelationText ? window.esRevelationText.formatValue(value) : value;
+    }
+
     function renderMainTable(lang, slotKey) {
         // lang is kept for mainStatsData lookup logic if needed, but headers use I18nService
         const langData = mainStatsData[lang] || mainStatsData.kr || {};
@@ -565,7 +479,7 @@
             const translatedLabel = i18nKey ? I18nService.t(i18nKey) : r[0];
             const pink = isRevPinkLabel(lang, slotKey, r[0], i18nKey);
             const label = renderRevStatLabel(translatedLabel, i18nKey, pink);
-            return `<tr><td>${label}</td><td>${r[2]}</td><td>${r[1]}</td></tr>`;
+            return `<tr><td>${label}</td><td>${displayStatValue(r[2])}</td><td>${displayStatValue(r[1])}</td></tr>`;
         }),
             `</tbody></table></div>`].join('');
         return header + table;
@@ -604,7 +518,7 @@
             const translatedLabel = i18nKey ? I18nService.t(i18nKey) : row[0];
             const label = renderRevStatLabel(translatedLabel, i18nKey, false);
 
-            return `<tr><td>${label}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td><td>${row[4]}</td><td>${row[5]}</td></tr>`;
+            return `<tr><td>${label}</td><td>${displayStatValue(row[1])}</td><td>${displayStatValue(row[2])}</td><td>${displayStatValue(row[3])}</td><td>${displayStatValue(row[4])}</td><td>${displayStatValue(row[5])}</td></tr>`;
         }).join('');
         return header + `<div class="rev-table-wrap"><table class="rev-table rev-table-sub">${head}<tbody>${body}</tbody></table></div>`;
     }
@@ -715,7 +629,11 @@
             }
 
             // 데이터 로드
-            await loadLanguageData(currentLang);
+            if (window.__LUFEL_SPANISH_PAGE__) {
+                if (!window.esRevelationText) throw new Error('Missing Spanish Revelation catalog');
+            } else {
+                await loadLanguageData(currentLang);
+            }
 
             // 페이지 초기화
             await initializePageContent();
@@ -734,6 +652,7 @@
 
     // 현재 언어에 맞는 revelation 데이터 가져오기
     function getCurrentRevelationData() {
+        if (window.esRevelationText) return window.esRevelationText.catalog;
         const currentLang = (typeof LanguageRouter !== 'undefined' && LanguageRouter) ? LanguageRouter.getCurrentLanguage() : 'kr';
 
         let data = null;
@@ -779,6 +698,7 @@
 
 
         function getPageLanguage() {
+            if (window.__LUFEL_SPANISH_PAGE__) return window.__LUFEL_SPANISH_PAGE__.dataLanguage;
             try {
                 if (typeof getCurrentLanguage === 'function') {
                     const lang = String(getCurrentLanguage() || '').toLowerCase();
@@ -945,7 +865,8 @@
         }
 
         function buildSearchText(revelation) {
-            const searchParts = [revelation.name];
+            const aliases = window.esRevelationText?.cards[revelation.name]?.aliases || {};
+            const searchParts = [revelation.name, revelationLabel(revelation.name), ...Object.values(aliases)];
 
             if (revelation.type === 'sub') {
                 const effects = currentRevelationData.sub_effects && currentRevelationData.sub_effects[revelation.name];
@@ -965,7 +886,7 @@
                             }
                             return;
                         }
-                        searchParts.push(subName, effect);
+                        searchParts.push(subName, revelationLabel(subName), effect);
                     });
                 }
             }
@@ -1023,7 +944,7 @@
             imgContainer.className = 'img-container';
 
             // Revelation image - use Korean name for file path
-            const img = createCardImage(`{{ site.baseurl }}/assets/img/revelation/${koreanName}.webp`, revelation.name, 'revelation-img', '(max-width: 1200px) 60px, 90px', index < 4);
+            const img = createCardImage(`{{ site.baseurl }}/assets/img/revelation/${koreanName}.webp`, revelationLabel(revelation.name), 'revelation-img', '(max-width: 1200px) 60px, 90px', index < 4);
             if (index < 4) img.fetchPriority = 'high';
             imgContainer.appendChild(img);
 
@@ -1045,7 +966,7 @@
 
             // Add text
             const typeText = document.createElement('span');
-            typeText.textContent = revelation.name;  // Changed to revelation name
+            typeText.textContent = revelationLabel(revelation.name);
 
             // Icon container
             const iconContainer = document.createElement('div');
@@ -1055,15 +976,15 @@
                 // For main revelations
                 const mainIcon = document.createElement('img');
                 mainIcon.src = '{{ site.baseurl }}/assets/img/revelation/icon-주.png';
-                mainIcon.alt = '주';
+                mainIcon.alt = I18nService.t('tab_uni');
                 mainIcon.className = 'type-icon';
                 iconContainer.appendChild(mainIcon);
             } else {
                 // For sub revelations
-                ['일', '월', '성', '진'].forEach(type => {
+                ['일', '월', '성', '진'].forEach((type, slotIndex) => {
                     const icon = document.createElement('img');
                     icon.src = `{{ site.baseurl }}/assets/img/revelation/icon-${type}.png`;
-                    icon.alt = type;
+                    icon.alt = I18nService.t(['tab_sun', 'tab_moon', 'tab_star', 'tab_sky'][slotIndex]);
                     icon.className = 'type-icon';
                     iconContainer.appendChild(icon);
                 });
@@ -1113,7 +1034,7 @@
                         .map(([subName, effect]) => {
                             return `
                             <div class="effect-set">
-                                <div class="set-label">${subName}</div>
+                                <div class="set-label">${revelationLabel(subName)}</div>
                                 <div class="set-desc">${effect}</div>
                             </div>
                         `;
@@ -1131,6 +1052,8 @@
             // Helpers
             function getCharacterLabel(koreanCharName, lang) {
                 const c = (typeof characterData !== 'undefined') ? characterData[koreanCharName] : null;
+                const spanish = window.LufelSpanishNames?.identity(koreanCharName);
+                if (spanish) return spanish.codename || spanish.name;
                 if (!c) return koreanCharName;
                 if (lang === 'en') {
                     const displayCodename = (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function')
@@ -1221,7 +1144,7 @@
                         const cimg = document.createElement('img');
                         cimg.className = 'character-img';
                         TierImages.set(cimg, `{{ site.baseurl }}/assets/img/tier/${u}.webp`, '32px');
-                        cimg.alt = u;
+                        cimg.alt = getCharacterLabel(u, lang);
                         cimg.loading = 'lazy';
                         cimg.onerror = function () { this.onerror = null; this.src = `{{ site.baseurl }}/assets/img/character-half/${u}.webp`; };
 
@@ -1233,7 +1156,7 @@
                         if (pos) {
                             const pi = document.createElement('img');
                             ResponsiveImages.set(pi, `{{ site.baseurl }}/assets/img/character-cards/직업_${pos}.png`, '16px');
-                            pi.alt = pos;
+                            pi.alt = I18nService.translateTerm(pos);
                             pi.loading = 'lazy';
                             pi.className = 'char-icon';
                             icons.appendChild(pi);
@@ -1241,7 +1164,7 @@
                         if (ele) {
                             const ei = document.createElement('img');
                             ResponsiveImages.set(ei, `{{ site.baseurl }}/assets/img/character-cards/속성_${ele}.png`, '16px');
-                            ei.alt = ele;
+                            ei.alt = I18nService.translateTerm(ele);
                             ei.loading = 'lazy';
                             ei.className = 'char-icon';
                             icons.appendChild(ei);
@@ -1304,7 +1227,9 @@
         });
         window.LufelPageEntrance?.finish();
 
-        addTooltips();
+        for (const element of document.querySelectorAll('[data-tooltip]')) {
+            element.title = element.dataset.tooltip;
+        }
         const warmUsers = () => Promise.all(populateAccordions.map(populate => populate()))
             .then(() => applyUserListSpoilers(cardsContainer)).catch(console.warn);
         requestAnimationFrame(() => requestAnimationFrame(warmUsers));

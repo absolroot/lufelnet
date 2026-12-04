@@ -20,4 +20,7 @@ sitemap:
   <sitemap>
     <loc>{{ site.url }}/sitemaps/sitemap-zh.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>{{ site.url }}/sitemaps/sitemap-es.xml</loc>
+  </sitemap>
 </sitemapindex>

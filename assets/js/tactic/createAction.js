@@ -1,17 +1,5 @@
       /* ========== 액션 행 생성 ========== */
       // 현재 언어 감지 함수
-      function getCurrentLanguage() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const urlLang = urlParams.get('lang');
-        if (urlLang && ['kr', 'en', 'jp', 'cn'].includes(urlLang)) {
-          return urlLang;
-        }
-        const savedLang = localStorage.getItem('preferredLanguage');
-        if (savedLang && ['kr', 'en', 'jp', 'cn'].includes(savedLang)) {
-          return savedLang;
-        }
-        return 'kr';
-      }
 
       function getCharacterDisplayCodename(char, lang) {
         if (!char) return '';
@@ -24,7 +12,7 @@
 
       // 캐릭터 이름 번역 함수 (동기 버전 - 즉시 반환)
       function getCharacterDisplayNameSync(charName) {
-        const currentLang = getCurrentLanguage();
+        const currentLang = getTacticDataLanguage();
         if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr') || !charName) {
           return charName;
         }
@@ -78,7 +66,7 @@
 
       // 캐릭터 이름 번역 함수 (비동기 버전 - 데이터 준비 대기)
       async function getCharacterDisplayNameAsync(charName) {
-        const currentLang = getCurrentLanguage();
+        const currentLang = getTacticDataLanguage();
         if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr') || !charName) {
           return charName;
         }
@@ -117,13 +105,14 @@
 
       // 페르소나 이름 번역 함수
       function getPersonaDisplayName(personaName) {
-        const currentLang = getCurrentLanguage();
+        const currentLang = getTacticDataLanguage();
         const store = getPersonaStore() || {};
         if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr') || !store[personaName]) {
           return personaName;
         }
         
         const persona = store[personaName];
+        if (window.__LUFEL_SPANISH_PAGE__ && persona.name_es) return persona.name_es;
         if (currentLang === 'en' && persona.name_en) {
           return persona.name_en;
         } else if (currentLang === 'jp' && persona.name_jp) {
@@ -134,7 +123,7 @@
 
       // 스킬 이름 번역 함수
       function getSkillDisplayName(skillName) {
-        const currentLang = getCurrentLanguage();
+        const currentLang = getTacticDataLanguage();
         if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr')) {
           return skillName;
         }
@@ -142,6 +131,7 @@
         // personaSkillList에서 찾기
         if (personaSkillList[skillName]) {
           const skill = personaSkillList[skillName];
+          if (window.__LUFEL_SPANISH_PAGE__ && skill.name_es) return skill.name_es;
           if (currentLang === 'en' && skill.name_en) {
             return skill.name_en;
           } else if (currentLang === 'jp' && skill.name_jp) {
@@ -154,7 +144,7 @@
 
       // 액션(행동) 이름 번역 함수 (skillList 기반)
       function getActionDisplayName(actionName) {
-        const currentLang = getCurrentLanguage();
+        const currentLang = getTacticDataLanguage();
         if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr')) {
           return actionName;
         }
@@ -167,7 +157,7 @@
         
         // 언어별 배열에서 같은 인덱스의 값 반환
         if (currentLang === 'en' && typeof skillList_en !== 'undefined' && skillList_en[index]) {
-          return skillList_en[index];
+          return window.__LUFEL_SPANISH_PAGE__ ? window.I18N_PAGE_TACTIC_ES.actionNames[index] : skillList_en[index];
         } else if (currentLang === 'jp' && typeof skillList_jp !== 'undefined' && skillList_jp[index]) {
           return skillList_jp[index];
         }
@@ -177,7 +167,7 @@
 
       // 고유스킬 이름 번역 함수 (페르소나 데이터에서)
       function getUniqueSkillDisplayName(personaName, skillName) {
-        const currentLang = getCurrentLanguage();
+        const currentLang = getTacticDataLanguage();
         const store = getPersonaStore() || {};
         if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr') || !store[personaName]) {
           return skillName;
@@ -185,6 +175,7 @@
         
         const persona = store[personaName];
         if (persona.uniqueSkill) {
+          if (window.__LUFEL_SPANISH_PAGE__ && persona.uniqueSkill.name_es) return persona.uniqueSkill.name_es;
           if (currentLang === 'en' && persona.uniqueSkill.name_en) {
             return persona.uniqueSkill.name_en;
           } else if (currentLang === 'jp' && persona.uniqueSkill.name_jp) {
@@ -306,7 +297,7 @@
           wonderPersonas.forEach((p, idx) => {
             const opt = document.createElement("option");
             opt.value = String(idx);
-            opt.textContent = p ? getPersonaDisplayName(p) : `${getUIText('persona')}${idx + 1}`; // 번역된 페르소나 이름
+            opt.textContent = p ? getPersonaDisplayName(p) : `${getUIText('persona')}${window.__LUFEL_SPANISH_PAGE__ ? ' ' : ''}${idx + 1}`; // 번역된 페르소나 이름
             // 기존 데이터 호환: wonderPersonaIndex 우선, 없으면 이름 비교로 선택 처리
             const isSelectedByIndex = (typeof action.wonderPersonaIndex === 'number') && (action.wonderPersonaIndex === idx);
             const isSelectedByName  = (action.character === '원더' && action.wonderPersona === p);

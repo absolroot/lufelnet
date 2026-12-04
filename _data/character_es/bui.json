@@ -1,0 +1,107 @@
+{
+  "role": "Atacante de Electricidad con ataques de seguimiento",
+  "review": {
+    "review": "Yui se especializa en un objetivo. Cuando un aliado inflige daño con una habilidad, **puede ejecutar gratis un ataque de seguimiento**. La activación depende del azar, salvo cuando interviene el aliado marcado como Jugador 2 o está activo el HIGHLIGHT.\n\nSu daño puede variar mucho entre intentos. Si activa un seguimiento después de cada ataque, su potencial es muy alto. Wonder también necesita atacar para activar el seguimiento, por lo que conviene equiparle Personas que apliquen efectos negativos o mejoras al infligir daño.",
+    "pros": [
+      "Cuantas más veces actúe Jugador 2, más Resonancias puede activar y más daño puede infligir Yui.",
+      "Puede causar Electrocución y aumentar la probabilidad de crítico de Jugador 2."
+    ],
+    "cons": [
+      "Para conseguir la puntuación máxima puede ser necesario repetir el combate.",
+      "Los aliados deben infligir daño para activar la Resonancia, lo que limita sus opciones de apoyo."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Bomba Eléctrica",
+      "description": "Inflige daño Eléctrico a un enemigo equivalente al 185.4%/204.4%/196.8%/215.8% del Ataque. Si no tiene Electrocución, hay un 68.3%/68.3%/72.5%/72.5% de probabilidad de causársela durante 2 turnos. Si ya la tiene, el daño aumenta un 30%."
+    },
+    "skill2": {
+      "name": "Meta Dinamita",
+      "description": "Inflige daño Eléctrico a todos los enemigos equivalente al 59.6%/65.7%/63.3%/69.4% del Ataque. El daño contra el objetivo principal aumenta un 25%."
+    },
+    "skill3": {
+      "name": "Sorpresa Chispeante",
+      "description": "Otorga Jugador 2 a un aliado durante 2 turnos y aumenta el Ataque de Yui un 39.0%/43.0%/41.4%/45.4%. Durante 2 turnos, cuando Jugador 2 inflige daño con una habilidad, Yui ejecuta un ataque de seguimiento que inflige daño Eléctrico equivalente al 132.9%/146.6%/141.1%/154.7% del Ataque. Se activa hasta 2 veces. La probabilidad de activar su pasiva de cooperación aumenta un 10% durante 2 turnos."
+    },
+    "skill_highlight": {
+      "description": "Durante 2 turnos, aumenta el Ataque un 34.2%/37.7%/36.3%/39.8% y el daño de los ataques de seguimiento en un 24.4%/26.9%/25.9%/28.4% del Ataque. En esos 2 turnos, cuando un aliado inflige daño con una habilidad, Yui activa un seguimiento."
+    },
+    "passive1": {
+      "name": "Terrateniente Virtual",
+      "description": "Aumenta un 36.0% el daño de los ataques de seguimiento contra enemigos con Electrocución."
+    },
+    "passive2": {
+      "name": "Vayamos Juntos",
+      "description": "Mientras un aliado tenga Jugador 2, tanto él como Yui obtienen un 12.0% de probabilidad de crítico y un 12.0% de Ataque."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Meta Directores",
+      "skill_name": "Refactorización",
+      "description": "Aumenta la probabilidad de crítico un 7.3%/7.3%/9.5%/9.5%/11.7%/11.7%/13.9%. Al ejecutar un ataque de seguimiento, el daño Eléctrico aumenta un 9.7%/12.6%/12.6%/15.5%/15.5%/18.4%/18.4% durante 1 turno. Se acumula hasta 2 veces."
+    },
+    "weapon5-1": {
+      "name": "Interferencias cibernéticas",
+      "skill_name": "Optimización de la IA",
+      "description": "Aumenta la probabilidad de crítico un 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3% y el daño de los ataques de seguimiento un 26.0%/34.0%/34.0%/42.0%/42.0%/50.0%/50.0%. Si lo activa Jugador 2 o un aliado que inflige daño Eléctrico con una habilidad, el daño del seguimiento aumenta un 26.0%/34.0%/34.0%/42.0%/42.0%/50.0%/50.0% adicional."
+    }
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de todos los aliados de Electricidad."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el multiplicador de daño Eléctrico de los aliados de ese elemento."
+        },
+        {
+          "desc": "Reduce el daño Eléctrico que reciben los aliados de ese elemento."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Foco",
+        "desc": "Aumenta la probabilidad fija de activar el ataque de seguimiento de Yui un 35.0%/45.0%/55.0%. Cuando se activa, aumenta su multiplicador crítico un 10.0%/15.0%/20.0%. Sorpresa Chispeante permite activar 3 ataques de seguimiento adicionales."
+      },
+      {
+        "name": "Sorpresa",
+        "desc": "Aumenta la amplificación de los ataques de seguimiento un 3% por nivel de Conciencia de Yui. Mientras Yui esté en el campo, los demás aliados reciben el 25% de este efecto. El daño de los ataques de seguimiento potenciados aumenta además un 1.0%/1.5%/2.0% más un 6% por nivel de Conciencia de Yui."
+      }
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Motoha puede causar Electrocución y aumentar el daño Eléctrico."
+      },
+      {
+        "comment": "Las acciones adicionales de Mayumi permiten activar más Resonancias, y sus mejoras potencian a Yui."
+      },
+      {
+        "comment": "En A6, Mio puede infligir daño dos veces en un turno con habilidades de Persona, lo que da más oportunidades para activar el seguimiento de Yui."
+      }
+    ]
+  },
+  "ritual": {
+    "r0_detail": "Cuando un aliado inflige daño con una habilidad, hay un 35% de probabilidad de activar una Resonancia, lo que inflige daño Eléctrico equivalente al 80% del Ataque como un ataque adicional. Después de un ataque adicional, aumenta el siguiente daño Eléctrico que recibe el objetivo en un 15% durante 2 turnos.",
+    "r1_detail": "Aumenta la probabilidad de crítico de los ataques adicionales en un 20%. Aumenta la probabilidad de crítico en un 10% tras asestar un ataque adicional a enemigos Electrocución.",
+    "r2_detail": "Después de realizar un ataque adicional a un enemigo, aumenta el Ataque de Yui y de los aliados con Jugador 2 en un 10% durante 2 turnos. Se acumula hasta 3 veces.",
+    "r3_detail": "Aumenta los niveles de habilidad de Sorpresa Chispeante y Tácticas de Ladrón en 3.",
+    "r4_detail": "Mejora el HIGHLIGHT. Aumenta el daño crítico de los ataques de seguimiento en un 40% durante 2 turnos.",
+    "r5_detail": "Aumenta los niveles de habilidad de Bomba Eléctrica y Dinamita Meta en 3.",
+    "r6_detail": "Si solo hay 1 enemigo presente, aumenta el ataque adicional de Yui en un 110% del Ataque. El ataque adicional inflige daño equivalente al 25% del Ataque a todos los demás enemigos.",
+    "r0": "Cooperación Alegre",
+    "r1": "Payappa",
+    "r2": "Bienvenido, Lluvia",
+    "r3": "Creador de Arcoíris",
+    "r4": "Fertilizante Virtual",
+    "r5": "Jardín de Flores",
+    "r6": "Cosecha Enormemente Grande"
+  }
+}

@@ -37,6 +37,7 @@ function isKrLikeLang(lang) {
 
 function getLocalizedCharacterName(charData, name, lang) {
     if (!charData) return name;
+    if (lang === 'es') return DataLoader.getCharacterDisplayName(name);
     if (lang === 'en') {
         const displayCodename = (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function')
             ? window.CharacterDataUtils.getDisplayCodename(charData, 'en')
@@ -69,7 +70,7 @@ function getNatureSkillUIText(key, fallback = '') {
         const lang = (window.I18nService && typeof window.I18nService.getCurrentLanguage === 'function')
             ? window.I18nService.getCurrentLanguage()
             : 'kr';
-        if (lang === 'en') {
+        if (lang === 'en' || lang === 'es') {
             return getTacticMakerText('tacticNatureSkillGlobalNote', '※ This feature was first released in KR V5.2 and may not be available on global servers yet.');
         }
         if (lang === 'jp') {
@@ -177,7 +178,7 @@ function getRevelationTooltip(revName, kind = 'sub', currentSubRev = '') {
         const localizedMainKey = getLocalizedKey(revName);
         const localizedSubKey = getLocalizedKey(currentSubRev);
         
-        const mainEffects = setEffects[localizedMainKey] || setEffects[revName];
+        const mainEffects = window.esRevelationText?.setEffects?.[revName] || setEffects[localizedMainKey] || setEffects[revName];
         if (!mainEffects) return '';
         
         const setEffect = mainEffects[localizedSubKey] || mainEffects[currentSubRev];
@@ -193,7 +194,7 @@ function getRevelationTooltip(revName, kind = 'sub', currentSubRev = '') {
         // Sub revelation: show set2 + set4 effects
         // 언어별 키로 변환하여 조회
         const localizedKey = getLocalizedKey(revName);
-        const effect = subEffects[localizedKey] || subEffects[revName];
+        const effect = window.esRevelationText?.subEffects?.[revName] || subEffects[localizedKey] || subEffects[revName];
         if (!effect) return '';
         
         const subName = DataLoader.getRevelationName(revName);
@@ -864,7 +865,7 @@ export class PartyUI {
             if (activePositions.size > 0 && !activePositions.has(charData.position)) return;
             if (q) {
                 const text = `${name} ${charData.name || ''} ${charData.name_en || ''} ${charData.name_jp || ''} ${charData.name_cn || ''} ${charData.codename || ''} ${charData.codename_en || ''}`.toLowerCase();
-                if (!text.includes(q)) return;
+                if (!text.includes(q) && !window.LufelSpanishNames?.matches?.(charData, q)) return;
             }
 
             const div = document.createElement('div');
@@ -898,7 +899,7 @@ export class PartyUI {
                 <div class="roster-meta">
                     <div class="roster-name">${displayName}</div>
                     <div class="roster-sub">
-                        ${attrIconSrc ? `<img class="meta-icon" ${ResponsiveImages.attributes(attrIconSrc, '14px')} alt="${element}" onerror="this.style.display='none'">` : ''}
+                        ${attrIconSrc ? `<img class="meta-icon" ${ResponsiveImages.attributes(attrIconSrc, '14px')} alt="${DataLoader.getElementName(element)}" onerror="this.style.display='none'">` : ''}
                         <span>${spanParts.map(p => {
                 const elName = DataLoader.getElementName(p);
                 return elName !== p ? elName : DataLoader.getJobName(p);

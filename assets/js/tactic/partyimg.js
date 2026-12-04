@@ -5,28 +5,17 @@
     partyImagesContainer.innerHTML = "";
 
     // 현재 언어 감지 함수
-    function getCurrentLanguage() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const urlLang = urlParams.get('lang');
-      if (urlLang && ['kr', 'en', 'jp', 'cn'].includes(urlLang)) {
-        return urlLang;
-      }
-      const savedLang = localStorage.getItem('preferredLanguage');
-      if (savedLang && ['kr', 'en', 'jp', 'cn'].includes(savedLang)) {
-        return savedLang;
-      }
-      return 'kr';
-    }
 
     function buildCharacterDetailUrl(charName) {
       const safeName = String(charName || '').trim();
       if (!safeName) return '#';
 
-      const lang = getCurrentLanguage();
+      const lang = getTacticDataLanguage();
       if (typeof window !== 'undefined'
         && window.LanguageRouter
         && typeof window.LanguageRouter.buildCharacterDetailUrl === 'function') {
-        return window.LanguageRouter.buildCharacterDetailUrl(safeName, lang);
+        const url = window.LanguageRouter.buildCharacterDetailUrl(safeName, lang);
+        return window.__LUFEL_SPANISH_PAGE__?.resolveRoute?.(url) || url;
       }
 
       return `${BASE_URL}/character.html?name=${encodeURIComponent(safeName)}&lang=${lang}`;
@@ -38,7 +27,7 @@
       if (typeof window.getCharacterDisplayName === 'function') {
         return window.getCharacterDisplayName(charName);
       }
-      const currentLang = getCurrentLanguage();
+      const currentLang = getTacticDataLanguage();
       if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr') || !charName) {
         return charName;
       }
@@ -108,7 +97,7 @@
             weaponImg.className = "weapon-img";
             weaponImg.src = `${BASE_URL}/assets/img/wonder-weapon/${selectedWeapon}.webp`;
             weaponImg.alt = selectedWeapon;
-            weaponImg.title = selectedWeapon;
+            weaponImg.title = window.tacticSpanishWeapons?.[selectedWeapon] || selectedWeapon;
             container.appendChild(weaponImg);
           }
         }
@@ -204,18 +193,6 @@
         tooltip.className = "persona-tooltip";
         
         // 현재 언어 감지 함수
-        function getCurrentLanguage() {
-          const urlParams = new URLSearchParams(window.location.search);
-          const urlLang = urlParams.get('lang');
-          if (urlLang && ['kr', 'en', 'jp', 'cn'].includes(urlLang)) {
-            return urlLang;
-          }
-          const savedLang = localStorage.getItem('preferredLanguage');
-          if (savedLang && ['kr', 'en', 'jp', 'cn'].includes(savedLang)) {
-            return savedLang;
-          }
-          return 'kr';
-        }
 
         // 공통 페르소나 데이터 소스 (window.personaFiles 우선)
         // ※ 캐시는 두지 않고, 호출 시점마다 최신 window.personaFiles를 읽어온다.
@@ -229,13 +206,14 @@
 
         // 페르소나 이름 번역 함수
         function getPersonaDisplayName(personaName) {
-          const currentLang = getCurrentLanguage();
+          const currentLang = getTacticDataLanguage();
           const store = getPersonaStore() || {};
           if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr') || !store[personaName]) {
             return personaName;
           }
           
           const personaObj = store[personaName];
+          if (window.__LUFEL_SPANISH_PAGE__ && personaObj.name_es) return personaObj.name_es;
           if (currentLang === 'en' && personaObj.name_en) {
             return personaObj.name_en;
           } else if (currentLang === 'jp' && personaObj.name_jp) {
@@ -245,7 +223,7 @@
         }
         
         // 툴팁 내용 구성 (번역 적용)
-        const currentLang = getCurrentLanguage();
+        const currentLang = getTacticDataLanguage();
         const store = getPersonaStore() || {};
         const personaObj = store[persona];
         const displayPersonaName = getPersonaDisplayName(persona);
@@ -272,8 +250,8 @@
               let n = ps.name;
               let d = ps.desc;
               if (currentLang === 'en') {
-                n = ps.name_en || n;
-                d = ps.desc_en || d;
+                n = (window.__LUFEL_SPANISH_PAGE__ && ps.name_es) || ps.name_en || n;
+                d = (window.__LUFEL_SPANISH_PAGE__ && ps.desc_es) || ps.desc_en || d;
               } else if (currentLang === 'jp') {
                 n = ps.name_jp || n;
                 d = ps.desc_jp || d;

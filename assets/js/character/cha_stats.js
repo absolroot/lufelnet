@@ -9,7 +9,14 @@
       catch(_) { return 'kr'; }
     }
 
+    function displayLang() {
+      return window.__LUFEL_SPANISH_PAGE__ ? 'es' : window.__SEO_PATH_LANG__ || getLang();
+    }
+
     function t(key, fallback) {
+      const lang = displayLang();
+      const labels = window['I18N_PAGE_CHARACTER_' + lang.toUpperCase()];
+      if (typeof labels?.[key] === 'string') return labels[key];
       if (typeof window.t === 'function') {
         try {
           return window.t(key, fallback);
@@ -23,7 +30,7 @@
     }
 
     function getAwarenessPattern(lang) {
-      if (lang === 'en') return t('characterStatsAwarenessPatternEn', 'A{idx}');
+      if (lang === 'en' || lang === 'es') return t('characterStatsAwarenessPatternEn', 'A{idx}');
       if (lang === 'cn') return t('characterStatsAwarenessPatternCn', '意识 {idx}');
       if (lang === 'jp') return t('characterStatsAwarenessPatternJp', '意識{idx}');
       return t('characterStatsAwarenessPatternKr', '의식 {idx}');
@@ -260,7 +267,8 @@
 
 
     function localizeStatsCardTexts() {
-      const lang = getLang();
+      const lang = displayLang();
+      if (lang !== 'kr' && !hasCharacterPack(lang)) return;
       localizeStatsHeadings(lang);
       localizeBaseStatsLabels();
       const awakeTitle = document.querySelector('.stats-awake .awake-title');
@@ -334,26 +342,6 @@
         service.cache[lang] &&
         service.cache[lang].pages &&
         service.cache[lang].pages.character);
-    }
-
-    function waitAndRelocalizeStatsCard() {
-      const maxAttempts = 60;
-      const intervalMs = 100;
-      let attempts = 0;
-
-      function tryRelocalize() {
-        const lang = getLang();
-        if (hasCharacterPack(lang) || lang === 'kr') {
-          safe(localizeStatsCardTexts);
-          return;
-        }
-        attempts += 1;
-        if (attempts < maxAttempts) {
-          setTimeout(tryRelocalize, intervalMs);
-        }
-      }
-
-      tryRelocalize();
     }
 
     function registerI18nLanguageHook() {
@@ -574,7 +562,8 @@
 
         const title = document.createElement('h3');
         title.className = 'lv80-title';
-        const isGlobalPreview = ['en', 'jp'].includes(lang) && window.characterData?.[krKey]?.has_innate_glb !== true;
+        const isGlobalServer = window.__CHARACTER_ES_TEXT ? window.__CHARACTER_ES_TEXT.mechanicsRegion !== 'kr-cn' : ['en', 'jp'].includes(lang);
+        const isGlobalPreview = isGlobalServer && window.characterData?.[krKey]?.has_innate_glb !== true;
         title.dataset.krCnPreview = String(isGlobalPreview);
         title.textContent = isGlobalPreview
           ? t('characterStatsLv100PreviewTitle', 'Base Stats (LV 100, KR/CN Preview)')
@@ -709,12 +698,15 @@
       const krKey = toKoreanKey(urlName, lang);
 
       // ?탯 카드 ?목 로컬?이?
-      localizeStatsCardTexts();
       registerI18nLanguageHook();
-      waitAndRelocalizeStatsCard();
-
-      // ?이??로드
-      const ok = await ensureBasicStatsLoaded();
+      const service = getI18nServiceInstance();
+      const locale = displayLang();
+      const [ok] = await Promise.all([
+        ensureBasicStatsLoaded(),
+        service?.loadPageTranslations('character', locale),
+        service?.loadCommonTranslations(locale)
+      ]);
+      localizeStatsCardTexts();
       if (!ok || !window.basicStatsData) return;
   
       const statObj = window.basicStatsData[krKey];

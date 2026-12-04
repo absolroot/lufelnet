@@ -1,0 +1,7 @@
+---
+layout: null
+sitemap: false
+---
+{
+{% for entry in site.data.character_es %}{{ entry[0] | jsonify }}: {{ entry[1].skill | jsonify }}{% unless forloop.last %},{% endunless %}
+{% endfor %}}

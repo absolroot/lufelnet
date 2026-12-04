@@ -1,0 +1,92 @@
+{
+  "role": "Atacante de Fuego contra un objetivo",
+  "skill": {
+    "skill1": {
+      "name": "Paso febril",
+      "description": "Inflige daño de Fuego equivalente al 83.8%/92.2%/93.9%/102.2% del Ataque a un enemigo. Aumenta el daño de Ann un 15.0%/16.5%/16.8%/18.3% durante 3 turnos, hasta 6 veces. Obtiene 1 acumulación de Ovación."
+    },
+    "skill2": {
+      "name": "Vórtice de fuego",
+      "description": "Inflige daño de Fuego equivalente al 132.3%/145.5%/148.2%/161.4% del Ataque a un enemigo. Los dos pasos siguientes de esta secuencia Partitura ardiente obtienen un 50% de daño de habilidad. Este efecto no se acumula. Ann obtiene 2 acumulaciones de Ovación."
+    },
+    "skill3": {
+      "name": "Final en llamas",
+      "description": "Consume 4 acumulaciones de Ovación para activar Final en llamas e infligir daño de Fuego equivalente al 411.1%/452.2%/460.4%/501.5% del Ataque a un enemigo. Al activar Partitura ardiente, aumenta la penetración un 15.0%/16.5%/16.8%/18.3%."
+    },
+    "skill_highlight": {
+      "name": "HIGHLIGHT",
+      "description": "Inflige daño de Fuego equivalente al 545.1%/600.9%/578.6%/634.5% del Ataque a un enemigo. Aumenta el efecto de Charm un 100% durante 4 turnos."
+    },
+    "passive1": {
+      "name": "Ignición",
+      "description": "Al activar Partitura ardiente con más de 2 pasos, aplica Quemadura al objetivo y aumenta el Ataque de Ann un 42,0% durante 3 turnos."
+    },
+    "passive2": {
+      "name": "Encanto",
+      "description": "Mientras Ann está presente, los enemigos con Quemadura reciben un 50,0% menos de curación y un 24,0% más de daño."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Temor al dolor",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Fear of Pain",
+      "skill_name": "Furia febril",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al obtener Ovación, aumenta el daño un 8.8%/11.6%/11.6%/14.4%/14.4%/17.2%/17.2% durante 2 turnos, hasta 2 veces."
+    },
+    "weapon5-1": {
+      "name": "Acabado letal",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Fatal Finish",
+      "skill_name": "Rapsodia ardiente",
+      "description": "Aumenta la probabilidad de crítico un 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%. Por cada 100 PE recuperados, aumenta permanentemente el daño un 8.5%/11.0%/11.0%/13.5%/13.5%/16.0%/16.0%, hasta 4 veces. Por cada 100 PE gastados, aumenta permanentemente el daño crítico un 16.4%/21.4%/21.4%/26.4%/26.4%/31.4%/31.4%, hasta 2 veces."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Aumenta los PE máximos de Ann a 300. Empieza el combate con 200 PE y obtiene 100 al comienzo de cada turno. Solo puede recuperarlos mediante su Conciencia. En su turno coreografía una secuencia Partitura ardiente, que cuenta como una habilidad de Persona. Elige como pasos Paso febril, Vórtice de fuego y Final en llamas, y puede repetirlos. Los dos primeros otorgan Ovación. Con al menos 4 acumulaciones puede usar Final en llamas. El máximo es de 12 acumulaciones de Ovación y 10 pasos por secuencia. Durante la coreografía puede gastar 2 Pulso rapsódico por mejora, hasta dos veces. Cada mejora aumenta el daño de habilidad de la secuencia un 25%.",
+    "r1_detail": "Aumenta el máximo a 400 PE y recupera 125 PE al inicio del turno. Cuando Partitura ardiente consume 100 PE, aumenta el daño crítico de esa secuencia un 30%.",
+    "r2_detail": "Aumenta un 10% la bonificación de daño de Paso febril. Vórtice de fuego potencia todos los pasos posteriores y aumenta su bonificación de daño de habilidad otro 20%.",
+    "r3_detail": "Aumenta en 3 los niveles de Final en llamas y Tácticas de Ladrón.",
+    "r4_detail": "HIGHLIGHT mejorado: tras usarlo, aumenta el daño crítico de Ann un 20% durante 4 turnos.",
+    "r5_detail": "Aumenta en 3 los niveles de Paso febril y Vórtice de fuego.",
+    "r6_detail": "Si Partitura ardiente contiene más de 3 pasos, al finalizar añade Final en llamas: Encore. No gasta Ovación ni PE e inflige el 180% del daño de Final en llamas.",
+    "r0": "Se alza el telón",
+    "r1": "Lo mejor está por llegar",
+    "r2": "Danza centelleante",
+    "r3": "Encanto cautivador",
+    "r4": "Al frente del escenario",
+    "r5": "Música y fuego hasta el final",
+    "r6": "Final resonante"
+  },
+  "review": {
+    "review": "Ann, la tercera incorporación de Persona 5: Dancing in Starlight, combina varios pasos en una sola habilidad de Persona para infligir daño de Fuego a un objetivo. Los PE limitan la secuencia: el máximo inicial es 300 y solo recupera 100 por turno, o 125 desde A1.\n\n**Combina las habilidades 1 y 2 para acumular Ovación y gástalo con la habilidad 3 en el turno de mayor daño.**\n\n- Habilidad 1: 25 PE, gana 1 acumulación.\n- Habilidad 2: 50 PE, gana 2 acumulaciones.\n- Habilidad 3: 50 PE, consume 4 acumulaciones.\n\nPor ejemplo, 2 + 1 + 1 cuesta 100 PE y otorga 4 acumulaciones. La habilidad 1 aumenta el daño durante 3 turnos y se acumula hasta 6 veces. La 2 mejora los dos pasos siguientes. Conseguir el daño máximo exige planificar el orden, pero se puede adaptar libremente la secuencia al combate.",
+    "pros": [
+      "Puede concentrar mucho daño de Fuego en un turno.",
+      "La secuencia se adapta al combate.",
+      "Su pasiva y el HIGHLIGHT pueden anular la curación enemiga."
+    ],
+    "cons": [
+      "La gestión de la secuencia es exigente."
+    ]
+  },
+  "operation": {
+    "note": [
+      "· Rotaciones de lanzamiento, sujetas a cambios.",
+      "· La rotación de dos turnos concentra el daño en los turnos pares y la de tres, cada tres turnos.",
+      "· En la rotación de dos turnos se pueden concentrar en uno solo los usos de la habilidad 3 previstos para los turnos 2 y 4."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Al retroceder un turno recupera los PE y las acumulaciones necesarias para repetir una secuencia que consume todos los PE."
+      },
+      {
+        "comment": "Potencia mucho el daño de Fuego y debilita a los enemigos."
+      },
+      {
+        "comment": "Refuerza la debilidad al Fuego de los enemigos y aumenta el daño que reciben."
+      }
+    ]
+  }
+}

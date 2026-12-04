@@ -1,0 +1,1313 @@
+{
+  "100": {
+    "description": "Un efecto que se activará cuando se cumplan condiciones específicas.",
+    "phrases": [
+      "Resonancia"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43581"
+  },
+  "101": {
+    "description": "Quemadura, Congelación, Electrocución y Azotado por el Viento son dolencias elementales.",
+    "phrases": [
+      "estado elemental",
+      "dolencia elemental",
+      "estados elementales",
+      "dolencias elementales"
+    ],
+    "source": "LufelNet",
+    "title": "Dolencias elementales",
+    "adaptedFrom": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L856"
+  },
+  "102": {
+    "description": "[Dolencia elemental] El objetivo pierde un 5% de sus PS durante 2 turnos.",
+    "phrases": [
+      "Quemado",
+      "quemados",
+      "Quemadura"
+    ],
+    "source": "LufelNet",
+    "title": "Quemadura",
+    "adaptedFrom": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L9128"
+  },
+  "103": {
+    "description": "[Dolencia elemental] Reduce el Ataque del objetivo un 12% durante 2 turnos.",
+    "phrases": [
+      "Congelar",
+      "Congelado",
+      "Congelación"
+    ],
+    "source": "LufelNet",
+    "title": "Congelación",
+    "adaptedFrom": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L22664"
+  },
+  "104": {
+    "description": "[Dolencia elemental] Aumenta un 10% la probabilidad de que el objetivo reciba un golpe crítico durante 2 turnos.",
+    "phrases": [
+      "Descarga",
+      "Electrocución"
+    ],
+    "source": "LufelNet",
+    "title": "Electrocución",
+    "adaptedFrom": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L9882"
+  },
+  "105": {
+    "description": "[Dolencia elemental] Reduce la Defensa del objetivo un 12% durante 2 turnos.",
+    "phrases": [
+      "Azotado por el Viento"
+    ],
+    "source": "LufelNet",
+    "title": "Azotado por el Viento",
+    "adaptedFrom": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43488"
+  },
+  "106": {
+    "description": "Mareo, Olvido, Sueño, Furia, Desesperación, Confusión, Miedo y Lavado de cerebro son dolencias mentales.",
+    "phrases": [
+      "estado mental",
+      "dolencia mental",
+      "dolencias mentales",
+      "dolencias espirituales"
+    ],
+    "source": "LufelNet",
+    "title": "Dolencias mentales",
+    "adaptedFrom": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43561"
+  },
+  "107": {
+    "description": "[Dolencia mental] El objetivo no puede actuar.",
+    "phrases": [
+      "Mareo"
+    ],
+    "source": "LufelNet",
+    "title": "Mareo",
+    "adaptedFrom": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/UI.txt#L3115"
+  },
+  "108": {
+    "description": "[Dolencia mental] El objetivo no puede usar habilidades.",
+    "phrases": [
+      "Olvido"
+    ],
+    "source": "LufelNet",
+    "title": "Olvido",
+    "adaptedFrom": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L35997"
+  },
+  "109": {
+    "description": "[Dolencia mental] El objetivo no puede actuar y recupera un 5% de sus PS y PE cada turno. El efecto termina cuando recibe daño de un ataque.",
+    "phrases": [
+      "Sueño",
+      "Dormido"
+    ],
+    "source": "LufelNet",
+    "title": "Sueño",
+    "adaptedFrom": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43560"
+  },
+  "110": {
+    "description": "[Dolencia mental] Aumenta el Ataque del objetivo y reduce su Defensa. El objetivo ataca cuerpo a cuerpo al azar.",
+    "phrases": [
+      "Furia",
+      "Rabia"
+    ],
+    "source": "LufelNet",
+    "title": "Furia"
+  },
+  "111": {
+    "description": "[Estado] Recupera un 1% de PS durante 2 turnos.",
+    "phrases": [
+      "Blessing",
+      "Bendición"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L33111",
+    "title": "Bendición"
+  },
+  "112": {
+    "description": "[Estado] El objetivo pierde un 1% de sus PS durante 2 turnos.",
+    "phrases": [
+      "Maldición"
+    ],
+    "source": "LufelNet",
+    "title": "Maldición",
+    "adaptedFrom": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L35986"
+  },
+  "113": {
+    "description": "[Estado] Al infligir daño de Fuego a enemigos, gana 1 acumulación de Pasión. Con 4 acumulaciones de Pasión, gana este estado al inicio de la acción y aumenta el Ataque.",
+    "phrases": [
+      "La Vie en Rose"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L41767"
+  },
+  "114": {
+    "description": "[Cargas] Cuando Haru tiene Público Objetivo, durante 3 turnos se activan efectos al usar habilidades. Estos efectos se eliminan después de que ella use un ataque a distancia y se pueden acumular hasta 5 veces.\nEl número de turnos para cada efecto se cuenta por separado.",
+    "phrases": [
+      "Público Objetivo"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L33764"
+  },
+  "115": {
+    "description": "[Estado] Los aliados curados usando habilidades ganan Fuego Estelar, aumentando el Ataque durante 1 turno.",
+    "phrases": [
+      "Fuego Estelar",
+      "Fuego Estelar I",
+      "Fuego Estelar II"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L34617"
+  },
+  "116": {
+    "description": "[Cargas] Al gastarse, inflige daño de Bendición a 1 enemigo, aumenta el Ataque del grupo y otorga escudo.",
+    "phrases": [
+      "Mazo"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43569"
+  },
+  "118": {
+    "description": "[Cargas] Aumenta el Ataque y la Velocidad de Seiji.",
+    "phrases": [
+      "Derecho de ataque"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43535"
+  },
+  "119": {
+    "description": "[Cargas] Cuando se gasta cierta cantidad, activa Bailarina de Espadas.",
+    "phrases": [
+      "Cristal de Hielo"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L45738"
+  },
+  "121": {
+    "description": "[Estado] Al finalizar la acción de Yukimi, otorga un escudo al aliado seleccionado.",
+    "phrases": [
+      "Juramento"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43568"
+  },
+  "123": {
+    "description": "[Estado] Tras recibir daño de habilidades enemigas, probabilidad aleatoria de contraatacar e infligir daño de Hielo.",
+    "phrases": [
+      "Inspiración"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43615"
+  },
+  "124": {
+    "description": "[Cargas] Al tener 3 acumulaciones, se puede realizar una acción adicional.\nSe gastan 3 acumulaciones tras ejecutar la acción adicional",
+    "phrases": [
+      "Voluntad de rebelión"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L722"
+  },
+  "125": {
+    "description": "[Cargas] Los enemigos reciben más daño en función de la Velocidad.",
+    "phrases": [
+      "Aguas del Olvido"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L16211"
+  },
+  "127": {
+    "description": "[Cargas] Gasta todo al usar una habilidad. Probabilidad de infligir Olvido y aumentar el efecto de ciertas habilidades.",
+    "phrases": [
+      "Sopa de Meng Po"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L16212"
+  },
+  "128": {
+    "description": "[Cargas] Aumenta el Ataque de los aliados al otorgarse.",
+    "phrases": [
+      "Poder de la amistad"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43536"
+  },
+  "130": {
+    "description": "[Condición] La próxima habilidad usada inflige más daño.",
+    "phrases": [
+      "Rebote"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43534"
+  },
+  "131": {
+    "description": "[Cargas] Se gasta cuando Tomoko utiliza ciertas habilidades.",
+    "phrases": [
+      "Hoja Verde"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L15541"
+  },
+  "135": {
+    "description": "[Cargas] Aumenta el daño de Fuego del equipo. Al usar una habilidad, recibes daño.",
+    "phrases": [
+      "Elegido"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43554"
+  },
+  "136": {
+    "description": "[Estado] Cuando el enemigo objetivo actúe, inflige daño de Fuego (2 turnos).",
+    "phrases": [
+      "Llama sagrada"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L45747"
+  },
+  "137": {
+    "description": "[Resonancia] Después de usar una habilidad, si tienes cierta cantidad de acumulaciones de Cristal de Hielo o más, inflige daño de Hielo a los enemigos como continuación. Este efecto cuenta como una Resonancia.",
+    "phrases": [
+      "Bailarina de Espadas"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L45737"
+  },
+  "138": {
+    "description": "Inflige daño de Hielo a 1 enemigo. Si Kotone reúne suficientes Cristales de Hielo y tiene activo Parhelio, el daño aumenta en función de los PS que haya perdido el enemigo.",
+    "phrases": [
+      "Durandal de Hielo"
+    ],
+    "source": "LufelNet"
+  },
+  "141": {
+    "description": "[Cargas] Al gastar cierta cantidad de acumulaciones, activa Ritmo Pulsante para todos los aliados.",
+    "phrases": [
+      "Ritmo",
+      "Compás"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L858"
+  },
+  "142": {
+    "description": "[Cargas] Aumenta el Ataque, la Defensa y la Precisión de dolencias del grupo.",
+    "phrases": [
+      "Ritmo Pulsante"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L792"
+  },
+  "143": {
+    "description": "[Estado] Los enemigos priorizarán atacar al usuario.",
+    "phrases": [
+      "Provoca",
+      "Provocación"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L56362"
+  },
+  "144": {
+    "description": "[Cargas] Aumenta el escudo aliado y varias estadísticas según el número de acumulaciones.",
+    "phrases": [
+      "Concha Marina"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43563"
+  },
+  "150": {
+    "description": "[Carga] Gasta acumulaciones para curar el PS del grupo.",
+    "phrases": [
+      "Caballería"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43570"
+  },
+  "151": {
+    "description": "[Estado] Al finalizar una acción, recupera PS.",
+    "phrases": [
+      "Forajido"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43555"
+  },
+  "153": {
+    "description": "[Cargas] Con cierto número de acumulaciones, cuando un aliado actúa, inflige un ataque adicional de Maldición a 1 enemigo.",
+    "phrases": [
+      "Verso",
+      "Versos"
+    ],
+    "placements": [
+      {
+        "owner": "토시야",
+        "field": "skill.skill1.description",
+        "phrase": "Verso",
+        "occurrence": 2,
+        "count": 4
+      },
+      {
+        "owner": "토시야",
+        "field": "skill.skill2.description",
+        "phrase": "Verso",
+        "occurrence": 2,
+        "count": 4
+      },
+      {
+        "owner": "토시야",
+        "field": "skill.skill3.description",
+        "phrase": "Verso",
+        "occurrence": 2,
+        "count": 4
+      }
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43541"
+  },
+  "154": {
+    "description": "[Resonancia] Con cierta cantidad de acumulaciones de Verso, cuando un aliado actúa, inflige un ataque adicional de Maldición a 1 enemigo.",
+    "phrases": [
+      "Soneto del Destino"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43538"
+  },
+  "155": {
+    "description": "El afectado no puede actuar y pierde PE cada turno. Al cabo de unos turnos queda fuera de combate.",
+    "phrases": [
+      "Desesperación"
+    ],
+    "source": "LufelNet"
+  },
+  "156": {
+    "description": "El afectado no puede actuar y tira gemas Konpaku.",
+    "phrases": [
+      "Confusión"
+    ],
+    "source": "LufelNet"
+  },
+  "157": {
+    "description": "El afectado puede perder su acción y huye al cabo de unos turnos.",
+    "phrases": [
+      "Miedo"
+    ],
+    "source": "LufelNet"
+  },
+  "158": {
+    "description": "El afectado desobedece las órdenes y ataca a sus aliados.",
+    "phrases": [
+      "Lavado de cerebro"
+    ],
+    "source": "LufelNet"
+  },
+  "159": {
+    "description": "Al gastar la cantidad requerida de acumulaciones, Yaoling obtiene Sopa de Meng Po.",
+    "phrases": [
+      "Recuerdo",
+      "Recuerdos"
+    ],
+    "source": "LufelNet"
+  },
+  "160": {
+    "description": "[Cargas] Al gastarse para activar Soneto del Destino, probabilidad de infligir Maldición al enemigo.",
+    "phrases": [
+      "Verso de Odio"
+    ],
+    "placements": [
+      {
+        "owner": "토시야",
+        "field": "skill.skill1.description",
+        "phrase": "Verso de Odio",
+        "occurrence": 1,
+        "count": 2
+      }
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43542"
+  },
+  "161": {
+    "description": "[Cargas] Al gastarse para activar Soneto del Destino, restaura PS del aliado con menos PS restantes.",
+    "phrases": [
+      "Verso de Curación"
+    ],
+    "placements": [
+      {
+        "owner": "토시야",
+        "field": "skill.skill2.description",
+        "phrase": "Verso de Curación",
+        "occurrence": 1,
+        "count": 3
+      }
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43540"
+  },
+  "162": {
+    "description": "[Cargas] Al gastarse para activar Soneto del Destino, inflige daño Todopoderoso adicional al enemigo.",
+    "phrases": [
+      "Verso de Pasión"
+    ],
+    "placements": [
+      {
+        "owner": "토시야",
+        "field": "skill.skill3.description",
+        "phrase": "Verso de Pasión",
+        "occurrence": 1,
+        "count": 3
+      }
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43539"
+  },
+  "163": {
+    "description": "Activa a la vez los efectos de todos los versos.",
+    "phrases": [
+      "Verso del cénit",
+      "Verso del cenit"
+    ],
+    "placements": [
+      {
+        "owner": "토시야",
+        "field": "weapon.weapon5-1.description",
+        "phrase": "Verso del cénit",
+        "occurrence": 1,
+        "count": 1
+      }
+    ],
+    "source": "LufelNet"
+  },
+  "164": {
+    "description": "[Cargas] Al gastarse, aumenta el Ataque del equipo.",
+    "phrases": [
+      "Corazón infantil"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43573"
+  },
+  "165": {
+    "description": "[Estado] Cuando los aliados con este estado infligen daño con una habilidad, Haruna gana Corazón Infantil y Misterio.",
+    "phrases": [
+      "Afecto"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43572"
+  },
+  "169": {
+    "description": "[Cargas] Aumenta el PS máx. de Minami en un 15% por cada carga. Al usar ciertas habilidades, consume todas las cargas para potenciar sus efectos.",
+    "phrases": [
+      "Diagnóstico"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L35930"
+  },
+  "172": {
+    "description": "[Estado] 100% de probabilidad de contraatacar. Cambia a multiobjetivo y aumenta el daño.",
+    "phrases": [
+      "Imaginación"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L22654"
+  },
+  "173": {
+    "description": "[Estado] Cambia los contraataques para infligir 2 golpes consecutivos con efecto de perforación.",
+    "phrases": [
+      "Visión y Emoción"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L9150"
+  },
+  "174": {
+    "description": "[Estado] 100% de probabilidad de contraatacar. Cambia a multi-objetivo, aumenta el daño e inflige 2 golpes consecutivos con efecto de perforación.",
+    "phrases": [
+      "Creación"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L9152"
+  },
+  "177": {
+    "description": "[Cargas] Aumenta el ataque de Makoto un 6% y su defensa un 2%.",
+    "phrases": [
+      "Tenacidad"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L12857"
+  },
+  "178": {
+    "description": "[Efecto] Aumenta el Ataque de Makoto un 40% y su Defensa un 20% durante 2 turnos, y Furia nuclear evoluciona a Furia termonuclear.",
+    "phrases": [
+      "Estallido"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L12856"
+  },
+  "179": {
+    "description": "[Estado elemental] El daño recibido aumenta un 15% durante 2 turnos.",
+    "phrases": [
+      "Radiación"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L36453"
+  },
+  "180": {
+    "description": "[Cargas] Se crean cuando Phoebe obtiene Mezcladores. Hay 3 niveles de calidad: Hecho a la Medida, Estándar y Básico. Al usar habilidades, gasta un Cóctel para aumentar varios efectos.",
+    "phrases": [
+      "Cóctel",
+      "Cócteles"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43590"
+  },
+  "181": {
+    "description": "Cuando un aliado inflige daño con una habilidad, Resonancia, HIGHLIGHT o Teúrgia, se obtiene 1 Mezclador. Al reunir 3, se prepara un Cóctel cuya calidad depende de los tipos de Mezclador.",
+    "phrases": [
+      "Mezclador",
+      "Mezcladores"
+    ],
+    "source": "LufelNet"
+  },
+  "182": {
+    "description": "[Efecto] Un cóctel creado con 3 Mezcladores del mismo atributo.",
+    "phrases": [
+      "Hecho a Medida"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43591"
+  },
+  "183": {
+    "description": "[Efecto] Un cóctel creado con 2 Mezcladores del mismo atributo.",
+    "phrases": [
+      "Estándar"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43592"
+  },
+  "184": {
+    "description": "[Efecto] Un cóctel creado con 3 Mezcladores de distintos atributos.",
+    "phrases": [
+      "Básico"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43593"
+  },
+  "187": {
+    "description": "[Cargas] Gasta todo cuando uses ciertas habilidades para aumentar el efecto.",
+    "phrases": [
+      "Información"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L23160"
+  },
+  "188": {
+    "description": "[Efecto] Aumenta el daño recibido en un 6%. Cuando el objetivo recibe daño, Riko gana 2 acumulaciones de Información. Cuando el objetivo recibe daño de debilidad o ataques normales, reduce sus puntos de derribo en 1 y gana 1 acumulación de Información adicional.",
+    "phrases": [
+      "Intuición"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L23499"
+  },
+  "190": {
+    "description": "[Efecto] Aumenta el Ataque basado en el Ataque de Ayaka durante 3 turnos.",
+    "phrases": [
+      "Coprotagonista"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L20588"
+  },
+  "192": {
+    "description": "Durante 1 turno, aumentan la probabilidad de crítico y el daño de Motoha, y mejoran los efectos de sus habilidades.",
+    "phrases": [
+      "Fiebre de Verano"
+    ],
+    "source": "LufelNet"
+  },
+  "193": {
+    "description": "[Cargas] Después de que un aliado actúe, si los enemigos tienen un total de 3 acumulaciones de Chispas, activa la Resonancia de Tomoko junto al mar.",
+    "phrases": [
+      "Chispas"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L34594"
+  },
+  "194": {
+    "description": "[Resonancia] Tras la acción de un aliado, se activa si los enemigos han acumulado un total de 3 cargas de Chispas: Por cada 3 cargas de Chispas entre todos los enemigos, inflige daño Psíquico a todos los oponentes y reduce el daño de los objetivos durante 1 turno. Restaura los PS de todos los aliados.",
+    "phrases": [
+      "Recuerdos del verano"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L35528"
+  },
+  "196": {
+    "description": "[Cargas] Infligido a enemigos cuando Kitazato está en modo Doctor. Cada turno, el objetivo recibe daño Todopoderoso basado en su PS máximo y daño Físico basado en el Ataque de Kitazato.",
+    "phrases": [
+      "Sangrado"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43605"
+  },
+  "197": {
+    "description": "[Conciencia] Cuando Kitazato usa una habilidad en modo Destripador, inflige daño adicional por cada 3 Acumulaciones de Sangrado en el objetivo.",
+    "phrases": [
+      "Desgarro",
+      "Desgarramiento"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43607"
+  },
+  "198": {
+    "description": "[Estado] Modo inicial de Kitazato. Puede infligir Sangrado en enemigos.",
+    "phrases": [
+      "Doctor"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43604"
+  },
+  "199": {
+    "description": "[Estado] Cuando Kitazato usa Anochecer, cambia de modo. Las propiedades de sus habilidades cambian, y las Acumulaciones de Sangrado de los enemigos pueden eliminarse para infligir daño de Desgarro adicional.",
+    "phrases": [
+      "Destripador"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43606"
+  },
+  "201": {
+    "description": "Escudo que niega una cierta cantidad de daño por 3 turnos.",
+    "phrases": [
+      "Protección del Caballero"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43613"
+  },
+  "202": {
+    "description": "Otorga efectos a las próximas Enredaderas Gélidas o Juramento de Escarcha activados.",
+    "phrases": [
+      "Jardín de Promesas"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43614"
+  },
+  "203": {
+    "description": "El escudo absorbe una cantidad determinada de daño durante 3 turnos. No se acumula. Si hay varios escudos, el daño consume primero el que concede este efecto.",
+    "phrases": [
+      "Resolución del Caballero"
+    ],
+    "source": "LufelNet"
+  },
+  "209": {
+    "description": "[Estado] Cuando Kotone Vientogélido ataque a este enemigo, aumenta el daño crítico. Dura 2 turnos.",
+    "phrases": [
+      "Secuencia Espiral"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43579"
+  },
+  "210": {
+    "description": "[Estado] Aumenta el daño de Hielo recibido por 2 turnos.",
+    "phrases": [
+      "Sobre Hielo"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43580"
+  },
+  "211": {
+    "description": "[Habilidades] Algunas habilidades activan efectos si se cumplen determinadas condiciones.",
+    "phrases": [
+      "técnico",
+      "técnica",
+      "técnicos"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L15564"
+  },
+  "212": {
+    "description": "[Cargas] Cuando Filo Primaveral termina, aumenta el daño de Resonancia por acumulación. Se acumula hasta 5 veces.",
+    "phrases": [
+      "Vestigios Primaveral"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43578"
+  },
+  "213": {
+    "description": "[Cargas] Cuando Filo Invernal termina, aumenta el daño de Resonancia por acumulación. Se acumula hasta 5 veces.",
+    "phrases": [
+      "Vestigios Invernales"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43582"
+  },
+  "214": {
+    "description": "[Estado] No puede actuar durante 1 turno.",
+    "phrases": [
+      "Atadura de Hielo"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43583"
+  },
+  "215": {
+    "description": "[Cargas] Las habilidades de Kasumi le permiten obtener 2 tipos de Paso: Paso de Guía y Paso de Seguimiento. Con 2 acumulaciones, puede usar Cenicienta Encantada para entrar en modo Mascarada.",
+    "phrases": [
+      "Paso",
+      "Pasos"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L52419"
+  },
+  "216": {
+    "description": "[Conciencia] Cuando se cumplen ciertas condiciones, presiona el icono del Ladrón Fantasma para activarla. Enfriamiento: 3 turnos.",
+    "phrases": [
+      "Cenicienta Encantada"
+    ],
+    "placements": [
+      {
+        "owner": "카스미",
+        "field": "ritual.r0_detail",
+        "phrase": "Cenicienta Encantada",
+        "occurrence": 1,
+        "count": 2
+      }
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L54527"
+  },
+  "217": {
+    "description": "[Modo] Al activar este modo, se puede usar Highlight una vez. El efecto dura hasta el inicio del segundo turno de Kasumi (o hasta el inicio de su siguiente turno si usa Cenicienta Encantada).",
+    "phrases": [
+      "Mascarada"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L52420"
+  },
+  "218": {
+    "description": "Al recibir daño de Viento, aumenta el Ataque del daño.",
+    "phrases": [
+      "Pétalos Caídos"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43548"
+  },
+  "220": {
+    "description": "La probabilidad de crítico base pasa temporalmente del 5 % al 100 %.",
+    "phrases": [
+      "crítico garantizado",
+      "golpe crítico garantizado",
+      "siempre asesta un golpe crítico",
+      "golpe crítico está garantizado",
+      "siempre inflige un golpe crítico"
+    ],
+    "source": "LufelNet"
+  },
+  "221": {
+    "description": "Obtiene 1 acumulación cada vez que se inflige daño de habilidad mientras Desentrañar está activo. Aumenta el Ataque durante 3 turnos. Se acumula hasta 10 veces. Obtener 5 aumentará más el Ataque y el daño crítico según el multiplicador crítico de Riko. Obtener 10 aumentará aún más el daño crítico según el multiplicador crítico de Riko.",
+    "phrases": [
+      "Florecer"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L55445"
+  },
+  "222": {
+    "description": "Aumenta el daño y evoluciona el ataque cuerpo a cuerpo a Tajo Yanhua. Se elimina tras activar Tajo Yanhua o al final del turno.",
+    "phrases": [
+      "Danza de la Espada Flamígera"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L50293"
+  },
+  "223": {
+    "description": "Inflige daño de Fuego a todos los enemigos según el Ataque, y puede activar Ataques Técnicos de Fuego. Al activar un Ataque Técnico en un enemigo quemado, el efecto aumenta.",
+    "phrases": [
+      "Tajo Yanhua"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L50294"
+  },
+  "224": {
+    "description": "Durante 2 turnos, recibe daño de Fuego basado en el Ataque de Firecracker Yaoling. Se acumula hasta 4 veces.",
+    "phrases": [
+      "Llamas de Fin de Año"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L54539"
+  },
+  "225": {
+    "description": "Ciertas habilidades de Fuego activan efectos adicionales según la dolencia del objetivo. Contra un enemigo con Quemadura, Incendio aumenta un 2 % el daño que recibe. Contra uno con Congelación, hay un 50 % de probabilidad de activar Quemadura de Hielo, que aumenta un 5 % el daño de Fuego y Hielo que recibe durante 2 turnos. Contra uno azotado por el viento, la quemadura de viento inflige 1 vez daño de Fuego adicional equivalente al 1 % de sus PS máximos.",
+    "phrases": [
+      "Fuego Técnico",
+      "técnico de Fuego",
+      "ataque técnico de Fuego"
+    ],
+    "source": "LufelNet"
+  },
+  "226": {
+    "description": "Después de activarse, aumenta el daño infligido al objetivo en un 2%.",
+    "phrases": [
+      "Incendio"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L45846"
+  },
+  "227": {
+    "description": "50% de probabilidad de aumentar el daño de Fuego/Hielo recibido por el objetivo en un 5% durante 2 turnos.",
+    "phrases": [
+      "Quemadura de Hielo"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L45845"
+  },
+  "229": {
+    "description": "Ciertas habilidades de Hielo activan efectos adicionales según la dolencia del objetivo. Contra un enemigo con Electrocución, Cortocircuito aumenta un 2 % el daño que recibe. Contra uno con Quemadura, hay un 50 % de probabilidad de activar Quemadura de Hielo, que aumenta un 5 % el daño de Fuego y Hielo que recibe durante 2 turnos. Contra uno con Congelación, Congelación profunda tiene un 2 % de probabilidad de imponer Atadura de Hielo durante 1 turno.",
+    "phrases": [
+      "Hielo Técnico",
+      "técnico de Hielo",
+      "ataque técnico de Hielo"
+    ],
+    "source": "LufelNet"
+  },
+  "231": {
+    "description": "2% de probabilidad de infligir Atadura de Hielo al objetivo durante 1 turno.",
+    "phrases": [
+      "Congelación Profunda"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L45843"
+  },
+  "233": {
+    "description": "Por cada 100 puntos de Precisión técnica mejoran los efectos técnicos. También se aplica la parte proporcional por debajo de 100 puntos. La bonificación al daño de habilidad de Incendio y la de Cortocircuito aumentan un 10 % cada una. El aumento del daño de Fuego y Hielo recibido por Quemadura de Hielo mejora un 5 %. El daño adicional de la quemadura de viento aumenta un 6 % y la probabilidad de activar Congelación profunda aumenta un 2,5 %.",
+    "phrases": [
+      "Precisión Técnica"
+    ],
+    "source": "LufelNet"
+  },
+  "235": {
+    "description": "[Cargas] Mejora la Melodía de Pasos, o úsalo para reducir el tiempo de enfriamiento tras usar Estribillo de Oración.",
+    "phrases": [
+      "Nota Musical",
+      "Notas Musicales"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L55175"
+  },
+  "236": {
+    "description": "Un efecto que aumenta el daño final. Este efecto se calcula de forma independiente.",
+    "phrases": [
+      "amplificación de daño final",
+      "amplificación del daño final"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L55176"
+  },
+  "239": {
+    "description": "Elimina 1 estado negativo de 1 aliado. Al final de la siguiente acción del objetivo, otorga una acción adicional especial. En este estado, los PS, PE, efectos de buff/debuff y los tiempos de reutilización de habilidades del objetivo se restablecen a su estado al comienzo de la acción anterior.",
+    "phrases": [
+      "Da Capo"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Kit%20Personaje.txt#L462"
+  },
+  "240": {
+    "description": "Al activar Hades escarlata, inflige daño 1 vez por cada acumulación de Fase lunar.",
+    "phrases": [
+      "Fase Lunar"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L55952"
+  },
+  "241": {
+    "description": "Al activar Hades Escarlata, inflige daño 1 vez por cada acumulación de Luna Llena.",
+    "phrases": [
+      "Luna Llena"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L55953"
+  },
+  "243": {
+    "description": "Aumenta el daño final contra un enemigo derribado. La bonificación se calcula por separado.",
+    "phrases": [
+      "Bono de Derribo",
+      "Bonificación de derribo"
+    ],
+    "source": "LufelNet"
+  },
+  "244": {
+    "description": "La perforación pasa temporalmente al 100 % y el ataque ignora la Defensa del objetivo.",
+    "phrases": [
+      "Ignorar Defensa",
+      "ignora la Defensa"
+    ],
+    "source": "LufelNet"
+  },
+  "246": {
+    "description": "Cada turno, el objetivo recibe daño de Maldición equivalente al 6 %, 12 % o 18 % del Ataque de Ichigo en los niveles 1, 50 y 70, respectivamente. Dura 4 turnos y admite hasta 10 acumulaciones. Si el objetivo muere, las acumulaciones pasan al enemigo con más PS. Los enemigos que anulan, reflejan o absorben Maldición no pueden recibirlas de este modo.",
+    "phrases": [
+      "Mal de Amor"
+    ],
+    "source": "LufelNet"
+  },
+  "247": {
+    "description": "Minami puede usar estas medicinas sin consumirlas. La pastilla de ataque aumenta el Ataque de 1 aliado, el tónico de defensa aumenta su Defensa y el ungüento de combate aumenta el daño que inflige.",
+    "phrases": [
+      "Medicina Diaria"
+    ],
+    "source": "LufelNet"
+  },
+  "248": {
+    "description": "Las medicinas potentes mejoran un efecto de 1 aliado: daño continuo, Precisión técnica, daño de Resonancia, daño de 1 MÁS y de ataque combinado, o amplificación de daño de HIGHLIGHT o Teúrgia, según la medicina. Minami también dispone de medicinas de uso habitual que no se consumen: la pastilla de ataque aumenta el Ataque, el tónico de defensa aumenta la Defensa y el ungüento de combate aumenta el daño que inflige el aliado.",
+    "phrases": [
+      "Medicina Potente"
+    ],
+    "source": "LufelNet"
+  },
+  "249": {
+    "description": "Mientras esté activo, anula Derribo, dolencias espirituales y ciertos efectos de incapacidad de actuar, y Miyu Atrapaolas no puede usar ataques cuerpo a cuerpo, ataques a distancia ni objetos. Además, las duraciones de los efectos positivos y negativos se extienden en 1 turno. También, al final del turno de un aliado, si Miyu Atrapaolas tiene suficiente PE para activar Atrapar una Ola, consume PE automáticamente para activar Atrapar una Ola.",
+    "phrases": [
+      "Surf"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Other.txt#L1628"
+  },
+  "250": {
+    "description": "Consume una cantidad fija de PE para infligir daño de Hielo a todos los enemigos según el Ataque, y obtiene 1 acumulación de Alta Mar. Por cada acumulación de Alta Mar, aumenta el daño de las habilidades posteriores y el coste de PE. Este efecto se puede acumular.",
+    "phrases": [
+      "Atrapar una Ola"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Other.txt#L1630"
+  },
+  "251": {
+    "description": "Aumenta el daño de las habilidades Marea Aérea y Atrapar una Ola por cada acumulación, y aumenta el coste de PE de Atrapar una Ola. Este efecto se puede acumular.",
+    "phrases": [
+      "Alta Mar"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Other.txt#L1632"
+  },
+  "252": {
+    "description": "[Cargas] Se obtiene mediante ciertas acciones. Al llegar a 7 acumulaciones de Energía Vegetal, Yui Cósmica puede gastar toda la Energía Vegetal para activar Ataque Vegetal, lo que inflige daño a los enemigos. Este daño se distribuye por igual entre todos los objetivos.",
+    "phrases": [
+      "Energía Vegetal"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Other.txt#L1906"
+  },
+  "253": {
+    "description": "Es el color del Caballero de la Berenjena. Tras usar una habilidad, Yui obtiene 1 acumulación adicional de Energía Vegetal. Cuando activa la Resonancia Cosecha Caótica, obtiene 1 acumulación de Energía Vegetal.",
+    "phrases": [
+      "Berenjena Púrpura"
+    ],
+    "source": "LufelNet"
+  },
+  "254": {
+    "description": "Es el color del Caballero de la Papa. Aumenta el daño del ataque combinado de Yui. Cuando activa la Resonancia Cosecha Caótica, obtiene Poder de la Papa y aumenta el daño de su ataque combinado.",
+    "phrases": [
+      "Papa Amarilla"
+    ],
+    "source": "LufelNet"
+  },
+  "255": {
+    "description": "Es el color del Caballero del Champiñón. Al infligir daño con una habilidad o un ataque combinado, Yui tiene una probabilidad fija de causar Lavado de cerebro durante 1 turno. Después de activar la Resonancia Cosecha Caótica, aplica Esporas de champiñón al objetivo para aumentar el daño que recibe.",
+    "phrases": [
+      "Champiñón Rojo"
+    ],
+    "source": "LufelNet"
+  },
+  "256": {
+    "description": "Es el color del Caballero del Espárrago. Al infligir daño con una habilidad o un ataque combinado, Yui recupera PS equivalentes a un porcentaje fijo del daño infligido. Después de activar la Resonancia Cosecha Caótica, el aliado con menor porcentaje de PS recupera una cantidad fija de PS.",
+    "phrases": [
+      "Espárrago Verde"
+    ],
+    "source": "LufelNet"
+  },
+  "257": {
+    "description": "Si faltan caballeros, se invocan por orden: Berenjena, Papa, Champiñón y Espárrago. Si ya están los 4 tipos en el campo, solo se pueden invocar Caballeros de la Papa. La primera vez que Yui invoca al Caballero de la Berenjena con la habilidad de llamar a los caballeros, pasa automáticamente a Berenjena Púrpura.",
+    "phrases": [
+      "orden específico",
+      "orden de invocación"
+    ],
+    "source": "LufelNet"
+  },
+  "258": {
+    "description": "Después del HIGHLIGHT de Yui, la variante de Cosecha Caótica sigue este orden de prioridad. 1. Si el objetivo no tiene Esporas de champiñón y Yui ha obtenido al Caballero del Champiñón, usa Champiñón Rojo. 2. Si no tiene Poder de la Papa y ha obtenido al Caballero de la Papa, usa Papa Amarilla. 3. Si ha obtenido al Caballero de la Berenjena, usa Berenjena Púrpura. 4. Si no ha obtenido ningún caballero, Cosecha Caótica no se activa.",
+    "phrases": [
+      "reglas específicas"
+    ],
+    "source": "LufelNet"
+  },
+  "259": {
+    "description": "El daño depende del número total de Caballeros Vegetales obtenidos y cuenta como daño de ataque combinado. Al usar la habilidad, Yui obtiene automáticamente 2 acumulaciones de Energía Vegetal y selecciona a 1 enemigo. Como efecto pasivo, al reunir 7 acumulaciones puede gastarlas todas para infligir el daño de Ataque Vegetal, repartido por igual entre todos los enemigos.",
+    "phrases": [
+      "Ataque Vegetal"
+    ],
+    "source": "LufelNet"
+  },
+  "260": {
+    "description": "Si Yui activa la Resonancia Cosecha Caótica mientras está en Papa Amarilla, obtiene Poder de la Papa y aumenta el daño de su ataque combinado.",
+    "phrases": [
+      "Poder de la Papa"
+    ],
+    "source": "LufelNet"
+  },
+  "261": {
+    "description": "Al usar Festival de la cosecha, Yui entra en Gran Cosecha hasta el final de su siguiente turno. Al terminar su acción, Cosecha Caótica inflige daño Nuclear a 1 enemigo al azar. Berenjena Púrpura concede 1 Energía Vegetal. Papa Amarilla concede Poder de la Papa y aumenta el daño del ataque combinado. Champiñón Rojo aplica esporas que aumentan el daño recibido. Espárrago Verde devuelve una cantidad fija de PS al aliado con menos PS.",
+    "phrases": [
+      "Gran Cosecha"
+    ],
+    "source": "LufelNet"
+  },
+  "262": {
+    "description": "Durante Gran Cosecha, al final de la acción de Yui, la Resonancia Cosecha Caótica inflige daño Nuclear a 1 enemigo al azar. Berenjena Púrpura concede 1 Energía Vegetal. Papa Amarilla concede Poder de la Papa y aumenta el daño del ataque combinado. Champiñón Rojo aplica esporas que aumentan el daño recibido. Espárrago Verde devuelve una cantidad fija de PS al aliado con menos PS.",
+    "phrases": [
+      "Cosecha Caótica"
+    ],
+    "source": "LufelNet"
+  },
+  "263": {
+    "description": "Yui puede luchar junto a 4 tipos de Caballeros Vegetales. Puede invocar a 1 Caballero de la Berenjena, 1 del Champiñón y 1 del Espárrago como máximo, y hasta 4 Caballeros de la Papa.",
+    "phrases": [
+      "Caballero Vegetal",
+      "Caballeros Vegetales"
+    ],
+    "source": "LufelNet"
+  },
+  "264": {
+    "description": "Evolucionó de Confinamiento de Escarcha. Puede activar los efectos de Confinamiento de Escarcha con sus habilidades.",
+    "phrases": [
+      "Bloqueo de Nieve"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Other.txt#L2021"
+  },
+  "265": {
+    "description": "Evolucionó de Bloqueo de Nieve. Puede activar los efectos de Confinamiento de Escarcha y Bloqueo de Nieve con sus habilidades.",
+    "phrases": [
+      "Confinamiento de Glaciar"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Other.txt#L2025"
+  },
+  "266": {
+    "description": "Inflige daño adicional 1 vez. El daño equivale al número de acumulaciones de la atadura de escarcha por un porcentaje fijo del Ataque. Usa el Ataque, la bonificación de daño, la probabilidad de crítico, el daño crítico y la perforación del aliado que ataca. El elemento coincide con el del ataque.",
+    "phrases": [
+      "Hoja de Hielo"
+    ],
+    "source": "LufelNet"
+  },
+  "267": {
+    "description": "Se usa para activar Cambio de Oráculo.",
+    "phrases": [
+      "Oráculo Supremo"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Other.txt#L2082"
+  },
+  "268": {
+    "description": "Intercambia temporalmente al Miembro de Relevo con el aliado en acción, lo que le permite realizar 1 acción. En ese momento, se replican todos los efectos de mejora y desventaja del objetivo retirado, excluyendo ciertos efectos aplicados por sí mismo (los efectos replicados solo se mantienen activos durante el intercambio). Cuando el Miembro de Relevo entra por primera vez, se activan todos los efectos de inicio de batalla. Tras la acción del Miembro de Relevo, este vuelve a intercambiarse con el objetivo, quien puede continuar con su acción. Sin embargo, el tiempo de recarga de las habilidades de apoyo del Miembro de Relevo no disminuye, y los contadores de turnos de las mejoras y desventajas del objetivo retirado tampoco disminuyen.",
+    "phrases": [
+      "Cambio de Oráculo"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Other.txt#L2088"
+  },
+  "269": {
+    "description": "Cuando todos los aliados que no estén K.O. hayan realizado 1 acción (excluyendo las acciones adicionales), contará como 1 ronda.",
+    "phrases": [
+      "ronda",
+      "rondas"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Other.txt#L2086"
+  },
+  "270": {
+    "description": "Cuando Fuuka se asigna al grupo, puedes seleccionar a 1 aliado fuera del mismo. El aliado seleccionado no se cuenta como miembro del grupo y, al inicio de la batalla, no se incluye en los conteos de atributos, roles o cantidad de miembros del grupo.",
+    "phrases": [
+      "Miembro de Relevo"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Other.txt#L2084"
+  },
+  "271": {
+    "description": "[Consciencia] Influye en los efectos de ciertas habilidades en función de las acumulaciones.",
+    "phrases": [
+      "nivel de Deseo"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L36056"
+  },
+  "272": {
+    "description": "Mejora los efectos de las habilidades, tácticas de ladrón y tácticas de combate que aumentan al subir de nivel. Se calcula por separado. Si el efecto modifica una estadística, se aplica directamente a la habilidad y se mantiene el límite de aumento de esa estadística.",
+    "phrases": [
+      "amplificación de habilidad",
+      "amplificación de habilidades"
+    ],
+    "source": "LufelNet"
+  },
+  "273": {
+    "description": "[Consciencia] Los efectos de Dos Máscaras en Una cambian dependiendo de la combinación de Fachadas obtenida.",
+    "phrases": [
+      "Fachada",
+      "Fachadas"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L36032"
+  },
+  "274": {
+    "description": "Las estadísticas de efectos incluyen la probabilidad crítica, multiplicador crítico, tasa de perforación, multiplicador de daño +, multiplicador de debilidad + y más.",
+    "phrases": [
+      "atributos de efectos"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/General.txt#L43491"
+  },
+  "281": {
+    "description": "Cuenta como una Bendición especial. Al final del turno concede un escudo equivalente al 2 % de los PS máximos durante 2 turnos. Admite hasta 10 acumulaciones. El escudo dura 2 turnos.",
+    "phrases": [
+      "Bendición nocturna"
+    ],
+    "placements": [
+      {
+        "owner": "쇼키·암야",
+        "field": "skill.skill1.description",
+        "phrase": "Bendición nocturna",
+        "occurrence": 1,
+        "count": 1
+      }
+    ],
+    "source": "LufelNet"
+  },
+  "282": {
+    "description": "Se obtiene al usar una habilidad especial. Al usar Scolpire, se consumen todas las acumulaciones de Stellato para aumentar el daño de la habilidad.",
+    "phrases": [
+      "Stellato"
+    ],
+    "source": "LufelNet"
+  },
+  "285": {
+    "description": "Es el multiplicador de daño propio de la habilidad. Los efectos que aumentan el daño de habilidad se calculan por separado.",
+    "phrases": [
+      "daño de habilidad",
+      "daño de la habilidad"
+    ],
+    "source": "LufelNet"
+  },
+  "286": {
+    "description": "Reduce la afinidad del objetivo: anulación, reflexión o absorción pasan a resistencia, resistencia pasa a normal y normal pasa a debilidad. Si el objetivo ya era débil, recibe un 25 % más de daño de debilidad.",
+    "phrases": [
+      "reduce su afinidad",
+      "reducir una afinidad",
+      "reducción de afinidad"
+    ],
+    "source": "LufelNet"
+  },
+  "287": {
+    "description": "Si el compañero de Koromaru pertenece a S.E.E.S., puede ordenarle que use habilidades de Persona desde la lista de habilidades de apoyo. Las demás habilidades de apoyo conservan sus requisitos. Si pertenece a otro grupo, Koromaru usa automáticamente una habilidad de Persona del elemento de su compañero al inicio de su turno. Una vez elegido el compañero, Koromaru ya no tiene turno propio. Sus efectos de inicio y fin de turno se activan con los de su compañero.",
+    "phrases": [
+      "condiciones específicas"
+    ],
+    "placements": [
+      {
+        "owner": "코로마루",
+        "field": "ritual.r0_detail",
+        "phrase": "Reglas especiales del compañero",
+        "occurrence": 1,
+        "count": 1
+      }
+    ],
+    "source": "LufelNet"
+  },
+  "288": {
+    "description": "El HIGHLIGHT especial de Motoha puede asestar críticos, no consume energía de HIGHLIGHT, permite guardar varios usos y no tiene recarga. Requiere al menos 3 acumulaciones entre Luz y Sombra.",
+    "phrases": [
+      "Resplandor del crepúsculo"
+    ],
+    "source": "LufelNet"
+  },
+  "289": {
+    "description": "Motoha obtiene 1 Luz al empezar su turno y gana Luz o Sombra con determinadas habilidades de Persona. Puede acumular hasta 6 en total. Resplandor del crepúsculo consume 3 y activa efectos según cuáles gaste. Cada Luz aumenta el Ataque al lanzar la Lanza de luz. Cada Sombra concede un escudo a todos los aliados.",
+    "phrases": [
+      "Luz",
+      "Sombra"
+    ],
+    "source": "LufelNet"
+  },
+  "290": {
+    "description": "Mientras Motoha permanece en Doncella resuelta, aumenta el multiplicador de su HIGHLIGHT.",
+    "phrases": [
+      "Doncella resuelta"
+    ],
+    "source": "LufelNet"
+  },
+  "291": {
+    "description": "Al gastar Luz fluida con Resplandor del crepúsculo, se activan a la vez los efectos de gastar Luz y Sombra.",
+    "phrases": [
+      "Luz fluida"
+    ],
+    "source": "LufelNet"
+  },
+  "292": {
+    "description": "Amplifica el daño final que inflige un HIGHLIGHT.",
+    "phrases": [
+      "amplificación de daño de HIGHLIGHT",
+      "amplificación del daño de HIGHLIGHT"
+    ],
+    "source": "LufelNet"
+  },
+  "293": {
+    "description": "Motoha aplica este efecto negativo al lanzar activamente su habilidad de lanza eléctrica. El objetivo recibe más daño.",
+    "phrases": [
+      "Descarga fulgurante"
+    ],
+    "source": "LufelNet"
+  },
+  "294": {
+    "description": "El daño fijo conserva su valor al aplicar bonificaciones de daño, aumentos de Ataque o probabilidad de crítico.",
+    "phrases": [
+      "daño fijo"
+    ],
+    "source": "LufelNet"
+  },
+  "295": {
+    "description": "Durante 2 turnos concede inmunidad a las dolencias mentales, a los efectos de control y al daño al indicador de Derribo. Forma fantasma termina si Ren es el único aliado en el campo que puede actuar.",
+    "phrases": [
+      "Forma fantasma"
+    ],
+    "source": "LufelNet"
+  },
+  "296": {
+    "description": "Para cada estadística se toma el valor más alto entre los demás aliados: Ataque, bonificación de daño, probabilidad de crítico y daño crítico. Se excluye a quien usa la habilidad.",
+    "phrases": [
+      "daño coordinado"
+    ],
+    "placements": [
+      {
+        "owner": "렌·댄싱 스타",
+        "field": "skill.skill3.description",
+        "phrase": "daño coordinado",
+        "occurrence": 1,
+        "count": 2
+      }
+    ],
+    "source": "LufelNet"
+  },
+  "297": {
+    "description": "Los personajes de la variante Starlight comparten este recurso y lo gastan para potenciar habilidades. Cada uno recupera 1 Pulso rapsódico al principio de su turno, hasta un máximo de 8.",
+    "phrases": [
+      "Pulso rapsódico",
+      "pulsos rapsódicos"
+    ],
+    "source": "LufelNet"
+  },
+  "298": {
+    "description": "Cuenta como daño de ataque combinado y se beneficia de las bonificaciones del usuario a ese tipo de daño. Suma daño base y daño coordinado. No puede asestar críticos, pero convierte la probabilidad de crítico y el daño crítico en bonificaciones al daño final. Por cada enemigo que falte hasta llegar a 5, el daño aumenta un 25 %.",
+    "phrases": [
+      "golpe coordinado"
+    ],
+    "source": "LufelNet"
+  },
+  "299": {
+    "description": "Esta bonificación se aplica al infligir daño de ataque combinado y se calcula por separado de las demás.",
+    "phrases": [
+      "daño de ataque combinado",
+      "daño del ataque combinado"
+    ],
+    "source": "LufelNet"
+  },
+  "300": {
+    "description": "Reduce la Defensa total un 10 % durante 1 turno y admite hasta 10 acumulaciones. Cuenta como Azotado por el Viento.",
+    "phrases": [
+      "Erosión eólica"
+    ],
+    "source": "LufelNet"
+  },
+  "301": {
+    "description": "Cuando se activa el efecto de esta habilidad, obtienes una Pista correspondiente a la canción que está sonando. Cuando Miku tiene 3 tipos diferentes de Pistas, puede activar Concierto Virtual usando esta habilidad.",
+    "phrases": [
+      "Pista"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Other.txt#L801"
+  },
+  "302": {
+    "description": "La canción cambia a Ghost Rule. Los enemigos dejan de actuar y el grupo recibe turnos adicionales durante 2 turnos. Estos turnos no cuentan como acciones adicionales ni aumentan el contador de acciones, pero hacen avanzar la duración de efectos positivos, negativos y de daño continuo. Durante el concierto no se pueden usar habilidades de apoyo y su recarga no avanza. El concierto termina al acabar los turnos adicionales del grupo.",
+    "phrases": [
+      "Concierto Virtual"
+    ],
+    "source": "LufelNet"
+  },
+  "303": {
+    "description": "La secuencia especial de Ann combina 3 tipos de pasos en un orden determinado. Puede tener varias etapas y, al ejecutarse, cuenta como una sola habilidad de Persona.",
+    "phrases": [
+      "Partitura ardiente"
+    ],
+    "source": "LufelNet"
+  },
+  "304": {
+    "description": "Es el recurso especial de Ann. Puede consumir 4 acumulaciones de Ovación para ejecutar su final especial 1 vez.",
+    "phrases": [
+      "Ovación"
+    ],
+    "source": "LufelNet"
+  },
+  "305": {
+    "description": "Consume energía de HIGHLIGHT o el recurso de combate correspondiente.",
+    "phrases": [
+      "recursos habituales",
+      "mediante energía ni mediante sus recursos habituales"
+    ],
+    "source": "LufelNet"
+  },
+  "307": {
+    "description": "Cuando el aliado vinculado usa una habilidad o Kotone Shiomi usa una habilidad sobre él, aumenta su Vínculo lunar y obtiene efectos según el rango. Al inicio de su turno, Kotone puede elegir otro objetivo, pero se pierden los efectos positivos específicos que había concedido.",
+    "phrases": [
+      "Vínculo de Arcana"
+    ],
+    "source": "LufelNet"
+  },
+  "308": {
+    "description": "Al entrar en este estado, Kotone obtiene 2 acciones adicionales. Al salir, el aliado con Vínculo de Arcana activa su HIGHLIGHT o Teúrgia. Después, Kotone queda enferma durante 2 turnos y no puede actuar.",
+    "phrases": [
+      "Fortuna"
+    ],
+    "source": "LufelNet"
+  },
+  "310": {
+    "description": "Incluye los potenciadores otorgados por habilidades, Highlight, Teúrgia, Conciencias, talento, medicina, etc. Se excluyen ciertos potenciadores especiales.",
+    "phrases": [
+      "ciertos efectos positivos",
+      "ciertos efectos de potenciadores"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Other.txt#L1840"
+  },
+  "311": {
+    "description": "Cuando Kotone copie los efectos de los potenciadores (buff), su efectividad se multiplicará y se otorgará al objetivo como un efecto independiente.",
+    "phrases": [
+      "multiplicador de copia"
+    ],
+    "source": "https://github.com/Darkusze/P5XTES/blob/fd162c09260fb04d83d8017a7d89460b57e5506d/Translation/es/Text/Other.txt#L1838"
+  },
+  "312": {
+    "description": "Para calcular la resistencia al daño de debilidad se usa la más débil de las dos afinidades del objetivo. Se aplican los efectos positivos y negativos de ambos elementos, salvo los efectos de debilidad y la resistencia a la debilidad.",
+    "phrases": [
+      "daño dual de Bendición y Maldición"
+    ],
+    "source": "LufelNet"
+  },
+  "313": {
+    "description": "Escudo acumulable que bloquea daño durante 2 turnos.",
+    "phrases": [
+      "Velo perpetuo"
+    ],
+    "source": "LufelNet"
+  },
+  "314": {
+    "description": "Aumenta el Ataque un 60 % y el daño de debilidad un 25 % durante 2 turnos.",
+    "phrases": [
+      "Determinación"
+    ],
+    "source": "LufelNet"
+  },
+  "315": {
+    "description": "Añade una cantidad fija después de multiplicar el Ataque por el coeficiente de daño. A continuación se aplican los modificadores de daño, la Defensa y el daño crítico.",
+    "phrases": [
+      "daño de habilidad contra un enemigo"
+    ],
+    "source": "LufelNet"
+  }
+}

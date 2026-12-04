@@ -31,7 +31,7 @@ window.enCharacterWeaponData["미쿠"] = {
     "health": 1870.83,
     "attack": 581.37,
     "defense": 317.1,
-    "skill_name": "",
+    "skill_name": "Billion Plays",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nWhen gaining a Track, increase Miku's Attack by 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["미쿠"] = {
     "health": 2338.77,
     "attack": 726.72,
     "defense": 396.41,
-    "skill_name": "",
+    "skill_name": "Legendary Diva",
     "description": "Increase Attack by 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%.\nIncrease party's critical damage by 18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3%. For each Track gained, increase party's critical damage by 3.0%/3.9%/3.9%/4.8%/4.8%/5.7%/5.7% more for 3 turns. Stacks up to 3 times.\nWhen Virtual Concert is active, gain Skill Amplification equal to 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["미쿠"] = {
     "health": 1870.83,
     "attack": 581.37,
     "defense": 317.1,
-    "skill_name": "",
+    "skill_name": "ビリオンプレイズ",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n『ピース』を獲得している時、自身の攻撃力が22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%上昇する。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["미쿠"] = {
     "health": 2338.77,
     "attack": 726.72,
     "defense": 396.41,
-    "skill_name": "",
+    "skill_name": "レジェンドディーヴァ",
     "description": "攻撃力が30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%上昇する。\n味方全体のクリティカルダメージが18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3%上昇し、『ピース』を獲得するごとに、３ターンの間、追加で味方全体のクリティカルダメージが3.0%/3.9%/3.9%/4.8%/4.8%/5.7%/5.7%上昇する。最大３つまで累積できる。\n『バーチャルライブ』状態中、10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%のスキル成長効果上昇を獲得する。"
   }
 };

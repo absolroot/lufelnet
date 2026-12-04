@@ -30,6 +30,7 @@ window.enCharacterWeaponData["키요시"] = {
     "health": 2251.68,
     "attack": 475.65,
     "defense": 317.1,
+    "skill_name": "Cleansing Flame",
     "description": "Increase max HP by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Increase Sacred Flame damage by 34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0%."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["키요시"] = {
     "health": 2814.42,
     "attack": 594.58,
     "defense": 396.41,
+    "skill_name": "Hallowed Fragment",
     "description": "Increase max HP by 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. When inflicting Burn on a foe, increase target's damage taken by 18.0%/23.0%/23.0%/28.0%/28.0%/33.0%/33.0% for 2 turns. For each Chosen One stack, increase Kurotani's damage by 6.0%/7.5%/7.5%/9.0%/9.0%/10.5%/10.5%."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["키요시"] = {
     "health": 2251.68,
     "attack": 475.65,
     "defense": 317.1,
+    "skill_name": "浄火",
     "description": "最大ＨＰが12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。『サクリファイア』のダメージが34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0%上昇する。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["키요시"] = {
     "health": 2814.42,
     "attack": 594.58,
     "defense": 396.41,
+    "skill_name": "聖霊の欠片",
     "description": "最大ＨＰが30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%上昇する。敵を炎上状態にした時、２ターンの間、対象の被ダメージが18.0%/23.0%/23.0%/28.0%/28.0%/33.0%/33.0%上昇する。『選ばれし者』が１つ毎に、自身の与ダメージが6.0%/7.5%/7.5%/9.0%/9.0%/10.5%/10.5%上昇する。"
   }
 };

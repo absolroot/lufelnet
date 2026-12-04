@@ -4,20 +4,20 @@
     var path = String(window.location.pathname || '/');
     var lowerPath = path.toLowerCase();
 
-    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn)(\/|$)/);
+    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     var pathLang = pathLangMatch ? pathLangMatch[1] : '';
     var queryLang = String(params.get('lang') || '').toLowerCase();
-    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn'].indexOf(queryLang) !== -1 ? queryLang : '');
+    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn', 'es'].indexOf(queryLang) !== -1 ? queryLang : '');
 
     var isLegacyRoot = /^\/2\.5-anniversary\/?$/.test(lowerPath);
-    var isCanonicalPath = /^\/(kr|en|jp|cn)\/2\.5-anniversary\/?$/.test(lowerPath);
+    var isCanonicalPath = /^\/(kr|en|jp|cn|es)\/2\.5-anniversary\/?$/.test(lowerPath);
 
     if (isLegacyRoot && effectiveLang) {
         window.__SEO_PATH_LANG__ = effectiveLang;
         params.delete('lang');
         params.delete('v');
         var remainingLegacy = params.toString();
-        history.replaceState(null, '', '/' + effectiveLang + '/2.5-anniversary/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', '/' + effectiveLang + '/2.5-anniversary/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -28,7 +28,7 @@
         params.delete('v');
         var remainingCanonical = params.toString();
         if (before !== remainingCanonical) {
-            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -36,16 +36,17 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/2.5-anniversary/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/2.5-anniversary/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
 {% if site.data.character_slugs %}
 <script>
+
   window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
 </script>
 {% endif %}
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -58,13 +59,13 @@
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <div class="main-wrapper second-anniversary-page">
     <div class="navigation-path page-entrance-part">
-        <a href="../../" id="nav-home" data-i18n="nav.home">-</a>
+        <a href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}../../{% endif %}" id="nav-home" data-i18n="nav.home">-</a>
         <span class="separator">/</span>
         <span class="current-page" id="nav-current" data-i18n="navCurrent">-</span>
     </div>
 
     <div id="two-half-anniversary-root" class="second-anniversary-root page-entrance-part">
-        <div class="second-anniversary-loading">Loading...</div>
+        <div class="second-anniversary-loading">{% if page.language == 'es' %}Cargando…{% else %}Loading...{% endif %}</div>
     </div>
 </div>
 
@@ -74,27 +75,27 @@
 <script>
     (function () {
         function detectPageLang() {
-            var pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)(\/|$)/i);
+            var pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn|es)(\/|$)/i);
             if (pathMatch) {
                 return pathMatch[1].toLowerCase();
             }
 
             var params = new URLSearchParams(window.location.search);
             var queryLang = String(params.get('lang') || '').toLowerCase();
-            if (['kr', 'en', 'jp', 'cn'].indexOf(queryLang) !== -1) {
+            if (['kr', 'en', 'jp', 'cn', 'es'].indexOf(queryLang) !== -1) {
                 return queryLang;
             }
 
             if (typeof getCurrentLang === 'function') {
                 var helperLang = String(getCurrentLang() || '').toLowerCase();
-                if (['kr', 'en', 'jp', 'cn'].indexOf(helperLang) !== -1) {
+                if (['kr', 'en', 'jp', 'cn', 'es'].indexOf(helperLang) !== -1) {
                     return helperLang;
                 }
             }
 
             if (typeof LanguageRouter !== 'undefined' && typeof LanguageRouter.getCurrentLanguage === 'function') {
                 var routerLang = String(LanguageRouter.getCurrentLanguage() || '').toLowerCase();
-                if (['kr', 'en', 'jp', 'cn'].indexOf(routerLang) !== -1) {
+                if (['kr', 'en', 'jp', 'cn', 'es'].indexOf(routerLang) !== -1) {
                     return routerLang;
                 }
             }

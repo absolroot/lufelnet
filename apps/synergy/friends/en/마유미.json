@@ -953,6 +953,16 @@
         "good_answers": [
           [
             {
+              "content": "Didn't expect you to like it.",
+              "reward": 40
+            },
+            {
+              "content": "So, you're secretly a museum girl?",
+              "reward": 40
+            }
+          ],
+          [
+            {
               "content": "Except me.",
               "reward": 60
             },
@@ -961,6 +971,10 @@
               "reward": 50
             }
           ]
+        ],
+        "dialog_source_ids": [
+          "COOP502244",
+          "COOP502251"
         ]
       }
     ],

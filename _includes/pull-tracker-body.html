@@ -1,3 +1,6 @@
+{% if page.language == 'es' %}
+<script src="{{ site.baseurl }}/i18n/pages/pull-tracker/weapon-names-es.js?h={{ site.data.asset_versions.files['/i18n/pages/pull-tracker/weapon-names-es.js'] }}"></script>
+{% endif %}
 
 
 <script>
@@ -19,7 +22,7 @@
         params.delete('lang');
         params.delete('v');
         var remainingLegacy = params.toString();
-        history.replaceState(null, '', '/' + effectiveLang + '/pull-tracker/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', '/' + effectiveLang + '/pull-tracker/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -30,7 +33,7 @@
         params.delete('v');
         var remainingCanonical = params.toString();
         if (before !== remainingCanonical) {
-            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -38,11 +41,11 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/pull-tracker/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/pull-tracker/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -53,7 +56,7 @@
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <div class="main-wrapper">
     <div class="navigation-path page-entrance-part">
-        <a href="../../" id="navhome">홈</a>
+        <a href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}../../{% endif %}" id="navhome">홈</a>
         <span class="separator">/</span>
         <span class="current-page" id="navCurrent">Pull Tracker</span>
     </div>
@@ -61,7 +64,7 @@
     <div class="header-container page-entrance-part">
         <h1 id="pageTitle">Pull Tracker</h1>
         <div class="pull-tracker-header-tools">
-            <div id="pull-tracker-mode-tabs" class="pull-tracker-mode-tabs" role="tablist" aria-label="Pull tracker mode tabs">
+            <div id="pull-tracker-mode-tabs" class="pull-tracker-mode-tabs" role="tablist" aria-label="{% if page.language == 'es' %}Vistas del registro de contratos{% else %}Pull tracker mode tabs{% endif %}">
                 <a id="pull-tracker-tab-individual" class="pull-tracker-mode-tab" role="tab" data-mode="individual" href="/pull-tracker/">Pull Tracker</a>
                 <a id="pull-tracker-tab-global" class="pull-tracker-mode-tab" role="tab" data-mode="global" href="/pull-tracker/global-stats/">Global Stats</a>
             </div>
@@ -170,8 +173,9 @@
     <script src="{{ site.baseurl }}/apps/pull-tracker/js/charts.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/charts.js'] }}"></script>
     <script src="{{ site.baseurl }}/apps/pull-tracker/js/import.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/import.js'] }}"></script>
     <script src="{{ site.baseurl }}/apps/pull-tracker/js/record-manager.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/record-manager.js'] }}"></script>
+{% include pull-tracker-weapons.html %}
     <script data-editor-src="{{ site.baseurl }}/apps/pull-tracker/js/manual-editor.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/manual-editor.js'] }}" src="{{ site.baseurl }}/apps/pull-tracker/js/manual-controls.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/manual-controls.js'] }}"></script>
-    <script src="{{ site.baseurl }}/apps/pull-tracker/js/pull-tracker.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/pull-tracker.js'] }}" data-tooltip-src="{{ site.baseurl }}/assets/js/tooltip.js?h={{ site.data.asset_versions.files['/assets/js/tooltip.js'] }}"></script>
+    <script src="{{ site.baseurl }}/apps/pull-tracker/js/pull-tracker.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/pull-tracker.js'] }}" data-characters-src="{{ site.baseurl }}/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}" data-tooltip-src="{{ site.baseurl }}/assets/js/tooltip.js?h={{ site.data.asset_versions.files['/assets/js/tooltip.js'] }}"></script>
     <script src="{{ site.baseurl }}/apps/pull-tracker/js/export.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/export.js'] }}"></script>
     <script src="{{ site.baseurl }}/apps/pull-tracker/js/drive-sync.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/drive-sync.js'] }}"></script>
     <script>
@@ -199,6 +203,7 @@
             };
 
             const detectPageLang = () => {
+      if (window.__LUFEL_SPANISH_PAGE__) return 'es';
                 const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)(\/|$)/i);
                 if (pathMatch) return pathMatch[1].toLowerCase();
 
@@ -254,6 +259,7 @@
             try {
                 updatePullTrackerModeTabs('individual');
 
+                {% unless page.language == 'es' %}
                 if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
                     window.SeoEngine.setContextHint({
                         domain: 'pull-tracker',
@@ -288,6 +294,7 @@
                     canonical.setAttribute('href', currentUrl);
                     document.documentElement.setAttribute('lang', pageLang === 'jp' ? 'ja' : pageLang === 'en' ? 'en' : pageLang === 'cn' ? 'zh' : 'ko');
                 }
+                {% endunless %}
             } catch (_) { }
 
             try {

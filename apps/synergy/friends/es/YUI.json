@@ -1,0 +1,925 @@
+{
+  "data": {
+    "advance_dialog": [
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Me gusta.",
+              "reward": 60
+            },
+            {
+              "content": "Es vergonzoso.",
+              "reward": 40
+            },
+            {
+              "content": "Quiero ser una patata más lujosa.",
+              "reward": 50
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 2,
+          "to": 3
+        },
+        "unlock_cond": "Amabilidad Nv. 3"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Hablemos mucho a partir de ahora.",
+              "reward": 60
+            },
+            {
+              "content": "Si quieres hablar con alguien...",
+              "reward": 40
+            },
+            {
+              "content": "¿Seguro que te parece bien?",
+              "reward": 50
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 4,
+          "to": 5
+        },
+        "unlock_cond": "Amabilidad Nv. 5"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Parece divertido.",
+              "reward": 60
+            },
+            {
+              "content": "¿Qué estás haciendo?",
+              "reward": 40
+            },
+            {
+              "content": "¿Es una bazuca?",
+              "reward": 50
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 8,
+          "to": 9
+        },
+        "unlock_cond": "Amabilidad Nv. 8"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "¿Yui-san?",
+              "reward": 40
+            },
+            {
+              "content": "¿Le gustan las patatas fritas?",
+              "reward": 60
+            },
+            {
+              "content": "Soy Russet.",
+              "reward": 50
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 10,
+          "to": 11
+        },
+        "unlock_cond": "Amabilidad Nv. 10"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "¿Necesitan más agua?",
+              "reward": 50
+            },
+            {
+              "content": "¿Será que no es el fertilizante adecuado?",
+              "reward": 40
+            },
+            {
+              "content": "¿Son las plagas?",
+              "reward": 60
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 12,
+          "to": 13
+        },
+        "unlock_cond": "Amabilidad Nv. 11"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Trabajemos en ello juntos.",
+              "reward": 60
+            },
+            {
+              "content": "No sé si todos los días…",
+              "reward": 40
+            },
+            {
+              "content": "Puede que volvamos a tener problemas.",
+              "reward": 50
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 14,
+          "to": 15
+        },
+        "unlock_cond": "Amabilidad Nv. 13"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Tiene sentido.",
+              "reward": 50
+            },
+            {
+              "content": "No creo que eso sea…",
+              "reward": 40
+            },
+            {
+              "content": "Yui en estado puro.",
+              "reward": 60
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 16,
+          "to": 17
+        },
+        "unlock_cond": "Amabilidad Nv. 15"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Elige algo que no dé mucho trabajo.",
+              "reward": 60
+            },
+            {
+              "content": "Ten en cuenta la luz del sol.",
+              "reward": 50
+            },
+            {
+              "content": "Elige algo que te llame la atención.",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 17,
+          "to": 18
+        },
+        "unlock_cond": null
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Te has esforzado muchísimo.",
+              "reward": 40
+            },
+            {
+              "content": "Solo te di un empujoncito.",
+              "reward": 60
+            },
+            {
+              "content": "A partir de ahora, llámame Yukon Gold.",
+              "reward": 50
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 19,
+          "to": 20
+        },
+        "unlock_cond": "Amabilidad Nv. 17"
+      }
+    ],
+    "can_romance": false,
+    "friend_lover_dialog": [],
+    "item": [
+      {
+        "bonus_synergy": 12,
+        "compound": [],
+        "image": "item-303084.png",
+        "name": "Tarjeta de comercio de Idol",
+        "new_gift_synergy": 24,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 4750,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 4990,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 12
+      },
+      {
+        "bonus_synergy": 12,
+        "compound": [],
+        "image": "item-303208.png",
+        "name": "Collar magnético",
+        "new_gift_synergy": 24,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 4560,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 2,
+            "moneyName": "Dinero",
+            "price": 4800,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "37 grados Celsius"
+          },
+          {
+            "discountPrice": 4560,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 2,
+            "moneyName": "Dinero",
+            "price": 4800,
+            "reducePriceCond": "Runa Dogenzaka LV.13",
+            "resetType": "Semanal",
+            "shopName": "Curación con cristales"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 12
+      },
+      {
+        "bonus_synergy": 4,
+        "compound": [],
+        "image": "item-303221.png",
+        "name": "Mini cactus",
+        "new_gift_synergy": 8,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 1430,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 1500,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Rafflesia"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 4
+      },
+      {
+        "bonus_synergy": 1,
+        "compound": [],
+        "image": "item-303222.png",
+        "name": "Funda para maceta",
+        "new_gift_synergy": 2,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 480,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 500,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Rafflesia"
+          },
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Insignia de la banda",
+            "price": 20,
+            "resetType": "Semanal",
+            "shopName": "Canje de puntos del grupo musical"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 1
+      },
+      {
+        "bonus_synergy": 50,
+        "compound": [],
+        "image": "item-303223.png",
+        "name": "Robot Aspirador",
+        "new_gift_synergy": 100,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 27000,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "personalityLimit": "Conocimiento Nv. 5",
+            "price": 28000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Tienda Taisho"
+          },
+          {
+            "discountPrice": 27000,
+            "isHidden": 0,
+            "mapName": "Akihabara",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "personalityLimit": "Conocimiento Nv. 5",
+            "price": 28000,
+            "reducePriceCond": "Runa Dogenzaka LV.5",
+            "resetType": "Semanal",
+            "shopName": "Akindo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 50
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303224.png",
+        "name": "Florero",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 3040,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "personalityLimit": "Amabilidad Nv. 4",
+            "price": 3200,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Alta sensibilidad"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8,
+        "name_en": "Flower Vase"
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303225.png",
+        "name": "Canasta de Flores",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 3040,
+            "isHidden": 0,
+            "mapName": "Shinjuku",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 3200,
+            "reducePriceCond": "Runa Dogenzaka LV.7",
+            "resetType": "Semanal",
+            "shopName": "Floristería Sukebe"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 28,
+        "compound": [],
+        "image": "item-303228.png",
+        "name": "Trufas",
+        "new_gift_synergy": 56,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 11400,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "personalityLimit": "Amabilidad Nv. 8",
+            "price": 12000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Tienda Taisho"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 28
+      },
+      {
+        "bonus_synergy": 112,
+        "compound": [],
+        "image": "item-303229.png",
+        "name": "Perfume de diseñador",
+        "new_gift_synergy": 224,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 77000,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "personalityLimit": "Encanto Nv. 13",
+            "price": 78000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "La tienda del cuerpo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 112
+      },
+      {
+        "bonus_synergy": 2,
+        "compound": [],
+        "image": "item-303234.png",
+        "name": "Postal de acuarela",
+        "new_gift_synergy": 4,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 760,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 5,
+            "moneyName": "Dinero",
+            "price": 800,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Rocinante"
+          },
+          {
+            "discountPrice": 760,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 5,
+            "moneyName": "Dinero",
+            "price": 800,
+            "reducePriceCond": "Runa Dogenzaka LV.13",
+            "resetType": "Semanal",
+            "shopName": "Papelería"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 2
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303282.png",
+        "name": "Llavero de edición limitada",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.13",
+            "resetType": "Semanal",
+            "shopName": "Curación con cristales"
+          },
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Akihabara",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.5",
+            "resetType": "Semanal",
+            "shopName": "Tokobushiya"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303283.png",
+        "name": "Set de dulces",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Yongen-Jaya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.9",
+            "resetType": "Semanal",
+            "shopName": "Super Muramasa"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 19,
+        "compound": [],
+        "image": "item-303284.png",
+        "name": "Aceites esenciales",
+        "new_gift_synergy": 38,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 7320,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 2,
+            "moneyName": "Dinero",
+            "price": 7700,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "La tienda del cuerpo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 19
+      },
+      {
+        "bonus_synergy": 15,
+        "compound": [],
+        "image": "item-303285.png",
+        "name": "Mont Blanc",
+        "new_gift_synergy": 30,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 5700,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 6000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Tienda Taisho"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 15
+      },
+      {
+        "bonus_synergy": 24,
+        "compound": [],
+        "image": "item-303286.png",
+        "name": "Globo de nieve",
+        "new_gift_synergy": 48,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 9500,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 10000,
+            "reducePriceCond": "Runa Dogenzaka LV.13",
+            "resetType": "Semanal",
+            "shopName": "Papelería"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 24
+      },
+      {
+        "bonus_synergy": 28,
+        "compound": [],
+        "image": "item-303287.png",
+        "name": "Difusor de aroma",
+        "new_gift_synergy": 56,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 11400,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 12000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "La tienda del cuerpo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 28
+      },
+      {
+        "bonus_synergy": 17,
+        "compound": [
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "<color=#ffffff>  </color>",
+              "icon": "item-306217.png",
+              "name": "Albahaca",
+              "seed": [],
+              "shop": [
+                {
+                  "discountPrice": 1140,
+                  "isHidden": 0,
+                  "mapName": "Shibuya",
+                  "maxBuy": 3,
+                  "moneyName": "Dinero",
+                  "price": 1200,
+                  "reducePriceCond": "Runa Dogenzaka LV.1",
+                  "resetType": "Semanal",
+                  "shopName": "Rafflesia"
+                }
+              ],
+              "source": [
+                "shop"
+              ],
+              "tips": "[Albahaca]\nÚsala en el banco de trabajo para preparar una bolsita aromática de albahaca y regalarla a un confidente.",
+              "type": "Flor"
+            },
+            "itemCount": 6
+          },
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "<color=#ffffff>  </color>",
+              "icon": "item-305968.png",
+              "name": "Bolsita de seda",
+              "seed": [],
+              "shop": [
+                {
+                  "discountPrice": 480,
+                  "isHidden": 0,
+                  "mapName": "Shibuya",
+                  "maxBuy": 10,
+                  "moneyName": "Dinero",
+                  "price": 500,
+                  "reducePriceCond": "Runa Dogenzaka LV.1",
+                  "resetType": "Semanal",
+                  "shopName": "Alta sensibilidad"
+                }
+              ],
+              "source": [
+                "shop"
+              ],
+              "tips": "Un material común.\nÚsalo en el banco de trabajo para preparar una bolsita aromática de albahaca como regalo.",
+              "type": "Material"
+            },
+            "itemCount": 1
+          }
+        ],
+        "image": "item-305950.png",
+        "name": "Bolsita aromática de albahaca",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [
+          "compound"
+        ],
+        "synergy": 17,
+        "name_en": "Basil-Scented Pouch"
+      },
+      {
+        "bonus_synergy": 1000,
+        "compound": [],
+        "image": "item-305976.png",
+        "name": "Amor Eterno",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [],
+        "synergy": 999
+      }
+    ],
+    "name": "Yui",
+    "romance_dialog": [
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Tengo demasiado trabajo en la granja…",
+              "reward": 60
+            },
+            {
+              "content": "Hay algunas plantas decorativas…",
+              "reward": 50
+            }
+          ],
+          [
+            {
+              "content": "¿Vas a vivir aquí?",
+              "reward": 60
+            },
+            {
+              "content": "¿Y yo no puedo opinar?",
+              "reward": 50
+            }
+          ]
+        ]
+      }
+    ],
+    "special_award": [
+      {
+        "description": "Necesitas menos tiempo para cultivar plantas.",
+        "icon": "xielizhe-icon-yui-01.png",
+        "name": "Pulgar verde",
+        "rank": 1
+      },
+      {
+        "description": "Puedes utilizar más macetas y jardineras.",
+        "icon": "xielizhe-icon-yui-05.png",
+        "name": "Talento para la jardinería",
+        "rank": 5,
+        "name_en": "Gardening Sense"
+      },
+      {
+        "description": "Puede obtener semillas al cosechar las plantas.",
+        "icon": "xielizhe-icon-yui-06.png",
+        "name": "Regalo de la Tierra",
+        "rank": 9
+      },
+      {
+        "description": "Puedes obtener un extra al cosechar las plantas.",
+        "icon": "xielizhe-icon-yui-06.png",
+        "name": "Cosecha Abundante",
+        "rank": 13
+      },
+      {
+        "description": "Necesitas mucho menos tiempo para cultivar plantas.",
+        "icon": "xielizhe-icon-yui-01.png",
+        "name": "Gurú de la jardinería",
+        "rank": 17
+      }
+    ],
+    "time": "Night",
+    "unlock_quest": [
+      {
+        "details": "Exploremos con cuidado el Palacio de Kiuchi para que el plan salga bien.",
+        "name": "Rastros de sueños"
+      }
+    ],
+    "visit_dialog": [
+      {
+        "destination": "Naturaleza",
+        "good_answers": [
+          [
+            {
+              "content": "Es enorme.",
+              "reward": 60
+            },
+            {
+              "content": "¿Es realmente para principiantes?",
+              "reward": 40
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Ciudad cercana",
+        "good_answers": [
+          [
+            {
+              "content": "Podemos intentarlo.",
+              "reward": 60
+            },
+            {
+              "content": "Lo siento, no es lo mío.",
+              "reward": 40
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Ciudad lejana",
+        "good_answers": [
+          [
+            {
+              "content": "¿Quieres comprar un poco?",
+              "reward": 60
+            },
+            {
+              "content": "Parecen difíciles de cultivar.",
+              "reward": 40
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Campo de nieve",
+        "good_answers": [
+          [
+            {
+              "content": "Conduce una moto de nieve.",
+              "reward": 60
+            },
+            {
+              "content": "Deportes de invierno.",
+              "reward": 50
+            },
+            {
+              "content": "¡Construyamos un fuerte de nieve!",
+              "reward": 40
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Granja del administrador",
+        "good_answers": [
+          [
+            {
+              "content": "¡A toda máquina!",
+              "reward": 60
+            },
+            {
+              "content": "¿Vamos a trabajar gratis?",
+              "reward": 50
+            }
+          ]
+        ]
+      }
+    ],
+    "unlock_notes": [
+      {
+        "type": "story",
+        "text": "Avanza en el capítulo 1 de la historia."
+      }
+    ],
+    "krCnGiftIds": [
+      "item-303298.png",
+      "item-305971.png",
+      "item-305972.png",
+      "item-305973.png",
+      "item-305974.png",
+      "item-305975.png",
+      "item-305966.png"
+    ]
+  },
+  "msg": "OK",
+  "status": 0
+}

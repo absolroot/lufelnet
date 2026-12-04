@@ -34,7 +34,7 @@ function renderTurns() {
   addTurnBtn.className = 'add-turn-btn';
   // 간단 다국어 처리
   try {
-    const lang = (typeof getCurrentLanguage === 'function') ? getCurrentLanguage() : 'kr';
+    const lang = (typeof getTacticDataLanguage === 'function') ? getTacticDataLanguage() : 'kr';
     addTurnBtn.textContent = lang === 'en' ? '+ Turn' : (lang === 'jp' ? '＋ ターン追加' : '＋ 턴 추가');
     addTurnBtn.title = lang === 'en' ? 'Add a new turn' : (lang === 'jp' ? '新しいターンを追加' : '새 턴 추가');
   } catch(_) {
@@ -77,7 +77,8 @@ function renderTurns() {
     // 턴 헤더
     const header = document.createElement("div");
     header.className = "turn-header";
-    header.textContent = turn.customName ? String(turn.customName) : `${turn.turn}Turn`;
+    const defaultName = window.__LUFEL_SPANISH_PAGE__ ? `Turno ${turn.turn}` : `${turn.turn}Turn`;
+    header.textContent = turn.customName ? String(turn.customName) : defaultName;
     headerContainer.appendChild(header);
 
     // + 버튼 (해당 턴에 액션 추가)
@@ -150,7 +151,7 @@ function renderTurns() {
 
     // 메뉴 핸들러
     renameBtn.onclick = ()=>{
-      const currentLabel = turn.customName || `${turn.turn}Turn`;
+      const currentLabel = turn.customName || defaultName;
       const next = prompt(getTurnI18nText('turnPromptRename', '새 턴 이름을 입력하세요'), currentLabel);
       if(next === null) return; // cancel
       const trimmed = String(next).trim();

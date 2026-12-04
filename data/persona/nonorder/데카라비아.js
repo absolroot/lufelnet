@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["데카라비아"] = {
+  "es_detail_ready": true,
   "id": "188",
   "key": "데카라비아",
   "name": "데카라비아",
   "name_en": "Decarabia",
+  "name_es": "Decarabia",
   "name_jp": "デカラビア",
   "grade": "4",
   "star": "3",
@@ -24,9 +26,11 @@ window.personaFiles["데카라비아"] = {
     {
       "name": "불타는 화륜",
       "name_en": "Burning Wheel",
+      "name_es": "Rueda ardiente",
       "name_jp": "燃える輪",
       "desc": "크리티컬 확률이 7% 증가한다. 받는 물리 대미지가 10.0% 증가하고, 주는 화염 대미지가 34% 증가한다.",
       "desc_en": "Increase critical rate by 7%. Increase Physical damage taken by 10%, and increase Fire damage dealt by 34%.",
+      "desc_es": "Aumenta la probabilidad de crítico un 7%. Aumenta el daño físico recibido un 10% y el daño de Fuego infligido un 34%.",
       "desc_jp": "クリティカル率が７%上昇する。物理属性の被ダメージが１０%上昇、火炎属性の与ダメージが３４%上昇する。",
       "name_cn": "燃烧的火轮",
       "desc_cn": "暴击率提升7%。受到的物理伤害提升10.0%，造成的火焰伤害提升34%。"
@@ -34,9 +38,11 @@ window.personaFiles["데카라비아"] = {
     {
       "name": "불타는 화륜Ⅰ",
       "name_en": "Burning Wheel I",
+      "name_es": "Rueda ardiente I",
       "name_jp": "燃える輪Ⅰ",
       "desc": "크리티컬 확률이 7% 증가한다. 받는 물리 대미지가 10.0% 증가하고, 주는 화염 대미지가 38% 증가한다.",
       "desc_en": "Increase critical rate by 7%. Increase Physical damage taken by 10%, and increase Fire damage dealt by 38%.",
+      "desc_es": "Aumenta la probabilidad de crítico un 7%. Aumenta el daño físico recibido un 10% y el daño de Fuego infligido un 38%.",
       "desc_jp": "クリティカル率が７%上昇する。物理属性の被ダメージが１０%上昇、火炎属性の与ダメージが３８%上昇する。",
       "name_cn": "燃烧的火轮Ⅰ",
       "desc_cn": "暴击率提升7%。受到的物理伤害提升10.0%，造成的火焰伤害提升38%。"
@@ -44,9 +50,11 @@ window.personaFiles["데카라비아"] = {
     {
       "name": "불타는 화륜Ⅱ",
       "name_en": "Burning Wheel II",
+      "name_es": "Rueda ardiente II",
       "name_jp": "燃える輪Ⅱ",
       "desc": "크리티컬 확률이 7% 증가한다. 받는 물리 대미지가 10.0% 증가하고, 주는 화염 대미지가 42% 증가한다.",
       "desc_en": "Increase critical rate by 7%. Increase Physical damage taken by 10%, and increase Fire damage dealt by 42%.",
+      "desc_es": "Aumenta la probabilidad de crítico un 7%. Aumenta el daño físico recibido un 10% y el daño de Fuego infligido un 42%.",
       "desc_jp": "クリティカル率が７%上昇する。物理属性の被ダメージが１０%上昇、火炎属性の与ダメージが４２%上昇する。",
       "name_cn": "燃烧的火轮Ⅱ",
       "desc_cn": "暴击率提升7%。受到的物理伤害提升10.0%，造成的火焰伤害提升42%。"
@@ -56,9 +64,11 @@ window.personaFiles["데카라비아"] = {
     {
       "name": "아기라오",
       "name_en": "Agilao",
+      "name_es": "Agilao",
       "name_jp": "アギラオ",
       "desc": "1명의 적에게 공격력 114.0/119.7/125.4%의 화염 속성 대미지를 주고, 63.3/66.5/69.6%의 기본 확률로 적을 2턴 동안 화상 상태에 빠뜨린다.",
       "desc_en": "Deal Fire damage to 1 foe equal to 114.0/119.7/125.4% of Attack. 63.3/66.5/69.6% chance to inflict Burn for 2 turns.",
+      "desc_es": "Inflige a un enemigo daño de Fuego equivalente al 114.0/119.7/125.4% del Ataque. Tiene un 63.3/66.5/69.6% de probabilidad de aplicar Quemadura durante 2 turnos.",
       "desc_jp": "敵単体に攻撃力114.0/119.7/125.4%の火炎属性ダメージを与える。63.3/66.5/69.6%の確率で敵を２ターンの間、炎上状態にする。",
       "cost": "SP 20",
       "level": "6/7/8",
@@ -69,9 +79,11 @@ window.personaFiles["데카라비아"] = {
     {
       "name": "화염 강화Ⅱ",
       "name_en": "Fire Boost II",
+      "name_es": "Aumento de Fuego II",
       "name_jp": "火炎ブースタⅡ",
       "desc": "화염 속성 대미지가 6.7% 증가한다.",
       "desc_en": "Increase Fire damage by 6.7%.",
+      "desc_es": "Aumenta el daño de Fuego un 6.7%.",
       "desc_jp": "火炎属性の与ダメージが６.７%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -82,9 +94,11 @@ window.personaFiles["데카라비아"] = {
     {
       "name": "마도의 재능Ⅱ",
       "name_en": "Battle Acumen II",
+      "name_es": "Perspicacia en combate II",
       "name_jp": "戦闘の才覚Ⅱ",
       "desc": "주는 대미지가 6.7% 증가한다.",
       "desc_en": "Increase damage by 6.7%.",
+      "desc_es": "Aumenta el daño infligido un 6.7%.",
       "desc_jp": "与ダメージが６.７%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -95,9 +109,11 @@ window.personaFiles["데카라비아"] = {
     {
       "name": "공격 강화Ⅱ",
       "name_en": "Attack Boost II",
+      "name_es": "Aumento de Ataque II",
       "name_jp": "アタックブースタⅡ",
       "desc": "공격력이 8.3% 증가한다.",
       "desc_en": "Increase Attack by 8.3%.",
+      "desc_es": "Aumenta el Ataque un 8.3%.",
       "desc_jp": "攻撃力が８.３%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -109,9 +125,11 @@ window.personaFiles["데카라비아"] = {
   "uniqueSkill": {
     "name": "마하라기온",
     "name_en": "Maragion",
+    "name_es": "Maragion",
     "name_jp": "マハラギオン",
     "desc": "모든 적에게 공격력 57.0/59.8/62.7%의 화염 속성 대미지를 주고, 31.7/33.3/34.9%의 기본 확률로 적을 2턴 동안 화상 상태에 빠뜨린다.",
     "desc_en": "Deal Fire damage to all foes equal to 57.0/59.8/62.7% of Attack. 31.7/33.3/34.9% chance to inflict Burn for 2 turns.",
+    "desc_es": "Inflige a todos los enemigos daño de Fuego equivalente al 57.0/59.8/62.7% del Ataque. Tiene un 31.7/33.3/34.9% de probabilidad de aplicar Quemadura durante 2 turnos.",
     "desc_jp": "敵全体に攻撃力57.0/59.8/62.7%の火炎属性ダメージを与える。31.7/33.3/34.9%の確率で敵を２ターンの間、炎上状態にする。",
     "priority": 0,
     "icon": "Default",
@@ -122,9 +140,11 @@ window.personaFiles["데카라비아"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "모든 적에게 공격력 180.0%/192.6%/205.2%의 화염 속성 대미지를 준다.",
     "desc_en": "Deal Fire damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
+    "desc_es": "Inflige a todos los enemigos daño de Fuego equivalente al 180.0%/192.6%/205.2% del Ataque.",
     "desc_jp": "敵全体に攻撃力180.0%/192.6%/205.2%の火炎属性ダメージを与える。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

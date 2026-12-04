@@ -5,6 +5,7 @@
         normalizeLang(rawLang){
             const lang = String(rawLang || '').trim().toLowerCase();
             if (lang === 'kr' || lang === 'ko') return 'kr';
+            if (lang === 'es') return 'es';
             if (lang === 'en') return 'en';
             if (lang === 'jp' || lang === 'ja') return 'jp';
             if (lang === 'cn' || lang === 'zh') return 'cn';
@@ -13,6 +14,7 @@
         },
 
         getLang(){
+            if (window.__LUFEL_SPANISH_PAGE__) return 'es';
             try {
                 const pathMatch = String(window.location.pathname || '').match(/^\/(kr|en|jp|cn)(\/|$)/i);
                 if (pathMatch && pathMatch[1]) {
@@ -50,6 +52,7 @@
         },
 
         getPagePack(lang = this.getLang()){
+            if (window.__LUFEL_SPANISH_PAGE__) return (this.isCriticalCalcPage() ? window.I18N_PAGE_CRITICAL_CALC_ES : window.I18N_PAGE_DEFENSE_CALC_ES) || {};
             const criticalVarMap = {
                 kr: 'I18N_PAGE_CRITICAL_CALC_KR',
                 en: 'I18N_PAGE_CRITICAL_CALC_EN',
@@ -460,7 +463,7 @@
                     const img = document.createElement('img');
                     const baseUrl = (typeof BASE_URL !== 'undefined') ? BASE_URL : (typeof window !== 'undefined' && window.SITE_BASEURL) ? window.SITE_BASEURL : '';
                     ResponsiveImages.set(img, `${baseUrl}/assets/img/character-cards/직업_해명.png`, '18px');
-                    img.alt = '해명';
+                    img.alt = currentLang === 'es' ? 'Elucidador' : '해명';
                     img.className = 'input-label-icon';
                     explanationPowerLabel.insertBefore(img, explanationPowerLabel.firstChild);
                     icon = img;
@@ -497,7 +500,7 @@
                     const baseUrl = (typeof BASE_URL !== 'undefined') ? BASE_URL : (typeof window !== 'undefined' && window.SITE_BASEURL) ? window.SITE_BASEURL : '';
                     const sizes = this.isCriticalCalcPage() ? '(max-width: 1200px) 16px, 18px' : '18px';
                     ResponsiveImages.set(img, `${baseUrl}/assets/img/nav/qishi.png`, sizes);
-                    img.alt = '계시';
+                    img.alt = currentLang === 'es' ? 'Revelación' : '계시';
                     img.className = 'input-label-icon';
                     revelationSumLabel.insertBefore(img, revelationSumLabel.firstChild);
                     icon = img;

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { listExistingFiles, normalizeNewline, parseMode, runGenerate, toPosix, yamlQuote } from './page-files.mjs';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -9,21 +10,9 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..', '..');
 
 const OUTPUT_DIR = path.join(ROOT, 'pages', 'share-character');
-const LANGS = ['kr', 'en', 'jp', 'cn'];
+const LANGS = ['kr', 'en', 'jp', 'cn', 'es'];
 const IMAGE_PATH = '/assets/img/home/SEO.png';
 const seoMetaPath = path.join(ROOT, 'i18n', 'pages', 'share-character', 'seo-meta.json');
-
-function normalizeNewline(text) {
-  return String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-}
-
-function yamlQuote(value) {
-  return `"${String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-}
-
-function toPosix(relPath) {
-  return relPath.split(path.sep).join('/');
-}
 
 function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
@@ -49,18 +38,21 @@ function renderPage({ lang, title, description }) {
     '---',
     'layout: default',
     'custom_css: [character]',
-    'custom_js: [character/spoiler-state]',
+    'custom_js: [character/roster-card, character/spoiler-state]',
     'custom_data: [/data/character_info.js]',
     `title: ${yamlQuote(title)}`,
     `description: ${yamlQuote(description)}`,
     `image: ${yamlQuote(IMAGE_PATH)}`,
     `language: ${lang}`,
+    'spanish_alternate: true',
+    ...(lang === 'es' ? ['spanish_nav: true', 'i18n_scope: share-character'] : []),
     `permalink: /${lang}/share/character/`,
     'alternate_urls:',
     '  ko: /kr/share/character/',
     '  en: /en/share/character/',
-    '  jp: /jp/share/character/',
+    '  ja: /jp/share/character/',
     '  zh-CN: /cn/share/character/',
+    '  es: /es/share/character/',
     '---',
     '{% include share-character-body.html %}',
     ''
@@ -81,25 +73,6 @@ function buildExpectedFiles(seoMeta) {
   }
 
   return expected;
-}
-
-function listExistingFiles(rootDir) {
-  const files = [];
-  if (!fs.existsSync(rootDir)) return files;
-
-  const walk = (currentDir) => {
-    for (const entry of fs.readdirSync(currentDir, { withFileTypes: true })) {
-      const fullPath = path.join(currentDir, entry.name);
-      if (entry.isDirectory()) {
-        walk(fullPath);
-      } else {
-        files.push(fullPath);
-      }
-    }
-  };
-
-  walk(rootDir);
-  return files;
 }
 
 function runCheck(expectedFiles) {
@@ -142,32 +115,6 @@ function runCheck(expectedFiles) {
   console.log(`Share Character SEO pages are up to date (${expectedFiles.size} files).`);
 }
 
-function runGenerate(expectedFiles) {
-  if (fs.existsSync(OUTPUT_DIR)) {
-    fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
-  }
-
-  for (const [relativePath, content] of expectedFiles.entries()) {
-    const fullPath = path.join(ROOT, relativePath);
-    fs.mkdirSync(path.dirname(fullPath), { recursive: true });
-    fs.writeFileSync(fullPath, content, 'utf8');
-  }
-
-  console.log(`Generated ${expectedFiles.size} share-character SEO files in ${toPosix(path.relative(ROOT, OUTPUT_DIR))}`);
-}
-
-function parseMode() {
-  const args = process.argv.slice(2);
-  const known = new Set(['--check']);
-  for (const arg of args) {
-    if (!known.has(arg)) {
-      console.error(`Unknown argument: ${arg}`);
-      process.exit(1);
-    }
-  }
-  return { check: args.includes('--check') };
-}
-
 function main() {
   const mode = parseMode();
   const seoMeta = readJson(seoMetaPath);
@@ -179,7 +126,7 @@ function main() {
     return;
   }
 
-  runGenerate(expectedFiles);
+  runGenerate(expectedFiles, OUTPUT_DIR, 'share-character');
 }
 
 main();

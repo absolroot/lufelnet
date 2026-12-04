@@ -112,20 +112,12 @@ rating.py
 apps/article-editor/
 apps/article-editor/**
 
-# Generated responsive image variants
-/assets/img/tier/32/
-/assets/img/tier/64/
-/assets/img/tier/96/
-/assets/img/tier/144/
-/assets/img/responsive/
 /.cache/responsive-images.json
 /.cache/tier-images.json
 
 # Generated reports
 reports/
 scripts/reports/
-/_data/social_images.json
-/social-preview/
 apps/patch-console/state/
 .playwright-mcp/
 /.impeccable/

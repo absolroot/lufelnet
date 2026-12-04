@@ -1,5 +1,6 @@
 // 언어별 캐릭터 데이터 동적 로딩 함수들
 function getCurrentLanguage() {
+    if (window.__LUFEL_SPANISH_PAGE__) return 'es';
     const seoLang = String(window.__SEO_PATH_LANG__ || '').toLowerCase();
     if (['kr', 'en', 'jp', 'cn'].includes(seoLang)) {
         return seoLang;
@@ -57,7 +58,7 @@ async function fetchCharactersData(url) {
 }
 
 function mergeCharacterData(krData, langData) {
-    const currentLang = getCurrentLanguage();
+    const currentLang = window.__LUFEL_SPANISH_PAGE__?.dataLanguage || getCurrentLanguage();
     if (window.CharacterDataUtils && typeof window.CharacterDataUtils.mergeCharacterData === 'function') {
         return window.CharacterDataUtils.mergeCharacterData({
             krData,
@@ -113,7 +114,7 @@ const libraryBaseRoster = window.characterData && window.characterList
     : null;
 
 async function ensureCharacterDataLoaded() {
-    const lang = getCurrentLanguage();
+    const lang = window.__LUFEL_SPANISH_PAGE__?.dataLanguage || getCurrentLanguage();
     let forceKR = false;
     try { forceKR = localStorage.getItem('forceKRList') === 'true'; } catch (_) { }
     const spoilerEnabled = isSpoilerEnabled();
@@ -416,7 +417,8 @@ class TacticsViewer {
     createPostElement(tactic) {
         // Version-aware link: v3 goes to /tactic-maker/, legacy goes to /tactic/
         const tacticPath = tactic.tactic_version === 'v3' ? '/tactic-maker/' : '/tactic/';
-        const libraryLink = tactic.url ? `${tacticPath}?library=${encodeURIComponent(tactic.url)}` : null;
+        const editorPath = this.currentLang === 'es' ? (window.__LUFEL_SPANISH_PAGE__.resolveRoute(tacticPath)) : tacticPath;
+        const libraryLink = tactic.url ? `${editorPath}?library=${encodeURIComponent(tactic.url)}` : null;
         const postDiv = document.createElement('div');
         postDiv.className = libraryLink ? 'post-item section-row-motion tactic-post-motion' : 'post-item';
         postDiv.setAttribute('data-post-id', tactic.id);
@@ -520,7 +522,8 @@ class TacticsViewer {
         if (tactic.url) params.set('library', tactic.url);
         params.set('edit', '1');
         params.set('id', tactic.id);
-        window.location.href = `/${this.currentLang}/tactic/tactic-upload.html?${params.toString()}`;
+        const editPath = this.currentLang === 'es' ? '/es/tactic/upload/' : `/${this.currentLang}/tactic/tactic-upload.html`;
+        window.location.href = `${editPath}?${params.toString()}`;
     }
 
     renderTypeBadge(type) {
@@ -704,7 +707,9 @@ class TacticsViewer {
                 // 언어별 번역된 이름 사용 (window.characterData는 이미 병합되어 name 필드에 올바른 언어가 들어있음)
                 const ch = charData[member.name];
                 // 병합된 데이터의 name 필드 사용 (이미 언어별로 설정됨)
-                const displayName = ch?.name || member.name;
+                const displayName = this.currentLang === 'es'
+                    ? window.LufelSpanishNames.character(ch?.name_en || ch?.name || member.name)
+                    : ch?.name || member.name;
 
                 charImg.alt = displayName;
                 charImg.title = displayName;
@@ -926,8 +931,9 @@ class TacticsViewer {
                 ? (ch?.name_cn || ch?.name || name)
                 : (ch?.name || name);
 
-            img.alt = displayTitle;
-            img.title = displayTitle;
+            const localizedTitle = this.currentLang === 'es' ? window.LufelSpanishNames.character(displayTitle) : displayTitle;
+            img.alt = localizedTitle;
+            img.title = localizedTitle;
             img.className = 'char-face';
             img.dataset.name = name;
 
@@ -1220,7 +1226,7 @@ class TacticsViewer {
 document.addEventListener('DOMContentLoaded', async () => {
     const currentLang = getCurrentLanguage();
     document.querySelectorAll('.tactic-library-upload').forEach((link) => {
-        link.href = `/${currentLang}/tactic/tactic-upload.html`;
+        link.href = currentLang === 'es' ? '/es/tactic/upload/' : `/${currentLang}/tactic/tactic-upload.html`;
     });
     if (typeof initPageI18n === 'function') {
         await initPageI18n('tactics');

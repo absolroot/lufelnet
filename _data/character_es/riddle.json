@@ -1,0 +1,68 @@
+{
+  "battleEntryStats": "· Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones / Conciencia 1 / Arma exclusiva",
+  "role": "Apoyo para todo el equipo",
+  "review": {
+    "review": "Haruna es un apoyo de Psicoquinesis que se especializa en aumentar el Ataque. Con su primera habilidad otorga **Afecto** al equipo. Cuando los aliados con Afecto infligen daño, Haruna consigue acumulaciones de **Corazón Infantil**. Una vez reunidas al menos 3, conviene usar su tercera habilidad para consumirlas y aumentar el Ataque y el daño de los aliados.",
+    "pros": [
+      "Aumenta tanto el Ataque como el daño del equipo."
+    ],
+    "cons": [
+      "Se usa con poca frecuencia.",
+      "Necesita preparación y debe cumplir varias condiciones para otorgar mejoras de magnitud moderada."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Escuadrón Sorpresa",
+      "description": "Inflige daño de Psicoquinesis a un enemigo equivalente al 146.4%/161.4%/155.4%/170.4% del Ataque y otorga Afecto al equipo durante 1 turno. Cuando un aliado con Afecto inflige daño con una habilidad, Haruna obtiene 1 acumulación de Corazón Infantil."
+    },
+    "skill2": {
+      "name": "Listo para la Aventura",
+      "description": "Durante 2 turnos, aumenta un 17.6%/19.4%/18.6%/20.4% la curación y los escudos que recibe el equipo, y un 34.2%/37.7%/36.3%/39.8% su Defensa. Si Haruna no tiene Corazón Infantil, obtiene 2 acumulaciones."
+    },
+    "skill3": {
+      "name": "Campaña Valiente",
+      "description": "Requiere Corazón Infantil. Aumenta el Ataque de todo el equipo un 10% durante 2 turnos. Si Haruna tiene al menos 2 acumulaciones, también aumenta el daño del equipo un 1% por cada 100 puntos de su Ataque, hasta un 48.8%/53.8%/51.8%/56.8%."
+    },
+    "skill_highlight": {
+      "name": "Highlight",
+      "description": "Inflige daño de Psicoquinesis a un enemigo equivalente al 366.0%/403.5%/388.5%/426.0% del Ataque. Cada acumulación de Misterio aumenta el daño de todo el equipo un 7.8%/8.6%/8.3%/9.1% durante 1 turno."
+    },
+    "passive1": {
+      "name": "Tomemos las Manos",
+      "description": "Cada vez que un aliado con Afecto inflige daño, Haruna tiene un 40.0% de probabilidad de obtener 1 acumulación de Corazón Infantil."
+    },
+    "passive2": {
+      "name": "La seguridad en cifras",
+      "description": "Cuando Haruna consume al menos 3 acumulaciones de Corazón Infantil a la vez, los efectos de ¡A la Caza del Tesoro! aumentan un 24.0% adicional."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Pico Alegre",
+      "skill_name": "Polluelos esponjosos",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Tras usar una habilidad sobre un aliado, el Ataque aumenta un 2.4%/3.1%/3.1%/3.8%/3.8%/4.5%/4.5% durante 2 turnos por cada mejora de Ataque que tenga ese aliado. Se acumula hasta 3 veces."
+    },
+    "weapon5-1": {
+      "name": "Picota dulce",
+      "skill_name": "Dulces Centelleantes",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Al consumir acumulaciones de Corazón Infantil, obtiene Capricho según el número consumido. Mientras Haruna tiene Capricho, su Ataque aumenta un 22.0%/28.0%/28.0%/34.0%/34.0%/40.0%/40.0%. Cuando un aliado inflige daño con una habilidad, consume 1 acumulación de Capricho y el daño de esa habilidad aumenta un 22.0%/28.0%/28.0%/34.0%/34.0%/40.0%/40.0%. Capricho dura 2 turnos."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Al usar una habilidad, Haruna consume todas sus acumulaciones de Corazón Infantil. Cada una aumenta el Ataque del equipo un 8% durante 2 turnos. Puede tener hasta 5 acumulaciones. Cuando obtiene Corazón Infantil, gana la misma cantidad de acumulaciones de Misterio, hasta un máximo de 5. Las pierde al usar un HIGHLIGHT o al cabo de 2 turnos.",
+    "r1_detail": "Cuando un aliado inflige daño con una habilidad, el Ataque de Haruna aumenta un 20%. Este efecto se acumula hasta 3 veces y termina cuando Haruna usa una habilidad. Cuando su Ataque ha aumentado 2 veces, aumenta el daño del equipo un 15% durante 1 turno.",
+    "r2_detail": "Tomemos las Manos aumenta un 20% la probabilidad de obtener Corazón Infantil. Al usar Campaña Valiente con el máximo de acumulaciones, aumenta el Ataque y el daño crítico un 24% durante 2 turnos.",
+    "r3_detail": "Aumenta en 3 los niveles de Campaña Valiente y Tácticas de Ladrón.",
+    "r4_detail": "Mejora el HIGHLIGHT. Prolonga 2 turnos la duración del aumento de daño.",
+    "r5_detail": "Aumenta en 3 los niveles de Escuadrón Sorpresa y Listo para la Aventura.",
+    "r6_detail": "Al llegar a 5 acumulaciones de Corazón Infantil, obtiene Curiosidad. La próxima vez que Haruna inflija daño a un enemigo con una habilidad, su daño aumentará un 75% y Curiosidad terminará.",
+    "r0": "¡A la Caza del Tesoro!",
+    "r1": "¡Vamos, todos!",
+    "r2": "Aquí para Ayudar",
+    "r3": "Sigue Creciendo",
+    "r4": "Dáselo a Ellos",
+    "r5": "Un Poco de Mantenimiento",
+    "r6": "Experto en Acertijos"
+  }
+}

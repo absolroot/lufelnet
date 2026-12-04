@@ -31,7 +31,7 @@ window.enCharacterWeaponData["미오"] = {
     "health": 1870.83,
     "attack": 539.4,
     "defense": 331.38,
-    "skill_name": "Waterflowing Afterglow",
+    "skill_name": "Fire-Quenching Water",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nFor each Extinguish stack, increase ailment accuracy by 6.0%/7.8%/7.8%/9.6%/9.6%/11.4%/11.4%."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["미오"] = {
     "health": 2338.77,
     "attack": 673.89,
     "defense": 414.04,
-    "skill_name": "Conflagrations, Dauntless",
+    "skill_name": "Frigid Water",
     "description": "Increase ailment accuracy by 36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%.\nDuring battle, for every 66.0%/68.0%/68.0%/70.0%/70.0%/72.0%/72.0% of Natsukawa's ailment accuracy, increase Attack.\nAlso, each time an Ice Technical is activated, decrease the target's Defense by 23.3%/30.3%/30.3%/37.3%/37.3%/44.3%/44.3% more for 2 turns."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["미오"] = {
     "health": 1870.83,
     "attack": 539.4,
     "defense": 331.38,
-    "skill_name": "流れる夕暮れ",
+    "skill_name": "炎殺す冷水",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n『消火』１つごとに、状態異常命中が6.0%/7.8%/7.8%/9.6%/9.6%/11.4%/11.4%上昇する。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["미오"] = {
     "health": 2338.77,
     "attack": 673.89,
     "defense": 414.04,
-    "skill_name": "恐れなき野火",
+    "skill_name": "極寒の冷水",
     "description": "状態異常命中が36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%上昇する。\n戦闘中、自身の状態異常命中の66.0%/68.0%/68.0%/70.0%/70.0%/72.0%/72.0%分、攻撃力が上昇する。\nさらに氷結テクニカルが発生するたびに、２ターンの間、対象の防御力が追加で23.3%/30.3%/30.3%/37.3%/37.3%/44.3%/44.3%低下する。"
   }
 };

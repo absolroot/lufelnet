@@ -218,7 +218,7 @@ window.applyImportedData = function(payload, options = {}) {
 
     // setparty가 이미 input 기반 UI를 구성한 경우, 입력 값 강제 주입
     try {
-      const currentLangForParty = (typeof getCurrentLanguage === 'function') ? getCurrentLanguage() : 'kr';
+      const currentLangForParty = (typeof getTacticDataLanguage === 'function') ? getTacticDataLanguage() : 'kr';
       partyMembers.forEach(member => {
         const container = document.querySelector(`.party-member[data-index="${member.index}"] .input-container`);
         const input = document.querySelector(`.party-member[data-index="${member.index}"] .party-name-input`);
@@ -297,7 +297,7 @@ window.applyImportedData = function(payload, options = {}) {
     // 다국어 적용 (무기/고유스킬/파티명/계시 표시 텍스트)
     const applyI18nAfterLoad = () => {
       try {
-        const currentLang = (typeof getCurrentLanguage === 'function') ? getCurrentLanguage() : ((typeof LanguageRouter !== 'undefined') ? LanguageRouter.getCurrentLanguage() : 'kr');
+        const currentLang = (typeof getTacticDataLanguage === 'function') ? getTacticDataLanguage() : ((typeof LanguageRouter !== 'undefined') ? LanguageRouter.getCurrentLanguage() : 'kr');
         const charData = window.characterData || (typeof characterData !== 'undefined' ? characterData : null);
         
         // characterData 준비 확인
@@ -328,7 +328,7 @@ window.applyImportedData = function(payload, options = {}) {
             const meta = matchWeapons[weaponName];
             if (meta) {
               let displayName = weaponName;
-              if (currentLang === 'en' && meta.name_en) displayName = meta.name_en;
+              if (currentLang === 'en' && meta.name_en) displayName = window.tacticSpanishWeapons?.[weaponName] || meta.name_en;
               else if (currentLang === 'jp' && meta.name_jp) displayName = meta.name_jp;
               const inputContainer = weaponInput.closest('.input-container') || weaponInput.parentElement;
               if (inputContainer) {
@@ -350,7 +350,7 @@ window.applyImportedData = function(payload, options = {}) {
             if (selectedPersona && personaStore && personaStore[selectedPersona]) {
               const unique = personaStore[selectedPersona].uniqueSkill || {};
               let displayName = input.value;
-              if (currentLang === 'en' && unique.name_en) displayName = unique.name_en;
+              if (currentLang === 'en' && unique.name_en) displayName = (window.__LUFEL_SPANISH_PAGE__ && unique.name_es) || unique.name_en;
               else if (currentLang === 'jp' && unique.name_jp) displayName = unique.name_jp;
               const inputContainer = input.closest('.input-container') || input.parentElement;
               if (inputContainer) {

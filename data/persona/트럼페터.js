@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["트럼페터"] = {
+  "es_detail_ready": true,
   "id": "256",
   "key": "트럼페터",
   "name": "트럼페터",
   "name_en": "Trumpeter",
+  "name_es": "Trompetista",
   "name_jp": "トランペッター",
   "grade": "7",
   "star": "5",
@@ -15,6 +17,7 @@ window.personaFiles["트럼페터"] = {
   "tier": "B",
   "tier_desc": "정신 이상 특화 페르소나로 정신 이상 기믹이 필요할 때 채택한다.",
   "tier_desc_en": "A Persona specialized in mental ailments, chosen when a mental ailment gimmick is needed.",
+  "tier_desc_es": "Se especializa en dolencias mentales y resulta útil en combates cuyas mecánicas requieren aplicarlas.",
   "tier_desc_jp": "精神異常に特化したペルソナで、精神異常ギミックが必要な時に採用される。",
   "tier_desc_cn": "是精神异常特化人格面具，在需要精神异常机制时会采用。",
   "comment": "",
@@ -39,9 +42,11 @@ window.personaFiles["트럼페터"] = {
     {
       "name": "붕괴의 나팔",
       "name_en": "Prelude to the End",
+      "name_es": "Preludio del fin",
       "name_jp": "黙示の前奏曲",
       "desc": "효과 명중이 34.9% 증가한다. 자신이 적에게 페르소나 스킬 사용 시, 스킬 목표의 이상 효과 수량이 15개 이상일 경우 2턴 동안 자신의 효과 명중이 30% 증가하고, 적이 받는 대미지가 4.5% 증가한다. 자신이 정신 이상 효과를 추가한 후, 2턴 동안 적 전체의 방어력이 8% 감소한다.",
       "desc_en": "Increase ailment accuracy by 34.9%.\nWhen using a skill on a foe that has 15 or more debuff stacks, increase ailment accuracy by 30%, and also increase target's damage taken by 4.5% for 2 turns.\nAfter inflicting a spiritual ailment, decrease all foes' Defense by 8% for 2 turns.",
+      "desc_es": "Aumenta la precisión de dolencias un 34.9%. Al usar una habilidad sobre un enemigo que tenga al menos 15 cargas de efectos negativos, aumenta la precisión de dolencias un 30% y el daño que recibe el objetivo un 4.5% durante 2 turnos. Después de causarle una dolencia mental, reduce la Defensa de todos los enemigos un 8% durante 2 turnos.",
       "desc_jp": "状態異常命中が３４.９%上昇する。\n自身が敵にスキルを使用する時、対象の弱体効果数が１５個以上ならば、状態異常の命中率が３０%上昇し、さらに２ターンの間、対象の被ダメージが４.５%上昇する。自身が行動異常を付与した時、２ターンの間、敵全体の防御力が８%低下する。",
       "name_cn": "崩坏的号角",
       "desc_cn": "效果命中提升34.9%。自身对敌方使用人格面具技能时，若技能目标的异常效果数量≥15个，则使自身效果命中提升30%，并使敌人受到伤害提升4.5%，持续2回合。自身成功添加精神异常效果后，额外使所有敌人防御力降低8%，持续2回合。"
@@ -49,9 +54,11 @@ window.personaFiles["트럼페터"] = {
     {
       "name": "붕괴의 나팔Ⅰ",
       "name_en": "Prelude to the End I",
+      "name_es": "Preludio del fin I",
       "name_jp": "黙示の前奏曲Ⅰ",
       "desc": "효과 명중이 34.9% 증가한다. 자신이 적에게 페르소나 스킬 사용 시, 스킬 목표의 이상 효과 수량이 15개 이상일 경우 2턴 동안 자신의 효과 명중이 50% 증가하고, 적이 받는 대미지가 4.5% 증가한다. 자신이 정신 이상 효과를 추가한 후, 2턴 동안 적 전체의 방어력이 8% 감소한다.",
       "desc_en": "Increase ailment accuracy by 34.9%.\nWhen using a skill on a foe that has 15 or more debuff stacks, increase ailment accuracy by 50%, and also increase target's damage taken by 4.5% for 2 turns.\nAfter inflicting a spiritual ailment, decrease all foes' Defense by 8% for 2 turns.",
+      "desc_es": "Aumenta la precisión de dolencias un 34.9%. Al usar una habilidad sobre un enemigo que tenga al menos 15 cargas de efectos negativos, aumenta la precisión de dolencias un 50% y el daño que recibe el objetivo un 4.5% durante 2 turnos. Después de causarle una dolencia mental, reduce la Defensa de todos los enemigos un 8% durante 2 turnos.",
       "desc_jp": "状態異常命中が３４.９%上昇する。\n自身が敵にスキルを使用する時、対象の弱体効果数が１５個以上ならば、状態異常の命中率が５０%上昇し、さらに２ターンの間、対象の被ダメージが４.５%上昇する。自身が行動異常を付与した時、２ターンの間、敵全体の防御力が８%低下する。",
       "name_cn": "崩坏的号角Ⅰ",
       "desc_cn": "效果命中提升34.9%。自身对敌方使用人格面具技能时，若技能目标的异常效果数量≥15个，则使自身效果命中提升50%，并使敌人受到伤害提升4.5%，持续2回合。自身成功添加精神异常效果后，额外使所有敌人防御力降低8%，持续2回合。"
@@ -59,9 +66,11 @@ window.personaFiles["트럼페터"] = {
     {
       "name": "붕괴의 나팔Ⅱ",
       "name_en": "Prelude to the End II",
+      "name_es": "Preludio del fin II",
       "name_jp": "黙示の前奏曲Ⅱ",
       "desc": "효과 명중이 34.9% 증가한다. 자신이 적에게 페르소나 스킬 사용 시, 스킬 목표의 이상 효과 수량이 15개 이상일 경우 2턴 동안 자신의 효과 명중이 50% 증가하고, 적이 받는 대미지가 6.5% 증가한다. 자신이 정신 이상 효과를 추가한 후, 2턴 동안 적 전체의 방어력이 8% 감소한다.",
       "desc_en": "Increase ailment accuracy by 34.9%.\nWhen using a skill on a foe that has 15 or more debuff stacks, increase ailment accuracy by 50%, and also increase target's damage taken by 6.5% for 2 turns.\nAfter inflicting a spiritual ailment, decrease all foes' Defense by 8% for 2 turns.",
+      "desc_es": "Aumenta la precisión de dolencias un 34.9%. Al usar una habilidad sobre un enemigo que tenga al menos 15 cargas de efectos negativos, aumenta la precisión de dolencias un 50% y el daño que recibe el objetivo un 6.5% durante 2 turnos. Después de causarle una dolencia mental, reduce la Defensa de todos los enemigos un 8% durante 2 turnos.",
       "desc_jp": "状態異常命中が３４.９%上昇する。\n自身が敵にスキルを使用する時、対象の弱体効果数が１５個以上ならば、状態異常の命中率が５０%上昇し、さらに２ターンの間、対象の被ダメージが６.５%上昇する。自身が行動異常を付与した時、２ターンの間、敵全体の防御力が８%低下する。",
       "name_cn": "崩坏的号角Ⅱ",
       "desc_cn": "效果命中提升34.9%。自身对敌方使用人格面具技能时，若技能目标的异常效果数量≥15个，则使自身效果命中提升50%，并使敌人受到伤害提升6.5%，持续2回合。自身成功添加精神异常效果后，额外使所有敌人防御力降低8%，持续2回合。"
@@ -69,9 +78,11 @@ window.personaFiles["트럼페터"] = {
     {
       "name": "붕괴의 나팔Ⅲ",
       "name_en": "Prelude to the End III",
+      "name_es": "Preludio del fin III",
       "name_jp": "黙示の前奏曲Ⅲ",
       "desc": "효과 명중이 34.9% 증가한다. 자신이 적에게 페르소나 스킬 사용 시, 스킬 목표의 이상 효과 수량이 15개 이상일 경우 2턴 동안 자신의 효과 명중이 50% 증가하고, 적이 받는 대미지가 6.5% 증가한다. 자신이 정신 이상 효과를 추가한 후, 2턴 동안 적 전체의 방어력이 12% 감소한다.",
       "desc_en": "Increase ailment accuracy by 34.9%.\nWhen using a skill on a foe that has 15 or more debuff stacks, increase ailment accuracy by 50%, and also increase target's damage taken by 6.5% for 2 turns.\nAfter inflicting a spiritual ailment, decrease all foes' Defense by 12% for 2 turns.",
+      "desc_es": "Aumenta la precisión de dolencias un 34.9%. Al usar una habilidad sobre un enemigo que tenga al menos 15 cargas de efectos negativos, aumenta la precisión de dolencias un 50% y el daño que recibe el objetivo un 6.5% durante 2 turnos. Después de causarle una dolencia mental, reduce la Defensa de todos los enemigos un 12% durante 2 turnos.",
       "desc_jp": "状態異常命中が３４.９%上昇する。\n自身が敵にスキルを使用する時、対象の弱体効果数が１５個以上ならば、状態異常の命中率が５０%上昇し、さらに２ターンの間、対象の被ダメージが６.５%上昇する。自身が行動異常を付与した時、２ターンの間、敵全体の防御力が１２%低下する。",
       "name_cn": "崩坏的号角Ⅲ",
       "desc_cn": "效果命中提升34.9%。自身对敌方使用人格面具技能时，若技能目标的异常效果数量≥15个，则使自身效果命中提升50%，并使敌人受到伤害提升6.5%，持续2回合。自身成功添加精神异常效果后，额外使所有敌人防御力降低12%，持续2回合。"
@@ -80,9 +91,11 @@ window.personaFiles["트럼페터"] = {
   "uniqueSkill": {
     "name": "나락의 파동",
     "name_en": "Abysmal Surge",
+    "name_es": "Oleada abisal",
     "name_jp": "奈落の波動",
     "desc": "12.6%/13.3%/13.9%의 기본 확률로 적 전체를 3턴 동안 절망 상태에 빠뜨린다.",
     "desc_en": "12.6/13.3/13.9% chance to inflict Despair on all foes for 3 turns.",
+    "desc_es": "Tiene un 12.6/13.3/13.9% de probabilidad de causar Desesperación a todos los enemigos durante 3 turnos.",
     "desc_jp": "12.6/13.3/13.9%の確率で敵全体を３ターンの間、絶望状態にする。",
     "priority": 1,
     "icon": "디버프광역",
@@ -93,9 +106,11 @@ window.personaFiles["트럼페터"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "모든 적에게 공격력 45.0%/48.2%/51.3%의 만능 속성 대미지를 주며, 적이 받는 대미지가 19.6%/21.0%/22.3% 증가한다. 효과는 2턴 동안 지속된다.",
     "desc_en": "Deal Almighty damage to all foes equal to 45.0%/48.2%/51.3% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
+    "desc_es": "Inflige a todos los enemigos daño Todopoderoso equivalente al 45.0%/48.2%/51.3% del Ataque. Aumenta el daño que reciben un 19.6%/21.0%/22.3% durante 2 turnos.",
     "desc_jp": "敵全体に攻撃力45.0%/48.2%/51.3%の万能属性ダメージを与える。さらに２ターンの間、被ダメージが19.6%/21.0%/22.3%上昇する。",
     "priority": 1,
     "name_cn": "HIGHLIGHT",
@@ -105,9 +120,11 @@ window.personaFiles["트럼페터"] = {
     {
       "name": "마하프레이다인",
       "name_en": "Mafreidyne",
+      "name_es": "Mafreidyne",
       "name_jp": "マハフレイダイン",
       "desc": "적 전체에 공격력 66.9/69.9/72.9%의 핵열 속성 대미지를 주고, 원소 이상 상태의 적에게 TECHNICAL을 준다. 스킬 대미지는 20% 증가한다.",
       "desc_en": "Deal Nuclear damage to all foes equal to 66.9/69.9/72.9% of Attack. Deal a Technical and increase damage by 20% for foes with an elemental ailment.",
+      "desc_es": "Inflige a todos los enemigos daño nuclear equivalente al 66.9/69.9/72.9% del Ataque. Contra enemigos con una dolencia elemental, causa daño técnico y aumenta el daño un 20%.",
       "desc_jp": "敵全体に攻撃力66.9/69.9/72.9%の核熱属性ダメージを与える。属性異常の敵に対してテクニカルが発生しダメージが２０%上昇する。",
       "cost": "SP 21",
       "level": "6/7/8",
@@ -118,9 +135,11 @@ window.personaFiles["트럼페터"] = {
     {
       "name": "명중 강화Ⅲ",
       "name_en": "Accuracy Boost III",
+      "name_es": "Aumento de precisión III",
       "name_jp": "異常命中ブースタⅢ",
       "desc": "효과 명중이 13% 증가한다.",
       "desc_en": "Increase ailment accuracy by 13%.",
+      "desc_es": "Aumenta la precisión de dolencias un 13%.",
       "desc_jp": "状態異常命中が１３%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -131,9 +150,11 @@ window.personaFiles["트럼페터"] = {
     {
       "name": "승리의 숨결Ⅳ",
       "name_en": "Life Aid IV",
+      "name_es": "Ayuda vital IV",
       "name_jp": "勝利の息吹Ⅳ",
       "desc": "전투 승리 후 최대 생명과 SP를 6.5% 회복한다.",
       "desc_en": "Restore 6.5% of max HP and SP after winning a battle.",
+      "desc_es": "Al ganar un combate, recupera el 6.5% de sus PS y PE máximos.",
       "desc_jp": "戦闘勝利後に６.５%の最大ＨＰとＳＰを回復する。",
       "cost": "",
       "level": "6/7/8",
@@ -150,7 +171,9 @@ window.personaFiles["트럼페터"] = {
       "name_cn": "女巫诅咒",
       "desc_cn": "使1名敌方攻击、防御、效果命中、效果抵抗降低7.8%/8.2%/8.6%，效果持续3回合。",
       "name_en": "Debilitate",
+      "name_es": "Debilitar",
       "desc_en": "Decrease 1 foe's Attack, Defense, ailment accuracy, and ailment resistance by 7.8%/8.2%/8.6%, and Speed by 5. Lasts for 3 turns.",
+      "desc_es": "Reduce el Ataque, la Defensa, la precisión de dolencias y la resistencia a dolencias de un enemigo un 7.8%/8.2%/8.6%. También reduce su Velocidad en 5. Dura 3 turnos.",
       "name_jp": "ランダマイザ",
       "desc_jp": "３ターンの間、敵単体の攻撃力、防御力、状態異常命中、状態異常抵抗が7.8%/8.2%/8.6%低下し、速さが５低下する。"
     }

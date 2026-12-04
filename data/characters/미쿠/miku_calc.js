@@ -74,6 +74,7 @@
     try {
       var params = new URLSearchParams(window.location.search || '');
       var langParam = params.get('lang');
+      if (langParam === 'es' || window.location.pathname.startsWith('/es/')) return 'en';
       if (langParam === 'en' || langParam === 'jp' || langParam === 'cn' || langParam === 'kr') return langParam;
 
       var path = window.location.pathname || '';

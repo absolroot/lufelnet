@@ -31,6 +31,7 @@ window.enCharacterWeaponData["레오"] = {
     "health": 1838.99,
     "attack": 549.53,
     "defense": 345.66,
+    "skill_name": "Succession of Will",
     "description": "Increase shield by 8.8%/8.8%/11.4%/11.4%/14.0%/14.0%/16.6%. After using a skill on an ally, increase Attack by 9.0%/11.7%/11.7%/14.4%/14.4%/17.1%/17.1% for 1 turn. For every 20% HP the target loses, increase Attack by 20%."
   },
   "weapon5-1": {
@@ -38,6 +39,7 @@ window.enCharacterWeaponData["레오"] = {
     "health": 2299.15,
     "attack": 687.1,
     "defense": 431.6,
+    "skill_name": "Hero's Aura",
     "description": "Increase Attack by 30.0/30.0/39.0/39.0/48.0/48.0/57.0%. After using a skill on an ally, grant target 1 of the following buffs:\nIncrease Attack by 16.0/21.0/21.0/26.0/26.0/31.0/31.0% (1 turn).\nIncrease critical damage by 16.0/21.0/21.0/26.0/26.0/31.0/31.0% (1 turn).\nIf target has 2 or more Power of Friendship stacks, grant both buffs, and increase shield effects Kamiyama grants by 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% more for 1 turn."
   }
 };
@@ -49,6 +51,7 @@ window.jpCharacterWeaponData["레오"] = {
     "health": 1838.99,
     "attack": 549.53,
     "defense": 345.66,
+    "skill_name": "意志を継ぐ者",
     "description": "シールドが8.8%/8.8%/11.4%/11.4%/14.0%/14.0%/16.6%上昇する。味方にスキルを使用した時、１ターンの間、対象の攻撃力が9.0%/11.7%/11.7%/14.4%/14.4%/17.1%/17.1%上昇する。対象はＨＰを２０%失うごとに、攻撃力がさらに２０%上昇する。"
   },
   "weapon5-1": {
@@ -56,6 +59,7 @@ window.jpCharacterWeaponData["레오"] = {
     "health": 2299.15,
     "attack": 687.1,
     "defense": 431.6,
+    "skill_name": "ヒーローの輝き",
     "description": "攻撃力が30.0/30.0/39.0/39.0/48.0/48.0/57.0%上昇する。味方にスキルを使用した時、対象に以下の効果のどちらかを付与する。：\n「攻撃力16.0/21.0/21.0/26.0/26.0/31.0/31.0%上昇（１ターン）」\n「クリティカルダメージ16.0/21.0/21.0/26.0/26.0/31.0/31.0%上昇（１ターン）」\n対象に『友情パワー』が２つ以上付与されてる時、両方の効果を付与し、さらに１ターンの間、自身が付与するシールド効果が10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%上昇する。"
   }
 };

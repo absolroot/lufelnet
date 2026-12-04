@@ -1,0 +1,24 @@
+{% comment %}Only Spanish pages load these bundles. The scope matches the directory under i18n/pages.{% endcomment %}
+{% assign es_scope = page.i18n_scope %}
+<script src="{{ site.baseurl }}/i18n/common/es.js?h={{ site.data.asset_versions.files['/i18n/common/es.js'] }}"></script>
+<script src="{{ site.baseurl }}/i18n/common/es-character-names.js?h={{ site.data.asset_versions.files['/i18n/common/es-character-names.js'] }}"></script>
+{% if es_scope %}
+  {% assign es_bundle = '/i18n/pages/' | append: es_scope | append: '/es.js' %}
+  {% if site.data.asset_versions.files[es_bundle] %}
+    <script src="{{ site.baseurl }}{{ es_bundle }}?h={{ site.data.asset_versions.files[es_bundle] }}"></script>
+  {% endif %}
+{% endif %}
+<script>
+  window.__LUFEL_SPANISH_PAGE__ = { scope: {{ es_scope | jsonify }}, dataLanguage: 'en', characterSlugs: new Set([{%- for record in site.data.character_es -%}{{ record[0] | jsonify }},{%- endfor -%}]), releaseNotesUrl: "{{ site.baseurl }}/data/es/release-notes.json?h={{ site.data.asset_versions.files['/data/es/release-notes.json'] }}", routes: {
+    {%- assign spanish_pages = site.pages | where: 'language', 'es' -%}
+    {%- for entry in spanish_pages -%}{%- if entry.spanish_nav -%}
+      {{ entry.url | remove_first: '/es' | jsonify }}: {{ entry.url | jsonify }},
+      {%- assign en_alias = entry.alternate_urls.en | remove_first: '/en' -%}
+      {%- assign es_path = entry.url | remove_first: '/es' -%}
+      {%- if entry.alternate_urls.en and en_alias != es_path -%}{{ en_alias | jsonify }}: {{ entry.url | jsonify }},{%- endif -%}
+    {%- endif -%}{%- endfor -%}
+  }, resolveRoute(path) {
+    const key = path.replace(/^\/(?:en|kr|jp|cn|es)(?=\/|$)/, '') || '/';
+    return this.routes[key] || path;
+  } };
+</script>

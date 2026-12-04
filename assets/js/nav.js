@@ -1,7 +1,35 @@
 class Navigation {
+    static syncDetailLanguages(family, slug, spanishAvailable) {
+        if (!slug) return;
+        let spanish;
+        for (const link of document.head.querySelectorAll('link[rel="alternate"][hreflang]')) {
+            const url = new URL(link.href);
+            const parts = url.pathname.split('/');
+            if (parts[2] !== family) continue;
+            if (link.hreflang === 'es' && !spanishAvailable) {
+                link.remove();
+                continue;
+            }
+            url.pathname = '/' + parts[1] + '/' + family + '/' + encodeURIComponent(slug) + '/';
+            link.href = url.href;
+            if (link.hreflang === 'es') spanish = link;
+        }
+        if (!spanish && spanishAvailable) {
+            spanish = document.createElement('link');
+            spanish.rel = 'alternate';
+            spanish.hreflang = 'es';
+            const otherEdition = document.head.querySelector('link[rel="alternate"][hreflang]');
+            spanish.href = new URL('/es/' + family + '/' + encodeURIComponent(slug) + '/', otherEdition?.href || location.href).href;
+            document.head.appendChild(spanish);
+        }
+        const option = document.querySelector('.main-nav .option[data-value="es"]');
+        if (option) option.href = spanish?.getAttribute('href') || '/es/';
+    }
+
     static getLanguageSelectorLabel(lang) {
         const safeLang = String(lang || '').toLowerCase();
         if (safeLang === 'kr') return '한국어';
+        if (safeLang === 'es') return 'Español (beta)';
         if (safeLang === 'en') return 'English';
         if (safeLang === 'jp') return '日本語';
         if (safeLang === 'cn') return '中文(Beta)';
@@ -11,6 +39,8 @@ class Navigation {
     static async load(activePage) {
         // 현재 언어 감지
         const currentLang = this.getCurrentLanguage();
+        const spanish = window.__LUFEL_SPANISH_PAGE__;
+        const homeHref = spanish ? '/es/' : `/${currentLang}/`;
 
         // 모바일 헤더 추가
         const mobileHeader = document.createElement('div');
@@ -24,7 +54,7 @@ class Navigation {
         // 로고 컨테이너 추가
         const logoContainer = document.createElement('a');
         logoContainer.className = 'mobile-logo-container';
-        logoContainer.href = `${BASE_URL}/${currentLang}/`;
+        logoContainer.href = BASE_URL + homeHref;
         logoContainer.innerHTML = `
             <img src="${BASE_URL}/assets/img/logo/lufel.webp" alt="logo" />
             <img src="${BASE_URL}/assets/img/logo/lufelnet.png" alt="logo-text" />
@@ -34,6 +64,8 @@ class Navigation {
         // 햄버거 버튼 추가
         const hamburgerBtn = document.createElement('button');
         hamburgerBtn.className = 'hamburger-btn';
+        const menuLabel = spanish ? 'Menú' : ({ kr: '메뉴', en: 'Menu', jp: 'メニュー', cn: '菜单' })[currentLang];
+        hamburgerBtn.setAttribute('aria-label', menuLabel || 'Menu');
         hamburgerBtn.innerHTML = `
             <span></span>
             <span></span>
@@ -57,6 +89,7 @@ class Navigation {
                 article: '아티클',
                 scheduleRelease: '출시 일정',
                 pullPlanner: '계약 플래너',
+                pullSimulator: '계약 시뮬레이터',
                 materialCalc: '육성 계산기',
                 defenseCalc: '방어력 감소 계산기',
                 criticalCalc: '크리티컬 계산기',
@@ -87,6 +120,7 @@ class Navigation {
                 article: 'Articles',
                 scheduleRelease: 'Release Schedule',
                 pullPlanner: 'Pull Planner',
+                pullSimulator: 'Pull Simulator',
                 materialCalc: 'Progression',
                 defenseCalc: 'Defense Reduction',
                 criticalCalc: 'Critical Rate',
@@ -117,6 +151,7 @@ class Navigation {
                 article: '攻略記事',
                 scheduleRelease: 'リリース',
                 pullPlanner: 'ガチャプランナー',
+                pullSimulator: '契約シミュレーター',
                 materialCalc: '育成',
                 defenseCalc: '防御力減少',
                 criticalCalc: 'クリティカル',
@@ -147,6 +182,7 @@ class Navigation {
                 article: '攻略',
                 scheduleRelease: '上线日程',
                 pullPlanner: '抽卡规划器',
+                pullSimulator: '契约模拟器',
                 materialCalc: '养成计算器',
                 defenseCalc: '防御力降低计算器',
                 criticalCalc: '暴击率计算器',
@@ -166,7 +202,9 @@ class Navigation {
         };
 
         // 현재 언어의 텍스트 가져오기
-        const texts = i18n[currentLang] || i18n.kr;
+        const texts = spanish ? window.I18N_NAV_ES : (i18n[currentLang] || i18n.kr);
+        const esAlternate = document.querySelector('link[rel="alternate"][hreflang="es"]');
+        const localizedHref = (url) => spanish?.resolveRoute?.(url) || url;
 
         const krLikeMenus = [
             'character', 'persona', 'revelations-info', 'synergy', 'wonderweapon', 'maps', 'article',
@@ -253,7 +291,8 @@ class Navigation {
                 : (texts.pullTrackerIndividual || 'Pull Tracker');
 
             return sections.map(section => {
-                const visibleItems = section.items.filter(item => currentMenus.includes(item.key));
+                const visibleItems = section.items.filter(item => currentMenus.includes(item.key) ||
+                    (spanish && localizedHref(item.url).startsWith('/es/')));
                 if (visibleItems.length === 0) return '';
                 return `
                     <div class="nav-section" data-section="${section.key}">
@@ -265,7 +304,7 @@ class Navigation {
                         </div>
                         <div class="nav-section-items">
                             ${visibleItems.map(item => `
-                                <a href="${BASE_URL}${item.url}" class="nav-section-item" data-nav="${item.key}">
+                                <a href="${BASE_URL}${localizedHref(item.url)}" class="nav-section-item" data-nav="${item.key}">
                                     <img fetchpriority="low" ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/nav/${item.icon}`, '22px')} alt="" class="nav-item-icon" />
                                     <span>${texts[item.textKey] || (item.key === 'pullTracker' ? pullTrackerFallbackText : item.textKey)}</span>
                                 </a>
@@ -280,7 +319,7 @@ class Navigation {
 
         const navTemplate = `
             <nav class="main-nav${shouldStartPinned ? ' nav-pinned' : ''}">
-                <a class="logo-container" href="${BASE_URL}/${currentLang}/">
+                <a class="logo-container" href="${BASE_URL}${homeHref}">
                     <img src="${BASE_URL}/assets/img/logo/lufel.webp" alt="logo" />
                     <img src="${BASE_URL}/assets/img/logo/lufelnet.png" alt="logo-text" />
                 </a>
@@ -290,17 +329,17 @@ class Navigation {
                 <!-- language selector -->
                 <div class="language-selector-container">
                     <div class="custom-select">
-                        <div class="selected-option">
-                            <img src="${BASE_URL}/assets/img/flags/${currentLang}.png" alt="${currentLang}" class="flag-icon">
-                            <span>${this.getLanguageSelectorLabel(currentLang)}</span>
-                        </div>
-                        <div class="options-container">
+                        <button type="button" class="selected-option" aria-expanded="false" aria-controls="nav-language-options">
+                            <img src="${BASE_URL}/assets/img/flags/${spanish ? 'es' : currentLang}.png" alt="" class="flag-icon">
+                            <span>${this.getLanguageSelectorLabel(spanish ? 'es' : currentLang)}</span>
+                        </button>
+                        <div class="options-container" id="nav-language-options" inert>
                             <div class="option ${currentLang === 'kr' ? 'selected' : ''}" data-value="kr" role="button" tabindex="0" onclick="return false;">
                                 <img src="${BASE_URL}/assets/img/flags/kr.png" alt="kr" class="flag-icon">
                                 <span>한국어</span>
                             </div>
 
-                            <div class="option ${currentLang === 'en' ? 'selected' : ''}" data-value="en" role="button" tabindex="0" onclick="return false;">
+                            <div class="option ${!spanish && currentLang === 'en' ? 'selected' : ''}" data-value="en" role="button" tabindex="0" onclick="return false;">
                                 <img src="${BASE_URL}/assets/img/flags/en.png" alt="en" class="flag-icon">
                                 <span>English</span>
                             </div>
@@ -312,12 +351,13 @@ class Navigation {
                                 <img src="${BASE_URL}/assets/img/flags/cn.png" alt="cn" class="flag-icon">
                                 <span>中文(Beta)</span>
                             </div>
+                            <a class="option${spanish ? ' selected' : ''}" data-value="es" lang="es" href="${esAlternate?.getAttribute('href') || BASE_URL + '/es/'}"><img src="${BASE_URL}/assets/img/flags/es.png" alt="" class="flag-icon"><span>${this.getLanguageSelectorLabel('es')}</span></a>
                         </div>
                     </div>
                     <!-- PC nav toggle icon -->
                     <div class="nav-toggle-separator"></div>
-                    <button class="nav-toggle-btn" aria-label="Toggle navigation">
-                    <div class="nav-toggle-icon-wrapper" aria-label="Toggle navigation">
+                    <button class="nav-toggle-btn" aria-label="${menuLabel || 'Menu'}">
+                    <div class="nav-toggle-icon-wrapper" aria-hidden="true">
                         <svg class="nav-toggle-icon open" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M18 3a3 3 0 0 1 2.995 2.824l.005 .176v12a3 3 0 0 1 -2.824 2.995l-.176 .005h-12a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-12a3 3 0 0 1 2.824 -2.995l.176 -.005h12zm0 2h-9v14h9a1 1 0 0 0 .993 -.883l.007 -.117v-12a1 1 0 0 0 -.883 -.993l-.117 -.007zm-4.387 4.21l.094 .083l2 2a1 1 0 0 1 .083 1.32l-.083 .094l-2 2a1 1 0 0 1 -1.497 -1.32l.083 -.094l1.292 -1.293l-1.292 -1.293a1 1 0 0 1 -.083 -1.32l.083 -.094a1 1 0 0 1 1.32 -.083z" />
                         </svg>
@@ -333,6 +373,11 @@ class Navigation {
 
         document.querySelector('#nav-container').innerHTML = navTemplate;
         const mainNavEl = document.querySelector('#nav-container .main-nav');
+        const shareLink = mainNavEl?.querySelector('a[data-nav="share"]');
+        if (shareLink) {
+            shareLink.dataset.shareLang = spanish ? 'es' : currentLang;
+            window.ShareHub?.syncMenuLink();
+        }
         if (mainNavEl) {
             // Prevent first-paint layout shift before nav CSS applies.
             mainNavEl.style.position = 'fixed';
@@ -341,23 +386,26 @@ class Navigation {
         this.initNavScrollThumb();
 
         // sword animation 초기화
-        this.initSwordAnimation();
+
 
         // 로고는 기본 링크 동작을 사용 (중간 클릭/우클릭 메뉴 지원)
 
         // 언어 드롭다운 토글
-        if (!document.querySelector('.selected-option').hasAttribute('data-event-bound')) {
-            document.querySelector('.selected-option').addEventListener('click', (e) => {
+        const languageButton = mainNavEl.querySelector('.selected-option');
+        if (!languageButton.hasAttribute('data-event-bound')) {
+            languageButton.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                const optionsContainer = document.querySelector('.options-container');
-                optionsContainer.classList.toggle('active');
+                const optionsContainer = mainNavEl.querySelector('.options-container');
+                const open = optionsContainer.classList.toggle('active');
+                optionsContainer.inert = !open;
+                e.currentTarget.setAttribute('aria-expanded', String(open));
             });
-            document.querySelector('.selected-option').setAttribute('data-event-bound', 'true');
+            languageButton.setAttribute('data-event-bound', 'true');
         }
 
         // 언어 선택 옵션 이벤트
-        document.querySelectorAll('.language-selector-container .option').forEach(option => {
+        mainNavEl.querySelectorAll('.language-selector-container .option').forEach(option => {
             if (!option.hasAttribute('data-event-bound')) {
                 option.addEventListener('click', function (e) {
                     e.preventDefault();
@@ -367,6 +415,14 @@ class Navigation {
                     const lang = this.getAttribute('data-value');
                     Navigation.selectLanguage(lang, e);
                 });
+                if (option.getAttribute('role') === 'button') {
+                    option.addEventListener('keydown', event => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            option.click();
+                        }
+                    });
+                }
                 option.setAttribute('data-event-bound', 'true');
             }
         });
@@ -436,7 +492,9 @@ class Navigation {
         });
 
         // 활성 페이지 처리
-        if (activePage) {
+        const menuLinks = [...mainNavEl.querySelectorAll('a.nav-section-item')];
+        const matchingLink = menuLinks.find(link => link.pathname === location.pathname);
+        if (matchingLink || activePage) {
             // 이전 data-nav 값과의 호환성 매핑
             const activePageAliases = {
                 'revelations': 'revelations-info',
@@ -455,14 +513,19 @@ class Navigation {
                 'gallery': 'gallery'
             };
 
-            const resolved = activePageAliases.hasOwnProperty(activePage)
+            const resolved = Object.hasOwn(activePageAliases, activePage)
                 ? activePageAliases[activePage]
                 : activePage;
 
-            if (resolved) {
-                const activeItem = document.querySelector(`.nav-section-item[data-nav="${resolved}"]`);
+            if (matchingLink || resolved) {
+                const activeItem = matchingLink || mainNavEl.querySelector(`.nav-section-item[data-nav="${resolved}"]`);
                 if (activeItem) {
                     activeItem.classList.add('active');
+                    const marker = document.createElement('i');
+                    marker.className = 'nav-active-sword';
+                    marker.setAttribute('aria-hidden', 'true');
+                    activeItem.appendChild(marker);
+
                     // 부모 섹션이 접혀있으면 펼치기
                     const parentSection = activeItem.closest('.nav-section');
                     if (parentSection) {
@@ -472,6 +535,8 @@ class Navigation {
                 }
             }
         }
+
+        this.initSwordAnimation();
 
         // 스크롤 이벤트 처리
         let lastScroll = 0;
@@ -650,7 +715,15 @@ class Navigation {
             nav.addEventListener('scroll', updateThumb, { passive: true });
             nav.addEventListener('click', () => requestAnimationFrame(updateThumb));
             nav.addEventListener('mouseenter', updateThumb);
-            nav.addEventListener('mousemove', updateThumb);
+            if ('ResizeObserver' in window) {
+                const observer = new ResizeObserver(updateThumb);
+                observer.observe(nav);
+                for (const child of nav.children) {
+                    if (child !== thumb) observer.observe(child);
+                }
+            } else {
+                nav.addEventListener('mousemove', updateThumb);
+            }
             nav.addEventListener('transitionend', (e) => {
                 if (e.propertyName === 'width') {
                     updateThumb();
@@ -714,6 +787,7 @@ class Navigation {
 
     // 현재 언어 감지 함수
     static getCurrentLanguage() {
+        if (window.__LUFEL_SPANISH_PAGE__) return window.__LUFEL_SPANISH_PAGE__.dataLanguage;
         const pathLang = window.location.pathname.split('/')[1];
         if (['kr', 'en', 'jp', 'cn'].includes(pathLang)) {
             return pathLang;
@@ -751,17 +825,38 @@ class Navigation {
             event.stopImmediatePropagation();
         }
 
-        const safeLang = ['kr', 'en', 'jp', 'cn'].includes(String(lang || '').toLowerCase())
-            ? String(lang).toLowerCase()
-            : 'kr';
+        const requestedLanguage = String(lang || '').toLowerCase();
+        const safeLang = ['kr', 'en', 'jp', 'cn', 'es'].includes(requestedLanguage) ? requestedLanguage : 'kr';
+        try {
+            if (safeLang === 'es') localStorage.setItem('preferredDisplayLanguage', 'es');
+            else localStorage.removeItem('preferredDisplayLanguage');
+            const dataLang = safeLang === 'es' ? 'en' : safeLang;
+            localStorage.setItem('preferredLanguage', dataLang);
+            localStorage.setItem('preferred_language', dataLang);
+        } catch (_) {}
+        if (safeLang === 'es' || window.__LUFEL_SPANISH_PAGE__) {
+            const code = ({kr:'ko', jp:'ja', cn:'zh-CN', en:'en', es:'es'})[safeLang];
+            const link = code && document.querySelector(`link[rel="alternate"][hreflang="${code}"]`);
+            if (!link && code) {
+                window.location.assign(BASE_URL + '/' + safeLang + '/');
+                return;
+            }
+            if (link) {
+                const destination = new URL(link.href);
+                const next = new URL(window.location.href);
+                next.pathname = destination.pathname;
+                next.searchParams.delete('lang');
+                next.searchParams.delete('v');
+                for (const [key, value] of destination.searchParams) next.searchParams.set(key, value);
+                window.location.assign(next.href);
+            }
+            return;
+        }
 
         const optionsContainer = document.querySelector('.options-container');
         if (optionsContainer) {
             optionsContainer.classList.remove('active');
         }
-
-        localStorage.setItem('preferredLanguage', safeLang);
-        localStorage.setItem('preferred_language', safeLang);
 
         const currentUrl = new URL(window.location.href);
         const currentPath = currentUrl.pathname;
@@ -791,61 +886,147 @@ class Navigation {
     }
 
     static initSwordAnimation() {
-        const isPc = () => window.innerWidth > 1440;
-        const cleanupSwordAnimations = () => {
-            document.querySelectorAll('.sword-animation').forEach(el => el.remove());
+        const nav = document.querySelector('.main-nav');
+        const warmMotion = () => {
+            if (desktopSword.matches && !window.gsap) window.loadLufelGSAP?.();
         };
-
-        if (!window.__navSwordCleanupBound) {
-            window.addEventListener('pagehide', cleanupSwordAnimations);
-            window.addEventListener('pageshow', cleanupSwordAnimations);
-            window.addEventListener('beforeunload', cleanupSwordAnimations);
-            window.__navSwordCleanupBound = true;
+        nav.addEventListener('pointerenter', warmMotion, { once: true });
+        nav.addEventListener('focusin', warmMotion, { once: true });
+        if (menuArrival && desktopSword.matches) {
+            const arrival = menuArrival;
+            menuArrival = null;
+            nav.classList.add('nav-arriving');
+            const selected = nav.querySelector('.nav-section-item.active');
+            if (selected) {
+                selected.classList.add('nav-filling');
+                warmMotion();
+                const reveal = () => {
+                    if (selected.isConnected && selected.classList.contains('nav-filling') && desktopSword.matches) {
+                        animateMenuFill(selected);
+                    } else {
+                        selected.classList.remove('nav-filling');
+                    }
+                };
+                const reset = () => selected.classList.remove('nav-filling');
+                window.addEventListener('pagehide', reset, { once: true });
+                if (document.documentElement.hasAttribute('data-page-entrance')) {
+                    document.addEventListener('lufel:entrance-visible', reveal, { once: true });
+                } else requestAnimationFrame(reveal);
+            }
+            requestAnimationFrame(async () => {
+                nav.scrollTop = arrival.scrollTop;
+                await menuTransitionFinished;
+                nav.classList.remove('nav-arriving');
+            });
         }
 
-        const createSwordAnimation = (element, href) => {
-            cleanupSwordAnimations();
+        let pendingMenuUrl;
+        let spinnerTimer;
+        let spinner;
+        const clearSpinner = () => {
+            clearTimeout(spinnerTimer);
+            spinner?.remove();
+            spinner = null;
+        };
+        const waitForDocument = () => {
+            clearSpinner();
+            spinnerTimer = setTimeout(() => {
+                spinner = document.createElement('i');
+                spinner.className = 'nav-loading-spinner';
+                spinner.setAttribute('aria-hidden', 'true');
+                document.body.appendChild(spinner);
+            }, 120);
+        };
+        window.addEventListener('pagehide', clearSpinner);
+        window.addEventListener('pageshow', clearSpinner);
+        window.addEventListener('keydown', event => {
+            if (event.key === 'Escape') clearSpinner();
+        });
+        window.navigation?.addEventListener('navigate', event => {
+            clearSpinner();
+            const isMenuNavigation = !event.destination.sameDocument && event.destination.url === pendingMenuUrl;
+            pendingMenuUrl = null;
+            if (isMenuNavigation) {
+                event.signal.addEventListener('abort', clearSpinner, { once: true });
+                waitForDocument();
+            }
+        });
+        let cancelFlight;
+        nav.addEventListener('click', event => {
+            const link = event.target.closest('a.nav-section-item[href]');
+            if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+                event.shiftKey || event.altKey || link.target || link.origin !== location.origin) return;
+            cancelFlight?.();
+            if (link.classList.contains('active')) return;
+            pendingMenuUrl = link.href;
+            if (!desktopSword.matches) {
+                if (!window.navigation) waitForDocument();
+                return;
+            }
+            event.preventDefault();
+            warmMotion();
 
-            const sword = document.createElement('div');
-            sword.className = 'sword-animation';
-
-            const rect = element.getBoundingClientRect();
-            const navRect = document.querySelector('.main-nav').getBoundingClientRect();
-
-            sword.style.top = `${rect.top + (rect.height - 32) / 2}px`;
-            sword.style.left = `${navRect.left + navRect.width - 48}px`;
-
+            // The target row supplies the exact landing coordinates, even in a scrolled menu.
+            const anchor = document.createElement('i');
+            anchor.className = 'nav-active-sword';
+            anchor.setAttribute('aria-hidden', 'true');
+            link.appendChild(anchor);
+            nav.classList.add('nav-departing');
+            const sword = anchor.cloneNode(false);
+            sword.classList.add('nav-sword-flight');
             document.body.appendChild(sword);
 
-            setTimeout(() => {
-                cleanupSwordAnimations();
-                window.location.href = href;
-            }, 300);
-        };
+            const prefetch = document.createElement('link');
+            prefetch.rel = 'prefetch';
+            prefetch.as = 'document';
+            prefetch.href = link.href;
+            document.head.appendChild(prefetch);
 
-        // nav-section-item sword animation
-        document.querySelectorAll('.nav-section-item').forEach(item => {
-            if (!item.closest('.language-selector-container')) {
-                item.addEventListener('click', function (e) {
-                    if (!this.classList.contains('active')) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        e.stopImmediatePropagation();
-                        const href = this.getAttribute('href');
-
-                        if (isPc() && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                            createSwordAnimation(this, href);
-                        } else {
-                            window.location.href = href;
-                        }
-                    }
-                });
-            }
+            let frame;
+            const positionSword = () => {
+                const rect = anchor.getBoundingClientRect();
+                sword.style.left = rect.left + 'px';
+                sword.style.top = rect.top + 'px';
+                frame = requestAnimationFrame(positionSword);
+            };
+            positionSword();
+            const flight = sword.animate([
+                { transform: 'translate(500px, -500px) rotate(-45deg)' },
+                { transform: 'translate(0, 0) rotate(0deg)' }
+            ], { duration: 150, easing: 'cubic-bezier(0.05, 0, 0.2, 1)', fill: 'forwards' });
+            const cleanup = () => {
+                cancelAnimationFrame(frame);
+                flight.cancel();
+                sword.remove();
+                anchor.remove();
+                prefetch.remove();
+                nav.classList.remove('nav-departing', 'nav-landed');
+                window.removeEventListener('pagehide', cleanup);
+                window.removeEventListener('keydown', onEscape);
+                cancelFlight = null;
+                departingMenuUrl = null;
+            };
+            const onEscape = event => { if (event.key === 'Escape') cleanup(); };
+            cancelFlight = cleanup;
+            window.addEventListener('keydown', onEscape);
+            window.addEventListener('pagehide', cleanup, { once: true });
+            flight.finished.then(() => {
+                if (cancelFlight !== cleanup) return;
+                cancelAnimationFrame(frame);
+                nav.classList.add('nav-landed');
+                departingMenuUrl = link.href;
+                try {
+                    sessionStorage.setItem('lufel-nav-arrival', JSON.stringify({ url: link.href, scrollTop: nav.scrollTop }));
+                } catch (_) { }
+                if (!window.navigation) waitForDocument();
+                location.assign(link.href);
+            }, () => {});
         });
     }
 
     // Footer 번역 함수
     static updateFooterTranslation() {
+        if (window.__LUFEL_SPANISH_PAGE__) return;
         const currentLang = Navigation.getCurrentLanguage();
 
         const footerTranslations = {
@@ -889,3 +1070,50 @@ class Navigation {
         }
     }
 }
+
+// Animate only the selected row's paint; text, sword and hit target stay in place.
+function animateMenuFill(link) {
+    link.classList.add('nav-filling');
+    const fill = document.createElement('i');
+    fill.className = 'nav-selection-fill';
+    fill.setAttribute('aria-hidden', 'true');
+    link.prepend(fill);
+    const clear = () => {
+        fill.remove();
+        link.classList.remove('nav-filling');
+    };
+    // Run the quadratic ease-out on the compositor while the new page initializes.
+    const tween = fill.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
+        duration: 300, easing: 'cubic-bezier(0.333333, 0.666667, 0.666667, 1)', fill: 'forwards'
+    });
+    tween.onfinish = tween.oncancel = clear;
+}
+
+const desktopSword = matchMedia('(min-width: 1441px) and (prefers-reduced-motion: no-preference)');
+let departingMenuUrl;
+let menuArrival;
+let menuTransitionFinished;
+try {
+    const arrival = JSON.parse(sessionStorage.getItem('lufel-nav-arrival'));
+    sessionStorage.removeItem('lufel-nav-arrival');
+    if (arrival?.url === location.href && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+        menuArrival = arrival;
+    }
+} catch (_) { }
+
+window.addEventListener('pageswap', event => {
+    if (event.viewTransition && (!departingMenuUrl || departingMenuUrl !== event.activation?.entry?.url || document.querySelector('.nav-loading-spinner'))) {
+        event.viewTransition.skipTransition();
+    }
+});
+window.addEventListener('pagereveal', event => {
+    if (!event.viewTransition) return;
+    menuTransitionFinished = event.viewTransition.finished;
+    const root = document.documentElement;
+    if (root.hasAttribute('data-page-entrance')) {
+        root.classList.add('nav-transition-waiting');
+        const reveal = () => root.classList.remove('nav-transition-waiting');
+        document.addEventListener('lufel:entrance-visible', reveal, { once: true });
+        setTimeout(reveal, 120);
+    }
+});

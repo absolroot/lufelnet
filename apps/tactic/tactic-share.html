@@ -15,14 +15,17 @@ sitemap: false
     (function () {
       var params = new URLSearchParams(window.location.search || '');
       var lang = String(params.get('lang') || '').toLowerCase();
-      var target = (lang === 'kr' || lang === 'en' || lang === 'jp' || lang === 'cn')
+      if (!lang) {
+        try { if (localStorage.getItem('preferredDisplayLanguage') === 'es') lang = 'es'; } catch (_) {}
+      }
+      var target = ['kr', 'en', 'jp', 'cn', 'es'].includes(lang)
         ? ('/' + lang + '/tactic/library/')
         : '/tactic/library/';
 
       params.delete('lang');
       params.delete('v');
       var query = params.toString();
-      window.location.replace(target + (query ? ('?' + query) : ''));
+      window.location.replace('{{ site.baseurl }}' + target + (query ? ('?' + query) : '') + window.location.hash);
     })();
   </script>
   <noscript><meta http-equiv="refresh" content="0; url=/tactic/library/"></noscript>

@@ -1,0 +1,75 @@
+{
+  "role": "Apoyo defensivo con escudos",
+  "review": {
+    "review": "Miyu es una navegante que **protege al equipo con escudos y aumentos de Defensa**. Su atributo principal es la Defensa. Ayuda a sobrevivir a golpes fuertes, aunque se usa poco en los combates que premian el daño.\n\n**Yusuke Kitagawa** aprovecha tanto sus escudos como los aumentos de Defensa para infligir más daño. También puedes recurrir a Miyu en combates cortos si el equipo necesita protección adicional para sobrevivir.",
+    "pros": [
+      "Los escudos y los aumentos de Defensa ayudan al equipo a sobrevivir.",
+      "Puede otorgar puntos de derribo a un aliado."
+    ],
+    "cons": [
+      "Aumenta poco el daño de sus aliados.",
+      "Sus habilidades tardan en volver a estar disponibles."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Canto de la Sirenita",
+      "description": "Otorga a todos los aliados un escudo equivalente al 29.3%/29.3%/31.6%/31.6% de la Defensa de Miyu + 1110/1330/1437/1657 durante 2 turnos y restaura 4 SP. Cuando se rompe el escudo de un aliado, el tiempo de recarga se reduce en 1 acción.\nRecarga: 8 acciones aliadas."
+    },
+    "skill2": {
+      "name": "Bendición de Poseidón",
+      "description": "Otorga a un aliado un escudo equivalente al 67.2%/67.2%/72.6%/72.6% de la Defensa de Miyu + 2542/3042/3290/3790 y reduce un 20%/20%/20%/20% el daño que recibe por su debilidad durante 2 turnos. Le concede 2 puntos de derribo y 2 acumulaciones de Concha Marina.\nRecarga: 8 acciones aliadas."
+    },
+    "skill3": {
+      "name": "Marea de Sueños",
+      "description": "Otorga a todos los aliados un escudo durante 3 turnos. Su valor es el 33.2%/33.2%/35.9%/35.9% de la Defensa de Miyu + 1259/1509/1629/1879, más el número de acumulaciones de Concha Marina del equipo multiplicado por (6.9%/6.9%/7.5%/7.5% de la Defensa de Miyu + 260/260/336/336).\nSi un aliado tiene al menos 4 acumulaciones, su daño aumenta un 2.0%/2.0%/2.2%/2.2% por cada una. Este aumento dura 3 turnos o hasta que se rompa el escudo. Después, pierde 2 acumulaciones.\nRecarga: 12 acciones aliadas."
+    },
+    "skill_highlight": {
+      "name": "Mejora de atributos",
+      "description": "Aumenta los atributos de todos los aliados en una cantidad equivalente al 15% del atributo correspondiente de Miyu."
+    },
+    "passive1": {
+      "name": "Olas Susurrantes",
+      "description": "Por cada acumulación de Concha Marina del equipo, la potencia de los escudos aumenta un 1.0%."
+    },
+    "passive2": {
+      "name": "¡Te protegeré!",
+      "description": "Cada acumulación de Concha Marina aumenta la Defensa de su portador un 3.6%."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Sonar submarino",
+      "skill_name": "Barrera de Eco",
+      "description": "Aumenta la potencia de los escudos un 8.7%/8.7%/11.3%/11.3%/13.9%/13.9%/16.5% y la Defensa de los aliados protegidos por un escudo un 24.0%/31.0%/31.0%/38.0%/38.0%/45.0%/45.0%."
+    },
+    "weapon5-1": {
+      "name": "Efimeralidad",
+      "skill_name": "Llamada de las Profundidades",
+      "description": "Aumenta la Defensa un 45.0%/45.0%/59.0%/59.0%/73.0%/73.0%/87.0%. Al usar una habilidad, otorga 1 acumulación de Concha Marina al objetivo principal. Cada acumulación otorgada aumenta el Ataque un 3.0%/4.0%/4.0%/5.0%/5.0%/6.0%/6.0% y la Defensa un 3.0%/4.0%/4.0%/5.0%/5.0%/6.0%/6.0% durante 2 turnos."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Cuando Miyu otorga un escudo, concede también 1 acumulación de Concha Marina al aliado, hasta un máximo de 6. Al ganar una acumulación, el escudo recibido aumenta un 1% por cada acumulación. Al alcanzar los siguientes umbrales, se activan efectos según el nivel de Miyu (1/50/70 o superior).\n2 acumulaciones: la Defensa aumenta un 8%/12%/16%.\n4 acumulaciones: el Ataque aumenta un 8%/12%/16%.\n6 acumulaciones: la Defensa aumenta un 12%/18%/24%.",
+    "r1_detail": "Al inicio del combate, otorga 1 acumulación de Concha Marina a todo el equipo.",
+    "r2_detail": "Cuando un aliado queda por debajo del 30% de sus PS, le otorga un escudo equivalente al 28% de la Defensa de Miyu + 660 durante 2 turnos. Solo puede activarse una vez por combate.",
+    "r3_detail": "Aumenta en 2 los niveles de Canto de la Sirenita y Bendición de Poseidón.",
+    "r4_detail": "Cuando un aliado usa un HIGHLIGHT o una Teúrgia, le otorga un escudo equivalente al 16% de la Defensa de Miyu + 480 durante 2 turnos.",
+    "r5_detail": "Aumenta en 2 el nivel de Marea de Sueños.",
+    "r6_detail": "El máximo de acumulaciones de Concha Marina aumenta a 8. Al alcanzar 8 acumulaciones, el daño aumenta un 20%.",
+    "r0": "Guardián del Mar",
+    "r1": "Danza de Marionetas",
+    "r2": "¡Para mi gran hermano!",
+    "r3": "Autonomía",
+    "r4": "Persiguiendo Sueños",
+    "r5": "Artista Callejero",
+    "r6": "Fugitivo"
+  },
+  "party": {
+    "friends": {
+      "0": {
+        "comment": "Los escudos y los aumentos de Defensa de Miyu ayudan a Yusuke a infligir más daño."
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {% assign calc_scripts = 'critical-data.js,boss.js,defense-data.js,defense-mutually-exclusive-rules.js' | split: ',' %}
 {% assign translation_lang = page.language | default: 'kr' %}
 {% assign translation_path = '/i18n/pages/tactic-maker/' | append: translation_lang | append: '.js' %}
-{% if site.data.asset_versions.files[translation_path] %}
+{% if page.language != 'es' and site.data.asset_versions.files[translation_path] %}
 <script defer src="{{ site.baseurl }}{{ translation_path }}?h={{ site.data.asset_versions.files[translation_path] }}"></script>
 {% endif %}
 <script>
@@ -15,13 +15,13 @@
     var path = String(window.location.pathname || '/');
     var lowerPath = path.toLowerCase();
 
-    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn)(\/|$)/);
+    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     var pathLang = pathLangMatch ? pathLangMatch[1] : '';
     var queryLang = String(params.get('lang') || '').toLowerCase();
-    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn'].indexOf(queryLang) !== -1 ? queryLang : '');
+    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn', 'es'].indexOf(queryLang) !== -1 ? queryLang : '');
 
     var isLegacyRoot = /^\/tactic-maker\/?$/.test(lowerPath);
-    var isCanonicalPath = /^\/(kr|en|jp|cn)\/tactic-maker\/?$/.test(lowerPath);
+    var isCanonicalPath = /^\/(kr|en|jp|cn|es)\/tactic-maker\/?$/.test(lowerPath);
 
     if (isLegacyRoot && effectiveLang) {
         window.__SEO_PATH_LANG__ = effectiveLang;
@@ -29,7 +29,7 @@
         params.delete('v');
         var remainingLegacy = params.toString();
         var canonicalFromLegacy = '/' + effectiveLang + '/tactic-maker/';
-        history.replaceState(null, '', canonicalFromLegacy + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', canonicalFromLegacy + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -41,7 +41,7 @@
         var remainingCanonical = params.toString();
         var canonicalPath = '/' + pathLang + '/tactic-maker/';
         if (path !== canonicalPath || before !== remainingCanonical) {
-            history.replaceState(null, '', canonicalPath + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', canonicalPath + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -49,7 +49,7 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/tactic-maker/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/tactic-maker/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
@@ -58,13 +58,23 @@
 window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
 </script>
 {% endif %}
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] | default: page.alternate_urls.first[1] }}" />
 {% endif %}
 
+{% include nature-skill-sources.html %}
+{% if page.language == 'es' %}
+<script>
+window.tacticSpanishNames = {
+    personas: {{ site.data.persona_es_names | jsonify }},
+    weapons: {{ site.data.wonder_weapon_es | jsonify }}
+};
+</script>
+<script src="{{ site.baseurl }}/data/es/revelations/revelations.js?h={{ site.data.asset_versions.files['/data/es/revelations/revelations.js'] }}"></script>
+{% endif %}
 {% include supabase-config.html %}
 
 <!-- Force Rebuild -->
@@ -82,7 +92,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
     </div>
 
     <div class="navigation-path">
-        <a href="../../" data-i18n="home">-</a>
+        <a href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}../../{% endif %}" data-i18n="home">-</a>
         <span class="separator">/</span>
         <span class="current-page" data-i18n="navPath">-</span>
     </div>
@@ -116,7 +126,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
         <!-- Secondary row: Other tool buttons -->
         <div class="sheet-status-secondary">
             <span id="autoSaveStatus" class="auto-save-status hidden"></span>
-            <button id="btnAutoSave" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="임시저장" data-i18n-tooltip="autoSave">
+            <button id="btnAutoSave" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="임시저장" data-i18n-tooltip="autoSave" data-i18n-aria="autoSave">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
@@ -124,14 +134,14 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
                     <polyline points="7 3 7 8 15 8"/>
                 </svg>
             </button>
-            <button id="btnReset" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="초기화" data-i18n-tooltip="resetData">
+            <button id="btnReset" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="초기화" data-i18n-tooltip="resetData" data-i18n-aria="resetData">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
                     <path d="M3 3v5h5"/>
                 </svg>
             </button>
-            <button id="btnImport" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="가져오기" data-i18n-tooltip="import">
+            <button id="btnImport" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="가져오기" data-i18n-tooltip="import" data-i18n-aria="import">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none"
                     stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 21V9" />
@@ -139,7 +149,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
                     <path d="M5 3h14" />
                 </svg>
             </button>
-            <button id="btnExport" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="내보내기" data-i18n-tooltip="export">
+            <button id="btnExport" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="내보내기" data-i18n-tooltip="export" data-i18n-aria="export">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none"
                     stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 3v12" />
@@ -147,7 +157,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
                     <path d="M5 21h14" />
                 </svg>
             </button>
-            <button id="btnShare" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="공유" data-i18n-tooltip="share">
+            <button id="btnShare" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="공유" data-i18n-tooltip="share" data-i18n-aria="share">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="18" cy="5" r="3"></circle>
@@ -157,14 +167,14 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
                     <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
                 </svg>
             </button>
-            <button id="btnCapture" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="캡처" data-i18n-tooltip="capture">
+            <button id="btnCapture" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="캡처" data-i18n-tooltip="capture" data-i18n-aria="capture">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
                     <circle cx="12" cy="13" r="4" />
                 </svg>
             </button>
-            <button id="btnSettings" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="설정" data-i18n-tooltip="settings">
+            <button id="btnSettings" class="btn-refresh btn-storage btn-icon-hover" type="button" data-tooltip="설정" data-i18n-tooltip="settings" data-i18n-aria="settings">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path
@@ -361,6 +371,7 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
 <!-- Data Scripts (Persona) -->
 <script defer src="{{ site.baseurl }}/data/kr/wonder/weapons.js?h={{ site.data.asset_versions.files['/data/kr/wonder/weapons.js'] }}"></script>
 <script defer src="{{ site.baseurl }}/data/kr/wonder/skills.js?h={{ site.data.asset_versions.files['/data/kr/wonder/skills.js'] }}"></script>
+{% if page.language == 'es' %}<script defer src="{{ site.baseurl }}/data/es/wonder/skills.js?h={{ site.data.asset_versions.files['/data/es/wonder/skills.js'] }}"></script>{% endif %}
 <script src="{{ site.baseurl }}/data/persona/index.js?h={{ site.data.asset_versions.files['/data/persona/index.js'] }}"></script>
 <script src="{{ site.baseurl }}/data/persona/order.js?h={{ site.data.asset_versions.files['/data/persona/order.js'] }}"></script>
 <script src="{{ site.baseurl }}/data/persona/nonorder.js?h={{ site.data.asset_versions.files['/data/persona/nonorder.js'] }}"></script>
@@ -380,10 +391,9 @@ window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
 <script type="importmap">
     {
         "imports": {
-            "{{ site.baseurl }}/apps/tactic-maker/js/ui-critical-card.js": "{{ site.baseurl }}/apps/tactic-maker/js/ui-critical-card.js?h={{ site.data.asset_versions.files['/apps/tactic-maker/js/ui-critical-card.js'] }}",
-            "{{ site.baseurl }}/apps/tactic-maker/js/capture.js": "{{ site.baseurl }}/apps/tactic-maker/js/capture.js?h={{ site.data.asset_versions.files['/apps/tactic-maker/js/capture.js'] }}",
-            "{{ site.baseurl }}/apps/tactic-maker/js/data-loader.js": "{{ site.baseurl }}/apps/tactic-maker/js/data-loader.js?h={{ site.data.asset_versions.files['/apps/tactic-maker/js/data-loader.js'] }}",
-            "{{ site.baseurl }}/apps/tactic-maker/js/need-stat-state.js": "{{ site.baseurl }}/apps/tactic-maker/js/need-stat-state.js?h={{ site.data.asset_versions.files['/apps/tactic-maker/js/need-stat-state.js'] }}"
+            {% assign maker_modules = 'ui-critical-card,capture,data-loader,need-stat-state,ui-tactic,ui-party,ui-wonder,import-export,miku-music,ui-persona-modal' | split: ',' %}
+            {% for module in maker_modules %}{% assign module_path = '/apps/tactic-maker/js/' | append: module | append: '.js' %}
+            "{{ site.baseurl }}{{ module_path }}": "{{ site.baseurl }}{{ module_path }}?h={{ site.data.asset_versions.files[module_path] }}"{% unless forloop.last %},{% endunless %}{% endfor %}
         }
     }
 </script>

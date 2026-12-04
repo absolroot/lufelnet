@@ -1,0 +1,74 @@
+{
+  "battleEntryStats": "· Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones 50 (o superior) / Calificación de la Guarida de los Ladrones  / Pasiva 24 %",
+  "role": "Defensor que protege al equipo con escudos",
+  "review": {
+    "review": "Masaki fue el primer defensor de 5★ del juego y destaca entre los personajes permanentes. Sus escudos permiten al equipo **sobrevivir a los combates más difíciles**. Con su pasiva aumenta la Defensa de los aliados protegidos, y sus habilidades la refuerzan aún más.\n\nAl pertenecer al grupo permanente, resulta más fácil ir consiguiendo copias y aprovechar las mejoras que obtiene con los niveles de Conciencia. En la versión global recibió varias mejoras que podrían ampliar su utilidad en combates de puntuación.",
+    "pros": [
+      "Otorga escudos potentes.",
+      "Aumenta la Defensa y el daño de los aliados."
+    ],
+    "cons": [
+      "Su especialidad es proteger al equipo, por lo que destaca en contenido competitivo solo en determinadas situaciones."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Enredaderas Gélidas",
+      "description": "Inflige daño de Hielo al objetivo principal equivalente al 149.2%/164.5%/158.4%/173.7% de la Defensa de Masaki y al resto de los enemigos equivalente al 44.8%/49.4%/47.6%/52.1%. Tiene un 97.6%/97.6%/103.6%/103.6% de probabilidad de causar Congelación al objetivo principal y obtiene 2 acumulaciones de Heroísmo. Con Jardín de Promesas activo, por cada 600 puntos de Defensa de Masaki, el objetivo principal recibe un 2% más de daño (hasta un 19.5%/21.5%/20.7%/22.7%), pero Masaki solo obtiene 1 acumulación de Heroísmo."
+    },
+    "skill2": {
+      "name": "Juramento de Escarcha",
+      "description": "Otorga a un aliado un escudo de Protección del Caballero equivalente al 22.8%/22.8%/24.2%/24.2% de la Defensa de Masaki + 650/790/799/939. Durante 2 turnos, aumenta la Defensa del aliado en un 20% de la de Masaki (hasta 1220/1345/1295/1420 puntos). Si el objetivo tiene más del 60% de sus PS, su probabilidad de recibir ataques enemigos aumenta un 50%. Al inicio del siguiente turno de Masaki, el mismo objetivo recibe otro escudo de Protección del Caballero. Con Jardín de Promesas activo, la potencia de ese escudo aumenta un 25% durante 2 turnos."
+    },
+    "skill3": {
+      "name": "Fortaleza Invernal",
+      "description": "Otorga a todo el equipo un escudo de Protección del Caballero equivalente al 12% de la Defensa de Masaki + 120/240/360 (según su nivel: 1/50/70) y otro de Resolución del Caballero equivalente al 49.2%/49.2%/52.2%/52.2% de su Defensa + 1400/1702/1721/2024. Además, durante 2 turnos, otorga 1 punto de derribo a todos los aliados y aumenta su daño un 2.9% por cada 300 puntos de Defensa de Masaki, hasta un 56.6%/62.4%/60.1%/65.9%."
+    },
+    "skill_highlight": {
+      "description": "Otorga a todos los aliados un escudo de Resolución del Caballero equivalente al 59.0%/59.0%/62.7%/62.7% de la Defensa de Masaki + 1681/2044/2066/2429 y reduce el daño que reciben un 31.9%/35.2%/33.9%/37.1% durante 2 turnos."
+    },
+    "passive1": {
+      "name": "Escudo del Caballero Floral",
+      "description": "Los aliados con un escudo de Masaki obtienen un 24.0% más de Defensa y un 48.0% más de resistencia a dolencias."
+    },
+    "passive2": {
+      "name": "Devoción del Caballero Flor",
+      "description": "Mientras Masaki esté en combate, cuando un aliado resiste Maldición, una dolencia elemental o una dolencia mental, obtiene 1, 2 o 3 acumulaciones de mejora, respectivamente. Cada acumulación aumenta un 10.0% el daño del aliado durante 2 turnos. Se acumula hasta 3 veces. Con 3 acumulaciones, su daño crítico también aumenta un 20.0% durante 2 turnos."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Spina Caritatis",
+      "skill_name": "Zarza compasiva",
+      "description": "Aumenta la potencia de los escudos un 8.7%/8.7%/11.3%/11.3%/13.9%/13.9%/16.5%. Además, los escudos que Masaki otorga a aliados con menos del 60% de sus PS aumentan un 13.7%/17.8%/17.8%/21.9%/21.9%/26.0%/26.0%."
+    },
+    "weapon5-1": {
+      "name": "Espina Sacramenti",
+      "skill_name": "Zarza del Juramento",
+      "description": "Aumenta la Defensa un 45.0%/45.0%/59.0%/59.0%/73.0%/73.0%/87.0% y la potencia del escudo de Protección del Caballero un 30.0%/40.0%/40.0%/50.0%/50.0%/60.0%/60.0%. Cada escudo de Protección del Caballero otorgado aumenta el daño que inflige el objetivo un 8.0%/10.5%/10.5%/13.0%/13.0%/15.5%/15.5%. Se acumula hasta 2 veces."
+    }
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Los escudos y la Defensa que otorga Masaki aumentan el daño que inflige Yusuke."
+      }
+    ]
+  },
+  "ritual": {
+    "r0_detail": "Al comienzo de la batalla, otorga a todos los aliados 1 escudo de Protección del Caballero equivalente al 12% de la Defensa de Ashiya + 120/240/360 (el efecto cambia al Nv. 1/50/70, respectivamente).\nCuando un aliado con Protección del Caballero recibe un ataque, otorga a Ashiya 1 acumulación de Heroísmo (hasta 2 acumulaciones en 1 turno). El Heroísmo se puede acumular hasta 4 veces.\nAl inicio del turno, si Heroísmo tiene 4 acumulaciones, gasta 4 acumulaciones de Heroísmo para ganar Jardín de Promesas y otorgar Protección del Caballero de nuevo a todos los aliados.",
+    "r1_detail": "Al comienzo de la batalla, gana 3 acumulaciones de Heroísmo. Jardín de Promesas requiere 3 acumulaciones de Heroísmo para activarse.\nAumenta la tasa de perforación del grupo en un 20%.",
+    "r2_detail": "Aumenta la Defensa en un 15%, el daño infligido en un 15% y el daño crítico en un 10% por cada escudo de Protección del Caballero. Este efecto se puede acumular hasta 2 veces.\nCuando el efecto de Protección del caballero termina, restaura los PS del aliado objetivo en un 20% del escudo restante.",
+    "r3_detail": "Aumenta los niveles de habilidad de las Enredaderas Gélidas y la Fortaleza Invernal en 3.",
+    "r4_detail": "Mejora el HIGHLIGHT. Aumenta el escudo otorgado al grupo en un 30% (dura 2 turnos).",
+    "r5_detail": "Aumenta los niveles de Juramento de Escarcha y Tácticas de Ladrón en 3.",
+    "r6_detail": "Al ganar Jardín de Promesas, gana Compostura durante 3 turnos.\nCompostura: Aumenta la probabilidad crítica del grupo en un 15%.",
+    "r0": "Noble Caballero de las Flores",
+    "r1": "Floriografía: Freesia",
+    "r2": "Floriografía: Gerbera",
+    "r3": "Caballero de Corazón de Hielo Benévolo",
+    "r4": "Floriografía: Manzanilla",
+    "r5": "Floriografía: Gentiana",
+    "r6": "Amistad de Corazón Verdadero"
+  }
+}

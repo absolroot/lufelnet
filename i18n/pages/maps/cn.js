@@ -41,6 +41,7 @@ window.I18N_PAGE_MAPS_CN = {
     "seoDefaultTitle": "P5X 地图 - 路菲尔网",
     "seoDefaultDescription": "P5X 地图查看器。查看宫殿与印象空间的所有地图。",
     "seoMapDescriptionTemplate": "{path} 地图信息。查看 P5X 宫殿与印象空间的详细地图。",
+    "elements": {"물리": "物理", "총격": "射击", "화염": "火焰", "빙결": "冰冻", "전격": "电击", "질풍": "疾风", "염동": "念动", "핵열": "核热", "축복": "祝福", "주원": "诅咒"},
     "adaptLabels": {
         "Weak": {
             "text": "弱",

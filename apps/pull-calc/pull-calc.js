@@ -233,6 +233,7 @@ function getI18nText(key, fallback) {
 }
 
 function getCurrentPullCalcLanguage() {
+    if (window.__LUFEL_SPANISH_PAGE__) return 'es';
     const supportedLangs = ['kr', 'en', 'jp', 'cn'];
     const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)(\/|$)/i);
     if (pathMatch) {
@@ -272,6 +273,11 @@ function getCurrentPullCalcLanguage() {
 function buildPullCalcCharacterDetailHref(characterName, lang) {
     const safeName = String(characterName || '').trim();
     if (!safeName) return '#';
+    if (lang === 'es') {
+        const slug = window.LanguageRouter?.resolveCharacterSlug(safeName);
+        if (slug) return `/${window.spanishPullCharacterSlugs?.has(slug) ? 'es' : 'en'}/character/${slug}/`;
+        lang = 'en';
+    }
 
     const safeLang = ['kr', 'en', 'jp', 'cn'].includes(String(lang || '').toLowerCase())
         ? String(lang).toLowerCase()
@@ -289,6 +295,7 @@ function buildPullCalcCharacterDetailHref(characterName, lang) {
     return `${url.pathname}${url.search}`;
 }
 function updatePullCalcSEOTags(lang = null) {
+    if (window.__LUFEL_SPANISH_PAGE__) return;
     if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
         window.SeoEngine.setContextHint({
             domain: 'pull-calc',
@@ -475,6 +482,7 @@ class PullSimulator {
      */
     formatDateShort(dateObj) {
         if (!dateObj) return '';
+        if (window.__LUFEL_SPANISH_PAGE__) return new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(dateObj);
         return `${dateObj.getUTCMonth() + 1}/${dateObj.getUTCDate()}`;
     }
 
@@ -517,6 +525,7 @@ class PullSimulator {
     }
 
     getLang() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'es';
         if (typeof getCurrentLang === 'function') {
             return getCurrentLang();
         }
@@ -531,6 +540,7 @@ class PullSimulator {
     }
 
     applyI18n() {
+        this.updatePityDisplay();
         const pageTitleEl = document.getElementById('page-title');
         if (pageTitleEl) pageTitleEl.textContent = t('pageTitle');
 
@@ -802,11 +812,12 @@ class PullSimulator {
     }
 
     updatePityDisplay() {
+        const unit = (['en', 'es'].includes(this.getLang()) ? ' ' : '') + this.t('pulls');
         const charMedianValue = document.getElementById('charMedianValue');
-        if (charMedianValue) charMedianValue.textContent = `${this.charPityStats.median}${this.t('pulls')}`;
+        if (charMedianValue) charMedianValue.textContent = `${this.charPityStats.median}${unit}`;
 
         const weaponMedianValue = document.getElementById('weaponMedianValue');
-        if (weaponMedianValue) weaponMedianValue.textContent = `${this.weaponPityStats.median}${this.t('pulls')}`;
+        if (weaponMedianValue) weaponMedianValue.textContent = `${this.weaponPityStats.median}${unit}`;
     }
 
     initializeMustReadAccordion() {
@@ -1117,6 +1128,7 @@ class PullSimulator {
 
 
     formatNumber(num) {
+        if (window.__LUFEL_SPANISH_PAGE__) return num.toLocaleString('es-ES');
         return num.toLocaleString();
     }
 
@@ -1606,10 +1618,10 @@ class PullSimulator {
 
         let metaHtml = '';
         if (position) {
-            metaHtml += `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/직업_${position}.png`, '16px')} alt="${position}" onerror="this.style.display='none'">`;
+            metaHtml += `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/직업_${position}.png`, '16px')} alt="${window.__LUFEL_SPANISH_PAGE__ ? (window.I18nService?.translateTerm(position) || position) : position}" onerror="this.style.display='none'">`;
         }
         if (element) {
-            metaHtml += `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/속성_${element}.png`, '16px')} alt="${element}" onerror="this.style.display='none'">`;
+            metaHtml += `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/속성_${element}.png`, '16px')} alt="${window.__LUFEL_SPANISH_PAGE__ ? (window.I18nService?.translateTerm(element) || element) : element}" onerror="this.style.display='none'">`;
         }
 
         let daysText = '';
@@ -1732,7 +1744,7 @@ class PullSimulator {
 
         return `
             <div class="char-card ${isSelected ? 'selected' : ''} ${isReleased ? 'released' : ''} ${isPlaceholder ? 'planner-placeholder' : ''} ${isSpoilerHidden ? 'planner-spoiler' : ''}"
-                 data-character="${charName}" data-version="${version}" data-date="${date}" ${isSpoilerHidden ? 'aria-label="Spoiler hidden"' : ''}>
+                 data-character="${charName}" data-version="${version}" data-date="${date}" ${isSpoilerHidden ? (window.__LUFEL_SPANISH_PAGE__ ? 'aria-label="Contenido adelantado oculto"' : 'aria-label="Spoiler hidden"') : ''}>
                 ${avatarHtml}
                 <div class="char-info">
                     <div class="char-name">${displayName}</div>
@@ -1756,6 +1768,7 @@ class PullSimulator {
             return charName;
         }
         const lang = this.getLang();
+        if (lang === 'es') return window.LufelSpanishNames?.character(charData.name_en || charName) || charData.name_en || charName;
         if (lang === 'en' && charData.name_en) return charData.name_en;
         if (lang === 'jp' && charData.name_jp) return charData.name_jp;
         return charData.name || charName;

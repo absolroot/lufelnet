@@ -14,6 +14,7 @@
 
   // Source map helper
   function getSourceMapValue(rawSource) {
+    if (window.__LUFEL_SPANISH_PAGE__) return window.I18N_PAGE_WONDER_WEAPON_ES?.sourceMap?.[rawSource] || rawSource;
     if (typeof window.t === 'function') {
       const sourceMap = window.t('sourceMap', null);
       if (sourceMap && typeof sourceMap === 'object') {
@@ -40,12 +41,17 @@
   }
 
   function updateSelectedWeaponSeoTitle(krName) {
-    const lang = (typeof LanguageRouter !== 'undefined' && LanguageRouter)
-      ? LanguageRouter.getCurrentLanguage()
-      : getPathLanguageHint();
+    const lang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : (window.LanguageRouter?.getCurrentLanguage() || getPathLanguageHint());
     const displayName = getLocalizedName(krName, lang) || krName;
     const slugEntry = getWeaponSlugEntry(krName);
     const entityKey = slugEntry.slug || krName;
+    Navigation.syncDetailLanguages('wonder-weapon', slugEntry.slug, window.wonderWeaponSpanishNames?.has(krName));
+    if (lang === 'es') {
+      const path = getCanonicalWeaponPath(krName);
+      window.SeoEngine?.updateSpanishPage?.(path, displayName + ' · Dagas de Wonder | LufelNet',
+        'Consulta los efectos, los fragmentos y los niveles de mejora de ' + displayName + ' en Persona 5: The Phantom X.');
+      return;
+    }
 
     if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
       window.SeoEngine.setContextHint({
@@ -139,7 +145,7 @@
 
   function resolveWeaponFromDetailPath(pathname) {
     const path = String(pathname || '');
-    const match = path.match(/^\/(?:(kr|en|jp|cn)\/)?wonder-weapon\/([^/]+)\/?$/i);
+    const match = path.match(/^\/(?:(kr|en|jp|cn|es)\/)?wonder-weapon\/([^/]+)\/?$/i);
     if (!match) return '';
 
     const slugToken = normalizeWeaponToken(match[2]).toLowerCase();
@@ -198,11 +204,12 @@
       const kr = normalizeWeaponToken(krName);
       const en = normalizeWeaponToken(entry?.name_en || '');
       const jp = normalizeWeaponToken(entry?.name_jp || '');
+      const es = normalizeWeaponToken(window.wonderWeaponSpanish?.[krName]?.name || '');
       const slugEntry = getWeaponSlugEntry(krName);
       const stableSlug = normalizeWeaponToken(slugEntry.slug);
       const stableAliases = slugEntry.aliases;
       const enSlug = slugifyWeaponName(en);
-      if (kr.toLowerCase() === tokenLower || en.toLowerCase() === tokenLower || jp.toLowerCase() === tokenLower) {
+      if (kr.toLowerCase() === tokenLower || en.toLowerCase() === tokenLower || jp.toLowerCase() === tokenLower || es.toLowerCase() === tokenLower) {
         return krName;
       }
       if (stableSlug && tokenLower === stableSlug.toLowerCase()) {
@@ -220,13 +227,14 @@
 
   function isWonderWeaponDetailPath(pathname) {
     const path = String(pathname || '').toLowerCase();
-    if (/^\/(kr|en|jp|cn)\/wonder-weapon\/[^/]+\/?$/.test(path)) return true;
+    if (/^\/(kr|en|jp|cn|es)\/wonder-weapon\/[^/]+\/?$/.test(path)) return true;
     if (/^\/wonder-weapon\/[^/]+\/?$/.test(path)) return true;
     return false;
   }
 
   function getPathLanguageHint() {
     const pathname = String(window.location.pathname || '').toLowerCase();
+    if (pathname.startsWith('/es/')) return 'es';
     if (pathname.startsWith('/cn/')) return 'cn';
     if (pathname.startsWith('/en/')) return 'en';
     if (pathname.startsWith('/jp/')) return 'jp';
@@ -237,14 +245,14 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     const langParam = String(urlParams.get('lang') || '').toLowerCase();
-    if (langParam === 'kr' || langParam === 'en' || langParam === 'jp' || langParam === 'cn') return langParam;
+    if (langParam === 'es' || langParam === 'kr' || langParam === 'en' || langParam === 'jp' || langParam === 'cn') return langParam;
     return 'kr';
   }
 
   function isWonderWeaponRootPath(pathname) {
     const path = String(pathname || '').toLowerCase();
     if (/^\/wonder-weapon\/?$/.test(path)) return true;
-    if (/^\/(kr|en|jp|cn)\/wonder-weapon\/?$/.test(path)) return true;
+    if (/^\/(kr|en|jp|cn|es)\/wonder-weapon\/?$/.test(path)) return true;
     return false;
   }
 
@@ -253,11 +261,12 @@
     if (pathname.startsWith('/kr/')) return 'kr';
     if (pathname.startsWith('/en/')) return 'en';
     if (pathname.startsWith('/jp/')) return 'jp';
+    if (pathname.startsWith('/es/')) return 'es';
     if (pathname.startsWith('/cn/')) return 'cn';
 
     const urlParams = new URLSearchParams(window.location.search);
     const langParam = String(urlParams.get('lang') || '').toLowerCase();
-    if (langParam === 'kr' || langParam === 'en' || langParam === 'jp' || langParam === 'cn') {
+    if (langParam === 'es' || langParam === 'kr' || langParam === 'en' || langParam === 'jp' || langParam === 'cn') {
       return langParam;
     }
 
@@ -406,6 +415,7 @@
   function getLocalizedName(koreanName, lang) {
     const data = (typeof matchWeapons !== 'undefined') && matchWeapons[koreanName];
     if (!data) return koreanName;
+    if (lang === 'es') return window.wonderWeaponSpanish[koreanName]?.name || data.name_en;
     if (lang === 'en' && data.name_en) return data.name_en;
     if (lang === 'jp' && data.name_jp) return data.name_jp;
     if (lang === 'cn' && data.name_cn) return data.name_cn;
@@ -415,6 +425,7 @@
   function getLocalizedEffect(koreanName, lang) {
     const data = (typeof matchWeapons !== 'undefined') && matchWeapons[koreanName];
     if (!data) return '';
+    if (lang === 'es') return window.wonderWeaponSpanish[koreanName]?.effect || data.effect_en;
     if (lang === 'en' && data.effect_en) return data.effect_en;
     if (lang === 'jp' && data.effect_jp) return data.effect_jp;
     if (lang === 'cn' && data.effect_cn) return data.effect_cn;
@@ -433,6 +444,10 @@
     if (!safeName || safeName === '원더') return '#';
 
     const safeLang = (typeof lang === 'string' && lang) ? lang : getPathLanguageHint();
+    if (safeLang === 'es' && window.LanguageRouter) {
+      const globalUrl = LanguageRouter.buildCharacterDetailUrl(safeName, 'en');
+      return window.wonderSpanishCharacters?.[safeName] || globalUrl;
+    }
     if (typeof LanguageRouter !== 'undefined'
       && LanguageRouter
       && typeof LanguageRouter.buildCharacterDetailUrl === 'function') {
@@ -442,9 +457,17 @@
     return `/character.html?name=${encodeURIComponent(safeName)}&lang=${safeLang}`;
   }
 
+  function localizeIcon(label) {
+    if (!window.__LUFEL_SPANISH_PAGE__) return label;
+    if (label === '축복주원') return 'Bendición y maldición';
+    return window.I18nService?.translateTerm?.(label) || label;
+  }
+
   function getCharacterLabel(koreanCharName, lang) {
     const c = (typeof characterData !== 'undefined') ? characterData[koreanCharName] : null;
+    if (lang === 'es' && koreanCharName === '원더') return 'Wonder';
     if (!c) return koreanCharName;
+    if (lang === 'es') return window.LufelSpanishNames?.character(c.name_en) || c.name_en || koreanCharName;
     if (lang === 'en') {
       const displayCodename = (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function')
         ? window.CharacterDataUtils.getDisplayCodename(c, 'en')
@@ -526,7 +549,7 @@
 
     tabsContainer.innerHTML = '';
 
-    const lang = (typeof LanguageRouter !== 'undefined' && LanguageRouter) ? LanguageRouter.getCurrentLanguage() : 'kr';
+    const lang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : (window.LanguageRouter?.getCurrentLanguage() || getPathLanguageHint());
     // const t = i18n[lang] || i18n.kr;
 
     // 정렬된 무기 목록 가져오기
@@ -610,7 +633,7 @@
         const elementIcon = document.createElement('img');
         elementIcon.className = 'weapon-tab-element-icon';
         elementIcon.src = `${BASE_URL}/assets/img/skill-element/${data.element}.png`;
-        elementIcon.alt = data.element;
+        elementIcon.alt = localizeIcon(data.element);
         elementIcon.loading = index < 12 ? 'eager' : 'lazy';
         source.appendChild(elementIcon);
       }
@@ -706,10 +729,7 @@
       syncUrlToCanonicalWeapon(krName, false);
     }
 
-    const isSeoDetailPage = !!(typeof window !== 'undefined'
-      && typeof window.__WONDER_WEAPON_DEFAULT === 'string'
-      && window.__WONDER_WEAPON_DEFAULT.trim());
-    if (resolvedHistoryMode !== 'none' || isSeoDetailPage) {
+    if (resolvedHistoryMode !== 'none' || isWonderWeaponDetailPath(location.pathname)) {
       updateSelectedWeaponSeoTitle(krName);
     }
 
@@ -779,7 +799,7 @@
     if (visibleTabs.length === 0 && tabsContainer) {
       const noResultsDiv = document.createElement('div');
       noResultsDiv.style.cssText = 'padding: 20px; text-align: center; color: #999; grid-column: 1 / -1;';
-      const lang = (typeof LanguageRouter !== 'undefined' && LanguageRouter) ? LanguageRouter.getCurrentLanguage() : 'kr';
+      const lang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : (window.LanguageRouter?.getCurrentLanguage() || getPathLanguageHint());
       noResultsDiv.textContent = t('noResults');
 
       const existingMessage = tabsContainer.querySelector('div[style*="padding: 20px"]');
@@ -806,7 +826,7 @@
     const detailContainer = document.getElementById('weaponDetail');
     if (!detailContainer) return;
 
-    const lang = (typeof LanguageRouter !== 'undefined' && LanguageRouter) ? LanguageRouter.getCurrentLanguage() : 'kr';
+    const lang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : (window.LanguageRouter?.getCurrentLanguage() || getPathLanguageHint());
     // const t = i18n[lang] || i18n.kr;
 
     const data = (typeof matchWeapons !== 'undefined') ? matchWeapons[krName] : null;
@@ -819,6 +839,11 @@
     const effectText = getLocalizedEffect(krName, lang);
     const sourceText = getLocalizedSource(krName, lang);
 
+    function highlightNumber(value) {
+      const number = lang === 'es' ? value.replace('.', ',').replace('%', '\u00a0%') : value;
+      return '<span class="num">' + number + '</span>';
+    }
+
     // 효과 렌더링 헬퍼 함수
     const sevenSplitReplace = /(\d+(?:\.\d+)?%?)(?:\s*\/\s*(\d+(?:\.\d+)?%?)){6}/g;
     function renderEffectHTML(src, idx) {
@@ -827,13 +852,13 @@
         return parts[Math.min(Math.max(idx, 0), 6)] || parts[0];
       });
       const numberRegex = /(\d+(?:\.\d+)?%?)/g;
-      return replaced.replace(numberRegex, '<span class="num">$1</span>');
+      return replaced.replace(numberRegex, highlightNumber);
     }
 
     const needsLevels = /(\d+(?:\.\d+)?%?)(?:\s*\/\s*(\d+(?:\.\d+)?%?)){6}/.test(effectText || '');
 
     // HTML 시작: 헤더
-    const elementIcon = data.element ? `<img src="${BASE_URL}/assets/img/skill-element/${data.element}.png" alt="${data.element}" class="detail-header-element-icon" loading="lazy">` : '';
+    const elementIcon = data.element ? `<img src="${BASE_URL}/assets/img/skill-element/${data.element}.png" alt="${localizeIcon(data.element)}" class="detail-header-element-icon" loading="lazy">` : '';
 
     // 교환 표시 처리
     const isShop = data.where_to_get === 'Shop';
@@ -845,6 +870,7 @@
         <img src="${BASE_URL}/assets/img/wonder-weapon/${krName}.webp" alt="${displayName}" class="detail-header-image" onerror="this.onerror=null; this.style.display='none';">
         <div class="detail-header-info">
           <h2>${displayName}${elementIcon}</h2>
+          ${lang === 'es' && window.wonderWeaponSpanish[krName]?.nameSource === 'LufelNet' ? `<small>Traducción de LufelNet · EN: ${data.name_en}</small>` : ''}
           <div class="detail-source-wrapper">
             <div class="detail-source">${t('labelSource')}: ${sourceText}</div>
             ${isShop ? `<div class="detail-source-shop">${shopIcon}${shopAmount}</div>` : ''}
@@ -887,7 +913,7 @@
           return parts[i] || parts[0];
         });
         const numberRegex = /(\d+(?:\.\d+)?%?)/g;
-        return replaced.replace(numberRegex, '<span class="num">$1<\/span>');
+        return replaced.replace(numberRegex, highlightNumber);
       }
 
       const lightningStampTitle = t('labelLightningStamp');
@@ -906,12 +932,14 @@
         if (!stamp) return;
 
         const stampName =
-          (lang === 'en' && stamp.name_en) ? stamp.name_en :
+          (lang === 'es') ? (window.wonderWeaponSpanish[krName]?.stamps?.[stamp.item_id]?.name || stamp.name_en) :
+            (lang === 'en' && stamp.name_en) ? stamp.name_en :
             (lang === 'jp' && stamp.name_jp) ? stamp.name_jp :
               (lang === 'cn' && stamp.name_cn) ? stamp.name_cn :
               stamp.name || '';
         const stampEffect =
-          (lang === 'en' && stamp.effect_en) ? stamp.effect_en :
+          (lang === 'es') ? (window.wonderWeaponSpanish[krName]?.stamps?.[stamp.item_id]?.effect || stamp.effect_en) :
+            (lang === 'en' && stamp.effect_en) ? stamp.effect_en :
             (lang === 'jp' && stamp.effect_jp) ? stamp.effect_jp :
               (lang === 'cn' && stamp.effect_cn) ? stamp.effect_cn :
               stamp.effect || '';
@@ -977,12 +1005,12 @@
 
         html += `
           <a href="${href}" class="character-link${isPriority ? ' priority' : ''}">
-            <img ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${u}.webp`, '40px')} alt="${u}" class="character-img" loading="lazy" onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-half/${u}.webp';">
+            <img ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${u}.webp`, '40px')} alt="${charLabel}" class="character-img" loading="lazy" onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-half/${u}.webp';">
             <div class="character-info">
               <span class="character-name${isPriority ? ' priority' : ''}">${charLabel}</span>
               <span class="char-icons">
-                ${pos ? `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/직업_${pos}.png`, '18px')} alt="${pos}" loading="lazy" class="char-icon">` : ''}
-                ${ele ? `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/속성_${ele}.png`, '18px')} alt="${ele}" loading="lazy" class="char-icon">` : ''}
+                ${pos ? `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/직업_${pos}.png`, '18px')} alt="${localizeIcon(pos)}" loading="lazy" class="char-icon">` : ''}
+                ${ele ? `<img ${ResponsiveImages.attributes(`${BASE_URL}/assets/img/character-cards/속성_${ele}.png`, '18px')} alt="${localizeIcon(ele)}" loading="lazy" class="char-icon">` : ''}
               </span>
             </div>
           </a>
@@ -1086,6 +1114,7 @@
 
         // 언어에 맞는 desc 가져오기
         const shardDesc =
+          (lang === 'es') ? (window.I18N_PAGE_WONDER_WEAPON_ES?.shards?.[shardItem.desc_en] || shardItem.desc_en) :
           (lang === 'en' && shardItem.desc_en) ? shardItem.desc_en :
             (lang === 'jp' && (shardItem.desc_jp || shardItem.dsec_jp)) ? (shardItem.desc_jp || shardItem.dsec_jp) :
               (lang === 'cn' && shardItem.desc_cn) ? shardItem.desc_cn :
@@ -1151,7 +1180,7 @@
         html += `
           <a href="${href}" class="dialog-choice">
             <div class="dialog-choice-content">
-              <img ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${releaseVal}.webp`, '32px')} alt="${releaseVal}" class="character-img-small" loading="lazy" onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-half/${releaseVal}.webp';">
+              <img ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${releaseVal}.webp`, '32px')} alt="${charLabel}" class="character-img-small" loading="lazy" onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-half/${releaseVal}.webp';">
               <span>${charLabel}</span>
             </div>
           </a>
@@ -1180,6 +1209,7 @@
         stampReleases.forEach((stamp) => {
           const charName = String(stamp.release);
           const stampNameLabel =
+            (lang === 'es') ? (window.wonderWeaponSpanish[krName]?.stamps?.[stamp.item_id]?.name || stamp.name_en) :
             (lang === 'en' && stamp.name_en) ? stamp.name_en :
               (lang === 'jp' && stamp.name_jp) ? stamp.name_jp :
                 (lang === 'cn' && stamp.name_cn) ? stamp.name_cn :
@@ -1192,7 +1222,7 @@
               <div class="stamp-release-name">${stampNameLabel}</div>
               <a href="${href}" class="dialog-choice">
                 <div class="dialog-choice-content">
-                  <img ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${charName}.webp`, '32px')} alt="${charName}" class="character-img-small" loading="lazy" onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-half/${charName}.webp';">
+                  <img ${TierImages.attributes(`${BASE_URL}/assets/img/tier/${charName}.webp`, '32px')} alt="${charLabel}" class="character-img-small" loading="lazy" onerror="this.onerror=null; this.removeAttribute('srcset'); this.src='${BASE_URL}/assets/img/character-half/${charName}.webp';">
                   <span>${charLabel}</span>
                 </div>
               </a>
@@ -1248,7 +1278,8 @@
         if (!stamp) return;
 
         const stampEffect =
-          (lang === 'en' && stamp.effect_en) ? stamp.effect_en :
+          (lang === 'es') ? (window.wonderWeaponSpanish[krName]?.stamps?.[stamp.item_id]?.effect || stamp.effect_en) :
+            (lang === 'en' && stamp.effect_en) ? stamp.effect_en :
             (lang === 'jp' && stamp.effect_jp) ? stamp.effect_jp :
               (lang === 'cn' && stamp.effect_cn) ? stamp.effect_cn :
               stamp.effect || '';
@@ -1261,7 +1292,7 @@
             return parts[i] || parts[0];
           });
           const numberRegex = /(\d+(?:\.\d+)?%?)/g;
-          return replaced.replace(numberRegex, '<span class="num">$1<\/span>');
+          return replaced.replace(numberRegex, highlightNumber);
         }
 
         // 버튼 활성화 상태 업데이트
@@ -1387,6 +1418,15 @@
       });
     });
   }
+
+  window.addEventListener('popstate', () => {
+    const weapon = resolveWeaponFromDetailPath(location.pathname);
+    if (weapon) {
+      selectWeapon(weapon, false, 'none');
+    } else if (selectedWeapon && isWonderWeaponRootPath(location.pathname)) {
+      location.reload();
+    }
+  });
 
   // DOMContentLoaded 이벤트 핸들러
   document.addEventListener('DOMContentLoaded', async () => {

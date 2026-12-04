@@ -1,0 +1,416 @@
+{
+  "item-303298.png": {
+    "bonus_synergy": 49,
+    "compound": [],
+    "image": "item-303298.png",
+    "name": "Chocolate de corazón",
+    "new_gift_synergy": 0,
+    "seed": [],
+    "shop": [],
+    "source": [],
+    "synergy": 50
+  },
+  "item-305971.png": {
+    "bonus_synergy": 60,
+    "compound": [
+      {
+        "item": {
+          "box": [],
+          "compound": [],
+          "content_bg": "Una rosa roja en plena floración. Simboliza la pasión y la sinceridad y es un regalo popular en San Valentín.",
+          "icon": "item-305965.png",
+          "name": "Rosa roja",
+          "seed": [],
+          "shop": [],
+          "source": [],
+          "tips": "Material especial de elaboración. En la mesa de trabajo se usa para preparar Amor eterno y flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+          "type": "Material"
+        },
+        "itemCount": 33
+      },
+      {
+        "item": {
+          "box": [],
+          "compound": [],
+          "content_bg": "Parafina líquida de calidad alimentaria. Es transparente y desprende un ligero aroma a alcohol.",
+          "icon": "item-305970.png",
+          "name": "Aceite mineral",
+          "seed": [],
+          "shop": [
+            {
+              "discountPrice": 190,
+              "isHidden": 0,
+              "mapName": "Yongen-Jaya",
+              "maxBuy": -1,
+              "moneyName": "Dinero",
+              "price": 200,
+              "reducePriceCond": "Runa Dogenzaka Nv. 9",
+              "resetType": "Sin reposición",
+              "shopName": "Tienda de segunda mano"
+            },
+            {
+              "discountPrice": 190,
+              "isHidden": 0,
+              "mapName": null,
+              "maxBuy": -1,
+              "moneyName": "Dinero",
+              "price": 200,
+              "reducePriceCond": "Runa Dogenzaka Nv. 5",
+              "resetType": "Sin reposición",
+              "shopName": "Electrónica de Akihabara"
+            }
+          ],
+          "source": [
+            "shop"
+          ],
+          "tips": "Material de elaboración. En la mesa de trabajo sirve para preparar flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+          "type": "Material"
+        },
+        "itemCount": 1
+      }
+    ],
+    "image": "item-305971.png",
+    "name": "Flores flotantes pequeñas",
+    "new_gift_synergy": 0,
+    "seed": [],
+    "shop": [],
+    "source": [
+      "compound"
+    ],
+    "synergy": 60
+  },
+  "item-305972.png": {
+    "bonus_synergy": 118,
+    "compound": [
+      {
+        "item": {
+          "box": [],
+          "compound": [],
+          "content_bg": "Una rosa roja en plena floración. Simboliza la pasión y la sinceridad y es un regalo popular en San Valentín.",
+          "icon": "item-305965.png",
+          "name": "Rosa roja",
+          "seed": [],
+          "shop": [],
+          "source": [],
+          "tips": "Material especial de elaboración. En la mesa de trabajo se usa para preparar Amor eterno y flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+          "type": "Material"
+        },
+        "itemCount": 88
+      },
+      {
+        "item": {
+          "box": [],
+          "compound": [],
+          "content_bg": "Parafina líquida de calidad alimentaria. Es transparente y desprende un ligero aroma a alcohol.",
+          "icon": "item-305970.png",
+          "name": "Aceite mineral",
+          "seed": [],
+          "shop": [
+            {
+              "discountPrice": 190,
+              "isHidden": 0,
+              "mapName": "Yongen-Jaya",
+              "maxBuy": -1,
+              "moneyName": "Dinero",
+              "price": 200,
+              "reducePriceCond": "Runa Dogenzaka Nv. 9",
+              "resetType": "Sin reposición",
+              "shopName": "Tienda de segunda mano"
+            },
+            {
+              "discountPrice": 190,
+              "isHidden": 0,
+              "mapName": null,
+              "maxBuy": -1,
+              "moneyName": "Dinero",
+              "price": 200,
+              "reducePriceCond": "Runa Dogenzaka Nv. 5",
+              "resetType": "Sin reposición",
+              "shopName": "Electrónica de Akihabara"
+            }
+          ],
+          "source": [
+            "shop"
+          ],
+          "tips": "Material de elaboración. En la mesa de trabajo sirve para preparar flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+          "type": "Material"
+        },
+        "itemCount": 2
+      }
+    ],
+    "image": "item-305972.png",
+    "name": "Flores flotantes medianas",
+    "new_gift_synergy": 0,
+    "seed": [],
+    "shop": [],
+    "source": [
+      "compound"
+    ],
+    "synergy": 118
+  },
+  "item-305973.png": {
+    "bonus_synergy": 142,
+    "compound": [
+      {
+        "item": {
+          "box": [],
+          "compound": [],
+          "content_bg": "Una rosa roja en plena floración. Simboliza la pasión y la sinceridad y es un regalo popular en San Valentín.",
+          "icon": "item-305965.png",
+          "name": "Rosa roja",
+          "seed": [],
+          "shop": [],
+          "source": [],
+          "tips": "Material especial de elaboración. En la mesa de trabajo se usa para preparar Amor eterno y flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+          "type": "Material"
+        },
+        "itemCount": 111
+      },
+      {
+        "item": {
+          "box": [],
+          "compound": [],
+          "content_bg": "Parafina líquida de calidad alimentaria. Es transparente y desprende un ligero aroma a alcohol.",
+          "icon": "item-305970.png",
+          "name": "Aceite mineral",
+          "seed": [],
+          "shop": [
+            {
+              "discountPrice": 190,
+              "isHidden": 0,
+              "mapName": "Yongen-Jaya",
+              "maxBuy": -1,
+              "moneyName": "Dinero",
+              "price": 200,
+              "reducePriceCond": "Runa Dogenzaka Nv. 9",
+              "resetType": "Sin reposición",
+              "shopName": "Tienda de segunda mano"
+            },
+            {
+              "discountPrice": 190,
+              "isHidden": 0,
+              "mapName": null,
+              "maxBuy": -1,
+              "moneyName": "Dinero",
+              "price": 200,
+              "reducePriceCond": "Runa Dogenzaka Nv. 5",
+              "resetType": "Sin reposición",
+              "shopName": "Electrónica de Akihabara"
+            }
+          ],
+          "source": [
+            "shop"
+          ],
+          "tips": "Material de elaboración. En la mesa de trabajo sirve para preparar flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+          "type": "Material"
+        },
+        "itemCount": 3
+      }
+    ],
+    "image": "item-305973.png",
+    "name": "Flores flotantes grandes",
+    "new_gift_synergy": 0,
+    "seed": [],
+    "shop": [],
+    "source": [
+      "compound"
+    ],
+    "synergy": 142
+  },
+  "item-305974.png": {
+    "bonus_synergy": 398,
+    "compound": [
+      {
+        "item": {
+          "box": [],
+          "compound": [],
+          "content_bg": "Una rosa roja en plena floración. Simboliza la pasión y la sinceridad y es un regalo popular en San Valentín.",
+          "icon": "item-305965.png",
+          "name": "Rosa roja",
+          "seed": [],
+          "shop": [],
+          "source": [],
+          "tips": "Material especial de elaboración. En la mesa de trabajo se usa para preparar Amor eterno y flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+          "type": "Material"
+        },
+        "itemCount": 365
+      },
+      {
+        "item": {
+          "box": [],
+          "compound": [],
+          "content_bg": "Parafina líquida de calidad alimentaria. Es transparente y desprende un ligero aroma a alcohol.",
+          "icon": "item-305970.png",
+          "name": "Aceite mineral",
+          "seed": [],
+          "shop": [
+            {
+              "discountPrice": 190,
+              "isHidden": 0,
+              "mapName": "Yongen-Jaya",
+              "maxBuy": -1,
+              "moneyName": "Dinero",
+              "price": 200,
+              "reducePriceCond": "Runa Dogenzaka Nv. 9",
+              "resetType": "Sin reposición",
+              "shopName": "Tienda de segunda mano"
+            },
+            {
+              "discountPrice": 190,
+              "isHidden": 0,
+              "mapName": null,
+              "maxBuy": -1,
+              "moneyName": "Dinero",
+              "price": 200,
+              "reducePriceCond": "Runa Dogenzaka Nv. 5",
+              "resetType": "Sin reposición",
+              "shopName": "Electrónica de Akihabara"
+            }
+          ],
+          "source": [
+            "shop"
+          ],
+          "tips": "Material de elaboración. En la mesa de trabajo sirve para preparar flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+          "type": "Material"
+        },
+        "itemCount": 8
+      }
+    ],
+    "image": "item-305974.png",
+    "name": "Flores flotantes de lujo",
+    "new_gift_synergy": 0,
+    "seed": [],
+    "shop": [],
+    "source": [
+      "compound"
+    ],
+    "synergy": 398
+  },
+  "item-305975.png": {
+    "bonus_synergy": 814,
+    "compound": [
+      {
+        "item": {
+          "box": [],
+          "compound": [],
+          "content_bg": "Una rosa roja en plena floración. Simboliza la pasión y la sinceridad y es un regalo popular en San Valentín.",
+          "icon": "item-305965.png",
+          "name": "Rosa roja",
+          "seed": [],
+          "shop": [],
+          "source": [],
+          "tips": "Material especial de elaboración. En la mesa de trabajo se usa para preparar Amor eterno y flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+          "type": "Material"
+        },
+        "itemCount": 777
+      },
+      {
+        "item": {
+          "box": [],
+          "compound": [],
+          "content_bg": "Parafina líquida de calidad alimentaria. Es transparente y desprende un ligero aroma a alcohol.",
+          "icon": "item-305970.png",
+          "name": "Aceite mineral",
+          "seed": [],
+          "shop": [
+            {
+              "discountPrice": 190,
+              "isHidden": 0,
+              "mapName": "Yongen-Jaya",
+              "maxBuy": -1,
+              "moneyName": "Dinero",
+              "price": 200,
+              "reducePriceCond": "Runa Dogenzaka Nv. 9",
+              "resetType": "Sin reposición",
+              "shopName": "Tienda de segunda mano"
+            },
+            {
+              "discountPrice": 190,
+              "isHidden": 0,
+              "mapName": null,
+              "maxBuy": -1,
+              "moneyName": "Dinero",
+              "price": 200,
+              "reducePriceCond": "Runa Dogenzaka Nv. 5",
+              "resetType": "Sin reposición",
+              "shopName": "Electrónica de Akihabara"
+            }
+          ],
+          "source": [
+            "shop"
+          ],
+          "tips": "Material de elaboración. En la mesa de trabajo sirve para preparar flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+          "type": "Material"
+        },
+        "itemCount": 15
+      }
+    ],
+    "image": "item-305975.png",
+    "name": "Flores flotantes prémium",
+    "new_gift_synergy": 0,
+    "seed": [],
+    "shop": [],
+    "source": [
+      "compound"
+    ],
+    "synergy": 814
+  },
+  "item-305966.png": {
+    "bonus_synergy": 1000,
+    "compound": [
+      {
+        "item": {
+          "box": [],
+          "compound": [],
+          "content_bg": "Una rosa roja en plena floración. Simboliza la pasión y la sinceridad y es un regalo popular en San Valentín.",
+          "icon": "item-305965.png",
+          "name": "Rosa roja",
+          "seed": [],
+          "shop": [],
+          "source": [],
+          "tips": "Material especial de elaboración. En la mesa de trabajo se usa para preparar Amor eterno y flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+          "type": "Material"
+        },
+        "itemCount": 999
+      },
+      {
+        "item": {
+          "box": [],
+          "compound": [],
+          "content_bg": "Papel de regalo vistoso, adecuado para un obsequio especial.",
+          "icon": "item-305932.png",
+          "name": "Embalaje elegante",
+          "seed": [],
+          "shop": [
+            {
+              "discountPrice": 480,
+              "isHidden": 0,
+              "mapName": "Shibuya",
+              "maxBuy": 10,
+              "moneyName": "Dinero",
+              "price": 500,
+              "reducePriceCond": "Runa Dogenzaka Nv. 1",
+              "resetType": "Diario",
+              "shopName": "Floristería"
+            }
+          ],
+          "source": [
+            "shop"
+          ],
+          "tips": "Material de elaboración. En la mesa de trabajo permite preparar té de camelia, té de osmanthus, lirios preservados, billetes, poesía popular y Amor eterno para los confidentes.",
+          "type": "Material"
+        },
+        "itemCount": 1
+      }
+    ],
+    "image": "item-305966.png",
+    "name": "Amor eterno",
+    "new_gift_synergy": 0,
+    "seed": [],
+    "shop": [],
+    "source": [
+      "compound"
+    ],
+    "synergy": 999
+  }
+}

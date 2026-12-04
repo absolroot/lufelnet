@@ -1,0 +1,86 @@
+{
+  "role": "Atacante de Maldición en área",
+  "review": {
+    "review": "Ren, el protagonista de Persona 5, lucha junto a su Persona inicial, Arsène. Su especialidad es **infligir daño de Maldición a varios enemigos**.\n\nSus habilidades y pasivas le otorgan Voluntad de rebelión. Cuando reúne tres acumulaciones, obtiene **una acción adicional** al terminar su turno y aumenta el daño que inflige.\n\nBotín del Trickster, Presagio Fantasma y el HIGHLIGHT generan acumulaciones. Usa la primera habilidad contra grupos y la segunda cuando solo quede un enemigo.\n\nLas acciones adicionales también cargan el medidor de HIGHLIGHT y acortan la espera para volver a usar la habilidad del navegante. Tenlo en cuenta al planificar tu rotación.",
+    "pros": ["La acción adicional permite adaptar la rotación a cada combate.", "Su segunda habilidad también le permite enfrentarse a un único enemigo."],
+    "cons": ["En los modos donde los enemigos no pierden PS cuesta más acumular Voluntad de rebelión.", "Ren necesita A4 para obtener tres acumulaciones de Voluntad de rebelión con su HIGHLIGHT."]
+  },
+  "operation": {
+    "note": ["· Ajusta la rotación según los PS que le queden al enemigo.", "· En la versión global, la rotación de A5 también está disponible en A4."]
+  },
+  "party": {
+    "friends": [
+      {"comment": "Aumenta considerablemente el Ataque y el daño crítico."},
+      {"comment": "Activa la Sonata de Maldición y reduce la Defensa de todos los enemigos, lo que aumenta el daño del equipo."},
+      {"comment": "Activa el HIGHLIGHT de Ren para que obtenga Voluntad de rebelión."},
+      {"comment": "Riko aumenta considerablemente el daño crítico. Su pasiva requiere al menos 5 impactos en 2 turnos. Puedes equipar a Ren con Salida y Control para que aseste más golpes."}
+    ]
+  },
+  "innate": {
+    "final_innate": [
+      [{"desc": "Aumenta el daño final de todos los aliados de Maldición."}],
+      [{"desc": "Aumenta el multiplicador de daño de Maldición de todos los aliados de ese elemento."},
+       {"desc": "Reduce el daño de Maldición que reciben los aliados de ese elemento."}]
+    ],
+    "innate_awake_skill": [
+      {"name": "Ira", "desc": "Con 3 o más acumulaciones de Voluntad de rebelión, el multiplicador crítico de Ren aumenta un 30.0%/45.0%/60.0%."},
+      {"name": "Destrucción", "desc": "El multiplicador de Cadenas de Arsène aumenta un 20.0%/30.0%/40.0%, más un 10% por cada nivel de conciencia de Ren.\nAl atacar, Ren obtiene una bonificación de daño total según la cantidad de efectos negativos del objetivo.\n5 o más efectos: un 3% por nivel de conciencia.\n10 o más efectos: un 4% por nivel de conciencia.\n15 o más efectos: un 5% por nivel de conciencia."}
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Botín del Trickster",
+      "description": "Inflige daño de Maldición a todos los enemigos equivalente al 83.0%/91.5%/88.1%/96.6% del Ataque. Tiene un 20% de probabilidad de infligir Maldición. Ren también obtiene 1 acumulación de Voluntad de rebelión."
+    },
+    "skill2": {
+      "name": "Presagio Fantasma",
+      "description": "Inflige daño de Maldición a un enemigo equivalente al 97.6%/107.6%/103.6%/113.6% del Ataque. Si solo hay un enemigo, Ren obtiene 2 acumulaciones de Voluntad de rebelión."
+    },
+    "skill3": {
+      "name": "Cadenas de Arsène",
+      "description": "Inflige daño de Maldición a todos los enemigos equivalente al 74.2%/81.8%/78.7%/86.3% del Ataque. Si se usa durante una acción adicional, el daño aumenta un 25%. Contra enemigos con efectos negativos, el daño aumenta otro 25%."
+    },
+    "skill_highlight": {
+      "name": "HIGHLIGHT",
+      "description": "Inflige daño de Maldición a todos los enemigos equivalente al 205.0%/226.0%/217.6%/238.6% del Ataque. Ren obtiene 1 acumulación de Voluntad de rebelión."
+    },
+    "passive1": {
+      "name": "Resistencia",
+      "description": "El Ataque aumenta un 18.0% por cada acumulación de Voluntad de rebelión."
+    },
+    "passive2": {
+      "name": "Resolución adversa",
+      "description": "El daño que inflige Ren durante sus acciones adicionales aumenta un 72.0%."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Machete",
+      "skill_name": "Sal en la herida",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al atacar a un enemigo con una alteración de estado, aumenta el Ataque un 19.1%/24.8%/24.8%/30.5%/30.5%/36.2%/36.2%."
+    },
+    "weapon5-1": {
+      "name": "Daga del fénix",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Phoenix Dagger",
+      "skill_name": "Rebelión interminable",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Al obtener Voluntad de rebelión, el daño de Maldición de Ren aumenta un 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% durante 2 turnos. Este efecto se acumula hasta 3 veces. Si Ren tiene al menos 3 acumulaciones de Voluntad de rebelión, el próximo daño que inflija aumenta un 23.0%/30.0%/30.0%/37.0%/37.0%/44.0%/44.0%."
+    }
+  },
+  "ritual": {
+    "r0": "Resurgimiento Rebelde",
+    "r0_detail": "Al terminar su acción, Ren obtiene 1 acumulación de Voluntad de rebelión por cada enemigo con menos del 60% de sus PS (hasta 5 acumulaciones).\nAl alcanzar 3 acumulaciones, Ren obtiene una acción adicional.\nUna acción adicional no puede generar otra acción adicional ni consume turnos de los efectos de duración limitada.\nAl terminar la acción adicional, Ren consume 3 acumulaciones de Voluntad de rebelión.\n*Cada enemigo solo puede otorgar 1 acumulación de este modo por combate.",
+    "r1": "Aviso",
+    "r1_detail": "El daño de las habilidades aumenta un 30% contra el objetivo principal y un 10% contra los demás objetivos.",
+    "r2": "Meditar",
+    "r2_detail": "Durante una acción adicional, las habilidades consumen un 80% menos de PE. Si a Ren le queda más del 60% de sus PE, su Ataque aumenta un 50%.",
+    "r3": "Maniobras Secretas",
+    "r3_detail": "Aumenta en 3 los niveles de Cadenas de Arsène y de Tácticas de Ladrón.",
+    "r4": "Robo en Carretera",
+    "r4_detail": "Mejora el HIGHLIGHT. Ren pasa a obtener 3 acumulaciones de Voluntad de rebelión al usarlo.",
+    "r5": "Noche de luna",
+    "r5_detail": "Aumenta en 3 los niveles de Botín del Trickster y Presagio Fantasma.",
+    "r6": "Persecución Despiadada",
+    "r6_detail": "Después de una acción adicional, inflige hasta un 250% del Ataque de Ren como daño a los enemigos a los que les quede menos del 25% de sus PS. Solo puede activarse una vez por enemigo y por combate.\nDespués de usar una habilidad durante una acción adicional, inflige daño de Maldición a todos los enemigos equivalente al 50% del Ataque."
+  }
+}

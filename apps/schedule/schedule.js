@@ -40,7 +40,7 @@
 
     /**
      * Apply or remove SEA server delay to ReleaseScheduleData
-     * @param {boolean} isSea - If true, apply +7 days shift; if false, restore original
+     * @param {boolean} isSea - If true, apply the six-day SEA offset; if false, restore original
      */
     function applyServerDelayToData(isSea) {
         if (!window.ReleaseScheduleData) return;
@@ -53,14 +53,14 @@
         // Always restore from original first
         window.ReleaseScheduleData = JSON.parse(JSON.stringify(window.ReleaseScheduleData_Original));
 
-        // If SEA mode, shift all dates by +7 days
+        // Regional releases follow EN/JP by six days.
         if (isSea) {
-            const shiftDays = 8;
+            const shiftDays = 6;
 
             // Shift manualReleases dates
             if (window.ReleaseScheduleData.manualReleases) {
                 window.ReleaseScheduleData.manualReleases.forEach(release => {
-                    if (release.date) {
+                    if (release.date && release.dateSeaShift !== false) {
                         release.date = addDaysToDateString(release.date, shiftDays);
                     }
                 });
@@ -69,7 +69,7 @@
             // Shift anniversaryEvents dates
             if (window.ReleaseScheduleData.anniversaryEvents) {
                 window.ReleaseScheduleData.anniversaryEvents.forEach(event => {
-                    if (event.date && event.dateSeaShift !== false) {
+                    if (event.date && event.server === 'global' && event.dateSeaShift !== false) {
                         event.date = addDaysToDateString(event.date, shiftDays);
                     }
                 });
@@ -110,6 +110,7 @@
     // Use global getCurrentLang() and t() functions from i18n service
 
     function getScheduleLang() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'en';
         const pathMatch = String(window.location.pathname || '').match(/^\/(kr|en|jp|cn)(\/|$)/i);
         if (pathMatch) return String(pathMatch[1]).toLowerCase();
 
@@ -128,6 +129,10 @@
         }
 
         return 'kr';
+    }
+
+    function scheduleGameText(value) {
+        return window.SCHEDULE_ES_TEXT?.[value] || value;
     }
 
     function getP3PCollaborationLabels() {
@@ -180,7 +185,8 @@
         if (typeof LanguageRouter !== 'undefined'
             && LanguageRouter
             && typeof LanguageRouter.buildCharacterDetailUrl === 'function') {
-            return LanguageRouter.buildCharacterDetailUrl(safeName, lang);
+            const url = LanguageRouter.buildCharacterDetailUrl(safeName, lang);
+            return window.__LUFEL_SPANISH_PAGE__?.resolveRoute?.(url) || url;
         }
 
         return `${BASE_URL}/character.html?name=${encodeURIComponent(safeName)}&lang=${lang}`;
@@ -193,8 +199,9 @@
     function buildWonderWeaponUrl(weaponName) {
         const lang = getScheduleLang();
         const safeWeaponName = String(weaponName || '').trim();
-        if (!safeWeaponName) return `${BASE_URL}/${lang}/wonder-weapon/`;
-        return `${BASE_URL}/${lang}/wonder-weapon/?weapon=${encodeURIComponent(safeWeaponName)}`;
+        const original = `${BASE_URL}/${lang}/wonder-weapon/`;
+        const page = window.__LUFEL_SPANISH_PAGE__?.resolveRoute?.(original) || original;
+        return safeWeaponName ? page + '?weapon=' + encodeURIComponent(safeWeaponName) : page;
     }
 
     function buildPersonaUrl(personaName) {
@@ -219,6 +226,7 @@
     // Load revelation data for translation
     // Always load Korean data first for mapping, then current language data
     async function loadRevelationData() {
+        if (window.esRevelationText) return window.esRevelationText.catalog;
         if (revelationDataCache) return revelationDataCache;
         if (revelationDataLoading) return revelationDataLoading;
 
@@ -336,6 +344,7 @@
     // Get localized revelation name
     // revelationName is always in Korean (from data.js)
     function getLocalizedRevelationName(revelationName) {
+        if (window.esRevelationText?.names[revelationName]) return window.esRevelationText.names[revelationName];
         const lang = getScheduleLang();
 
         // If Korean, return as is
@@ -401,6 +410,18 @@
     function getRevelationTooltipData(revelationName) {
         const lang = getScheduleLang();
         const koreanName = getKoreanRevelationName(revelationName);
+        const es = window.__LUFEL_SPANISH_PAGE__ && window.esRevelationText;
+        if (es) {
+            const key = koreanName;
+            const name = es.names[key] || key;
+            const combo = es.setEffects[key];
+            const pieces = es.subEffects[key];
+            const globalRecord = es.catalog.sub_effects[key] || es.catalog.set_effects[key];
+            const releaseNotice = globalRecord?.type?.includes('미출시') ? '\n\n' + t('revelationNotReleased') : '';
+            if (combo) return escapeAttribute(Object.entries(combo).map(([other, effect]) =>
+                `[${name} · ${es.names[other] || other}]\n${effect}`).join('\n\n') + releaseNotice);
+            if (pieces) return escapeAttribute(`[${name}]\n${t('revelationSet2')}: ${pieces.set2}\n${t('revelationSet4')}: ${pieces.set4}${releaseNotice}`);
+        }
 
         // Check if it's main or sub revelation
         let krData = null;
@@ -550,7 +571,7 @@
 
         // Get the effect text based on current language
         let effectText = t('weaponEffectNoInfo');
-        const lang = getCurrentLang();
+        const lang = getScheduleLang();
 
         if (weaponsData && weaponsData[weaponId]) {
             const weapon = weaponsData[weaponId];
@@ -595,8 +616,8 @@
             modalDescription.appendChild(br);
 
             const detailLink = document.createElement('a');
-            detailLink.href = `${BASE_URL}/wonder-weapon/`;
-            detailLink.textContent = 'Detail →';
+            detailLink.href = window.__LUFEL_SPANISH_PAGE__ ? buildWonderWeaponUrl(weaponId) : `${BASE_URL}/wonder-weapon/`;
+            detailLink.textContent = window.__LUFEL_SPANISH_PAGE__ ? 'Ver detalles →' : 'Detail →';
             detailLink.target = '_blank';
             modalDescription.appendChild(detailLink);
         }
@@ -650,13 +671,13 @@
 
     // Get localized weapon name
     function getLocalizedWeaponName(weaponName) {
-        const lang = getCurrentLang();
+        const lang = getScheduleLang();
         if (!weaponsData || !weaponsData[weaponName]) {
             return weaponName;
         }
 
         const weapon = weaponsData[weaponName];
-        if (lang === 'en' && weapon.name_en) return weapon.name_en;
+        if (lang === 'en' && weapon.name_en) return scheduleGameText(weapon.name_en);
         if (lang === 'jp' && weapon.name_jp) return weapon.name_jp;
         if (lang === 'cn' && weapon.name_cn) return weapon.name_cn;
         return weaponName;
@@ -715,12 +736,12 @@
 
     // Get localized persona name from CSV
     function getLocalizedPersonaName(personaName) {
-        const lang = getCurrentLang();
+        const lang = getScheduleLang();
 
         // Try CSV first
         if (personaCsvMap && personaCsvMap[personaName]) {
             const names = personaCsvMap[personaName];
-            if (lang === 'en' && names.en) return names.en;
+            if (lang === 'en' && names.en) return scheduleGameText(names.en);
             if (lang === 'jp' && names.jp) return names.jp;
             return names.kr || personaName;
         }
@@ -735,7 +756,7 @@
 
         const p = store[personaName];
         if (lang === 'en' && p.name_en) {
-            return p.name_en;
+            return scheduleGameText(p.name_en);
         } else if (lang === 'jp' && p.name_jp) {
             return p.name_jp;
         }
@@ -760,7 +781,9 @@
         const lang = getCurrentLang();
         const options = { year: 'numeric', month: 'short', day: 'numeric' };
 
-        if (lang === 'jp') {
+        if (lang === 'es') {
+            return date.toLocaleDateString('es', options);
+        } else if (lang === 'jp') {
             return date.toLocaleDateString('ja-JP', options);
         } else if (lang === 'cn') {
             return date.toLocaleDateString('zh-CN', options);
@@ -805,6 +828,7 @@
         const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
         if (diffDays === 0) return t('today');
+        if (window.__LUFEL_SPANISH_PAGE__) return new Intl.RelativeTimeFormat('es').format(diffDays, 'day');
         if (diffDays > 0) return `${diffDays} ${t('daysLeft')}`;
         return `${Math.abs(diffDays)} ${t('daysAgo')}`;
     }
@@ -1025,14 +1049,14 @@
         const charData = window.characterData?.[charName];
         if (!charData) return charName;
 
-        const lang = getCurrentLang();
-        if (lang === 'en' && charData.name_en) return charData.name_en;
+        const lang = getScheduleLang();
+        if (lang === 'en' && charData.name_en) return window.LufelSpanishNames?.character(charData.name_en) ?? charData.name_en;
         if (lang === 'jp' && charData.name_jp) return charData.name_jp;
         return charData.name || charName;
     }
 
     function getLocalizedCharacterTerm(term, displayTerm) {
-        if (displayTerm) return displayTerm;
+        if (displayTerm && !window.__LUFEL_SPANISH_PAGE__) return displayTerm;
         if (!term) return term;
 
         try {
@@ -1123,9 +1147,10 @@
         }
 
         const displayName = getCharacterName(charName);
-        const codename = (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function')
-            ? window.CharacterDataUtils.getDisplayCodename(charData, getCurrentLang())
-            : ((getCurrentLang() === 'en' && charData.codename_en) ? charData.codename_en : (charData.codename || ''));
+        const sourceCodename = (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function')
+            ? window.CharacterDataUtils.getDisplayCodename(charData, getScheduleLang())
+            : ((getScheduleLang() === 'en' && charData.codename_en) ? charData.codename_en : (charData.codename || ''));
+        const codename = window.LufelSpanishNames?.codename(sourceCodename) ?? sourceCodename;
         const rarity = charData.rarity || 5;
         const isLimit = charData.limit || false;
         const position = charData.position;
@@ -1171,7 +1196,8 @@
 
     function renderRevelationItem(revelationName, extraClass = '') {
         const koreanName = getKoreanRevelationName(revelationName);
-        const localizedName = getLocalizedRevelationName(revelationName);
+        const sourceName = getLocalizedRevelationName(revelationName);
+        const localizedName = window.esRevelationText?.names[koreanName] || sourceName;
         const tooltipData = getRevelationTooltipData(revelationName);
         const tooltipAttr = tooltipData ? `data-tooltip="${tooltipData}"` : '';
         const tooltipClass = tooltipData ? 'tooltip-text' : '';
@@ -1198,7 +1224,8 @@
             .map(char => renderCharacter(char, release.click_disable === true))
             .join('');
 
-        const noteText = release.noteKey ? t(release.noteKey) : release.note;
+        const spanishNote = window.__LUFEL_SPANISH_PAGE__ && window.SCHEDULE_ES_TEXT?.[release.note];
+        const noteText = release.noteKey ? t(release.noteKey) : spanishNote || release.note;
         const noteHtml = noteText
             ? `<div class="release-note">${noteText}</div>`
             : '';
@@ -1334,7 +1361,7 @@
             const mainStoryLabel = `${t('mainStoryPrefix')} ${mainStoryValue}`;
             mainStoryHtml = `
                 <div class="content-badge main-story-badge">
-                    <img class="content-icon" src="${BASE_URL}/apps/schedule/palace.png" alt="Main Story" title="${t('mainStoryTitle')}">
+                    <img class="content-icon" src="${BASE_URL}/apps/schedule/palace.png" alt="${t('mainStoryPrefix')}" title="${t('mainStoryTitle')}">
                     <span class="content-label">${mainStoryName ? `${mainStoryLabel} · ${mainStoryName}` : mainStoryLabel}</span>
                 </div>
             `;
@@ -1345,7 +1372,7 @@
         if (release.summer === true) {
             summerHtml = `
                 <div class="content-badge summer-badge">
-                    <img class="content-icon" src="${BASE_URL}/apps/schedule/summer.png" alt="Summer Event" title="${t('summerEventTitle')}">
+                    <img class="content-icon" src="${BASE_URL}/apps/schedule/summer.png" alt="${t('summerEventDesc')}" title="${t('summerEventTitle')}">
                     <span class="content-label">${t('summerEventDesc')}</span>
                 </div>
             `;
@@ -1397,7 +1424,7 @@
 
             goldTicketHtml = `
                 <${badgeTag} ${badgeHref} class="content-badge gold-ticket-badge" ${badgeClick} ${badgeStyle}>
-                    <img class="gold-ticket-icon" src="${BASE_URL}/assets/img/character-detail/limit_non.png" alt="Gold Ticket Unlock" title="${t('goldTicketTitle')}">
+                    <img class="gold-ticket-icon" src="${BASE_URL}/assets/img/character-detail/limit_non.png" alt="${t('goldTicketTitle')}" title="${t('goldTicketTitle')}">
                     ${characterIcons}
                     <span class="content-label">${labelText}</span>
                 </${badgeTag}>
@@ -1408,8 +1435,7 @@
         let mindscapeCoreHtml = '';
         if (release.mindscape_core && Array.isArray(release.mindscape_core) && release.mindscape_core.length > 0) {
             const mindscapeCoreListHtml = release.mindscape_core.map(charName => {
-                const charData = window.characterData?.[charName];
-                const displayName = charData?.name || charName;
+                const displayName = getCharacterName(charName);
 
                 return `
                     <a ${characterDetailAttributes(charName)} class="mindscape-core-item" style="cursor: pointer;" onclick="event.stopPropagation();">
@@ -1612,7 +1638,7 @@
                 // EVENT 및 rainbow+ 표시
                 let extraInfoHtml = '';
                 if (hasEvent) {
-                    extraInfoHtml += '<span class="persona-event-label">EVENT</span>';
+                    extraInfoHtml += `<span class="persona-event-label">${window.__LUFEL_SPANISH_PAGE__ ? 'EVENTO' : 'EVENT'}</span>`;
                 }
                 if (rainbowNum) {
                     const iconNameKr = '와일드 엠블럼 무지개';
@@ -1626,7 +1652,7 @@
 
                 // Rank 아이콘
                 const rankIconHtml = rank
-                    ? `<img class="persona-grade-img" src="${BASE_URL}/assets/img/persona/persona-grade${rank}.webp" alt="Grade ${rank}" />`
+                    ? `<img class="persona-grade-img" src="${BASE_URL}/assets/img/persona/persona-grade${rank}.webp" alt="${window.__LUFEL_SPANISH_PAGE__ ? 'Rango' : 'Grade'} ${rank}" />`
                     : '';
 
                 // persona-item 전체 클릭 가능하게 (사악한 프로스트 제외)
@@ -1661,7 +1687,7 @@
 
     // Get all anniversary events (past and future)
     function getAllAnniversaryEvents() {
-        return data.anniversaryEvents.sort((a, b) => new Date(a.date) - new Date(b.date));
+        return [...window.ReleaseScheduleData.anniversaryEvents].sort((a, b) => new Date(a.date) - new Date(b.date));
     }
 
     // Render anniversary event
@@ -1776,7 +1802,7 @@
                         <img class="banner-char-avatar" ${TierImages.attributes(nextCharImgSrc, '40px')} alt="${nextCharNames}" onerror="this.style.display='none'">
                         <span class="banner-char-name">${nextCharNames}</span>
                     </div>
-                    <div class="banner-countdown">${diffDays} ${t('daysLeft')}</div>
+                    <div class="banner-countdown">${window.__LUFEL_SPANISH_PAGE__ ? getDaysText(nextRelease.date) : diffDays + ' ' + t('daysLeft')}</div>
                 </div>
             `;
         }

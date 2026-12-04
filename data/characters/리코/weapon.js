@@ -38,7 +38,7 @@ window.enCharacterWeaponData["리코"] = {
     "health": 1838.99,
     "attack": 549.53,
     "defense": 320.45,
-    "skill_name": "Reflected Moon",
+    "skill_name": "Lunar Reflection",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. For each Insight stack spent, permanently increase party's Attack by 3.5%/4.6%/4.6%/5.7%/5.7%/6.8%/6.8%. Stacks up to 5 times."
   },
   "weapon4-2": {
@@ -46,7 +46,7 @@ window.enCharacterWeaponData["리코"] = {
     "health": 1981.98,
     "attack": 549.53,
     "defense": 285.26,
-    "skill_name": "In Bud",
+    "skill_name": "Flower Bud",
     "description": "Increase Speed by 4.6/4.6/5.9/5.9/7.2/7.2/8.5. For each Insight stack spent, randomly grant 1 of the following effects to the party:\nIncrease Attack by 7.0%/9.0%/9.0%/11.0%/11.0%/13.0%/13.0% (2 turns)\nIncrease Defense by 11.0%/14.0%/14.0%/17.0%/17.0%/20.0%/20.0% (2 turns)\nIncrease max HP by 7.0%/9.0%/9.0%/11.0%/11.0%/13.0%/13.0% (2 turns)\nAlso, 5.0%/6.7%/6.7%/8.3%/8.3%/10.0%/10.0% chance to gain 1 Intel stack."
   },
   "weapon5-1": {
@@ -54,7 +54,7 @@ window.enCharacterWeaponData["리코"] = {
     "health": 2299.15,
     "attack": 687.1,
     "defense": 400.84,
-    "skill_name": "Shadow Dance",
+    "skill_name": "Shadowdance",
     "description": "Increase Speed by 15.0/15.0/20.0/20.0/25.0/25.0/30.0. For every 2 Insight stack spent, gain 2/3/3/4/4/5/5 Intel stacks. Also, increase party's damage by 6.0%/7.8%/7.8%/9.6%/9.6%/11.4%/11.4% for 1 turn. Increase max stacks of Intel to 11/12/12/13/13/14/14."
   }
 };
@@ -66,6 +66,7 @@ window.jpCharacterWeaponData["리코"] = {
     "health": 1838.99,
     "attack": 549.53,
     "defense": 320.45,
+    "skill_name": "水面の月",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。『看破』が消費されるごとに、永続で味方全体の攻撃力が3.5%/4.6%/4.6%/5.7%/5.7%/6.8%/6.8%上昇する。この効果は最大５つまで累積できる。"
   },
   "weapon4-2": {
@@ -73,6 +74,7 @@ window.jpCharacterWeaponData["리코"] = {
     "health": 1981.98,
     "attack": 549.53,
     "defense": 285.26,
+    "skill_name": "花蕾",
     "description": "速さが4.6/4.6/5.9/5.9/7.2/7.2/8.5上昇する。『看破』を消費するごとに、味方全体にランダムで以下の効果を１つ付与する。：\n「攻撃力7.0%/9.0%/9.0%/11.0%/11.0%/13.0%/13.0%上昇（２ターン持続）」\n「防御力11.0%/14.0%/14.0%/17.0%/17.0%/20.0%/20.0%上昇（２ターン持続）」\n「最大ＨＰ7.0%/9.0%/9.0%/11.0%/11.0%/13.0%/13.0%上昇（２ターン持続）」\nまた5.0%/6.7%/6.7%/8.3%/8.3%/10.0%/10.0%の確率で自身が『情報』を１つ獲得する。"
   },
   "weapon5-1": {
@@ -80,6 +82,7 @@ window.jpCharacterWeaponData["리코"] = {
     "health": 2299.15,
     "attack": 687.1,
     "defense": 400.84,
+    "skill_name": "影舞",
     "description": "速さが15.0/15.0/20.0/20.0/25.0/25.0/30.0上昇する。『看破』を２つ消費するごとに『情報』を2/3/3/4/4/5/5つ獲得する。また１ターンの間、味方全体の与ダメージが6.0%/7.8%/7.8%/9.6%/9.6%/11.4%/11.4%上昇する。『情報』の最大累積数が11/12/12/13/13/14/14になる。"
   }
 };

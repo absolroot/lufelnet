@@ -6,13 +6,13 @@
     var path = String(window.location.pathname || '/');
     var lowerPath = path.toLowerCase();
 
-    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn)(\/|$)/);
+    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     var pathLang = pathLangMatch ? pathLangMatch[1] : '';
     var queryLang = String(params.get('lang') || '').toLowerCase();
-    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn'].indexOf(queryLang) !== -1 ? queryLang : '');
+    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn', 'es'].indexOf(queryLang) !== -1 ? queryLang : '');
 
     var isLegacyRoot = /^\/tactic\/(?:library|tactics(?:\.html)?)\/?$/.test(lowerPath);
-    var isCanonicalPath = /^\/(kr|en|jp|cn)\/tactic\/(?:library|tactics(?:\.html)?)\/?$/.test(lowerPath);
+    var isCanonicalPath = /^\/(kr|en|jp|cn|es)\/tactic\/(?:library|tactics(?:\.html)?)\/?$/.test(lowerPath);
 
     if (isLegacyRoot && effectiveLang) {
         window.__SEO_PATH_LANG__ = effectiveLang;
@@ -20,7 +20,7 @@
         params.delete('v');
         var remainingLegacy = params.toString();
         var canonicalFromLegacy = '/' + effectiveLang + '/tactic/library/';
-        history.replaceState(null, '', canonicalFromLegacy + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', canonicalFromLegacy + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -32,7 +32,7 @@
         var remainingCanonical = params.toString();
         var canonicalPath = '/' + pathLang + '/tactic/library/';
         if (path !== canonicalPath || before !== remainingCanonical) {
-            history.replaceState(null, '', canonicalPath + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', canonicalPath + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -40,11 +40,11 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/tactic/library/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/tactic/library/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -59,15 +59,15 @@
 <div class="main-wrapper tactic-library-page">
     <!-- 네비게이션 경로 -->
     <div class="navigation-path page-entrance-part">
-        <a id="nav-home" data-i18n="nav_home" href="../../">-</a>
+        <a id="nav-home" data-i18n="nav_home" href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}../../{% endif %}">-</a>
         <span class="separator">/</span>
         <span class="current-page" id="nav-current" data-i18n="nav_current">-</span>
     </div>
     <div class="header-container tactic-library-header">
         <div class="header-title page-entrance-part">
             <div class="tactic-library-title-row">
-                <h1 id="page-title" data-i18n="page_title">택틱 도서관</h1>
-                <a href="/{{ page.language | default: 'kr' }}/tactic/tactic-upload.html" class="upload-btn tactic-library-upload" data-i18n="upload_button">택틱 업로드</a>
+                <h1 id="page-title" data-i18n="page_title">{% if page.language == 'es' %}Biblioteca de tácticas{% else %}택틱 도서관{% endif %}</h1>
+                <a href="{% if page.language == 'es' %}/es/tactic/upload/{% else %}/{{ page.language | default: 'kr' }}/tactic/tactic-upload.html{% endif %}" class="upload-btn tactic-library-upload" data-i18n="upload_button">{% if page.language == 'es' %}Publicar táctica{% else %}택틱 업로드{% endif %}</a>
             </div>
             <p class="page-description" id="page-description" data-i18n="page_description"></p>
         </div>
@@ -95,7 +95,7 @@
                 </div>
 
                 <div class="view-tabs" id="regionButtons" role="group" aria-label="지역" data-i18n-aria="region_filter_label">
-                    <button type="button" aria-pressed="true" class="tab-button active" data-region="ALL">ALL</button>
+                    <button type="button" aria-pressed="true" class="tab-button active" data-region="ALL">{% if page.language == 'es' %}Todos{% else %}ALL{% endif %}</button>
                     <button type="button" aria-pressed="false" class="tab-button" data-region="KR">KR</button>
                     <button type="button" aria-pressed="false" class="tab-button" data-region="CN">CN</button>
                     <button type="button" aria-pressed="false" class="tab-button" data-region="GLB">GLB</button>
@@ -110,7 +110,7 @@
                         <button type="button" aria-pressed="false" class="filter-item" data-type="이벤트" data-i18n="type_event">이벤트</button>
                         <button type="button" aria-pressed="false" class="filter-item" data-type="기타" data-i18n="type_etc">기타</button>
                     </div>
-                    <a href="/{{ page.language | default: 'kr' }}/tactic/tactic-upload.html" class="upload-btn tactic-library-upload" data-i18n="upload_button">택틱 업로드</a>
+                    <a href="{% if page.language == 'es' %}/es/tactic/upload/{% else %}/{{ page.language | default: 'kr' }}/tactic/tactic-upload.html{% endif %}" class="upload-btn tactic-library-upload" data-i18n="upload_button">{% if page.language == 'es' %}Publicar táctica{% else %}택틱 업로드{% endif %}</a>
                 </div>
             </div>
 

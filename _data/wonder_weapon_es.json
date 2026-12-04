@@ -1,0 +1,114 @@
+{
+  "설원의 침묵": {
+    "name": "Edad de Hielo",
+    "effect": "Aumenta el Ataque un 28.0%/32.7%/37.3%/42.0%/46.7%/51.3%/56.0%.\nAl empezar el combate, otorga Escarcha Ancestral a 1 aliado. Cuando Wonder usa una habilidad en aliados, también otorga una vez Escarcha Ancestral al objetivo principal.\nMientras haya aliados con Escarcha Ancestral, el daño de Wonder aumenta un 17.5%/20.4%/23.3%/26.2%/29.2%/32.1%/35.0%.\nEscarcha Ancestral aumenta el daño un 8.0%/9.3%/10.7%/12.0%/13.3%/14.7%/16.0% y el daño de Hielo un 11.0%/12.8%/14.7%/16.5%/18.3%/20.2%/22.0% durante 3 turnos."
+  },
+  "메아리의 절규": {
+    "name": "Todo incluido",
+    "effect": "Aumenta la curación y la eficacia de los escudos un 20.0%/20.0%/26.7%/26.7%/33.3%/33.3%/40.0%. Mientras el portador esté en el campo, su aura aumenta la Defensa de todo el equipo un 15.0%/20.0%/20.0%/25.0%/25.0%/30.0%/30.0%. Después de usar una habilidad en un aliado, restaura al objetivo principal un 10.0%/13.3%/13.3%/16.7%/16.7%/20.0%/20.0% de sus PS máximos.",
+    "stamps": {
+      "302938": {
+        "name": "Bendición radiante",
+        "effect": "Después de usar una habilidad en un aliado, los demás aliados recuperan un 1.5%/3.0%/4.5%/6.0% de sus PS máximos y el daño de todos los aliados aumenta un 3.0%/6.0%/9.0%/12.0% durante 2 turnos."
+      }
+    }
+  },
+  "태고의 역장": {
+    "name": "Cuchillo de Arco",
+    "effect": "Aumenta el Ataque un 28.0%/28.0%/37.3%/37.3%/46.7%/46.7%/56.0%. Después de aplicar una dolencia elemental, el Ataque aumenta un 10.0%/13.3%/13.3%/16.7%/16.7%/20.0%/20.0% durante 2 turnos. La precisión de dolencias elementales aumenta un 15.0%/20.0%/20.0%/25.0%/25.0%/30.0%/30.0%. Al atacar a un enemigo, reduce su Defensa un 4.5%/6.0%/6.0%/7.5%/7.5%/9.0%/9.0% durante 2 turnos por cada dolencia elemental que tenga, hasta 4 dolencias.",
+    "stamps": {
+      "302937": {
+        "name": "Resonancia salvaje",
+        "effect": "Cuando un aliado aplica Quemadura, Congelación, Electrocución o Azotado por el Viento a un enemigo, le aplica además 1 acumulación de «Poder de la creación» por cada aliado presente cuyo elemento corresponda a la dolencia (Fuego, Hielo, Eléctrico o Viento).\nMientras Wonder esté en el campo, los enemigos con dolencias elementales también reciben «Ira de la naturaleza». El daño de Fuego, Eléctrico, Hielo y Viento que reciben aumenta un 4.0%/8.0%/12.0%/16.0%. Cuando reciben daño de esos elementos, el daño crítico recibido aumenta un 2.5%/5.0%/7.5%/10.0%."
+      }
+    }
+  },
+  "작열의 연옥": {
+    "name": "Purgatorio",
+    "effect": "Aumenta el Ataque un 28.0%/28.0%/37.3%/37.3%/46.7%/46.7%/60.7%.\nAl empezar el combate, otorga 2 acumulaciones de Prueba de Fuego. Cuando un aliado inflige daño de habilidad de Fuego a un enemigo, el portador obtiene 1 acumulación. Duran 3 turnos y se acumulan hasta 3 veces.\nEl aura Infierno de la Nada concede estos efectos según las acumulaciones.\n1 acumulación: el Ataque del portador aumenta en 180/240/240/300/300/360/360 y el de los demás aliados en 150/200/200/249/249/300/300.\n2 acumulaciones: el daño del portador aumenta un 8.0%/10.7%/10.7%/13.3%/13.3%/16.0%/16.0% y el de los demás aliados un 3.0%/4.0%/4.0%/5.0%/5.0%/6.0%/6.0%.\n3 acumulaciones: el daño de Fuego de todo el equipo aumenta un 12.0%/16.0%/16.0%/20.0%/20.0%/24.0%/24.0%."
+  },
+  "망자의 눈": {
+    "name": "Ojo de Obsequios",
+    "effect": "Aumenta el Ataque un 28.0%/28.0%/37.3%/37.3%/46.7%/46.7%/56.0%. Al causar una dolencia a un enemigo, reduce su resistencia a dolencias un 12.0%/12.0%/12.0%/12.0%/12.0%/12.0%/12.0% y su Defensa un 5.0%/6.7%/6.7%/8.3%/8.3%/10.0%/10.0%. El Ataque del portador aumenta un 10.0%/13.3%/13.3%/16.7%/16.7%/20.0%/20.0%. Los efectos duran 3 turnos y se acumulan hasta 2 veces. Las acumulaciones se consumen por separado. Con 1 acumulación, el objetivo recibe un 14.0%/18.7%/18.7%/23.3%/23.3%/28.0%/28.0% más de daño físico durante 3 turnos."
+  },
+  "망령의 저주": {
+    "name": "Vínculos Malditos",
+    "effect": "Aumenta la precisión de dolencias un 34.0%/39.7%/45.3%/51.0%/56.7%/62.3%/68.0%.\nDespués de que un aliado inflija daño de Maldición, Wonder tiene un 70% de probabilidad de aplicar «Mal de Ojo» al objetivo.\nAl atacar a un enemigo con «Mal de Ojo», el Ataque aumenta un 18.0%/21.0%/24.0%/27.0%/30.0%/33.0%/36.0%.\n«Mal de Ojo» reduce la Defensa un 12.5%/14.6%/16.7%/18.8%/20.8%/22.9%/25.0% y aumenta el daño de Maldición recibido un 8.0%/9.3%/10.7%/12.0%/13.3%/14.7%/16.0% durante 3 turnos."
+  },
+  "천상의 별": {
+    "name": "Brújula estrellada",
+    "effect": "Aumenta el Ataque un 28.0%/28.0%/37.3%/37.3%/46.7%/46.7%/56.0%.\nEl aura Astrolabio universal activa estos efectos según las acumulaciones de Orientación.\n5 acumulaciones: reduce la Defensa de todos los enemigos un 11.0%/14.7%/14.7%/18.3%/18.3%/22.0%/22.0%.\n10 acumulaciones: aumenta la precisión de dolencias de todos los aliados un 9.0%/12.0%/12.0%/15.0%/15.0%/18.0%/18.0%.\n15 acumulaciones: aumenta el daño de Psicoquinesis de todos los aliados un 11.0%/14.7%/14.7%/18.3%/18.3%/22.0%/22.0%.\nWonder comienza el combate con 10 acumulaciones y puede reunir hasta 20. Obtiene 1 cada vez que un aliado inflige daño a un enemigo y pierde 5 al terminar su turno.",
+    "stamps": {
+      "302932": {
+        "name": "Resplandor corruptor",
+        "effect": "El aura Astrolabio universal también aumenta el Ataque de todos los aliados un 2.5%/5.0%/7.5%/10.0%. Cada vez que un enemigo recibe daño, Wonder obtiene 1 acumulación adicional de Orientación y deja de consumir acumulaciones al terminar su turno.\nCuando un aliado obtiene un turno adicional, recibe «Aceleración mental» durante 2 turnos. Este efecto aumenta su daño de Psicoquinesis un 4.0%/8.0%/12.0%/16.0% y, al infligir daño de ese elemento, su daño crítico aumenta un 2.5%/5.0%/7.5%/10.0%."
+      }
+    }
+  },
+  "메커니컬 심판자": {
+    "name": "Ex Machina",
+    "effect": "Aumenta el Ataque un 28.0%/28.0%/37.3%/37.3%/46.7%/46.7%/56.0%. Mientras Wonder esté en el campo, su aura aumenta el Ataque del equipo en 120/160/160/199/199/240/240. Según el elemento de la Persona equipada al entrar en combate, Wonder inflige un 17.0%/22.7%/22.7%/28.3%/28.3%/34.0%/34.0% más de daño de ese elemento. Los demás aliados reciben el 40% de esa bonificación.",
+    "stamps": {
+      "302940": {
+        "name": "Potencia de fuego ilimitada",
+        "effect": "Al empezar el turno de un aliado o cuando cambia de Persona, el daño que inflige con el elemento de su Persona actual aumenta un 3.0%/6.0%/9.0%/12.0%. Al atacar con ese elemento, su daño crítico aumenta un 2.0%/4.0%/6.0%/8.0%."
+      }
+    }
+  },
+  "속삭이는 자의 가시": {
+    "name": "Aguijón del susurrador",
+    "nameSource": "LufelNet",
+    "nameOriginal": "Whisperer's Sting",
+    "effect": "Aumenta el Ataque un 28.0%/32.7%/37.3%/42.0%/46.7%/51.3%/56.0%.\nCuando un aliado inflige daño de viento con una habilidad de Persona o mediante Resonancia, Wonder obtiene 1 acumulación de Cristal del susurro por cada enemigo alcanzado, hasta un máximo de 10. El número de acumulaciones determina los efectos del Sello espiritual, que dura 2 turnos.\nCon 2 o más acumulaciones, aumenta el Ataque del portador en 200/233/266/300/333/366/400.\nCon 5 o más, todos los enemigos reciben un 10.0%/11.7%/13.3%/15.0%/16.7%/18.3%/20.0% más de daño.\nCon 10 o más, los enemigos reciben un 5.0%/5.8%/6.7%/7.5%/8.3%/9.2%/10.0% más de daño crítico y un 12.5%/14.6%/16.7%/18.8%/20.8%/22.9%/25.0% más de daño crítico de viento."
+  },
+  "혼돈의 해커스": {
+    "name": "Maleficio del caos",
+    "nameSource": "LufelNet",
+    "nameOriginal": "Chaos Hex",
+    "effect": "Aumenta el Ataque un 28.0%/32.7%/37.3%/42.0%/46.7%/51.3%/56.0%.\nDespués de que Wonder use una habilidad de Persona o dispare, obtiene Instinto letal durante 1 turno.\nInstinto letal: al empezar el turno, recarga todas las balas automáticamente. Los disparos y las habilidades de Persona de disparo siempre asestan un golpe crítico. El daño infligido aumenta un 9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0% y el daño de los disparos aumenta otro 9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0%.\nMientras Wonder tenga Instinto letal, el Ataque de todos los aliados aumenta un 11.0%/12.8%/14.7%/16.5%/18.3%/20.2%/22.0% y su daño crítico al infligir daño de disparo aumenta un 10.0%/11.7%/13.3%/15.0%/16.7%/18.3%/20.0%."
+  },
+  "백야": {
+    "name": "Sol de medianoche",
+    "effect": "Aumenta el Ataque un 12.0%/14.0%/16.0%/18.0%/20.0%/22.0%/24.0%. Otorga otro 6.4%/7.4%/8.3%/9.3%/10.2%/11.2%/12.2% de Ataque. Esta segunda bonificación se duplica durante 1 turno después de cambiar de Persona."
+  },
+  "엔트로피·제로": {
+    "name": "Horizonte de Sucesos",
+    "effect": "Aumenta el Ataque un 28.0%/32.7%/37.3%/42.0%/46.7%/51.3%/56.0%.\nAl comenzar el combate, todos los aliados reciben 2 acumulaciones de Espaguetificación. Cuando un aliado inflige daño nuclear con una habilidad, todos reciben 1 acumulación.\nPor cada aliado con Espaguetificación, el portador gana 50/58/66/75/83/91/100 de Ataque.\nEspaguetificación aumenta el Ataque un 5.5%/6.4%/7.3%/8.2%/9.2%/10.1%/11.0% y el daño crítico al infligir daño nuclear un 5.0%/5.8%/6.7%/7.5%/8.3%/9.2%/10.0%. Se acumula hasta 2 veces. Cada acumulación dura 2 turnos por separado."
+  },
+  "플라스마 섬멸자": {
+    "name": "Filo de Plasma",
+    "effect": "Aumenta el Ataque un 28.0%/28.0%/37.3%/37.3%/46.7%/46.7%/60.7%.\nAl empezar el combate o cuando un aliado inflige daño con una habilidad todopoderosa, activa Elemento armónico durante 2 turnos.\nSus efectos dependen de cuántas Llamas del deseo haya activas en el equipo.\nCon 1 o más, el Ataque del portador aumenta un 15.0%/20.0%/20.0%/25.0%/25.0%/30.0%/30.0% y su daño todopoderoso un 9.0%/12.0%/12.0%/15.0%/15.0%/18.0%/18.0%. Los demás aliados reciben el 50 % de estas bonificaciones.\nCon 2 o más, el daño crítico del equipo aumenta un 9.0%/12.0%/12.0%/15.0%/15.0%/18.0%/18.0%."
+  },
+  "하이브 가드": {
+    "name": "Picadura de Feromona",
+    "effect": "Aumenta la precisión de estados alterados un 34.0%/39.7%/45.3%/51.0%/56.7%/62.3%/68.0% y la probabilidad de que el portador inflija estados elementales o mentales un 12.5%/14.6%/16.7%/18.8%/20.8%/22.9%/25.0%.\nCuando un enemigo sufre uno de estos estados, también recibe Infestación, que aumenta el daño que recibe un 10.0%/11.7%/13.3%/15.0%/16.7%/18.3%/20.0% durante 3 turnos.\nMientras haya algún enemigo con Infestación, la precisión de estados alterados aumenta un 4.0%/4.7%/5.3%/6.0%/6.7%/7.3%/8.0% y el Ataque un 7.0%/8.2%/9.3%/10.5%/11.7%/12.8%/14.0%."
+  },
+  "야수의 이빨": {
+    "name": "Colmillo del abismo",
+    "effect": "Aumenta el Ataque un 28.0%/28.0%/37.3%/37.3%/46.7%/46.7%/56.0%.\nAl infligir daño con una habilidad, obtiene 3 acumulaciones de Instinto de cazador. Cada 2 veces que inflige daño, obtiene 1 acumulación más.\nInstinto de cazador aumenta el daño un 3.3%/4.4%/4.4%/5.5%/5.5%/6.6%/6.6% durante 1 turno. Se acumula hasta 5 veces. Con 3/5 acumulaciones, también aumenta la probabilidad de crítico un 6.0%/8.0%/8.0%/10.0%/10.0%/12.0%/12.0%/9.0%/12.0%/12.0%/15.0%/15.0%/18.0%/18.0% y el daño crítico un 12.0%/16.0%/16.0%/20.0%/20.0%/24.0%/24.0%/18.0%/24.0%/24.0%/30.0%/30.0%/36.0%/36.0%."
+  },
+  "크리스탈 트레저": {
+    "name": "Luz tenue",
+    "effect": "Aumenta el Ataque un 28.0%/28.0%/37.3%/37.3%/46.7%/46.7%/56.0%, y tanto el daño de bendición como la curación un 11.0%/14.7%/14.7%/18.3%/18.3%/22.0%/22.0%. Al empezar el turno, otorga Bendición a 1 aliado y aumenta su daño un 8.0%/10.7%/10.7%/13.3%/13.3%/16.0%/16.0%. Si es de bendición, aumenta su daño de ese elemento otro 13.5%/18.0%/18.0%/22.5%/22.5%/27.0%/27.0%. El efecto se reactiva cada 2 turnos.",
+    "stamps": {
+      "302931": {
+        "name": "Anuncio imperial",
+        "effect": "Cuando un aliado consume sus propios PS para usar una habilidad, obtiene Revelación de luz durante 2 turnos. Su daño de bendición aumenta un 4.0%/8.0%/12.0%/16.0%. Si inflige daño de bendición, también gana un 2.5%/5.0%/7.5%/10.0% de daño crítico."
+      }
+    }
+  },
+  "마그네틱 스톰": {
+    "name": "Ciclotrón",
+    "effect": "Aumenta el Ataque un 28.0%/32.7%/37.3%/42.0%/46.7%/51.3%/56.0%.\nAl comenzar el combate, aumenta la probabilidad de crítico un 9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0%.\nCuando los aliados infligen daño eléctrico, todo el equipo recibe Plasma magnetizado durante 2 turnos.\nPlasma magnetizado aumenta el daño un 9.0%/10.5%/12.0%/13.5%/15.0%/16.5%/18.0%. Al infligir daño eléctrico, también aumenta el daño crítico un 9.0%/10.5%/12.0%/13.5%/15.0%/16.5%/18.0%.",
+    "stamps": {
+      "302936": {
+        "name": "Descarga pulsante",
+        "effect": "Cuando un aliado inflige daño eléctrico con una habilidad, obtiene Oleada del trueno durante 2 turnos. Su HIGHLIGHT y su Teúrgia infligen un 4.0%/8.0%/12.0%/16.0% más de daño y ganan un 2.5%/5.0%/7.5%/10.0% de daño crítico."
+      }
+    }
+  },
+  "7일의 불꽃": {
+    "name": "Infierno de Siete Noche",
+    "effect": "Aumenta el Ataque un 28.0%/28.0%/37.3%/37.3%/46.7%/46.7%/56.0%. Por cada Persona equipada de un elemento distinto, el daño aumenta un 6.0%/8.0%/8.0%/10.0%/10.0%/12.0%/12.0%, hasta 3 veces. Tras derribar a un enemigo, reduce su Defensa un 15.0%/20.0%/20.0%/25.0%/25.0%/30.0%/30.0% durante 1 turno."
+  }
+}

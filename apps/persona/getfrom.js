@@ -161,6 +161,9 @@
       return '와일드 엠블럼 화이트';
     })();
     const localizedLabel = (function () {
+      if (window.personaSpanishNames) {
+        return `${tx('repressionMedal', 'Medalla de represión')} ${({ white: 'I', blue: 'II', purple: 'III', rainbow: 'IV' })[kind]}`;
+      }
       if (lang === 'cn' && specialEmblemNamesCn[iconNameKr]) return specialEmblemNamesCn[iconNameKr];
       return iconNameKr;
     })();
@@ -223,6 +226,7 @@
   }
 
   function getLocalizedName(krName) {
+    if (window.personaSpanishNames?.[krName]) return window.personaSpanishNames[krName];
     const lang = getCurrentLang();
     if (lang === 'kr') return krName;
     try {
@@ -993,7 +997,10 @@
     // Append persona.js added text as an extra acquisition if exists
     const addedText = findAddedText(personaKrName);
     if (addedText) {
-      combos.push({ textOnly: true, text: getCurrentLang() === 'cn' ? localizeCnServerLabel(addedText) : addedText });
+      const serverText = window.personaSpanishNames
+        ? addedText.replace(/\bKR(?=\s+v\d)/gi, 'KR/CN')
+        : getCurrentLang() === 'cn' ? localizeCnServerLabel(addedText) : addedText;
+      combos.push({ textOnly: true, text: serverText });
     }
     if (combos.length) {
       body.appendChild(renderRowGroup(combos));

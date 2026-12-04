@@ -1,0 +1,86 @@
+{
+  "role": "Atacante de Bendición contra un objetivo",
+  "review": {
+    "review": "Kasumi, de Persona 5 Royal, concentra su daño contra un solo objetivo en el HIGHLIGHT. Ayaka Sakai es prácticamente imprescindible para aprovecharlo. Al cumplir las condiciones, **puede infligir mucho daño en un solo turno**.\n\nEl objetivo es reunir **4 acumulaciones** con un uso de la segunda habilidad y tres de la primera antes de activar el HIGHLIGHT. El compañero elegido con la segunda habilidad puede activar la primera de forma automática. Por eso puedes volver a usar la segunda en lugar de la primera.\n\nDesde A1, la segunda habilidad dura 1 turno más. El aliado puede activar dos veces la primera habilidad, lo que permite llegar al turno 3 con 4 acumulaciones en cualquier equipo. En A0, el alto multiplicador de la tercera habilidad puede compensar usar el HIGHLIGHT del turno 3 con solo 3 acumulaciones. Si un aliado activa dos o más habilidades de Persona en un turno, Kasumi también puede activar su primera habilidad dos o más veces.\n\n**Armas de Wonder**\n\nPrimero valora si el equipo ya reduce a cero el coeficiente de Defensa del jefe. Alcanzar ese objetivo suele ser más importante que añadir otra bonificación de daño.\n\n**Cuchillo de Arco** reduce la Defensa del objetivo un 9% durante 2 turnos. Se activa una vez más por cada tipo de dolencia elemental que tenga, hasta 4 acumulaciones. Con Vishnu puedes causar Azotado por el Viento en los turnos 2/5 y llegar a 2 acumulaciones. Ataca con Sraosha en los turnos 3/6 para alcanzar las 4 acumulaciones en los turnos 3/6, cuando más daño inflige Kasumi, y reducir la Defensa un 36%. Elige esta opción si necesitas perforación y reducción de Defensa. La perforación tenía poco impacto en el lanzamiento asiático, pero tras sus ajustes puede compensar la reducción de Defensa que le falte al equipo.\n\n**Luz tenue** otorga un 16,0% adicional de daño y un 27,0% adicional de daño de Bendición. Es una opción fiable si ya cubres las necesidades de Defensa y perforación.",
+    "pros": [
+      "Su HIGHLIGHT tiene un gran potencial de daño."
+    ],
+    "cons": [
+      "Su rendimiento baja mucho en automático.",
+      "Depende de llevar a Ayaka Sakai en el equipo."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Resplandor de Cenicienta",
+      "description": "Inflige daño de Bendición a un enemigo equivalente al 186.9%/206.1%/198.4%/217.5% del Ataque y obtiene Paso de Iniciación. Si la activa un aliado con Compañero de Baile, inflige daño de Bendición a un enemigo con un multiplicador del 121.6%/134.1%/129.1%/141.5% y obtiene 1 acumulación de Paso de Iniciación. Puede reunir hasta 3."
+    },
+    "skill2": {
+      "name": "Invitación",
+      "description": "Otorga Compañero de Baile a un aliado durante 1 turno. Solo puede haber uno a la vez. Aumenta el Ataque de Kasumi y del aliado seleccionado un 32.4%/35.7%/34.4%/37.7% durante 3 turnos. Kasumi también obtiene Seguir el Paso, que no se acumula. Cuando el compañero usa una habilidad, Kasumi activa de inmediato Resplandor de Cenicienta contra un enemigo al azar. Si la habilidad del compañero se dirige a un enemigo, Kasumi ataca a ese mismo objetivo."
+    },
+    "skill3": {
+      "name": "Magia de medianoche",
+      "description": "Inflige daño de Bendición a un enemigo equivalente al 249.1%/274.6%/264.4%/289.9% del Ataque. Durante Mascarada, el daño de la habilidad aumenta un 30% y el daño crítico un 29.3%/29.3%/31.1%/31.1%."
+    },
+    "skill_highlight": {
+      "description": "Se puede usar durante Mascarada. Inflige daño de Bendición a un enemigo equivalente al 273.1%/301.0%/289.8%/317.8% del Ataque. Cada acumulación de Paso de Iniciación aumenta el daño del HIGHLIGHT un 15%. Seguir el Paso aumenta su probabilidad de crítico un 10% y su daño crítico un 20%."
+    },
+    "passive1": {
+      "name": "Conteo de Ritmo",
+      "description": "Cada acumulación de Paso aumenta el daño de Bendición un 15%, hasta un 45.0%."
+    },
+    "passive2": {
+      "name": "Pasos de Fe",
+      "description": "Cuando un aliado distinto de Kasumi usa un HIGHLIGHT o una Teúrgia, el Ataque de Kasumi aumenta un 45.0% durante 2 turnos. Se acumula hasta 2 veces."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Espada Divina del Sinaí",
+      "skill_name": "Espada Inscrita",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Con al menos 2 acumulaciones de Paso, el daño aumenta un 24.0%/31.0%/31.0%/38.0%/38.0%/45.0%/45.0%."
+    },
+    "weapon5-1": {
+      "name": "Étoile Real",
+      "skill_name": "Espada Majestuosa",
+      "description": "Aumenta el daño crítico un 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%. Al obtener una acumulación de Paso, aumenta el Ataque un 21.0%/27.0%/27.0%/33.0%/33.0%/39.0%/39.0% durante 2 turnos. Este efecto no se acumula. Cuando un aliado activa un HIGHLIGHT o una Teúrgia, obtiene 1 acumulación de Zapatilla de cristal y el daño de Kasumi aumenta un 8.4%/11.1%/11.1%/13.8%/13.8%/16.5%/16.5% durante 3 turnos, hasta 2 veces. Con 2 acumulaciones, el daño de su HIGHLIGHT aumenta un 30.0%/39.0%/39.0%/48.0%/48.0%/57.0%/57.0% adicional."
+    }
+  },
+  "ritual": {
+    "r0_detail": "El HIGHLIGHT de Kasumi no consume el medidor de HIGHLIGHT y puede asestar golpes críticos. Durante la acción de un aliado y con al menos 2 acumulaciones de Paso, puede usar Cenicienta Encantada para entrar en Mascarada y activar un HIGHLIGHT. La recarga de Cenicienta Encantada es de 3 turnos. Mascarada dura hasta el inicio del segundo turno de Kasumi después de entrar en ella. Si la activa en su propio turno, dura hasta el final del turno siguiente. Cada acumulación de Paso obtenida durante Mascarada aumenta su Ataque un 10% y su probabilidad de crítico un 4%. Al terminar Mascarada, pierde todas las acumulaciones de Paso. Si no ha usado su HIGHLIGHT, lo activa contra un enemigo al azar.",
+    "r1_detail": "Extiende la duración de Compañero de Baile en 1 turno. Al usar Invitación, aumenta la probabilidad crítica de Kasumi y su Compañero de Baile en un 15% durante 3 turnos.",
+    "r2_detail": "Con 2 acumulaciones de Paso, aumenta el Ataque en un 33%. Con 3 o más acumulaciones, aumenta el daño crítico en un 33%. Estos efectos son permanentes.",
+    "r3_detail": "Aumenta los niveles de habilidad de Resplandor de Cenicienta y de Tácticas de ladrón en 3.",
+    "r4_detail": "Al activar un HIGHLIGHT, obtienes 1 acumulación de Filo de la Medianoche. Consume 1 acumulación de Filo de la Medianoche al recibir daño y evade ese daño (no se activa con algunas habilidades).\nAdemás, con 4 Paso, aumenta el daño de HIGHLIGHT en un 50%.",
+    "r5_detail": "Aumenta los niveles de habilidad de Invitación y de Magia de la medianoche en 3.",
+    "r6_detail": "Después de que Kasumi active su HIGHLIGHT, puede activar su HIGHLIGHT 1 vez más mientras esté en modo Mascarada. Este HIGHLIGHT tiene un 80% de su daño normal y puede activarse 1 vez por cada vez que se entre en el modo Mascarada. Además, no se activará automáticamente cuando termine el modo Mascarada.",
+    "r0": "Baile Enmascarado",
+    "r1": "Invitación Encantadora",
+    "r2": "Pista de Baile Floreciente",
+    "r3": "Noche Reluciente",
+    "r4": "Marca la Hora",
+    "r5": "Sueño Interminable",
+    "r6": "Baile de Máscaras"
+  },
+  "operation": {
+    "note": [
+      "· ON indica la activación de Mascarada.",
+      "· Usa el HIGHLIGHT después de activar la segunda habilidad y reunir 3 acumulaciones con la primera.",
+      "· Con Riko de 5★ en A6 o J&C en A1, puedes usar la tercera habilidad en los turnos 2 y 5."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Ayaka permite a Kasumi usar con más frecuencia su principal fuente de daño, el HIGHLIGHT."
+      },
+      {
+        "comment": "El HIGHLIGHT de Kasumi puede asestar críticos y Riko aumenta mucho el daño crítico. Su pasiva exige golpear al menos 5 veces en 2 turnos. Una opción es equipar Salida y Control a Kasumi para aumentar el número de golpes. En A6, las dos activaciones automáticas de la primera habilidad que otorga la tercera cuentan por separado para el efecto de la segunda habilidad de Kasumi."
+      },
+      {
+        "comment": "La tercera habilidad automática que J&C obtienen en A1 con el rol de estratega también activa la primera habilidad de Kasumi mediante su segunda habilidad. Así puede usar la primera dos veces seguidas."
+      }
+    ]
+  }
+}

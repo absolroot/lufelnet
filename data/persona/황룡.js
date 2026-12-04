@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["황룡"] = {
+  "es_detail_ready": true,
   "id": "152",
   "key": "황룡",
   "name": "황룡",
   "name_en": "Kohryu",
+  "name_es": "Kohryu",
   "name_jp": "コウリュウ",
   "grade": "8",
   "star": "5",
@@ -15,6 +17,7 @@ window.personaFiles["황룡"] = {
   "tier": "A",
   "tier_desc": "메로페의 협력자 효과 LV20에서 해금할 수 있다.\n다른 속성의 공격을 동료가 4번 수행하면 아군 동료에게 15%의 공격력 버프를 제공한다. 여러 속성을 기본적으로 사용하는 J&C나 아케치가 아니면 조건 달성이 까다롭다. 반대로 2개의 캐릭터를 활용하는 경우에는 백업 출전 상태로도 자동으로 공격력 15% 버프를 아군에게 부여 가능하기 때문에 꽤나 유용한 선택지가 된다. 직접적으로 교체해 공격으로 사용하는 경우는 크게 없다.",
   "tier_desc_en": "Can be unlocked from Merope's synergy effect at LV20.\nIf allies perform attacks of different elements four times, it grants allies a 15% Attack buff. Meeting that condition is difficult unless you are using units like J&C or Akechi, who naturally cover multiple elements. On the other hand, in teams that use two characters, it can automatically grant this 15% Attack buff even from backup deployment, making it a fairly useful option. It is rarely switched in to attack directly.",
+  "tier_desc_es": "Se desbloquea al alcanzar el nivel 20 de sinergia con Merope. Si los aliados atacan cuatro veces con elementos distintos, otorga al grupo un 15 % de Ataque. Es más fácil cumplir esta condición con personajes que usan varios elementos, como las gemelas o Akechi. En equipos que utilizan dos personajes, Kohryu puede aplicar esa mejora del 15 % automáticamente desde la reserva. Rara vez conviene cambiar a Kohryu para atacar directamente.",
   "tier_desc_jp": "メロペの協力者効果LV20で解放できる。\n味方が異なる属性の攻撃を4回行うと、味方に15%の攻撃力バフを付与する。複数属性を自然に扱えるJ&Cや明智でなければ条件達成はやや難しい。一方で、2キャラ編成ではバックアップ出戦の状態でも自動でこの15%攻撃力バフを配れるため、かなり有用な選択肢になる。直接交代して攻撃役として使う場面は多くない。",
   "tier_desc_cn": "可在梅洛普的协同者效果 LV20 解锁。\n当同伴打出 4 次不同属性的攻击后，可为友方同伴提供 15% 的攻击力增益。若不是本来就会频繁使用多种属性的 J&C 或明智吾郎，这个条件会比较苛刻。反过来说，在只使用 2 名角色的情况下，它即使处于后台出战也能自动给队友提供 15% 的攻击力增益，因此是相当实用的选择。至于手动切到前台直接攻击的情况，则并不多见。",
   "comment": "",
@@ -30,9 +33,11 @@ window.personaFiles["황룡"] = {
     {
       "name": "길조의 주인",
       "name_en": "Auspicious Sign",
+      "name_es": "Signo auspicioso",
       "name_jp": "瑞兆の主",
       "desc": "공격력이 29.1% 증가한다. 백업 출전 시에도 유효: 아군 전체가 각기 다른 속성의 스킬을 1종류 사용할 때마다 황룡이 『사상』을 1중첩 획득한다(4회 중첩 가능). 자신의 턴 시작 시 만약 『사상』을 최소 4중첩 보유하면 모든 『사상』이 제거되고 『사상의 힘』을 획득한다. 『사상의 힘』: 1턴 동안 자신의 공격력이 20% 증가하고, 모든 아군 동료의 공격력이 10% 증가하며, 자신의 스킬이 진화한다.",
       "desc_en": "Increase Attack by 29.1%.\nActivate even in reserve: Each time allies activate a skill of a different attribute, grant Kohryu 1 stack of Four Gods. Stacks up to 4 times. When user has 4 stacks of Four Gods at the start of their turn, spend all stacks to gain Four Gods' Might.\nFour Gods' Might: Increase user's Attack by 20%, and increase party's Attack by 10% for 1 turn. Change Kohryu's skills.",
+      "desc_es": "Aumenta el Ataque un 29.1%. Funciona también desde la reserva. Cada vez que los aliados usan una habilidad de un elemento distinto, Kohryu obtiene una carga de Cuatro dioses, hasta un máximo de 4. Si tiene 4 cargas al comenzar su turno, las consume todas para activar Poder de los cuatro dioses. Este efecto aumenta el Ataque de Kohryu un 20% y el Ataque del grupo un 10% durante un turno. También cambia las habilidades de Kohryu.",
       "desc_jp": "攻撃力が２９.１%上昇する。\n次の効果は控えの場合でも発動する：味方が異なる属性のスキルを使用するごとに、コウリュウは『四神』を１つ付与する。この効果は最大４つまで累積できる。自身のターン開始時に『四神』が４つの時、すべての『四神』を消費して『四神の力』を獲得する。\n『四神の力』：１ターンの間、自身の攻撃力が２０%上昇し、味方全体の攻撃力が１０%上昇する。また、コウリュウのスキルが進化する。",
       "name_cn": "祥瑞之主",
       "desc_cn": "攻击力提升29.1%。处于后台时也能生效：所有同伴每使用1种不同属性的技能，使黄龙获得1层『四象』，上限4层。自身回合开始时，若拥有至少4层『四象』，则清空所有『四象』获得『四象之力』：使自身攻击力提升20%，所有友方同伴攻击力提升10%，并进化自身技能，持续1回合。"
@@ -40,9 +45,11 @@ window.personaFiles["황룡"] = {
     {
       "name": "길조의 주인Ⅰ",
       "name_en": "Auspicious Sign I",
+      "name_es": "Signo auspicioso I",
       "name_jp": "瑞兆の主Ⅰ",
       "desc": "공격력이 29.1% 증가한다. 백업 출전 시에도 유효: 아군 전체가 각기 다른 속성의 스킬을 1종류 사용할 때마다 황룡이 『사상』을 1중첩 획득한다(4회 중첩 가능). 자신의 턴 시작 시 만약 『사상』을 최소 4중첩 보유하면 모든 『사상』이 제거되고 『사상의 힘』을 획득한다. 『사상의 힘』: 2턴 동안 자신의 공격력이 20% 증가하고, 모든 아군 동료의 공격력이 10% 증가하며, 자신의 스킬이 진화한다.",
       "desc_en": "Increase Attack by 29.1%.\nActivate even in reserve: Each time allies activate a skill of a different attribute, grant Kohryu 1 stack of Four Gods. Stacks up to 4 times. When user has 4 stacks of Four Gods at the start of their turn, spend all stacks to gain Four Gods' Might.\nFour Gods' Might: Increase user's Attack by 20%, and increase party's Attack by 10% for 2 turns. Change Kohryu's skills.",
+      "desc_es": "Aumenta el Ataque un 29.1%. Funciona también desde la reserva. Cada vez que los aliados usan una habilidad de un elemento distinto, Kohryu obtiene una carga de Cuatro dioses, hasta un máximo de 4. Si tiene 4 cargas al comenzar su turno, las consume todas para activar Poder de los cuatro dioses. Este efecto aumenta el Ataque de Kohryu un 20% y el Ataque del grupo un 10% durante 2 turnos. También cambia las habilidades de Kohryu.",
       "desc_jp": "攻撃力が２９.１%上昇する。\n次の効果は控えの場合でも発動する：味方が異なる属性のスキルを使用するごとに、コウリュウは『四神』を１つ付与する。この効果は最大４つまで累積できる。自身のターン開始時に『四神』が４つの時、すべての『四神』を消費して『四神の力』を獲得する。\n『四神の力』：２ターンの間、自身の攻撃力が２０%上昇し、味方全体の攻撃力が１０%上昇する。また、コウリュウのスキルが進化する。",
       "name_cn": "祥瑞之主Ⅰ",
       "desc_cn": "攻击力提升29.1%。处于后台时也能生效：所有同伴每使用1种不同属性的技能，使黄龙获得1层『四象』，上限4层。自身回合开始时，若拥有至少4层『四象』，则清空所有『四象』获得『四象之力』：使自身攻击力提升20%，所有友方同伴攻击力提升10%，并进化自身技能，持续2回合。"
@@ -50,9 +57,11 @@ window.personaFiles["황룡"] = {
     {
       "name": "길조의 주인Ⅱ",
       "name_en": "Auspicious Sign II",
+      "name_es": "Signo auspicioso II",
       "name_jp": "瑞兆の主Ⅱ",
       "desc": "공격력이 29.1% 증가한다. 백업 출전 시에도 유효: 아군 전체가 각기 다른 속성의 스킬을 1종류 사용할 때마다 황룡이 『사상』을 1중첩 획득한다(4회 중첩 가능). 자신의 턴 시작 시 만약 『사상』을 최소 4중첩 보유하면 모든 『사상』이 제거되고 『사상의 힘』을 획득한다. 『사상의 힘』: 2턴 동안 자신의 공격력이 30% 증가하고, 모든 아군 동료의 공격력이 10% 증가하며, 자신의 스킬이 진화한다.",
       "desc_en": "Increase Attack by 29.1%.\nActivate even in reserve: Each time allies activate a skill of a different attribute, grant Kohryu 1 stack of Four Gods. Stacks up to 4 times. When user has 4 stacks of Four Gods at the start of their turn, spend all stacks to gain Four Gods' Might.\nFour Gods' Might: Increase user's Attack by 30%, and increase party's Attack by 10% for 2 turns. Change Kohryu's skills.",
+      "desc_es": "Aumenta el Ataque un 29.1%. Funciona también desde la reserva. Cada vez que los aliados usan una habilidad de un elemento distinto, Kohryu obtiene una carga de Cuatro dioses, hasta un máximo de 4. Si tiene 4 cargas al comenzar su turno, las consume todas para activar Poder de los cuatro dioses. Este efecto aumenta el Ataque de Kohryu un 30% y el Ataque del grupo un 10% durante 2 turnos. También cambia las habilidades de Kohryu.",
       "desc_jp": "攻撃力が２９.１%上昇する。\n次の効果は控えの場合でも発動する：味方が異なる属性のスキルを使用するごとに、コウリュウは『四神』を１つ付与する。この効果は最大４つまで累積できる。自身のターン開始時に『四神』が４つの時、すべての『四神』を消費して『四神の力』を獲得する。\n『四神の力』：２ターンの間、自身の攻撃力が３０%上昇し、味方全体の攻撃力が１０%上昇する。また、コウリュウのスキルが進化する。",
       "name_cn": "祥瑞之主Ⅱ",
       "desc_cn": "攻击力提升29.1%。处于后台时也能生效：所有同伴每使用1种不同属性的技能，使黄龙获得1层『四象』，上限4层。自身回合开始时，若拥有至少4层『四象』，则清空所有『四象』获得『四象之力』：使自身攻击力提升30%，所有友方同伴攻击力提升10%，并进化自身技能，持续2回合。"
@@ -60,9 +69,11 @@ window.personaFiles["황룡"] = {
     {
       "name": "길조의 주인Ⅲ",
       "name_en": "Auspicious Sign III",
+      "name_es": "Signo auspicioso III",
       "name_jp": "瑞兆の主Ⅲ",
       "desc": "공격력이 29.1% 증가한다. 백업 출전 시에도 유효: 아군 전체가 각기 다른 속성의 스킬을 1종류 사용할 때마다 황룡이 『사상』을 1중첩 획득한다(4회 중첩 가능). 자신의 턴 시작 시 만약 『사상』을 최소 4중첩 보유하면 모든 『사상』이 제거되고 『사상의 힘』을 획득한다. 『사상의 힘』: 2턴 동안 자신의 공격력이 30% 증가하고, 모든 아군 동료의 공격력이 15% 증가하며, 자신의 스킬이 진화한다.",
       "desc_en": "Increase Attack by 29.1%. Activate even in reserve: Each time an ally uses a skill of a different attribute, grant Kohryu 1 stack of Four Gods. Stacks up to 4 times. When user has 4 stacks at the start of their turn, spend all stacks to gain Four Gods' Might. Four Gods' Might: Increase user's Attack by 30%, and increase other allies' Attack by 15% for 2 turns. Change Kohryu's skills.",
+      "desc_es": "Aumenta el Ataque un 29.1%. Funciona también desde la reserva. Cada vez que los aliados usan una habilidad de un elemento distinto, Kohryu obtiene una carga de Cuatro dioses, hasta un máximo de 4. Si tiene 4 cargas al comenzar su turno, las consume todas para activar Poder de los cuatro dioses. Este efecto aumenta el Ataque de Kohryu un 30% y el Ataque de los demás aliados un 15% durante 2 turnos. También cambia las habilidades de Kohryu.",
       "desc_jp": "攻撃力が２９.１%上昇する。\n次の効果は控えの場合でも発動する：味方が異なる属性のスキルを使用するごとに、コウリュウは『四神』を１つ付与する。この効果は最大４つまで累積できる。自身のターン開始時に『四神』が４つの時、すべての『四神』を消費して『四神の力』を獲得する。\n『四神の力』：２ターンの間、自身の攻撃力が３０%上昇し、味方全体の攻撃力が１５%上昇する。また、コウリュウのスキルが進化する。",
       "name_cn": "祥瑞之主Ⅲ",
       "desc_cn": "攻击力提升29.1%。处于后台时也能生效：所有同伴每使用1种不同属性的技能，使黄龙获得1层『四象』，上限4层。自身回合开始时，若拥有至少4层『四象』，则清空所有『四象』获得『四象之力』：使自身攻击力提升30%，所有友方同伴攻击力提升15%，并进化自身技能，持续2回合。"
@@ -71,9 +82,11 @@ window.personaFiles["황룡"] = {
   "uniqueSkill": {
     "name": "심마격",
     "name_en": "Spirit Strike",
+    "name_es": "Golpe de Espíritu",
     "name_jp": "心魔撃",
     "desc": "모든 적에게 공격력 101.4%/106.5%/111.5%의 염동 속성 대미지를 준다.",
     "desc_en": "Deal Psychokinesis damage to all foes equal to 101.4%/106.5%/111.5% of Attack.",
+    "desc_es": "Inflige a todos los enemigos daño Psíquico equivalente al 101.4%/106.5%/111.5% del Ataque.",
     "desc_jp": "敵全体に攻撃力101.4%/106.5%/111.5%の念動属性ダメージを与える。",
     "priority": 0,
     "icon": "염동광역",
@@ -84,9 +97,11 @@ window.personaFiles["황룡"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "모든 적에게 공격력 180.0%/192.6%/205.2%의 염동 속성 대미지를 준다.",
     "desc_en": "Deal Psychokinesis damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
+    "desc_es": "Inflige a todos los enemigos daño Psíquico equivalente al 180.0%/192.6%/205.2% del Ataque.",
     "desc_jp": "敵全体に攻撃力180.0%/192.6%/205.2%の念動属性ダメージを与える。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",
@@ -96,9 +111,11 @@ window.personaFiles["황룡"] = {
     {
       "name": "사이코 포스",
       "name_en": "Psycho Blast",
+      "name_es": "Explosión psicótica",
       "name_jp": "サイコフォース",
       "desc": "적 전체에 공격력 77.1/80.6/84.1%의 염동 속성 대미지를 주고, 정신 이상 상태의 적에게 TECHNICAL을 준다. 스킬 대미지는 50% 증가한다.",
       "desc_en": "Deal Psy damage to all foes equal to 77.1/80.6/84.1% of Attack. Deal a Technical and increase damage by 50% for foes with a spiritual ailment.",
+      "desc_es": "Inflige a todos los enemigos daño psíquico equivalente al 77.1/80.6/84.1% del Ataque. Contra enemigos con una dolencia mental, causa daño técnico y aumenta el daño un 50%.",
       "desc_jp": "敵全体に攻撃力77.1/80.6/84.1%の念動属性ダメージを与える。行動異常の敵に対してテクニカルが発生しダメージが５０%上昇する。",
       "cost": "SP 22",
       "level": "6/7/8",
@@ -109,9 +126,11 @@ window.personaFiles["황룡"] = {
     {
       "name": "마도의 재능Ⅳ",
       "name_en": "Battle Acumen IV",
+      "name_es": "Perspicacia en combate IV",
       "name_jp": "戦闘の才覚Ⅳ",
       "desc": "주는 대미지가 10.8% 증가한다.",
       "desc_en": "Increase damage by 10.8%.",
+      "desc_es": "Aumenta el daño infligido un 10.8%.",
       "desc_jp": "与ダメージが１０.８%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -122,9 +141,11 @@ window.personaFiles["황룡"] = {
     {
       "name": "승리의 숨결Ⅳ",
       "name_en": "Life Aid IV",
+      "name_es": "Ayuda vital IV",
       "name_jp": "勝利の息吹Ⅳ",
       "desc": "전투 승리 후 최대 생명과 SP를 6.5% 회복한다.",
       "desc_en": "Restore 6.5% of max HP and SP after winning a battle.",
+      "desc_es": "Al ganar un combate, recupera el 6.5% de sus PS y PE máximos.",
       "desc_jp": "戦闘勝利後に６.５%の最大ＨＰとＳＰを回復する。",
       "cost": "",
       "level": "6/7/8",
@@ -135,9 +156,11 @@ window.personaFiles["황룡"] = {
     {
       "name": "마술의 소양Ⅳ",
       "name_en": "Spell Master IV",
+      "name_es": "Maestro de hechizos IV",
       "name_jp": "魔術の素養Ⅳ",
       "desc": "스킬 사용 시 소모하는 SP가 6% 감소한다.",
       "desc_en": "Decrease SP cost of skills by 6%.",
+      "desc_es": "Reduce el coste en PE de las habilidades un 6%.",
       "desc_jp": "スキルのＳＰ消費量が６%低下する。",
       "cost": "",
       "level": "6/7/8",

@@ -7,7 +7,7 @@
     const APP_BASE = APP_CONFIG.appBase || '/apps/second-anniversary';
 
     const DEFAULT_LANG = 'kr';
-    const SUPPORTED_LANGS = ['kr', 'en', 'jp', 'cn'];
+    const SUPPORTED_LANGS = ['kr', 'en', 'jp', 'cn', 'es'];
     const EXCLUDED_CODENAMES = new Set(['WONDER', 'AIGIS_01']);
 
     const TICKET_ICONS = {
@@ -46,13 +46,15 @@
     };
 
     const ELEMENT_LABELS = {
-        kr: { 화염: '화염', 빙결: '빙결', 전격: '전격', 질풍: '질풍', 염동: '염동', 축복: '축복', 주원: '주원', 핵열: '핵열', 물리: '물리' },
-        en: { 화염: 'Fire', 빙결: 'Ice', 전격: 'Elec', 질풍: 'Wind', 염동: 'Psy', 축복: 'Bless', 주원: 'Curse', 핵열: 'Nuke', 물리: 'Physical' },
-        jp: { 화염: '火炎', 빙결: '氷結', 전격: '電撃', 질풍: '疾風', 염동: '念動', 축복: '祝福', 주원: '呪怨', 핵열: '核熱', 물리: '物理' },
-        cn: { 화염: '火焰', 빙결: '冰冻', 전격: '电击', 질풍: '疾风', 염동: '念动', 축복: '祝福', 주원: '咒怨', 핵열: '核热', 물리: '物理' }
+        es: { 축복주원: 'Bendición y maldición', 질풍빙결: 'Viento y hielo', 만능: 'Todopoderoso', 화염: 'Fuego', 빙결: 'Hielo', 전격: 'Eléctrico', 질풍: 'Viento', 염동: 'Psicoquinesis', 축복: 'Bendición', 주원: 'Maldición', 핵열: 'Nuclear', 물리: 'Físico', 총격: 'Arma a Distancia' },
+        kr: { 축복주원: '축복/주원', 질풍빙결: '질풍/빙결', 만능: '만능', 총격: '총격', 화염: '화염', 빙결: '빙결', 전격: '전격', 질풍: '질풍', 염동: '염동', 축복: '축복', 주원: '주원', 핵열: '핵열', 물리: '물리' },
+        en: { 축복주원: 'Bless/Curse', 질풍빙결: 'Wind/Ice', 만능: 'Almighty', 총격: 'Gun', 화염: 'Fire', 빙결: 'Ice', 전격: 'Elec', 질풍: 'Wind', 염동: 'Psy', 축복: 'Bless', 주원: 'Curse', 핵열: 'Nuke', 물리: 'Physical' },
+        jp: { 축복주원: '祝福/呪怨', 질풍빙결: '疾風/氷結', 만능: '万能', 총격: '銃撃', 화염: '火炎', 빙결: '氷結', 전격: '電撃', 질풍: '疾風', 염동: '念動', 축복: '祝福', 주원: '呪怨', 핵열: '核熱', 물리: '物理' },
+        cn: { 축복주원: '祝福/诅咒', 질풍빙결: '疾风/冰冻', 만능: '万能', 총격: '射击', 화염: '火焰', 빙결: '冰冻', 전격: '电击', 질풍: '疾风', 염동: '念动', 축복: '祝福', 주원: '咒怨', 핵열: '核热', 물리: '物理' }
     };
 
     const ROLE_LABELS = {
+        es: { 우월: 'Apoyo ofensivo', 굴복: 'Debilitación', 지배: 'Ataque en área', 반항: 'Ataque a un objetivo', 방위: 'Apoyo defensivo', 구원: 'Curación', 해명: 'Apoyo', 자율: 'Polivalente' },
         kr: ROLE_MAP,
         en: { 우월: 'Buffer', 굴복: 'Debuffer', 지배: 'AOE Dealer', 반항: 'ST Dealer', 방위: 'Sustain Support', 구원: 'Healer', 해명: 'Support', 자율: 'All-rounder' },
         jp: { 우월: 'バッファー', 굴복: 'デバッファー', 지배: '全体アタッカー', 반항: '単体アタッカー', 방위: '耐久サポート', 구원: 'ヒーラー', 해명: 'サポート', 자율: 'オールラウンダー' },
@@ -60,6 +62,17 @@
     };
 
     const UI_TEXT = {
+        es: {
+            headerLead: 'Prioriza a Motoha·Radiance y reserva las demás selecciones para personajes de apoyo que encajen en varios equipos.\nSi prefieres empezar sin repetir los primeros contratos, elige a alguien que pueda infligir mucho daño sin depender del resto del equipo.',
+            dayRule: 'Recibes 80 boletos el primer día y otros 80 a lo largo de los 14 días siguientes. En total puedes canjearlos por <strong>2 selectores de evento</strong>.',
+            mailRule: 'En el buzón recibirás <strong>1 selector de evento y 1 selector estándar</strong>.',
+            slotTitles: { reroll: 'Repetir los primeros contratos', event1: 'Selector de evento 1', event2: 'Selector de evento 2', katayama: 'Selector de evento 3', standard: 'Selector estándar', qa: 'Preguntas frecuentes' },
+            metaRange: 'Personajes disponibles', metaAcquire: 'Cómo se consigue', acquireReroll: 'Contrato de destino',
+            acquireEvent: 'Canje por 80 boletos', acquireMail: 'Recompensa del buzón', rankSuffix: '',
+            qaTitle: 'Preguntas para principiantes', listSuffix: '', listHint: 'Si no tienes una preferencia, empieza por los primeros personajes de la lista.',
+            standardHint: 'Yusuke, YUI y Ren ya forman parte del contrato estándar.', candidateHeading: 'Personajes que puedes elegir',
+            tierPending: 'Pendiente en Corea y Taiwán'
+        },
         kr: {
             headerLead: '2주년 출시 캐릭터 모토하 청광을 획득하고, 이외는 범용적으로 사용 가능한 버퍼와 서포트 괴도들을 획득을 목표로 하는 방법.\n아니면 리세마라를 패스하고 1명의 좋은 딜러를 선택하는 형태로 시작할 수 있습니다.',
             dayRule: '첫날 80 + 14일 누적 80개 = <strong>한정 선택권 2장</strong>',
@@ -98,7 +111,7 @@
         },
         jp: {
             headerLead: '基本ルートはまず素羽・晴光を確保し、残りは汎用性の高いバッファーやサポート怪盗に回す考え方です。\nリセマラを省略して、単体で強いアタッカー1人から始める形でも進められます。',
-            dayRule: '初日80 + 10日累計80 = <strong>イベント選択券2枚</strong>',
+            dayRule: '初日80 + 14日累計80 = <strong>イベント選択券2枚</strong>',
             mailRule: 'メール受取 = <strong>イベント選択券1枚 + 恒常選択券1枚</strong>',
             slotTitles: { reroll: 'リセマラ', event1: 'イベント選択券1', event2: 'イベント選択券2', katayama: 'イベント選択券3', standard: '恒常選択券1', qa: '初心者Q&A' },
             metaRange: '範囲',
@@ -177,9 +190,9 @@
         };
         try {
             const region = String(getRegion() || '').trim().toLowerCase();
-            return region || currentLang;
+            return (region || currentLang) === 'es' ? 'en' : region || currentLang;
         } catch (_) {
-            return currentLang;
+            return currentLang === 'es' ? 'en' : currentLang;
         }
     }
 
@@ -214,6 +227,7 @@
         }
         if (currentLang === 'jp') return character.name_jp || character.name_en || character.name;
         if (currentLang === 'cn') return character.name_cn || character.name_en || character.name;
+        if (currentLang === 'es') return character.name_es || window.LufelSpanishNames?.character(character.name_en) || character.name_en || character.name;
         return character.name_en || character.name;
     }
 
@@ -260,13 +274,15 @@
     function getCharacterLink(character) {
         if (!character) return '#';
         const slug = resolveCharacterSlug(character);
+        const lang = currentLang === 'es' && !window.__LUFEL_SPANISH_PAGE__?.characterSlugs?.has(slug) ? 'en' : currentLang;
         if (slug) {
-            return `/${currentLang}/character/${encodeURIComponent(slug)}/`;
+            return `/${lang}/character/${encodeURIComponent(slug)}/`;
         }
+        if (currentLang === 'es') return '';
         if (window.LanguageRouter && typeof window.LanguageRouter.buildCharacterDetailUrl === 'function') {
-            return window.LanguageRouter.buildCharacterDetailUrl(getTierMatchName(character), currentLang);
+            return window.LanguageRouter.buildCharacterDetailUrl(getTierMatchName(character), lang);
         }
-        return `/character.html?name=${encodeURIComponent(getTierMatchName(character))}&lang=${encodeURIComponent(currentLang)}`;
+        return `/character.html?name=${encodeURIComponent(getTierMatchName(character))}&lang=${encodeURIComponent(lang)}`;
     }
 
     function encodeFileName(fileName) {
@@ -362,13 +378,14 @@
         if (!guide) return '';
         if (currentLang === 'jp' && guide.review_jp) return guide.review_jp;
         if (currentLang === 'cn' && guide.review_cn) return guide.review_cn;
+        if (currentLang === 'es' && guide.review_es) return guide.review_es;
         if (currentLang === 'en' && guide.review_en) return guide.review_en;
         return guide.review || '';
     }
 
     function getLocalizedQaField(entry, key) {
         if (!entry) return '';
-        const suffix = currentLang === 'jp' ? '_jp' : currentLang === 'cn' ? '_cn' : currentLang === 'en' ? '_en' : '';
+        const suffix = currentLang === 'es' ? '_es' : currentLang === 'jp' ? '_jp' : currentLang === 'cn' ? '_cn' : currentLang === 'en' ? '_en' : '';
         if (suffix && entry[key + suffix]) return entry[key + suffix];
         return entry[key] || '';
     }
@@ -385,6 +402,7 @@
         const role = (ROLE_LABELS[currentLang] && ROLE_LABELS[currentLang][posName]) || (ROLE_LABELS[DEFAULT_LANG] && ROLE_LABELS[DEFAULT_LANG][posName]) || posName;
         const element = (ELEMENT_LABELS[currentLang] && ELEMENT_LABELS[currentLang][elName]) || (ELEMENT_LABELS[DEFAULT_LANG] && ELEMENT_LABELS[DEFAULT_LANG][elName]) || elName;
         if (posName === '해명') return role;
+        if (currentLang === 'es') return [role, element].filter(Boolean).join(' · ');
         return `${element} ${role}`.trim();
     }
 
@@ -392,7 +410,7 @@
         const guideSlotId = (APP_CONFIG.guideAliases || {})[slotId] || slotId;
         const guides = guideData[guideSlotId] || [];
         return guides.filter((guide) => {
-            if (Array.isArray(guide.hidden_langs) && guide.hidden_langs.includes(currentLang)) return false;
+            if (Array.isArray(guide.hidden_langs) && guide.hidden_langs.includes(currentLang === 'es' ? 'en' : currentLang)) return false;
             if (Array.isArray(guide.visible_regions) && !guide.visible_regions.includes(currentRegion)) return false;
             return isRegionWindowActive(guide.visible_until_by_region);
         });
@@ -602,8 +620,8 @@
                                     <div class="sa-guide-heading">
                                         <h4 style="margin:0;">${escapeHtml(getShortName(character) || g.name)}</h4>
                                         <div class="sa-guide-subtext">
-                                            <img ${ResponsiveImages.attributes(getElementIcon(character.element || ''), '24px')} alt="${escapeHtml(character.element || '')}" class="sa-guide-tiny-icon">
-                                            <img ${ResponsiveImages.attributes(getPositionIcon(character.position || ''), '24px')} alt="${escapeHtml(character.position || '')}" class="sa-guide-tiny-icon">
+                                            <img ${ResponsiveImages.attributes(getElementIcon(character.element || ''), '24px')} alt="${escapeHtml(ELEMENT_LABELS[currentLang]?.[character.element] || character.element || '')}" class="sa-guide-tiny-icon">
+                                            <img ${ResponsiveImages.attributes(getPositionIcon(character.position || ''), '24px')} alt="${escapeHtml(ROLE_LABELS[currentLang]?.[character.position] || character.position || '')}" class="sa-guide-tiny-icon">
                                             <span class="sa-guide-job-desc">${escapeHtml(getRoleDescription(character))}</span>
                                         </div>
                                     </div>
@@ -669,13 +687,15 @@
             const tierLabel = tierInfo ? tierInfo.label : getUi().tierPending;
             const tierColor = tierInfo ? tierInfo.color : '#fff';
 
-            let guideMatch = validGuides.find(g => g.name === character.name);
+            const href = getCharacterLink(character);
+            const tag = href ? 'a' : 'div';
+            const guideMatch = validGuides.find(g => g.name === character.name);
 
             return `
-                        <a class="sa-candidate-pill" href="${getCharacterLink(character)}" style="${guideMatch ? `border-color: ${guideMatch.rank === 1 ? 'var(--sa-gold-strong)' : 'rgba(255,255,255,0.4)'};` : ''}">
+                        <${tag} class="sa-candidate-pill"${href ? ` href="${escapeHtml(href)}"` : ''} style="${guideMatch ? `border-color: ${guideMatch.rank === 1 ? 'var(--sa-gold-strong)' : 'rgba(255,255,255,0.4)'};` : ''}">
                             <div class="sa-candidate-pill-icons">
-                                <img ${ResponsiveImages.attributes(getElementIcon(character.element || ''), '22px')} alt="${escapeHtml(character.element || '')}" title="${escapeHtml(character.element || '')}" onerror="this.style.display='none'">
-                                <img ${ResponsiveImages.attributes(getPositionIcon(character.position || ''), '22px')} alt="${escapeHtml(character.position || '')}" title="${escapeHtml(character.position || '')}" onerror="this.style.display='none'">
+                                <img ${ResponsiveImages.attributes(getElementIcon(character.element || ''), '22px')} alt="${escapeHtml(ELEMENT_LABELS[currentLang]?.[character.element] || character.element || '')}" title="${escapeHtml(ELEMENT_LABELS[currentLang]?.[character.element] || character.element || '')}" onerror="this.style.display='none'">
+                                <img ${ResponsiveImages.attributes(getPositionIcon(character.position || ''), '22px')} alt="${escapeHtml(ROLE_LABELS[currentLang]?.[character.position] || character.position || '')}" title="${escapeHtml(ROLE_LABELS[currentLang]?.[character.position] || character.position || '')}" onerror="this.style.display='none'">
                             </div>
                             ${getRankHtml(guideMatch)}
                             <img class="sa-candidate-pill-art" ${TierImages.attributes(getCharacterImage(character, 'tier'), 'auto, 96px')} data-fallback="${getCharacterImage(character, 'half')}" loading="lazy" alt="">
@@ -684,7 +704,7 @@
                                 <span style="display:block; margin-bottom:2px;">${escapeHtml(getRoleDescription(character))}</span>
                                 <span style="display:inline-block; font-weight:700; color:${tierColor}; font-size:0.75rem;">${escapeHtml(tierLabel)}</span>
                             </div>
-                        </a>
+                        </${tag}>
                         `
         }).join('')}
                 </div>

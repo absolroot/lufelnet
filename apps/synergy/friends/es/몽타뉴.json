@@ -1,0 +1,1046 @@
+{
+  "data": {
+    "advance_dialog": [
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Me quedé atónito.",
+              "reward": 50
+            },
+            {
+              "content": "No sentí la ternura del amor.",
+              "reward": 60
+            },
+            {
+              "content": "¿Tal vez si te viera patinar de nuevo?",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 2,
+          "to": 3
+        },
+        "unlock_cond": "Destreza Nv. 3"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Te amo.",
+              "reward": 50
+            },
+            {
+              "content": "No quiero mentir.",
+              "reward": 60
+            },
+            {
+              "content": "Eso es un poco embarazoso...",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 4,
+          "to": 5
+        },
+        "unlock_cond": "Destreza Nv. 5"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Tus saltos fueron increíbles.",
+              "reward": 40
+            },
+            {
+              "content": "Porque eras hermosa.",
+              "reward": 50
+            },
+            {
+              "content": "Me dio la gana.",
+              "reward": 60
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 6,
+          "to": 7
+        },
+        "unlock_cond": "Destreza Nv. 6"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Yo siempre estaré ahí para ti.",
+              "reward": 50
+            },
+            {
+              "content": "Puedes apoyarte en mí siempre que quieras.",
+              "reward": 40
+            },
+            {
+              "content": "Te protegeré pase lo que pase.",
+              "reward": 60
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 8,
+          "to": 9
+        },
+        "unlock_cond": "Destreza Nv. 8"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Lo resolveremos juntos.",
+              "reward": 60
+            },
+            {
+              "content": "Tienes tiempo.",
+              "reward": 50
+            },
+            {
+              "content": "Eso siempre pasa.",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 10,
+          "to": 11
+        },
+        "unlock_cond": "Destreza Nv. 10"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Siempre estoy dispuesto a escucharte.",
+              "reward": 40
+            },
+            {
+              "content": "No te exijas tanto.",
+              "reward": 50
+            },
+            {
+              "content": "Al menos te das cuenta.",
+              "reward": 60
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 12,
+          "to": 13
+        },
+        "unlock_cond": "Destreza Nv. 11"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Entiendo lo que querías decir.",
+              "reward": 60
+            },
+            {
+              "content": "Me pareció bastante encantador.",
+              "reward": 50
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 14,
+          "to": 15
+        },
+        "unlock_cond": "Destreza Nv. 13"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Lo has hecho muy bien.",
+              "reward": 40
+            },
+            {
+              "content": "¿Cómo te sientes?",
+              "reward": 50
+            },
+            {
+              "content": "Qué bien patinas.",
+              "reward": 60
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 16,
+          "to": 17
+        },
+        "unlock_cond": "Destreza Nv. 15"
+      },
+      {
+        "good_answers": [],
+        "rank_up": {
+          "from": 19,
+          "to": 20
+        },
+        "unlock_cond": "Destreza Nv. 17"
+      }
+    ],
+    "can_romance": true,
+    "friend_lover_dialog": [
+      {
+        "content": "«Voy a ganar».",
+        "is_romance": false
+      },
+      {
+        "content": "Te amo.",
+        "is_romance": true
+      }
+    ],
+    "item": [
+      {
+        "bonus_synergy": 7,
+        "compound": [],
+        "image": "item-303064.png",
+        "name": "Equipo deportivo protector",
+        "new_gift_synergy": 14,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2660,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 2800,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Triple Siete"
+          },
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Insignia de Fútbol",
+            "price": 60,
+            "resetType": "Semanal",
+            "shopName": "Canje de puntos de fútbol"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 7
+      },
+      {
+        "bonus_synergy": 34,
+        "compound": [],
+        "image": "item-303081.png",
+        "name": "Figura de sirvienta",
+        "new_gift_synergy": 68,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 15010,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "personalityLimit": "Coraje Nv. 8",
+            "price": 15800,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Tienda Taisho"
+          },
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": -1,
+            "moneyName": "Vale de Intercambio Arcade",
+            "price": 3160,
+            "resetType": "Ninguno",
+            "shopName": "AAAAAA=="
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 34
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303236.png",
+        "name": "Funda de libro japonesa",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 4,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Alta sensibilidad"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 36,
+        "compound": [],
+        "image": "item-303239.png",
+        "name": "Peine florido",
+        "new_gift_synergy": 72,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 16150,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 17000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Alta sensibilidad"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 36
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303282.png",
+        "name": "Llavero de edición limitada",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.13",
+            "resetType": "Semanal",
+            "shopName": "Curación con cristales"
+          },
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Akihabara",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.5",
+            "resetType": "Semanal",
+            "shopName": "Tokobushiya"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303283.png",
+        "name": "Set de dulces",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Yongen-Jaya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.9",
+            "resetType": "Semanal",
+            "shopName": "Super Muramasa"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 19,
+        "compound": [],
+        "image": "item-303284.png",
+        "name": "Aceites esenciales",
+        "new_gift_synergy": 38,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 7320,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 2,
+            "moneyName": "Dinero",
+            "price": 7700,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "La tienda del cuerpo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 19
+      },
+      {
+        "bonus_synergy": 15,
+        "compound": [],
+        "image": "item-303285.png",
+        "name": "Mont Blanc",
+        "new_gift_synergy": 30,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 5700,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 6000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Tienda Taisho"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 15
+      },
+      {
+        "bonus_synergy": 24,
+        "compound": [],
+        "image": "item-303286.png",
+        "name": "Globo de nieve",
+        "new_gift_synergy": 48,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 9500,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 10000,
+            "reducePriceCond": "Runa Dogenzaka LV.13",
+            "resetType": "Semanal",
+            "shopName": "Papelería"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 24
+      },
+      {
+        "bonus_synergy": 28,
+        "compound": [],
+        "image": "item-303287.png",
+        "name": "Difusor de aroma",
+        "new_gift_synergy": 56,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 11400,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 12000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "La tienda del cuerpo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 28
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303293.png",
+        "name": "Llavero de copo de nieve",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "37 grados Celsius"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 14,
+        "compound": [],
+        "image": "item-303294.png",
+        "name": "Disco Clásico",
+        "new_gift_synergy": 28,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 5130,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 2,
+            "moneyName": "Dinero",
+            "price": 5400,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 14
+      },
+      {
+        "bonus_synergy": 18,
+        "compound": [],
+        "image": "item-303295.png",
+        "name": "Esterilla de yoga de alta calidad",
+        "new_gift_synergy": 36,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 6650,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 7000,
+            "reducePriceCond": "Runa Dogenzaka LV.1",
+            "resetType": "Semanal",
+            "shopName": "Tienda Taisho"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 18
+      },
+      {
+        "bonus_synergy": 38,
+        "compound": [],
+        "image": "item-303296.png",
+        "name": "Auriculares deportivos",
+        "new_gift_synergy": 76,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 17860,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 18800,
+            "reducePriceCond": "Runa Dogenzaka LV.13",
+            "resetType": "Semanal",
+            "shopName": "Papelería"
+          },
+          {
+            "discountPrice": 17860,
+            "isHidden": 0,
+            "mapName": "Akihabara",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 18800,
+            "reducePriceCond": "Runa Dogenzaka LV.5",
+            "resetType": "Semanal",
+            "shopName": "Akindo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 38
+      },
+      {
+        "bonus_synergy": 61,
+        "compound": [],
+        "image": "item-303297.png",
+        "name": "Reloj deportivo de lujo",
+        "new_gift_synergy": 122,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 35800,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 36800,
+            "reducePriceCond": "Runa Dogenzaka LV.13",
+            "resetType": "Semanal",
+            "shopName": "Curación con cristales"
+          },
+          {
+            "discountPrice": 35800,
+            "isHidden": 0,
+            "mapName": "Akihabara",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 36800,
+            "reducePriceCond": "Runa Dogenzaka LV.5",
+            "resetType": "Semanal",
+            "shopName": "Akindo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 61
+      },
+      {
+        "bonus_synergy": 16,
+        "compound": [
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "<color=#ffffff>  </color>",
+              "icon": "item-306124.png",
+              "name": "Cosmos",
+              "seed": [
+                {
+                  "consume_ap": [
+                    15,
+                    13,
+                    10
+                  ],
+                  "count": "1",
+                  "rate": "70.0%",
+                  "seed": {
+                    "box": [],
+                    "compound": [],
+                    "content_bg": "<color=#ffffff>  </color>",
+                    "icon": "item-306107.png",
+                    "name": "Semillas desconocidas",
+                    "seed": [],
+                    "shop": [
+                      {
+                        "discountPrice": 1640,
+                        "isHidden": 0,
+                        "mapName": "Shinjuku",
+                        "maxBuy": 10,
+                        "moneyName": "Dinero",
+                        "personalityLimit": "Amabilidad Nv. 5",
+                        "price": 1720,
+                        "reducePriceCond": "Runa Dogenzaka LV.7",
+                        "resetType": "Diario",
+                        "shopName": "Floristería Sukebe"
+                      }
+                    ],
+                    "source": [
+                      "shop"
+                    ],
+                    "tips": "Una bolsa de semillas de una flor desconocida. La etiqueta está rota, pero parecen semillas de margarita o cosmos. Aumenta tu Bondad cuando se cosechan por primera vez.",
+                    "type": "Semillas"
+                  }
+                }
+              ],
+              "shop": [],
+              "source": [
+                "seed"
+              ],
+              "tips": "[Cosmos] se puede elaborar en la mesa de trabajo en un ramo de cosmos y regalar a un cómplice.",
+              "type": "Flor"
+            },
+            "itemCount": 1
+          },
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "<color=#ffffff>  </color>",
+              "icon": "item-306121.png",
+              "name": "Osmanthuses",
+              "seed": [
+                {
+                  "consume_ap": [
+                    15,
+                    13,
+                    10
+                  ],
+                  "count": "random(1,6)",
+                  "rate": "100%",
+                  "seed": {
+                    "box": [],
+                    "compound": [],
+                    "content_bg": "<color=#ffffff>  </color>",
+                    "icon": "item-306106.png",
+                    "name": "Semillas de Osmanthus",
+                    "seed": [],
+                    "shop": [
+                      {
+                        "discountPrice": 820,
+                        "isHidden": 0,
+                        "mapName": "Shinjuku",
+                        "maxBuy": 10,
+                        "moneyName": "Dinero",
+                        "personalityLimit": "Amabilidad Nv. 6",
+                        "price": 860,
+                        "reducePriceCond": "Runa Dogenzaka LV.7",
+                        "resetType": "Diario",
+                        "shopName": "Floristería Sukebe"
+                      }
+                    ],
+                    "source": [
+                      "shop"
+                    ],
+                    "tips": "Se puede plantar en el jardín de casa para que florezca en osmanthus. Aumenta tu bondad cuando se cosecha por primera vez.",
+                    "type": "Semillas"
+                  }
+                }
+              ],
+              "shop": [],
+              "source": [
+                "seed"
+              ],
+              "tips": "[En el mesa de trabajo se puede crear un ramo de Osmanthus y regalárselo a un cómplice.",
+              "type": "Flor"
+            },
+            "itemCount": 2
+          },
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "<color=#ffffff>  </color>",
+              "icon": "item-305932.png",
+              "name": "Embalaje elegante",
+              "seed": [],
+              "shop": [
+                {
+                  "discountPrice": 480,
+                  "isHidden": 0,
+                  "mapName": "Shibuya",
+                  "maxBuy": 10,
+                  "moneyName": "Dinero",
+                  "price": 500,
+                  "reducePriceCond": "Runa Dogenzaka LV.1",
+                  "resetType": "Diario",
+                  "shopName": "Rafflesia"
+                }
+              ],
+              "source": [
+                "shop"
+              ],
+              "tips": "Se usa en la mesa de trabajo para fabricar té de camelia, té de osmanthus, flores preservadas, ramos de violetas y ramos de osmanthus.",
+              "type": "Material"
+            },
+            "itemCount": 1
+          }
+        ],
+        "image": "item-305948.png",
+        "name": "Ramo de Osmanthus",
+        "new_gift_synergy": 32,
+        "seed": [],
+        "shop": [],
+        "source": [
+          "compound"
+        ],
+        "synergy": 16
+      },
+      {
+        "bonus_synergy": 17,
+        "compound": [
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "<color=#ffffff>  </color>",
+              "icon": "item-306217.png",
+              "name": "Albahaca",
+              "seed": [],
+              "shop": [
+                {
+                  "discountPrice": 1140,
+                  "isHidden": 0,
+                  "mapName": "Shibuya",
+                  "maxBuy": 3,
+                  "moneyName": "Dinero",
+                  "price": 1200,
+                  "reducePriceCond": "Runa Dogenzaka LV.1",
+                  "resetType": "Semanal",
+                  "shopName": "Rafflesia"
+                }
+              ],
+              "source": [
+                "shop"
+              ],
+              "tips": "[Albahaca]\nÚsala en el banco de trabajo para preparar una bolsita aromática de albahaca y regalarla a un confidente.",
+              "type": "Flor"
+            },
+            "itemCount": 6
+          },
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "<color=#ffffff>  </color>",
+              "icon": "item-305968.png",
+              "name": "Bolsita de seda",
+              "seed": [],
+              "shop": [
+                {
+                  "discountPrice": 480,
+                  "isHidden": 0,
+                  "mapName": "Shibuya",
+                  "maxBuy": 10,
+                  "moneyName": "Dinero",
+                  "price": 500,
+                  "reducePriceCond": "Runa Dogenzaka LV.1",
+                  "resetType": "Semanal",
+                  "shopName": "Alta sensibilidad"
+                }
+              ],
+              "source": [
+                "shop"
+              ],
+              "tips": "Un material común.\nÚsalo en el banco de trabajo para preparar una bolsita aromática de albahaca como regalo.",
+              "type": "Material"
+            },
+            "itemCount": 1
+          }
+        ],
+        "image": "item-305950.png",
+        "name": "Bolsita aromática de albahaca",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [
+          "compound"
+        ],
+        "synergy": 17,
+        "name_en": "Basil-Scented Pouch"
+      },
+      {
+        "bonus_synergy": 1000,
+        "compound": [],
+        "image": "item-305976.png",
+        "name": "Amor Eterno",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [],
+        "synergy": 999
+      }
+    ],
+    "name": "Kotone Montagne",
+    "romance_dialog": [
+      {
+        "good_answers": [
+          [
+            {
+              "content": "A mis invitados les ofrezco lo mejor.",
+              "reward": 40
+            },
+            {
+              "content": "Está hecho con cariño.",
+              "reward": 40
+            }
+          ],
+          [
+            {
+              "content": "Siéntete como en casa.",
+              "reward": 60
+            },
+            {
+              "content": "¿Y si se entera la gente?",
+              "reward": 50
+            }
+          ]
+        ]
+      }
+    ],
+    "special_award": [
+      {
+        "description": "Reduce el tiempo de finalización de tareas en un 5%.",
+        "icon": "xielizhe-icon-mont01.png",
+        "name": "Amor y Orden",
+        "rank": 1
+      },
+      {
+        "description": "Desbloquea una tarea regular adicional.",
+        "icon": "xielizhe-icon-mont02.png",
+        "name": "Amor y Esperanza",
+        "rank": 5
+      },
+      {
+        "description": "Reduce el tiempo de finalización de la tarea en un 10%.",
+        "icon": "xielizhe-icon-mont01.png",
+        "name": "Amor y Ataduras",
+        "rank": 9
+      },
+      {
+        "description": "Las misiones de rareza azul o superior aparecerán con mayor frecuencia.",
+        "icon": "xielizhe-icon-mont03.png",
+        "name": "Amor y añoranza",
+        "rank": 13,
+        "name_en": "Love and Longing"
+      },
+      {
+        "description": "Completa tareas al instante.\n(Hasta 3 veces por semana).",
+        "icon": "xielizhe-icon-mont04.png",
+        "name": "Amor y futuro",
+        "rank": 17,
+        "name_en": "Love and Future"
+      }
+    ],
+    "time": "Evening",
+    "unlock_quest": [
+      {
+        "details": "Empieza un nuevo día.\nEs hora de ir a clase.",
+        "name": "Resultado del Orgullo"
+      }
+    ],
+    "visit_dialog": [
+      {
+        "destination": "Shibuya",
+        "good_answers": [
+          [
+            {
+              "content": "Conozco una buena cinta deportiva.",
+              "reward": 60
+            },
+            {
+              "content": "¿Para medicina...?",
+              "reward": 50
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Yongen-Jaya",
+        "good_answers": [
+          [
+            {
+              "content": "¿Qué vemos?",
+              "reward": 60
+            },
+            {
+              "content": "¿Ahora mismo?",
+              "reward": 50
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Kichijoji",
+        "good_answers": [
+          [
+            {
+              "content": "Te haré compañía.",
+              "reward": 60
+            },
+            {
+              "content": "¿Necesitas estar a solas?",
+              "reward": 50
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Shimo-Kitazawa",
+        "good_answers": [
+          [
+            {
+              "content": "Yo te guío.",
+              "reward": 60
+            },
+            {
+              "content": "Bueno, te dejo seguir.",
+              "reward": 50
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Shinjuku",
+        "good_answers": [
+          [
+            {
+              "content": "Alguien acabaría herido.",
+              "reward": 60
+            },
+            {
+              "content": "¿No quedaría bien?",
+              "reward": 50
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Shinagawa",
+        "good_answers": [
+          [
+            {
+              "content": "Vayamos ya para conseguir buenos asientos.",
+              "reward": 60
+            },
+            {
+              "content": "¿Y si primero damos una vuelta?",
+              "reward": 50
+            }
+          ]
+        ]
+      }
+    ],
+    "unlock_notes": [
+      {
+        "type": "story",
+        "text": "Avanza en el capítulo 2 de la historia."
+      }
+    ],
+    "krCnGiftIds": [
+      "item-303298.png",
+      "item-305971.png",
+      "item-305972.png",
+      "item-305973.png",
+      "item-305974.png",
+      "item-305975.png",
+      "item-305966.png"
+    ]
+  },
+  "msg": "OK",
+  "status": 0
+}

@@ -3,7 +3,7 @@
 
   function normalizeLang(raw) {
     var value = String(raw || '').trim().toLowerCase();
-    if (value === 'en' || value === 'jp' || value === 'cn' || value === 'kr') return value;
+    if (value === 'en' || value === 'jp' || value === 'cn' || value === 'es' || value === 'kr') return value;
     return 'kr';
   }
 
@@ -12,7 +12,7 @@
     if (!clean.startsWith('/')) clean = '/' + clean;
     var parts = clean.split('/').filter(Boolean);
     var pathLang = '';
-    if (parts.length > 0 && /^(kr|en|jp|cn)$/i.test(parts[0])) {
+    if (parts.length > 0 && /^(kr|en|jp|cn|es)$/i.test(parts[0])) {
       pathLang = parts.shift().toLowerCase();
     }
     return {

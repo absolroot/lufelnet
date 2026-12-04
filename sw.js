@@ -155,11 +155,14 @@ self.addEventListener('fetch', (event) => {
           const networkRequest = retry ? new Request(request, { cache: 'reload' }) : toNoCacheRequest(request);
           const response = await fetch(networkRequest);
           if (isCacheableImageResponse(response)) {
-            if (retry) imageRevalidateAt.set(cacheKey, Date.now());
             event.waitUntil(
               cache
                 .put(cacheKey, response.clone())
-                .then(() => pruneCacheEntries(cache, IMAGE_CACHE_MAX_ENTRIES))
+                .then(() => {
+                  // A successful network fill is already fresh for this worker session.
+                  imageRevalidateAt.set(cacheKey, Date.now());
+                  return pruneCacheEntries(cache, IMAGE_CACHE_MAX_ENTRIES);
+                })
                 .catch(() => null)
             );
           }

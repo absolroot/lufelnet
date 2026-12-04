@@ -1,0 +1,30 @@
+---
+layout: null
+permalink: /es/tier/position-tier/
+sitemap: false
+redirect_path: "/es/tier/"
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Redirigiendo…</title>
+</head>
+<body>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search || "");
+      var mode = (params.get("list") === "false") ? "maker" : "list";
+      var target = mode === "maker" ? "/es/tier-maker/" : "/es/tier/";
+      params.delete("lang");
+      params.delete("v");
+      params.delete("list");
+      var query = params.toString();
+      window.location.replace(target + (query ? ("?" + query) : "") + window.location.hash);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/es/tier/"></noscript>
+  <a href="/es/tier/">Continuar</a>
+</body>
+</html>

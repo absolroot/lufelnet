@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["코로포클"] = {
+  "es_detail_ready": true,
   "id": "179",
   "key": "코로포클",
   "name": "코로포클",
   "name_en": "Koropokguru",
+  "name_es": "Koropokguru",
   "name_jp": "コロポックル",
   "grade": "1",
   "star": "2",
@@ -24,9 +26,11 @@ window.personaFiles["코로포클"] = {
     {
       "name": "추위에 강한 난쟁이",
       "name_en": "Frostproof Dwarf",
+      "name_es": "Enano a prueba de escarcha",
       "name_jp": "耐寒の小人",
       "desc": "공격력이 2.9% 증가한다. 동결 상태의 적에게 받는 대미지가 20% 감소한다.",
       "desc_en": "Increase Attack by 2.9%. Decrease damage taken from Frozen foes by 20%.",
+      "desc_es": "Aumenta el Ataque un 2.9%. Reduce un 20% el daño recibido de enemigos con Congelación.",
       "desc_jp": "攻撃力が２.９%上昇する。凍結状態の敵からの与ダメージを２０%低下させる。",
       "name_cn": "抗冻的矮人",
       "desc_cn": "攻击力提升2.9%。受到处于冻结状态下敌人的伤害降低20%。"
@@ -34,9 +38,11 @@ window.personaFiles["코로포클"] = {
     {
       "name": "추위에 강한 난쟁이Ⅰ",
       "name_en": "Frostproof Dwarf I",
+      "name_es": "Enano a prueba de escarcha I",
       "name_jp": "耐寒の小人Ⅰ",
       "desc": "공격력이 2.9% 증가한다. 동결 상태의 적에게 받는 대미지가 23% 감소한다.",
       "desc_en": "Increase Attack by 2.9%. Decrease damage taken from Frozen foes by 23%.",
+      "desc_es": "Aumenta el Ataque un 2.9%. Reduce un 23% el daño recibido de enemigos con Congelación.",
       "desc_jp": "攻撃力が２.９%上昇する。凍結状態の敵からの与ダメージを２３%低下させる。",
       "name_cn": "抗冻的矮人Ⅰ",
       "desc_cn": "攻击力提升2.9%。受到处于冻结状态下敌人的伤害降低23%。"
@@ -46,9 +52,11 @@ window.personaFiles["코로포클"] = {
     {
       "name": "마하부흐",
       "name_en": "Mabufu",
+      "name_es": "Mabufu",
       "name_jp": "マハブフ",
       "desc": "모든 적에게 공격력 53.1/55.8/58.4%의 빙결 속성 대미지를 주고, 29.5/31.0/32.4%의 기본 확률로 적을 2턴 동안 동결 상태에 빠뜨린다.",
       "desc_en": "Deal Ice damage to all foes equal to 53.1/55.8/58.4% of Attack. 29.5/31.0/32.4% chance to inflict Freeze for 2 turns.",
+      "desc_es": "Inflige a todos los enemigos daño de Hielo equivalente al 53.1/55.8/58.4% del Ataque. Tiene un 29.5/31.0/32.4% de probabilidad de aplicar Congelación durante 2 turnos.",
       "desc_jp": "敵全体に攻撃力53.1/55.8/58.4%の氷結属性ダメージを与える。29.5/31.0/32.4%の確率で敵を２ターンの間、凍結状態にする。",
       "cost": "SP 19",
       "level": "6/7/8",
@@ -59,9 +67,11 @@ window.personaFiles["코로포클"] = {
     {
       "name": "빙결 간파Ⅰ",
       "name_en": "Ice Reduction I",
+      "name_es": "Reducción de daño de Hielo I",
       "name_jp": "氷結レデュースⅠ",
       "desc": "받는 빙결 속성 대미지가 4.7% 감소한다.",
       "desc_en": "Decrease Ice damage taken by 4.7%.",
+      "desc_es": "Reduce el daño de Hielo recibido un 4.7%.",
       "desc_jp": "氷結属性の被ダメージを４.７%低下させる。",
       "cost": "",
       "level": "6/7/8",
@@ -73,9 +83,11 @@ window.personaFiles["코로포클"] = {
   "uniqueSkill": {
     "name": "부흐",
     "name_en": "Bufu",
+    "name_es": "Bufu",
     "name_jp": "ブフ",
     "desc": "1명의 적에게 공격력 106.2/111.5/116.8%의 빙결 속성 대미지를 주고, 59.0/62.0/64.9%의 기본 확률로 적을 2턴 동안 동결 상태에 빠뜨린다.",
     "desc_en": "Deal Ice damage to 1 foe equal to 106.2/111.5/116.8% of Attack. 59.0/62.0/64.9% chance to inflict Freeze for 2 turns.",
+    "desc_es": "Inflige a un enemigo daño de Hielo equivalente al 106.2/111.5/116.8% del Ataque. Tiene un 59.0/62.0/64.9% de probabilidad de aplicar Congelación durante 2 turnos.",
     "desc_jp": "敵単体に攻撃力106.2/111.5/116.8%の氷結属性ダメージを与える。59.0/62.0/64.9%の確率で敵を２ターンの間、凍結状態にする。",
     "priority": 0,
     "icon": "빙결",
@@ -86,9 +98,11 @@ window.personaFiles["코로포클"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "1명의 적에게 공격력 360.0%/385.2%/410.4%의 빙결 속성 대미지를 준다.",
     "desc_en": "Deal Ice damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
+    "desc_es": "Inflige a un enemigo daño de Hielo equivalente al 360.0%/385.2%/410.4% del Ataque.",
     "desc_jp": "敵単体に攻撃力360.0%/385.2%/410.4%の氷結属性ダメージを与える。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

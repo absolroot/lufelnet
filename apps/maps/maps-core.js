@@ -19,27 +19,37 @@
     const ICON_PATH = normalizePath(BASE_URL, 'apps/maps/yishijie-icon/');
     const MAPS_LIST_PATH = normalizePath(BASE_URL, 'apps/maps/maps_list.json');
 
+    const tileObjectImages = new Set([
+        'yishijie-icon-3Ddayinji.png',
+        'yishijie-icon-nengyuan-hexin-05.png',
+        'yishijie-icon-yuluncaokong02.png'
+    ]);
+    function getObjectImagePath(imageName) {
+        const base = imageName.startsWith('xiaoditu-') || tileObjectImages.has(imageName) ? TILE_PATH : ICON_PATH;
+        return base + imageName;
+    }
+
     // 언어별 맵 데이터 경로 반환
     function getMapDataPath(lang) {
-        const dataLang = lang === 'cn' ? 'kr' : lang;
+        const dataLang = lang === 'cn' ? 'kr' : lang === 'es' ? 'en' : lang;
         return `${MAP_DATA_BASE_PATH}${dataLang}/`;
     }
 
     // 현재 언어 감지
     function getCurrentLanguage() {
-        const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)(\/|$)/i);
+        const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn|es)(\/|$)/i);
         if (pathMatch) {
             return pathMatch[1].toLowerCase();
         }
 
         const urlParams = new URLSearchParams(window.location.search);
         const urlLang = urlParams.get('lang');
-        if (urlLang && ['kr', 'en', 'jp', 'cn'].includes(urlLang)) {
+        if (urlLang && ['kr', 'en', 'jp', 'cn', 'es'].includes(urlLang)) {
             return urlLang;
         }
         try {
             const savedLang = localStorage.getItem('preferredLanguage');
-            if (savedLang && ['kr', 'en', 'jp', 'cn'].includes(savedLang)) {
+            if (savedLang && ['kr', 'en', 'jp', 'cn', 'es'].includes(savedLang)) {
                 return savedLang;
             }
         } catch (e) { }
@@ -75,6 +85,7 @@
     let mapsListData = null;
     let mapRequest = 0;
     let currentMapFileName = null; // 현재 로드된 맵 파일명
+    let selectedDataLanguage = null;
     let mapVersions = []; // 사용 가능한 맵 버전 목록
     let currentMapVersion = 0; // 현재 선택된 버전
     let currentMapId = null; // 현재 맵 ID (위치 저장용)
@@ -109,6 +120,7 @@
         setMapsListData: (data) => { mapsListData = data; },
         getCurrentLanguage: getCurrentLanguage,
         getMapDataPath: getMapDataPath,
+        getObjectImagePath,
         getPaths: () => ({ MAP_DATA_BASE_PATH, TILE_PATH, ICON_PATH, MAPS_LIST_PATH, getMapDataPath }),
 
         // PixiJS 초기화
@@ -299,6 +311,21 @@
 
                 const key = e.key.toLowerCase();
 
+                if ((key === 'enter' || key === ' ') && e.target.matches('#map-container [role="button"]')) {
+                    e.preventDefault();
+                    if (!e.repeat) e.target.click();
+                    return;
+                }
+                if (key === 'escape') {
+                    const category = document.querySelector('.selected-category-option[aria-expanded="true"]');
+                    const language = document.querySelector('#object-filter-panel .selected-option[aria-expanded="true"]');
+                    const trigger = category || language;
+                    if (trigger) {
+                        trigger.click();
+                        trigger.focus();
+                    }
+                }
+
                 // 이동 키
                 if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) {
                     e.preventDefault();
@@ -420,6 +447,7 @@
         setCurrentMapId(mapId) {
             // 이전 맵의 위치 저장
             if (currentMapId && currentMapId !== mapId) {
+                clearTimeout(positionSaveTimeout);
                 this.saveMapPosition(currentMapId);
             }
             currentMapId = mapId;
@@ -884,7 +912,7 @@
 
         // 오브젝트 로드 및 배치
         // mapRotationDeg: 맵 회전 각도 (도 단위, 반시계 방향), 오브젝트는 역회전하여 원래 방향 유지
-        async loadObjects(objects, mapRotationDeg = 0, request = mapRequest) {
+        async loadObjects(objects, mapRotationDeg = 0, request = mapRequest, mapDataLanguage = getCurrentLanguage()) {
             const loadingText = document.getElementById('loading-text');
             const total = objects.length;
             let loaded = 0;
@@ -892,7 +920,7 @@
             const self = this;
             const promises = objects.map(async (obj, objIndex) => {
                 try {
-                    const texture = await this.loadTexture(`${ICON_PATH}${obj.image}`);
+                    const texture = await this.loadTexture(getObjectImagePath(obj.image));
                     if (request !== mapRequest) return;
                     const sprite = new PIXI.Sprite(texture);
                     const portraitColor = this.getPortraitColor(obj.image);
@@ -988,6 +1016,7 @@
                     // enemy_data 저장
                     if (obj.enemy_data) {
                         sprite.debugInfo.enemyData = obj.enemy_data;
+                        sprite.mapDataLanguage = mapDataLanguage;
                     }
 
                     // 디버그 정보를 전역 저장소에 추가
@@ -1223,6 +1252,10 @@
         // 맵 데이터 로드 (file 배열 또는 단일 파일명 지원) - 외부 호출용
         // fallbackFiles: kr 파일 배열 (폴백용, 옵션)
         async loadMap(mapFileNameOrArray, fallbackFiles = null) {
+            // The selector returns the original KR file array when this floor has no localized files.
+            const uiLang = getCurrentLanguage();
+            selectedDataLanguage = mapFileNameOrArray === fallbackFiles || uiLang === 'cn' ? 'kr'
+                : uiLang === 'es' ? 'en' : uiLang;
             // 배열인 경우 첫 번째 파일 사용
             let mapFileName;
             let fileArray = [];
@@ -1270,13 +1303,13 @@
                 }
 
                 // 현재 언어에 맞는 경로로 시도
-                let url = `${getMapDataPath(lang)}${mapFileName}`;
+                let loadedLang = selectedDataLanguage || lang;
+                let url = `${getMapDataPath(loadedLang)}${mapFileName}`;
                 let response = await fetch(url);
-                let loadedLang = lang;
                 let actualFileName = mapFileName;
 
                 // 해당 언어 파일이 없으면 kr로 폴백
-                if (!response.ok && lang !== 'kr') {
+                if (!response.ok && loadedLang !== 'kr') {
                     // 폴백 파일이 있으면 kr 파일명 + kr 경로 사용
                     const krFileName = fallbackArray && fallbackArray[versionIndex]
                         ? fallbackArray[versionIndex]
@@ -1301,6 +1334,9 @@
 
                 const data = await response.json();
                 if (request !== mapRequest) return;
+                document.querySelectorAll('[data-regional-map-notice]').forEach(notice => {
+                    notice.hidden = loadedLang !== 'kr';
+                });
 
                 // 맵 예외 처리 적용 (MapExceptionHandling)
                 if (window.MapExceptionHandling && window.MapExceptionHandling.applyExceptions) {
@@ -1375,7 +1411,7 @@
                 }
 
                 // 맵 회전 정보를 오브젝트 로드에 전달 (오브젝트는 역회전하여 원래 방향 유지)
-                await this.loadObjects(allObjects, mapRotation, request);
+                await this.loadObjects(allObjects, mapRotation, request, loadedLang);
                 if (request !== mapRequest) return;
 
                 if (window.ObjectFilterPanel) {
@@ -1441,7 +1477,7 @@
                 let files = null;
                 let usedLang = lang;
 
-                if (lang === 'en' && submap.file_en && submap.file_en.length > 0) {
+                if ((lang === 'en' || lang === 'es') && submap.file_en && submap.file_en.length > 0) {
                     files = submap.file_en;
                 } else if (lang === 'jp' && submap.file_jp && submap.file_jp.length > 0) {
                     files = submap.file_jp;

@@ -1,0 +1,1352 @@
+{
+  "data": {
+    "advance_dialog": [
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Deberías decírselo cara a cara.",
+              "reward": 60
+            },
+            {
+              "content": "Nada de usar el cuaderno de dibujo.",
+              "reward": 50
+            },
+            {
+              "content": "Pide perdón a Shiina.",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 2,
+          "to": 3
+        },
+        "unlock_cond": "Encanto Nv. 3"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Entonces hagamos la entrevista con calma.",
+              "reward": 60
+            },
+            {
+              "content": "¿Y si dejamos que Natsukawa haga las preguntas?",
+              "reward": 50
+            },
+            {
+              "content": "Guardemos el cuaderno de dibujo.",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 4,
+          "to": 5
+        },
+        "unlock_cond": "Encanto Nv. 5"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "No tiene nada de raro.",
+              "reward": 60
+            },
+            {
+              "content": "No creo que Haruna piense así.",
+              "reward": 50
+            },
+            {
+              "content": "Dicen que a veces una mentira hace falta…",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 6,
+          "to": 7
+        },
+        "unlock_cond": "Encanto Nv. 6"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Si quieres dibujar, sigue dibujando.",
+              "reward": 40
+            },
+            {
+              "content": "¿Te cuesta dibujar?",
+              "reward": 50
+            },
+            {
+              "content": "Quiero seguir leyendo tus mangas, Aran.",
+              "reward": 60
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 8,
+          "to": 9
+        },
+        "unlock_cond": "Encanto Nv. 8"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "No sabría decirte.",
+              "reward": 60
+            },
+            {
+              "content": "Seguro que le gustará.",
+              "reward": 40
+            },
+            {
+              "content": "¿Tú qué piensas, Aran?",
+              "reward": 50
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 10,
+          "to": 11
+        },
+        "unlock_cond": "Encanto Nv. 10"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "¿Crees que le gusta tu obra?",
+              "reward": 60
+            },
+            {
+              "content": "¿Notas la pasión que siente por su trabajo?",
+              "reward": 50
+            },
+            {
+              "content": "¿Te parece tu fan número uno?",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 12,
+          "to": 13
+        },
+        "unlock_cond": "Encanto Nv. 11"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "¡Tengo muchísimas cosas que contarte!",
+              "reward": 60
+            },
+            {
+              "content": "Podéis decir lo que pensáis con toda confianza.",
+              "reward": 50
+            },
+            {
+              "content": "¡No se me ocurre nada que mejorar!",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 14,
+          "to": 15
+        },
+        "unlock_cond": "Encanto Nv. 13"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Seguro que a Haruna también le gustará.",
+              "reward": 50
+            },
+            {
+              "content": "Cuéntamelo a mí también.",
+              "reward": 60
+            },
+            {
+              "content": "También podrías preguntarle a Riko.",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 16,
+          "to": 17
+        },
+        "unlock_cond": "Encanto Nv. 15"
+      },
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Estáis intercambiando ideas con mucha pasión.",
+              "reward": 60
+            },
+            {
+              "content": "Qué bien que hayas dicho lo que piensas.",
+              "reward": 50
+            },
+            {
+              "content": "Has madurado…",
+              "reward": 40
+            }
+          ]
+        ],
+        "rank_up": {
+          "from": 19,
+          "to": 20
+        },
+        "unlock_cond": "Encanto Nv. 17"
+      }
+    ],
+    "can_romance": true,
+    "friend_lover_dialog": [
+      {
+        "content": "Seguir a su lado como compañero.",
+        "is_romance": false
+      },
+      {
+        "content": "Seguir a su lado como pareja.",
+        "is_romance": true
+      }
+    ],
+    "item": [
+      {
+        "bonus_synergy": 16,
+        "compound": [],
+        "image": "item-303206.png",
+        "name": "Almohada Suave",
+        "new_gift_synergy": 32,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 6180,
+            "isHidden": 0,
+            "mapName": "Shinjuku",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "personalityLimit": "Amabilidad Nv. 12",
+            "price": 6500,
+            "reducePriceCond": "Runa Dogenzaka Nv. 7",
+            "resetType": "Semanal",
+            "shopName": "Triple Siete"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 16
+      },
+      {
+        "bonus_synergy": 12,
+        "compound": [],
+        "image": "item-303211.png",
+        "name": "Paquete de Valor de ChocoStick",
+        "new_gift_synergy": 24,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 4650,
+            "isHidden": 0,
+            "mapName": "Zoshigaya",
+            "maxBuy": 2,
+            "moneyName": "Dinero",
+            "price": 4890,
+            "reducePriceCond": "Runa Dogenzaka Nv. 9",
+            "resetType": "Semanal",
+            "shopName": "Supermercado"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 12
+      },
+      {
+        "bonus_synergy": 1,
+        "compound": [],
+        "image": "item-303250.png",
+        "name": "Shonen Manga Semanal",
+        "new_gift_synergy": 2,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 460,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 5,
+            "moneyName": "Dinero",
+            "price": 480,
+            "reducePriceCond": "Runa Dogenzaka Nv. 1",
+            "resetType": "Semanal",
+            "shopName": "Triple Siete"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 1
+      },
+      {
+        "bonus_synergy": 17,
+        "compound": [],
+        "image": "item-303264.png",
+        "name": "Muñeca Fuwamokko-kun",
+        "new_gift_synergy": 34,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 6460,
+            "isHidden": 0,
+            "mapName": "Shinjuku",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 6800,
+            "reducePriceCond": "Runa Dogenzaka Nv. 7",
+            "resetType": "Semanal",
+            "shopName": "Triple Siete"
+          },
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": -1,
+            "moneyName": "Vale de Intercambio Arcade",
+            "price": 1360,
+            "resetType": "Sin reposición",
+            "shopName": "AAAAAA=="
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 17
+      },
+      {
+        "bonus_synergy": 37,
+        "compound": [],
+        "image": "item-303271.png",
+        "name": "Gargantilla",
+        "new_gift_synergy": 74,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 17100,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 18000,
+            "reducePriceCond": "Runa Dogenzaka Nv. 13",
+            "resetType": "Semanal",
+            "shopName": "Curación con cristales"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 37
+      },
+      {
+        "bonus_synergy": 56,
+        "compound": [],
+        "image": "item-303275.png",
+        "name": "Drone con cámara de lujo",
+        "new_gift_synergy": 112,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 32000,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 33000,
+            "reducePriceCond": "Runa Dogenzaka Nv. 1",
+            "resetType": "Semanal",
+            "shopName": "Tienda Taisho"
+          },
+          {
+            "discountPrice": 32000,
+            "isHidden": 0,
+            "mapName": "Akihabara",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 33000,
+            "reducePriceCond": "Runa Dogenzaka Nv. 5",
+            "resetType": "Semanal",
+            "shopName": "Akindo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 56
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303282.png",
+        "name": "Llavero de edición limitada",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka Nv. 13",
+            "resetType": "Semanal",
+            "shopName": "Curación con cristales"
+          },
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Akihabara",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka Nv. 5",
+            "resetType": "Semanal",
+            "shopName": "Tokobushiya"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 8,
+        "compound": [],
+        "image": "item-303283.png",
+        "name": "Set de dulces",
+        "new_gift_synergy": 16,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2850,
+            "isHidden": 0,
+            "mapName": "Yongen-Jaya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 3000,
+            "reducePriceCond": "Runa Dogenzaka Nv. 9",
+            "resetType": "Semanal",
+            "shopName": "Supermercado"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 8
+      },
+      {
+        "bonus_synergy": 19,
+        "compound": [],
+        "image": "item-303284.png",
+        "name": "Aceites esenciales",
+        "new_gift_synergy": 38,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 7320,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 2,
+            "moneyName": "Dinero",
+            "price": 7700,
+            "reducePriceCond": "Runa Dogenzaka Nv. 1",
+            "resetType": "Semanal",
+            "shopName": "La tienda del cuerpo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 19
+      },
+      {
+        "bonus_synergy": 15,
+        "compound": [],
+        "image": "item-303285.png",
+        "name": "Mont Blanc",
+        "new_gift_synergy": 30,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 5700,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 6000,
+            "reducePriceCond": "Runa Dogenzaka Nv. 1",
+            "resetType": "Semanal",
+            "shopName": "Tienda Taisho"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 15
+      },
+      {
+        "bonus_synergy": 24,
+        "compound": [],
+        "image": "item-303286.png",
+        "name": "Globo de nieve",
+        "new_gift_synergy": 48,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 9500,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 10000,
+            "reducePriceCond": "Runa Dogenzaka Nv. 13",
+            "resetType": "Semanal",
+            "shopName": "Papelería"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 24
+      },
+      {
+        "bonus_synergy": 28,
+        "compound": [],
+        "image": "item-303287.png",
+        "name": "Difusor de aroma",
+        "new_gift_synergy": 56,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 11400,
+            "isHidden": 0,
+            "mapName": "Shibuya",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 12000,
+            "reducePriceCond": "Runa Dogenzaka Nv. 1",
+            "resetType": "Semanal",
+            "shopName": "La tienda del cuerpo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 28
+      },
+      {
+        "bonus_synergy": 15,
+        "compound": [],
+        "image": "item-317002.png",
+        "name": "Máscara de Dibujos Animados",
+        "new_gift_synergy": 30,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 5590,
+            "isHidden": 0,
+            "mapName": "Akihabara",
+            "maxBuy": 2,
+            "moneyName": "Dinero",
+            "price": 5880,
+            "reducePriceCond": "Runa Dogenzaka Nv. 5",
+            "resetType": "Semanal",
+            "shopName": "Tokobushiya"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 15
+      },
+      {
+        "bonus_synergy": 15,
+        "compound": [],
+        "image": "item-480001.png",
+        "name": "Estuche de rotuladores de acuarela",
+        "new_gift_synergy": 30,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 5510,
+            "isHidden": 0,
+            "mapName": "Kichijoji",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 5800,
+            "reducePriceCond": "Runa Dogenzaka Nv. 13",
+            "resetType": "Semanal",
+            "shopName": "Papelería"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 15
+      },
+      {
+        "bonus_synergy": 7,
+        "compound": [],
+        "image": "item-480002.png",
+        "name": "Antología de manga clásico de relatos cortos",
+        "new_gift_synergy": 14,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 2550,
+            "isHidden": 0,
+            "mapName": "Akihabara",
+            "maxBuy": 3,
+            "moneyName": "Dinero",
+            "price": 2680,
+            "reducePriceCond": "Runa Dogenzaka Nv. 5",
+            "resetType": "Semanal",
+            "shopName": "Tokobushiya"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 7
+      },
+      {
+        "bonus_synergy": 52,
+        "compound": [],
+        "image": "item-480003.png",
+        "name": "Masajeador ocular con calor y presión de aire",
+        "new_gift_synergy": 104,
+        "seed": [],
+        "shop": [
+          {
+            "discountPrice": 28800,
+            "isHidden": 0,
+            "mapName": "Akihabara",
+            "maxBuy": 1,
+            "moneyName": "Dinero",
+            "price": 29800,
+            "reducePriceCond": "Runa Dogenzaka Nv. 5",
+            "resetType": "Semanal",
+            "shopName": "Akindo"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 52
+      },
+      {
+        "bonus_synergy": 17,
+        "compound": [
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Sus ramas y hojas son de un verde vivo. Sus flores y frutos desprenden un suave aroma a limón. Se cultiva como planta ornamental y aromática y da vida al jardín.",
+              "icon": "item-306219.png",
+              "name": "Mirto limón",
+              "seed": [],
+              "shop": [
+                {
+                  "discountPrice": 1140,
+                  "isHidden": 0,
+                  "mapName": "Shibuya",
+                  "maxBuy": 3,
+                  "moneyName": "Dinero",
+                  "price": 1200,
+                  "reducePriceCond": "Runa Dogenzaka Nv. 1",
+                  "resetType": "Semanal",
+                  "shopName": "Floristería"
+                }
+              ],
+              "source": [
+                "shop"
+              ],
+              "tips": "[Mirto limón]\nÚsalo en el banco de trabajo para preparar té de mirto limón y regalarlo a un confidente.",
+              "type": "Flor"
+            },
+            "itemCount": 6
+          },
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Papel de regalo de diseño sencillo y práctico.",
+              "icon": "item-305907.png",
+              "name": "Embalaje simple",
+              "seed": [],
+              "shop": [
+                {
+                  "discountPrice": 290,
+                  "isHidden": 0,
+                  "mapName": "Shibuya",
+                  "maxBuy": 10,
+                  "moneyName": "Dinero",
+                  "price": 300,
+                  "reducePriceCond": "Runa Dogenzaka Nv. 1",
+                  "resetType": "Diario",
+                  "shopName": "Floristería"
+                }
+              ],
+              "source": [
+                "shop"
+              ],
+              "tips": "Un material común.\nÚsalo en el banco de trabajo para preparar regalos: popurrí de margaritas, semillas de girasol y té de jazmín.",
+              "type": "Material"
+            },
+            "itemCount": 1
+          }
+        ],
+        "image": "item-305952.png",
+        "name": "Té de mirto limón",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [
+          "compound"
+        ],
+        "synergy": 17
+      },
+      {
+        "bonus_synergy": 49,
+        "compound": [],
+        "image": "item-303298.png",
+        "name": "Chocolate de corazón",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [],
+        "synergy": 50
+      },
+      {
+        "bonus_synergy": 1000,
+        "compound": [
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Una rosa roja en plena floración. Simboliza la pasión y la sinceridad y es un regalo popular en San Valentín.",
+              "icon": "item-305965.png",
+              "name": "Rosa roja",
+              "seed": [],
+              "shop": [],
+              "source": [],
+              "tips": "Material especial de elaboración. En la mesa de trabajo se usa para preparar Amor eterno y flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+              "type": "Material"
+            },
+            "itemCount": 999
+          },
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Papel de regalo vistoso, adecuado para un obsequio especial.",
+              "icon": "item-305932.png",
+              "name": "Embalaje elegante",
+              "seed": [],
+              "shop": [
+                {
+                  "discountPrice": 480,
+                  "isHidden": 0,
+                  "mapName": "Shibuya",
+                  "maxBuy": 10,
+                  "moneyName": "Dinero",
+                  "price": 500,
+                  "reducePriceCond": "Runa Dogenzaka Nv. 1",
+                  "resetType": "Diario",
+                  "shopName": "Floristería"
+                }
+              ],
+              "source": [
+                "shop"
+              ],
+              "tips": "Material de elaboración. En la mesa de trabajo permite preparar té de camelia, té de osmanthus, lirios preservados, billetes, poesía popular y Amor eterno para los confidentes.",
+              "type": "Material"
+            },
+            "itemCount": 1
+          }
+        ],
+        "image": "item-305966.png",
+        "name": "Amor eterno",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [
+          "compound"
+        ],
+        "synergy": 999
+      },
+      {
+        "bonus_synergy": 60,
+        "compound": [
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Una rosa roja en plena floración. Simboliza la pasión y la sinceridad y es un regalo popular en San Valentín.",
+              "icon": "item-305965.png",
+              "name": "Rosa roja",
+              "seed": [],
+              "shop": [],
+              "source": [],
+              "tips": "Material especial de elaboración. En la mesa de trabajo se usa para preparar Amor eterno y flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+              "type": "Material"
+            },
+            "itemCount": 33
+          },
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Parafina líquida de calidad alimentaria. Es transparente y desprende un ligero aroma a alcohol.",
+              "icon": "item-305970.png",
+              "name": "Aceite mineral",
+              "seed": [],
+              "shop": [
+                {
+                  "discountPrice": 190,
+                  "isHidden": 0,
+                  "mapName": "Yongen-Jaya",
+                  "maxBuy": -1,
+                  "moneyName": "Dinero",
+                  "price": 200,
+                  "reducePriceCond": "Runa Dogenzaka Nv. 9",
+                  "resetType": "Sin reposición",
+                  "shopName": "Tienda de segunda mano"
+                },
+                {
+                  "discountPrice": 190,
+                  "isHidden": 0,
+                  "mapName": null,
+                  "maxBuy": -1,
+                  "moneyName": "Dinero",
+                  "price": 200,
+                  "reducePriceCond": "Runa Dogenzaka Nv. 5",
+                  "resetType": "Sin reposición",
+                  "shopName": "Electrónica de Akihabara"
+                }
+              ],
+              "source": [
+                "shop"
+              ],
+              "tips": "Material de elaboración. En la mesa de trabajo sirve para preparar flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+              "type": "Material"
+            },
+            "itemCount": 1
+          }
+        ],
+        "image": "item-305971.png",
+        "name": "Flores flotantes pequeñas",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [
+          "compound"
+        ],
+        "synergy": 60
+      },
+      {
+        "bonus_synergy": 118,
+        "compound": [
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Una rosa roja en plena floración. Simboliza la pasión y la sinceridad y es un regalo popular en San Valentín.",
+              "icon": "item-305965.png",
+              "name": "Rosa roja",
+              "seed": [],
+              "shop": [],
+              "source": [],
+              "tips": "Material especial de elaboración. En la mesa de trabajo se usa para preparar Amor eterno y flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+              "type": "Material"
+            },
+            "itemCount": 88
+          },
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Parafina líquida de calidad alimentaria. Es transparente y desprende un ligero aroma a alcohol.",
+              "icon": "item-305970.png",
+              "name": "Aceite mineral",
+              "seed": [],
+              "shop": [
+                {
+                  "discountPrice": 190,
+                  "isHidden": 0,
+                  "mapName": "Yongen-Jaya",
+                  "maxBuy": -1,
+                  "moneyName": "Dinero",
+                  "price": 200,
+                  "reducePriceCond": "Runa Dogenzaka Nv. 9",
+                  "resetType": "Sin reposición",
+                  "shopName": "Tienda de segunda mano"
+                },
+                {
+                  "discountPrice": 190,
+                  "isHidden": 0,
+                  "mapName": null,
+                  "maxBuy": -1,
+                  "moneyName": "Dinero",
+                  "price": 200,
+                  "reducePriceCond": "Runa Dogenzaka Nv. 5",
+                  "resetType": "Sin reposición",
+                  "shopName": "Electrónica de Akihabara"
+                }
+              ],
+              "source": [
+                "shop"
+              ],
+              "tips": "Material de elaboración. En la mesa de trabajo sirve para preparar flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+              "type": "Material"
+            },
+            "itemCount": 2
+          }
+        ],
+        "image": "item-305972.png",
+        "name": "Flores flotantes medianas",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [
+          "compound"
+        ],
+        "synergy": 118
+      },
+      {
+        "bonus_synergy": 142,
+        "compound": [
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Una rosa roja en plena floración. Simboliza la pasión y la sinceridad y es un regalo popular en San Valentín.",
+              "icon": "item-305965.png",
+              "name": "Rosa roja",
+              "seed": [],
+              "shop": [],
+              "source": [],
+              "tips": "Material especial de elaboración. En la mesa de trabajo se usa para preparar Amor eterno y flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+              "type": "Material"
+            },
+            "itemCount": 111
+          },
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Parafina líquida de calidad alimentaria. Es transparente y desprende un ligero aroma a alcohol.",
+              "icon": "item-305970.png",
+              "name": "Aceite mineral",
+              "seed": [],
+              "shop": [
+                {
+                  "discountPrice": 190,
+                  "isHidden": 0,
+                  "mapName": "Yongen-Jaya",
+                  "maxBuy": -1,
+                  "moneyName": "Dinero",
+                  "price": 200,
+                  "reducePriceCond": "Runa Dogenzaka Nv. 9",
+                  "resetType": "Sin reposición",
+                  "shopName": "Tienda de segunda mano"
+                },
+                {
+                  "discountPrice": 190,
+                  "isHidden": 0,
+                  "mapName": null,
+                  "maxBuy": -1,
+                  "moneyName": "Dinero",
+                  "price": 200,
+                  "reducePriceCond": "Runa Dogenzaka Nv. 5",
+                  "resetType": "Sin reposición",
+                  "shopName": "Electrónica de Akihabara"
+                }
+              ],
+              "source": [
+                "shop"
+              ],
+              "tips": "Material de elaboración. En la mesa de trabajo sirve para preparar flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+              "type": "Material"
+            },
+            "itemCount": 3
+          }
+        ],
+        "image": "item-305973.png",
+        "name": "Flores flotantes grandes",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [
+          "compound"
+        ],
+        "synergy": 142
+      },
+      {
+        "bonus_synergy": 398,
+        "compound": [
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Una rosa roja en plena floración. Simboliza la pasión y la sinceridad y es un regalo popular en San Valentín.",
+              "icon": "item-305965.png",
+              "name": "Rosa roja",
+              "seed": [],
+              "shop": [],
+              "source": [],
+              "tips": "Material especial de elaboración. En la mesa de trabajo se usa para preparar Amor eterno y flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+              "type": "Material"
+            },
+            "itemCount": 365
+          },
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Parafina líquida de calidad alimentaria. Es transparente y desprende un ligero aroma a alcohol.",
+              "icon": "item-305970.png",
+              "name": "Aceite mineral",
+              "seed": [],
+              "shop": [
+                {
+                  "discountPrice": 190,
+                  "isHidden": 0,
+                  "mapName": "Yongen-Jaya",
+                  "maxBuy": -1,
+                  "moneyName": "Dinero",
+                  "price": 200,
+                  "reducePriceCond": "Runa Dogenzaka Nv. 9",
+                  "resetType": "Sin reposición",
+                  "shopName": "Tienda de segunda mano"
+                },
+                {
+                  "discountPrice": 190,
+                  "isHidden": 0,
+                  "mapName": null,
+                  "maxBuy": -1,
+                  "moneyName": "Dinero",
+                  "price": 200,
+                  "reducePriceCond": "Runa Dogenzaka Nv. 5",
+                  "resetType": "Sin reposición",
+                  "shopName": "Electrónica de Akihabara"
+                }
+              ],
+              "source": [
+                "shop"
+              ],
+              "tips": "Material de elaboración. En la mesa de trabajo sirve para preparar flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+              "type": "Material"
+            },
+            "itemCount": 8
+          }
+        ],
+        "image": "item-305974.png",
+        "name": "Flores flotantes de lujo",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [
+          "compound"
+        ],
+        "synergy": 398
+      },
+      {
+        "bonus_synergy": 814,
+        "compound": [
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Una rosa roja en plena floración. Simboliza la pasión y la sinceridad y es un regalo popular en San Valentín.",
+              "icon": "item-305965.png",
+              "name": "Rosa roja",
+              "seed": [],
+              "shop": [],
+              "source": [],
+              "tips": "Material especial de elaboración. En la mesa de trabajo se usa para preparar Amor eterno y flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+              "type": "Material"
+            },
+            "itemCount": 777
+          },
+          {
+            "item": {
+              "box": [],
+              "compound": [],
+              "content_bg": "Parafina líquida de calidad alimentaria. Es transparente y desprende un ligero aroma a alcohol.",
+              "icon": "item-305970.png",
+              "name": "Aceite mineral",
+              "seed": [],
+              "shop": [
+                {
+                  "discountPrice": 190,
+                  "isHidden": 0,
+                  "mapName": "Yongen-Jaya",
+                  "maxBuy": -1,
+                  "moneyName": "Dinero",
+                  "price": 200,
+                  "reducePriceCond": "Runa Dogenzaka Nv. 9",
+                  "resetType": "Sin reposición",
+                  "shopName": "Tienda de segunda mano"
+                },
+                {
+                  "discountPrice": 190,
+                  "isHidden": 0,
+                  "mapName": null,
+                  "maxBuy": -1,
+                  "moneyName": "Dinero",
+                  "price": 200,
+                  "reducePriceCond": "Runa Dogenzaka Nv. 5",
+                  "resetType": "Sin reposición",
+                  "shopName": "Electrónica de Akihabara"
+                }
+              ],
+              "source": [
+                "shop"
+              ],
+              "tips": "Material de elaboración. En la mesa de trabajo sirve para preparar flores flotantes pequeñas, medianas, grandes, de lujo y prémium para los confidentes.",
+              "type": "Material"
+            },
+            "itemCount": 15
+          }
+        ],
+        "image": "item-305975.png",
+        "name": "Flores flotantes prémium",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [
+          "compound"
+        ],
+        "synergy": 814
+      },
+      {
+        "bonus_synergy": 1000,
+        "compound": [],
+        "image": "item-305976.png",
+        "name": "Amor Eterno",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [],
+        "source": [],
+        "synergy": 999
+      }
+    ],
+    "name": "Aran Hirano",
+    "romance_dialog": [
+      {
+        "good_answers": [
+          [
+            {
+              "content": "Hoy ha salido así por casualidad.",
+              "reward": 40
+            },
+            {
+              "content": "A veces también lo tengo todo desordenado.",
+              "reward": 40
+            }
+          ],
+          [
+            {
+              "content": "¿Me estás entrevistando?",
+              "reward": 40
+            },
+            {
+              "content": "Ya estás pensando otra vez en el manga…",
+              "reward": 40
+            }
+          ],
+          [
+            {
+              "content": "Es adorable tal y como está.",
+              "reward": 50
+            },
+            {
+              "content": "Puedes seguir pidiéndome consejo.",
+              "reward": 60
+            }
+          ]
+        ]
+      }
+    ],
+    "special_award": [
+      {
+        "description": "Obtienes el álbum ilustrado de Aran. Desbloquea las páginas de Wonder y Lufel y la obtención de sus fragmentos en actividades de la ciudad.",
+        "icon": "xielizhe-icon-pingyeyalan-01.png",
+        "name": "Recuerdos contigo",
+        "rank": 1
+      },
+      {
+        "description": "Desbloquea las páginas de Motoha Arai y Shun Kano y la obtención de sus fragmentos en actividades de la ciudad.",
+        "icon": "xielizhe-icon-pingyeyalan-02.png",
+        "name": "Tan cálido como el sol",
+        "rank": 5
+      },
+      {
+        "description": "Desbloquea la página de Riko Tanemura y la obtención de sus fragmentos en actividades de la ciudad.",
+        "icon": "xielizhe-icon-pingyeyalan-03.png",
+        "name": "No se ve algo así todos los días",
+        "rank": 9
+      },
+      {
+        "description": "Desbloquea la página de Shoki Ikenami y la obtención de sus fragmentos en actividades de la ciudad.",
+        "icon": "xielizhe-icon-pingyeyalan-04.png",
+        "name": "¿A-así se siente la popularidad?",
+        "rank": 13
+      },
+      {
+        "description": "Desbloquea la página de Aran Hirano y la obtención de sus fragmentos en actividades de la ciudad.",
+        "icon": "xielizhe-icon-pingyeyalan-05.png",
+        "name": "Gracias por venir a buscarme",
+        "rank": 17
+      }
+    ],
+    "time": "After School",
+    "unlock_quest": [
+      {
+        "details": "En aquella misteriosa habitación, alguien sonríe como si supiera algo…",
+        "name": "Venganza y convicción"
+      }
+    ],
+    "visit_dialog": [
+      {
+        "destination": "Harajuku",
+        "good_answers": [
+          [
+            {
+              "content": "Yo también vengo a dar un paseo.",
+              "reward": 60
+            },
+            {
+              "content": "Vengo cuando hay algún evento.",
+              "reward": 50
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Tsukishima",
+        "good_answers": [
+          [
+            {
+              "content": "Llamemos a Motoha.",
+              "reward": 50
+            },
+            {
+              "content": "A partir de ahora, vengamos juntos.",
+              "reward": 60
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Akihabara",
+        "good_answers": [
+          [
+            {
+              "content": "Es impresionante.",
+              "reward": 50
+            },
+            {
+              "content": "No te esfuerces demasiado.",
+              "reward": 60
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Shinjuku",
+        "good_answers": [
+          [
+            {
+              "content": "¿Toshiya Sumi…?",
+              "reward": 60
+            },
+            {
+              "content": "Leo de todo.",
+              "reward": 50
+            }
+          ]
+        ]
+      },
+      {
+        "destination": "Harajuku",
+        "good_answers": [
+          [
+            {
+              "content": "Enséñamelo la próxima vez.",
+              "reward": 60
+            },
+            {
+              "content": "Me gustaría ir con todos los Ladrones Fantasma.",
+              "reward": 50
+            }
+          ]
+        ]
+      }
+    ],
+    "picture_album": [
+      {
+        "image": "yalancoop-wholepic-01.webp",
+        "rank": 1
+      },
+      {
+        "image": "yalancoop-wholepic-05.webp",
+        "rank": 1
+      },
+      {
+        "image": "yalancoop-wholepic-07.webp",
+        "rank": 5
+      },
+      {
+        "image": "yalancoop-wholepic-04.webp",
+        "rank": 5
+      },
+      {
+        "image": "yalancoop-wholepic-03.webp",
+        "rank": 9
+      },
+      {
+        "image": "yalancoop-wholepic-02.webp",
+        "rank": 13
+      },
+      {
+        "image": "yalancoop-wholepic-06.webp",
+        "rank": 17
+      }
+    ],
+    "picture_album_rewards": {
+      "milestones": [
+        3,
+        6,
+        9,
+        12,
+        15
+      ],
+      "currency": "ember",
+      "amount": 20
+    },
+    "spanishSource": "kr-cn"
+  },
+  "msg": "OK",
+  "status": 0
+}

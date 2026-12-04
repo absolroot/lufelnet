@@ -30,8 +30,8 @@ const getTierPageMode = () => {
   }
 
   const path = String(window.location.pathname || '').toLowerCase();
-  if (/^\/(kr|en|jp|cn)\/tier-maker\/?$/.test(path)) return 'maker';
-  if (/^\/(kr|en|jp|cn)\/tier\/?$/.test(path)) return 'list';
+  if (/^\/(kr|en|jp|cn|es)\/tier-maker\/?$/.test(path)) return 'maker';
+  if (/^\/(kr|en|jp|cn|es)\/tier\/?$/.test(path)) return 'list';
   if (/^\/tier-maker\/?$/.test(path)) return 'maker';
   if (/^\/tier\/?$/.test(path)) return 'list';
 
@@ -43,21 +43,21 @@ const getTierPageMode = () => {
 const getCurrentCharacterLinkLang = () => {
   try {
     const seoLang = String(window.__SEO_PATH_LANG__ || '').toLowerCase();
-    if (['kr', 'en', 'jp', 'cn'].includes(seoLang)) return seoLang;
+    if (['kr', 'en', 'jp', 'cn', 'es'].includes(seoLang)) return seoLang;
 
     if (typeof LanguageRouter !== 'undefined' && typeof LanguageRouter.getCurrentLanguage === 'function') {
       const lang = String(LanguageRouter.getCurrentLanguage() || '').toLowerCase();
-      if (['kr', 'en', 'jp', 'cn'].includes(lang)) return lang;
+      if (['kr', 'en', 'jp', 'cn', 'es'].includes(lang)) return lang;
     }
 
-    const pathLangMatch = String(window.location.pathname || '').match(/^\/(kr|en|jp|cn)(\/|$)/i);
+    const pathLangMatch = String(window.location.pathname || '').match(/^\/(kr|en|jp|cn|es)(\/|$)/i);
     if (pathLangMatch && pathLangMatch[1]) {
       const lang = String(pathLangMatch[1]).toLowerCase();
-      if (['kr', 'en', 'jp', 'cn'].includes(lang)) return lang;
+      if (['kr', 'en', 'jp', 'cn', 'es'].includes(lang)) return lang;
     }
 
     const queryLang = String(new URLSearchParams(window.location.search || '').get('lang') || '').toLowerCase();
-    if (['kr', 'en', 'jp', 'cn'].includes(queryLang)) return queryLang;
+    if (['kr', 'en', 'jp', 'cn', 'es'].includes(queryLang)) return queryLang;
   } catch (_) { }
 
   return 'kr';
@@ -84,7 +84,7 @@ const resolveCharacterSlug = (characterName) => {
 };
 
 const buildCharacterDetailHref = (characterName, lang) => {
-  const safeLang = ['kr', 'en', 'jp', 'cn'].includes(String(lang || '').toLowerCase())
+  const safeLang = ['kr', 'en', 'jp', 'cn', 'es'].includes(String(lang || '').toLowerCase())
     ? String(lang).toLowerCase()
     : 'kr';
   const slug = resolveCharacterSlug(characterName);
@@ -344,6 +344,12 @@ const removeCharacterDetailAnchor = (img) => {
 const syncCharacterDetailAnchorForMode = (element) => {
   const targetImage = getPrimaryCharacterImage(element);
   if (!targetImage || !targetImage.alt) return;
+
+  if (getCurrentCharacterLinkLang() === 'es') {
+    const character = window.characterData?.[targetImage.alt];
+    const displayName = character?.name_es || window.LufelSpanishNames?.character(character?.name_en) || character?.name_en || character?.codename;
+    if (displayName) targetImage.setAttribute('aria-label', displayName);
+  }
 
   if (!isTierListMode) {
     removeCharacterDetailAnchor(targetImage);
@@ -1831,6 +1837,13 @@ const loadTierDataFromURL = (tierData) => {
     }
   });
 
+  const availableImages = new Map();
+  const imageTemplates = new Map();
+  document.querySelectorAll(PRIMARY_CHARACTER_SELECTOR).forEach(image => {
+    if (!imageTemplates.has(image.alt)) imageTemplates.set(image.alt, image);
+    if (image.closest('.cards') === cardsContainer) availableImages.set(image.alt, image);
+  });
+
   // URL 데이터로 티어 행들을 생성
   tierData.forEach(tierInfo => {
     const tierLabelCell = createTierRow(tierInfo.label);
@@ -1897,23 +1910,12 @@ const loadTierDataFromURL = (tierData) => {
 
             // 캐릭터 이미지를 찾아서(또는 생성해서) 해당 포지션 셀에 배치
             let charImage = null;
-            // CSS 선택자에서 특수문자 이스케이프를 위한 헬퍼 함수
-            const escapeCSSSelector = (str) => {
-              return str.replace(/[!"#$%&'()*+,.\/:;<=>?@[\\\]^`{|}~]/g, '\\$&');
-            };
-
-            // 1) 카드 풀에 남아있는 동일 이름 이미지 우선 사용
-            // 특수문자가 포함된 이름을 안전하게 찾기 위해 모든 이미지를 순회
-            const allImages = Array.from(document.querySelectorAll(PRIMARY_CHARACTER_SELECTOR));
-            const fromPool = allImages.find(img => {
-              return img.alt === charName && img.closest('.cards') === cardsContainer;
-            });
-
+            const fromPool = availableImages.get(charName);
             if (fromPool) {
               charImage = fromPool;
+              availableImages.delete(charName);
             } else {
-              // 2) 이미 배치된 것이 있다면 첫 번째 것을 복제
-              const existingImage = allImages.find(img => img.alt === charName);
+              const existingImage = imageTemplates.get(charName);
               if (existingImage) {
                 charImage = existingImage.cloneNode(true);
                 attachDragListeners(charImage, true);
@@ -1936,25 +1938,8 @@ const loadTierDataFromURL = (tierData) => {
               }
             }
 
-            // charImage가 없으면 새로 생성
-            if (!charImage && window.characterData && window.characterData[charName]) {
-              const data = window.characterData[charName];
-              const img = document.createElement('img');
-              TierImages.set(img, `${BASE_URL}/assets/img/tier/${charName}.webp`, '(max-width: 1200px) 54px, 73px');
-              img.alt = charName;
-              img.draggable = true;
-              img.dataset.element = data.element;
-              img.dataset.position = data.position;
-              img.dataset.rarity = data.rarity;
-              img.dataset.tags = data.tag || '';
-              img.classList.add('character-img');
-              if (Number(data.rarity) === 4) img.classList.add('star4');
-              else if (Number(data.rarity) === 5) img.classList.add('star5');
-              attachDragListeners(img);
-              charImage = img;
-            }
-
             if (!charImage) return;
+            if (!imageTemplates.has(charName)) imageTemplates.set(charName, charImage);
 
             // 이미지가 wrapper 안에 있는지 확인 (이미지가 wrapper 자체일 수도 있음)
             let existingWrapper = null;
@@ -2067,7 +2052,7 @@ window.initPositionTierMaker = async () => {
     const tierData = getTierDataFromURL() || await loadTierDataFromFile(forceUseKRTierInGlobal);
     if (tierData) loadTierDataFromURL(tierData);
     const lang = window.LanguageRouter?.getCurrentLanguage();
-    if (lang === 'en' || lang === 'jp') {
+    if (['en', 'jp', 'es'].includes(lang)) {
       window.LufelPageLifecycle?.afterFirstRender(() => loadTierDataFromFile(true, 'low'));
     }
   } else {

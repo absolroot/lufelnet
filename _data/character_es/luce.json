@@ -1,0 +1,77 @@
+{
+  "battleEntryStats": "· Guarida de los Ladrones Ataque 65 (o superior) / Guarida de los Ladrones Precisión de dolencias 2,3 % (o superior) / Calificación de la Guarida de los Ladrones / Arma de 4★: Precisión de dolencias 40 % / Mejora de atributos del Elucidador",
+  "role": "Apoyo versátil de Bendición",
+  "review": {
+    "review": "Shoki es un apoyo de Bendición de 4★. Puedes conseguir gratis su primera carta de personaje al avanzar por el capítulo 4 de la historia.\n\nPuede alternar entre cuatro estados de Improvisación. La primera habilidad aumenta el daño y puede causar una dolencia distinta según el estado: Quemadura, Congelación, Azotado por el Viento o Electrocución. El estado también cambia la mejora adicional de la tercera habilidad. **Como cada mejora cumple una función distinta, Shoki puede adaptarse a muchos equipos.**",
+    "pros": [
+      "Adapta sus mejoras a las necesidades del equipo.",
+      "Se puede conseguir gratis en la historia."
+    ],
+    "cons": [
+      "Sus bonificaciones individuales son moderadas."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Foco de Seguimiento",
+      "description": "Inflige daño de Bendición a un enemigo equivalente al 151.8%/167.3%/158.0%/173.5% del Ataque. Otorga 2 acumulaciones de Bendición a todos los aliados y, durante 2 turnos, aumenta su daño un 0.8% por cada 100 puntos de Ataque de Shoki, hasta un 35.1%/38.7%/36.6%/40.2%."
+    },
+    "skill2": {
+      "name": "Adlib",
+      "description": "Durante 2 turnos, aumenta la Defensa de un aliado distinto de Shoki un 0.83% por cada 100 puntos de Ataque de Shoki, hasta un 36.6%/40.4%/38.1%/41.8%. Anula Mareo, Sueño, Confusión y Olvido.\nRecarga: 2 turnos."
+    },
+    "skill3": {
+      "name": "Improvisar",
+      "description": "Aumenta el Ataque del equipo en un 15% del Ataque de Shoki (hasta 569/627/592/650 puntos) durante 2 turnos. El objetivo principal recibe un efecto adicional según el estado de Improvisación.\nPasión Ardiente: aumenta su daño continuo un 14.0%/15.4%/14.5%/16.0% y su precisión de dolencias un 30% durante 2 turnos.\nIntensidad Gélida: aumenta su Precisión Técnica en 655/723/682/749 durante 2 turnos. Al activar un ataque técnico, aumenta su Ataque un 20%.\nInterpretación Electrizante: aumenta su daño crítico un 24.4%/26.9%/25.4%/27.9% durante 2 turnos.\nDrama Tempestuoso: aumenta su perforación un 12.0%/13.2%/12.5%/13.7% durante 2 turnos."
+    },
+    "skill_highlight": {
+      "description": "Aumenta el Ataque del equipo en un 6.5% del Ataque de Shoki (hasta 284/314/296/325 puntos) y su resistencia a dolencias un 82.0%/90.4%/85.3%/93.7% durante 2 turnos. Otorga también 1 acumulación de Bendición."
+    },
+    "passive1": {
+      "name": "Rol de apoyo",
+      "description": "Cuando un aliado obtiene Bendición, su daño aumenta un 5% por acumulación de Bendición, hasta un 25.0%."
+    },
+    "passive2": {
+      "name": "Método de Actuación",
+      "description": "Por cada 1% de precisión de dolencias de Shoki, su Ataque aumenta un 0.72%, hasta un 72.0%."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Mattatóre",
+      "skill_name": "Reseña entusiasta",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cuando Shoki otorga acumulaciones de Bendición, su Ataque aumenta un 3.3%/4.3%/4.3%/5.3%/5.3%/6.3%/6.3% y su precisión de dolencias un 3.3%/4.3%/4.3%/5.3%/5.3%/6.3%/6.3% durante 2 turnos. Se acumula hasta 3 veces."
+    },
+    "weapon4-2": {
+      "name": "Sipario",
+      "skill_name": "Salida al Escenario",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cuando usa una habilidad sobre un aliado, la precisión de dolencias de Shoki aumenta un 22.0%/28.0%/28.0%/34.0%/34.0%/40.0%/40.0% y los demás aliados reciben el 60% de esa mejora durante 2 turnos."
+    },
+    "weapon5-1": {
+      "name": "Ribalta",
+      "skill_name": "En Primer Plano",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Al usar una habilidad sobre un aliado con Bendición, aumenta su daño un 11.0%/14.0%/14.0%/17.0%/17.0%/20.0%/20.0% durante 2 turnos. Cada vez que activa Foco de Seguimiento o Improvisar con un estado de Improvisación diferente, el Ataque de Shoki aumenta permanentemente un 14.0%/18.0%/18.0%/22.0%/22.0%/26.0%/26.0%. Se acumula hasta 3 veces. Los demás aliados reciben el 50% de ese efecto."
+    }
+  },
+  "operation": {
+    "note": [
+      "· Como Shoki ya consigue una bonificación elevada de Ataque en combate, ajusta sus atributos según el equipo."
+    ]
+  },
+  "ritual": {
+    "r0_detail": "Shoki tiene 4 tipos de estados de Improvisación: Pasión Ardiente, Intensidad Gélida, Interpretación Electrizante y Drama Tempestuoso. Durante la batalla, puede cambiar entre estados al comienzo de cada turno.\nAl infligir daño con una habilidad, hay un 75% de probabilidad de infligir a todos los enemigos una dolencia elemental según su estado de Improvisación actual (Quemadura, Congelación, Electrocución o Azotado por el Viento).",
+    "r1_detail": "Al usar una habilidad sobre un aliado, por cada acumulación de Bendición en el objetivo, aumenta el daño infligido del objetivo en un 3% (hasta un máximo del 15%) durante 2 turnos.",
+    "r2_detail": "Al usar Adlib, otorga también un efecto adicional: la próxima vez que el objetivo reciba daño de habilidad, reduce su daño final recibido en un 35% durante 1 turno.",
+    "r3_detail": "Aumenta los niveles de habilidad de Foco de Seguimiento y Adlib en 2.",
+    "r4_detail": "Mejora el HIGHLIGHT. Aumenta el Ataque del objetivo principal en un 10% durante 2 turnos y otorga 2 acumulaciones más de Bendición a todos los aliados.",
+    "r5_detail": "Aumenta los niveles de habilidad de Improvisar y Tácticas de Ladrón en 2.",
+    "r6_detail": "Cuando los efectos adicionales de Improvisar se activen según el estado de Improvisación, extiende la duración de los efectos adicionales a 4 turnos.",
+    "r0": "Galán de la Secundaria",
+    "r1": "Bajo los Reflectores",
+    "r2": "Interpretación Impecable",
+    "r3": "Clímax Heroico",
+    "r4": "Ovación de Pie",
+    "r5": "Flores en el Escenario",
+    "r6": "Futuro Brillante"
+  }
+}

@@ -7,7 +7,6 @@
     let personaNameMapping = {};
     let searchIndex = {}; // Stores the concatenated search text for each persona
     let nameSource = {};
-    let searchDebounceTimer;
     let suppressDropdown = false;
     let lastConfirmedSearchValue = '';
     const searchSource = document.currentScript.dataset.searchSrc;
@@ -21,8 +20,12 @@
         searchRequest = fetch(searchSource, { priority }).then(async response => {
             if (!response.ok) throw new Error('Persona search HTTP ' + response.status);
             const { strings, skillsByPersona } = await response.json();
+            const searchable = window.personaSpanishNames ? strings.map(value => {
+                const skill = window.personaSkillList?.[value];
+                return skill ? [value, skill.name_es, skill.description_es, ...(skill.aliases_es || [])].join(' ') : value;
+            }) : strings;
             skillText = Object.fromEntries(Object.entries(skillsByPersona).map(([name, ids]) =>
-                [name, ids.map(id => strings[id]).join(' ')]
+                [name, ids.map(id => searchable[id]).join(' ')]
             ));
             buildMapping();
             if (pendingQuery) filterBySearch(pendingQuery);
@@ -65,6 +68,11 @@
         }
     }
 
+    function normalizeSearchText(text) {
+        const value = text.toLowerCase();
+        return window.__LUFEL_SPANISH_PAGE__ ? value.normalize('NFD').replace(/[\u0301\u0308]/g, '').normalize('NFC') : value;
+    }
+
     function buildMapping() {
         const source = (typeof window !== 'undefined' && window.personaIndex)
             ? window.personaIndex
@@ -80,15 +88,21 @@
 
             // 1. Name Mapping for Dropdown
             personaNameMapping[koreanName.toLowerCase()] = koreanName;
+            const spanishName = window.personaSpanishNames?.[koreanName];
+            const spanishAliases = window.personaSpanishAliases?.[koreanName] || [];
+            for (const alias of spanishAliases) personaNameMapping[normalizeSearchText(alias)] = koreanName;
+            if (spanishName) personaNameMapping[normalizeSearchText(spanishName)] = koreanName;
             if (persona.name_en) personaNameMapping[persona.name_en.toLowerCase()] = koreanName;
             if (persona.name_jp) personaNameMapping[persona.name_jp.toLowerCase()] = koreanName;
 
             // 2. Build Search Index (Concatenate all searchable text)
-            let searchText = '';
+            let searchText = spanishName ? spanishName + ' ' : '';
+            searchText += spanishAliases.join(' ') + ' ';
 
             // Names
             searchText += (persona.name || '') + ' ';
             searchText += (persona.name_en || '') + ' ';
+            searchText += (persona.name_es || '') + ' ';
             searchText += (persona.name_jp || '') + ' ';
             searchText += (persona.name_cn || '') + ' ';
             searchText += (skillText?.[koreanName] || persona.searchText || '') + ' ';
@@ -97,9 +111,11 @@
             if (persona.uniqueSkill) {
                 searchText += (persona.uniqueSkill.name || '') + ' ';
                 searchText += (persona.uniqueSkill.name_en || '') + ' ';
+                searchText += (persona.uniqueSkill.name_es || '') + ' ';
                 searchText += (persona.uniqueSkill.name_jp || '') + ' ';
                 searchText += (persona.uniqueSkill.desc || '') + ' ';
                 searchText += (persona.uniqueSkill.desc_en || '') + ' ';
+                searchText += (persona.uniqueSkill.desc_es || '') + ' ';
                 searchText += (persona.uniqueSkill.desc_jp || '') + ' ';
             }
 
@@ -107,9 +123,11 @@
             if (persona.highlight) {
                 searchText += (persona.highlight.name || '') + ' ';
                 searchText += (persona.highlight.name_en || '') + ' ';
+                searchText += (persona.highlight.name_es || '') + ' ';
                 searchText += (persona.highlight.name_jp || '') + ' ';
                 searchText += (persona.highlight.desc || '') + ' ';
                 searchText += (persona.highlight.desc_en || '') + ' ';
+                searchText += (persona.highlight.desc_es || '') + ' ';
                 searchText += (persona.highlight.desc_jp || '') + ' ';
             }
 
@@ -118,9 +136,11 @@
                 persona.innate_skill.forEach(s => {
                     searchText += (s.name || '') + ' ';
                     searchText += (s.name_en || '') + ' ';
+                    searchText += (s.name_es || '') + ' ';
                     searchText += (s.name_jp || '') + ' ';
                     searchText += (s.desc || '') + ' ';
                     searchText += (s.desc_en || '') + ' ';
+                    searchText += (s.desc_es || '') + ' ';
                     searchText += (s.desc_jp || '') + ' ';
                 });
             }
@@ -130,9 +150,11 @@
                 persona.passive_skill.forEach(s => {
                     searchText += (s.name || '') + ' ';
                     searchText += (s.name_en || '') + ' ';
+                    searchText += (s.name_es || '') + ' ';
                     searchText += (s.name_jp || '') + ' ';
                     searchText += (s.desc || '') + ' ';
                     searchText += (s.desc_en || '') + ' ';
+                    searchText += (s.desc_es || '') + ' ';
                     searchText += (s.desc_jp || '') + ' ';
                 });
             }
@@ -141,13 +163,14 @@
             const skillsMap = typeof personaSkillList !== 'undefined' ? personaSkillList : (window.personaSkillList || {});
             (persona.recommendSkill || []).forEach(skill => {
                 const info = skillsMap[skill.name] || {};
+                if (window.personaSpanishNames) searchText += (info.aliases_es || []).join(' ') + ' ';
                 searchText += skill.name + ' ';
-                ['name_en', 'name_jp', 'name_cn', 'description', 'description_en', 'description_jp', 'description_cn'].forEach(field => {
+                ['name_en', 'name_es', 'name_jp', 'name_cn', 'description', 'description_en', 'description_es', 'description_jp', 'description_cn'].forEach(field => {
                     searchText += (info[field] || '') + ' ';
                 });
             });
 
-            searchIndex[koreanName] = searchText.toLowerCase();
+            searchIndex[koreanName] = normalizeSearchText(searchText);
         });
         // console.log("[Search] Mapping built with " + Object.keys(nameSource).length + " items.");
     }
@@ -167,7 +190,6 @@
 
         if (clearBtn) {
             clearBtn.addEventListener('click', () => {
-                clearTimeout(searchDebounceTimer);
                 searchInput.value = '';
                 updateClearBtn();
                 searchInput.focus();
@@ -181,7 +203,6 @@
             if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
                 e.preventDefault();
                 const value = searchInput.value.trim().toLowerCase();
-                clearTimeout(searchDebounceTimer);
                 filterBySearch(value);
                 if (dropdown) dropdown.style.display = 'none';
             }
@@ -199,7 +220,7 @@
     }
 
     function handleSearchInput(e, searchInput, dropdown) {
-        const searchValue = e ? e.target.value.toLowerCase() : '';
+        const searchValue = e ? normalizeSearchText(e.target.value) : '';
         pendingQuery = searchValue.trim();
         if (pendingQuery && !skillText) loadSearchData('high');
         if (searchValue !== lastConfirmedSearchValue) suppressDropdown = false;
@@ -213,10 +234,7 @@
         const clearBtn = document.getElementById('searchClearBtn');
         if (clearBtn) clearBtn.style.display = searchValue.length > 0 ? 'block' : 'none';
 
-        clearTimeout(searchDebounceTimer);
-        searchDebounceTimer = setTimeout(() => {
-            filterBySearch(searchValue);
-        }, 100);
+        filterBySearch(searchValue);
     }
 
     function updateDropdown(searchValue, searchInput, dropdown) {
@@ -229,28 +247,27 @@
         dropdown.innerHTML = '';
 
         if (searchValue.length > 0) {
-            const matches = Object.keys(personaNameMapping).filter(name =>
+            const matches = [...new Set(Object.keys(personaNameMapping).filter(name =>
                 name.includes(searchValue)
-            ).slice(0, 10);
+            ).map(name => personaNameMapping[name]))].slice(0, 10);
 
             if (matches.length > 0) {
                 dropdown.style.display = 'block';
                 const fragment = document.createDocumentFragment();
 
-                matches.forEach(matchedName => {
-                    const koreanName = personaNameMapping[matchedName];
+                matches.forEach(koreanName => {
                     const persona = nameSource[koreanName];
                     let displayName = koreanName;
                     const lang = (typeof window.LanguageRouter !== 'undefined') ? window.LanguageRouter.getCurrentLanguage() : ((typeof window.currentLang !== 'undefined') ? window.currentLang : 'kr');
 
-                    if (lang === 'en' && persona.name_en) displayName = persona.name_en;
+                    if (window.personaSpanishNames) displayName = window.personaSpanishNames[koreanName] || persona.name_en || koreanName;
+                    else if (lang === 'en' && persona.name_en) displayName = persona.name_en;
                     else if (lang === 'jp' && persona.name_jp) displayName = persona.name_jp;
 
                     const div = document.createElement('div');
                     div.className = 'dropdown-item';
                     div.textContent = displayName;
                     div.addEventListener('click', () => {
-                        clearTimeout(searchDebounceTimer);
                         searchInput.value = displayName;
                         dropdown.style.display = 'none';
                         filterBySearch(displayName.toLowerCase()); // Search by the selected display name (or key)
@@ -270,7 +287,7 @@
     window.filterBySearch = function (searchValue) {
         // Logic to filter .persona-detail-container elements
         const containers = document.querySelectorAll('.persona-detail-container');
-        searchValue = searchValue.trim().toLowerCase();
+        searchValue = normalizeSearchText(searchValue.trim());
         pendingQuery = searchValue;
         if (searchValue && searchSource && !skillText) {
             document.getElementById('personaSearch')?.setAttribute('aria-busy', 'true');
@@ -285,38 +302,26 @@
             document.getElementById('personaSearch')?.removeAttribute('aria-busy');
         }
 
+        let visible = 0;
         containers.forEach(container => {
             const name = container.dataset.name;
-            if (!name) return;
-
-            let isMatch = false;
-
-            // Check against pre-computed index
-            if (searchValue === '') {
-                isMatch = true;
-            } else if (searchIndex[name]) {
-                // Determine search terms (support space-separated?)
-                // Simple 'includes' for now as typical for this scale
-                if (searchIndex[name].includes(searchValue)) {
-                    isMatch = true;
-                }
+            if (!name) {
+                if (container.style.display !== 'none') visible++;
+                return;
             }
 
+            const isMatch = !searchValue || !!searchIndex[name]?.includes(searchValue);
+            container.classList.toggle('hidden-by-search', !isMatch);
             if (isMatch) {
-                // Search results must not wait behind the image-ready reveal queue.
-                // Otherwise a cold-cache load can show an empty result area while the
-                // matching card is already present but still transparent.
-                container.classList.remove('persona-card-pending');
-                container.classList.remove('hidden-by-search');
-                container.style.display = '';
-            } else {
-                container.classList.add('hidden-by-search');
-                container.style.display = 'none';
+                // Show search results even when the image reveal queue is still busy.
+                if (container.classList.contains('persona-card-pending')) {
+                    container.classList.remove('persona-card-pending');
+                }
+                visible++;
             }
+            container.style.display = isMatch ? '' : 'none';
         });
 
-        // Update Filtered Count
-        const visible = document.querySelectorAll('.persona-detail-container:not([style*="display: none"])').length;
         const countEl = document.getElementById('filteredCount');
         if (countEl) {
             const countText = (window.t && window.t('filteredCount', '전체')) || '전체';

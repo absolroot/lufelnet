@@ -31,7 +31,7 @@ window.enCharacterWeaponData["마유미"] = {
     "health": 1791.59,
     "attack": 554.96,
     "defense": 328.02,
-    "skill_name": "Wake Effect",
+    "skill_name": "The Spear of Breakthroughs",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nWhen activating Torque Boost, increase damage by 18.0%/23.4%/23.4%/28.8%/28.8%/34.2%/34.2%."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["마유미"] = {
     "health": 2239.65,
     "attack": 693.7,
     "defense": 409.62,
-    "skill_name": "Gravity Acceleration",
+    "skill_name": "The Spear of Triumph",
     "description": "Increase Speed by 15/15/20/20/25/25/30. When Mayumi's Speed is over 100, for every 10 points of Speed above 100, increase Attack by 12.5%/16.2%/16.2%/20.0%/20.0%/23.8%/23.8% (up to a maximum of 100.0%/130.0%/130.0%/160.0%/160.0%/190.0%/190.0%).\nAfter activating a skill, for every 40 stacks of total Velocity, increase party's damage by 3.4%/4.4%/4.4%/5.4%/5.4%/6.4%/6.4% for 2 turns (up to a maximum of 17.0%/22.0%/22.0%/27.0%/27.0%/32.0%/32.0%)."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["마유미"] = {
     "health": 1791.59,
     "attack": 554.96,
     "defense": 328.02,
-    "skill_name": "風流効果",
+    "skill_name": "限界へ誘う旗槍",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n『トルクブースト』を発動した時、与ダメージが18.0%/23.4%/23.4%/28.8%/28.8%/34.2%/34.2%上昇する。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["마유미"] = {
     "health": 2239.65,
     "attack": 693.7,
     "defense": 409.62,
-    "skill_name": "重力加速",
+    "skill_name": "勝利へ導く旗槍",
     "description": "速さが15/15/20/20/25/25/30上昇する。自身の速さが１００以上の時、１００超過分の速さ１０ごとに攻撃力が12.5%/16.2%/16.2%/20.0%/20.0%/23.8%/23.8%になるように上昇する（最大100.0%/130.0%/130.0%/160.0%/160.0%/190.0%/190.0%まで）。\nスキル発動後、２ターンの間、味方全体の与ダメージが戦闘中に獲得した『エンジン出力』の総数４０ごとに3.4%/4.4%/4.4%/5.4%/5.4%/6.4%/6.4%（最大17.0%/22.0%/22.0%/27.0%/27.0%/32.0%/32.0%まで）上昇する。"
   }
 };

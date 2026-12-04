@@ -7,7 +7,9 @@
         "q_jp": "元のペルソナ5とは何が違いますか？",
         "a_jp": "ペルソナ5と世界観は共有していますが、別次元の物語を舞台にしたゲームです。独自のパレスとストーリーがあり、現在はペルソナ5シリーズやペルソナ3シリーズの主人公たちと共闘する展開もあります。",
         "q_cn": "它和原版《女神异闻录5》有什么不同？",
-        "a_cn": "它与《女神异闻录5》共享世界观，但故事发生在另一个维度。游戏拥有独立的宫殿与剧情，现在也有与 Persona 5、Persona 3 系列主角相遇并共同活动的内容。"
+        "a_cn": "它与《女神异闻录5》共享世界观，但故事发生在另一个维度。游戏拥有独立的宫殿与剧情，现在也有与 Persona 5、Persona 3 系列主角相遇并共同活动的内容。",
+        "q_es": "¿En qué se diferencia del Persona 5 original?",
+        "a_es": "Comparte el universo de Persona 5, pero cuenta una historia en otra dimensión, con sus propios palacios. También hay episodios en los que conoces a protagonistas de Persona 5 y Persona 3 y colaboras con ellos."
     },
     {
         "q": "리세마라는 필수인가요?",
@@ -17,7 +19,9 @@
         "q_jp": "リセマラは必須ですか？",
         "a_jp": "必須ではありません。ただ、より良いキャラでスタートしたいならやっておいて損はありません。方法自体は他のコミュニティでも詳しく案内されています。",
         "q_cn": "刷初始是必须的吗？",
-        "a_cn": "不是必须的。如果你想从更强的角色开局，可以去刷，但并不是硬性要求。具体方法很多社区都有更详细的教程。"
+        "a_cn": "不是必须的。如果你想从更强的角色开局，可以去刷，但并不是硬性要求。具体方法很多社区都有更详细的教程。",
+        "q_es": "¿Hace falta hacer reroll?",
+        "a_es": "Es opcional. Puedes repetir el inicio de la cuenta si quieres empezar con un personaje concreto. Hay guías de la comunidad que explican el proceso paso a paso."
     },
     {
         "q": "P2W(돈을 써야 이기는 게임) 인가요?",
@@ -27,7 +31,9 @@
         "q_jp": "いわゆる P2W のゲームですか？",
         "a_jp": "いいえ。ランキング系コンテンツを除けば、高凸キャラを強く要求される場面はかなり少なめです。育成方針と戦闘理解があれば、時間をかけた育成で十分攻略できます。",
         "q_cn": "这是那种不氪就玩不了的 P2W 游戏吗？",
-        "a_cn": "不是。除去排行榜类内容，游戏很少会强制要求高练度角色。只要理解养成方向和战斗思路，大多数内容都能靠持续培养顺利通关。"
+        "a_cn": "不是。除去排行榜类内容，游戏很少会强制要求高练度角色。只要理解养成方向和战斗思路，大多数内容都能靠持续培养顺利通关。",
+        "q_es": "¿Hay que pagar para avanzar?",
+        "a_es": "Puedes avanzar sin pagar. Salvo en los contenidos de clasificación, rara vez necesitas personajes con mucha inversión. Conocer las composiciones y las mecánicas de combate te permite progresar de forma constante."
     },
     {
         "q": "특정 한정 캐릭터나 무기를 한 번 놓치면 진행이 불가능해지나요?",
@@ -37,7 +43,9 @@
         "q_jp": "限定キャラや武器を一度逃すと進行不能になりますか？",
         "a_jp": "まったくそんなことはありません。特定キャラがいないせいでメインストーリーが進まない、イベントを完走できないということはありません。編成の基本だけ理解していれば、配布や恒常中心でも主要報酬は十分回収できます。",
         "q_cn": "如果错过某个限定角色或武器，会不会就没法推进了？",
-        "a_cn": "完全不会。少了某个特定角色，不会卡主线，也不会导致活动完全打不过。只要理解队伍搭配的基本思路，用系统送的常驻角色也能拿到主要奖励。"
+        "a_cn": "完全不会。少了某个特定角色，不会卡主线，也不会导致活动完全打不过。只要理解队伍搭配的基本思路，用系统送的常驻角色也能拿到主要奖励。",
+        "q_es": "Si pierdo la oportunidad de conseguir un personaje o un arma limitada, ¿podré seguir avanzando?",
+        "a_es": "Sí. Perder un personaje concreto no bloquea la historia ni los eventos. Si sabes formar tu equipo, los personajes del contrato estándar bastan para conseguir las recompensas principales."
     },
     {
         "q": "게임 시스템이 낯선데, 기초 공략을 어디서 보나요?",
@@ -47,7 +55,9 @@
         "q_jp": "ゲームシステムに慣れていないのですが、基礎攻略はどこで見ればいいですか？",
         "a_jp": "新しいコンテンツが開放されるたびに、ゲーム内アイコン横の専用[説明]ボタンで詳細を確認できます。複雑なシステムや編成、キャラ育成については、現在のサイト(lufel.net)のガイドと推奨設定を参考にしてください。",
         "q_cn": "游戏系统有点陌生，基础攻略该去哪里看？",
-        "a_cn": "每次有新内容开放时，游戏内图标旁边都会带一个专用的[说明]按钮，可以先看那个。更复杂的系统、队伍搭配和角色养成，则可以参考 lufel.net 里的攻略与推荐配置。"
+        "a_cn": "每次有新内容开放时，游戏内图标旁边都会带一个专用的[说明]按钮，可以先看那个。更复杂的系统、队伍搭配和角色养成，则可以参考 lufel.net 里的攻略与推荐配置。",
+        "q_es": "¿Dónde encuentro ayuda si no conozco las mecánicas?",
+        "a_es": "Cuando desbloquees contenido, pulsa el botón de guía que aparece junto a su icono. Para profundizar en las mecánicas, la composición de equipos y la mejora de personajes, consulta los artículos y las configuraciones recomendadas en LufelNet."
     },
     {
         "q": "모바일만 지원하나요? PC로도 할 수 있나요?",
@@ -57,6 +67,8 @@
         "q_jp": "モバイル専用ですか？ PCでも遊べますか？",
         "a_jp": "モバイルだけでなくPCでも遊べます。PC版は公式サイトからダウンロード可能で、パレスのボリュームやプレイ時間の長い区間を考えると、可能ならPCの方が快適です。",
         "q_cn": "只有手机版吗？也能在 PC 上玩吗？",
-        "a_cn": "支持手机和 PC 双端。PC 版可以在官网下载安装，而且很多关卡流程较长、宫殿内容也比较重，能用 PC 玩的话通常会更舒服。"
+        "a_cn": "支持手机和 PC 双端。PC 版可以在官网下载安装，而且很多关卡流程较长、宫殿内容也比较重，能用 PC 玩的话通常会更舒服。",
+        "q_es": "¿Se puede jugar en PC o solo en el móvil?",
+        "a_es": "Puedes jugar en ambos. El cliente de PC se descarga desde la web oficial. Si vas a explorar un palacio o jugar una sección larga, puede resultarte más cómodo el PC."
     }
 ]

@@ -1,0 +1,113 @@
+{
+  "battleEntryStats": "<b>Ataque</b>/ Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones / Mejora de atributos del Elucidador <b>Multiplicador crítico</b>/ Guarida de los Ladrones 2 % / Mejora de atributos del Elucidador <b>Multiplicador de daño</b>/ Guarida de los Ladrones / Mejora de atributos del Elucidador",
+  "role": "Seis roles según las máscaras equipadas",
+  "skill": {
+    "skill4": {
+      "name": "Máscara de Suerte y Pérdida",
+      "description": "Inflige a un enemigo un golpe de Bendición equivalente al 74.5%/82.1%/79.0%/86.7% del Ataque y otro de Maldición equivalente al 74.5%/82.1%/79.0%/86.7%. El efecto aumenta un 1% por punto de nivel de Deseo. Durante 3 turnos, aumenta el Ataque de Justine y Caroline un 14.6%/16.1%/15.5%/17.0% + 14.6%/16.1%/15.5%/17.0% por cada 100 puntos de Deseo, su daño un 9.8%/10.8%/10.4%/11.4% + 9.8%/10.8%/10.4%/11.4% por cada 100 puntos y su probabilidad de crítico un 4.9%/5.4%/5.2%/5.7% + 4.9%/5.4%/5.2%/5.7% por cada 100 puntos. Obtienen la Fachada de Suerte y Pérdida."
+    },
+    "skill5": {
+      "name": "Dos Máscaras en Una",
+      "description": "Disponible al obtener dos tipos de Fachada. Inflige daño Todopoderoso equivalente al 126.9%/139.9%/134.7%/147.7% del Ataque a un enemigo. Este efecto aumenta un 1% por punto de nivel de Deseo. Consume todas las Fachadas y activa el efecto de la pareja.\nTravesura + Servicio: el grupo recupera PS equivalentes al 52.2%/57.6%/55.4%/60.8% del Ataque + 3344/4409/4111/5230. Su daño aumenta un 43.9%/48.4%/46.6%/51.1% por cada 100 puntos de Deseo durante 2 turnos.\nTravesura + Absurdo: los demás aliados obtienen un 14.6%/16.1%/15.5%/17.0% de amplificación de habilidad durante 2 turnos. El daño crítico del grupo aumenta un 19.5%/21.5%/20.7%/22.7% por cada 100 puntos de Deseo. La amplificación mejora por separado los valores de habilidades y Tácticas de Ladrón que aumentan al subirlas de nivel.\nTravesura + Suerte: la habilidad alcanza a todos los enemigos.\nServicio + Absurdo: durante 2 turnos, todos los aliados reciben un escudo equivalente al 41.8%/46.1%/44.3%/48.6% del Ataque de las gemelas + 2675/3527/3289/4184 y 1 punto de Derribo. La Defensa del grupo aumenta un 48.8%/53.8%/51.8%/56.8% por cada 100 puntos de Deseo.\nServicio + Suerte: aplica Descarga, Azotado por el Viento y 2 acumulaciones de Maldición al objetivo principal, y obtiene 2 acumulaciones de Bendición durante 2 turnos. Reduce la Defensa de todos los enemigos un 25.4%/28.0%/26.9%/29.5% + 25.4%/28.0%/26.9%/29.5% por cada 100 puntos de Deseo durante 2 turnos.\nAbsurdo + Suerte: la habilidad asesta otro golpe Todopoderoso. Durante 2 turnos, al usar una habilidad las gemelas obtienen temporalmente un 4.9%/5.4%/5.2%/5.7% de los atributos de efectos del aliado Asesino o Barrendero con mayor Ataque, excluyéndose a sí mismas."
+    },
+    "passive1": {
+      "name": "Supervisor de Rehabilitación",
+      "description": "Al comenzar el combate, las estadísticas base de las gemelas aumentan su nivel de Deseo. Por cada 100 puntos de Ataque obtiene 1 punto, hasta 45. Por cada 2% de multiplicador de daño adicional obtiene 1, hasta 15. Por cada 6% de multiplicador crítico que supere el 100% obtiene 1, hasta 15."
+    },
+    "passive2": {
+      "name": "Oxímoron",
+      "description": "Las máscaras elegidas determinan las mejoras.\nTravesura + Servicio: aumenta la curación un 21,0% y, en el campo, el daño del grupo un 24,0%.\nTravesura + Absurdo: aumenta la Velocidad en 5 y, en el campo, el Ataque del grupo un 30,0%.\nTravesura + Suerte: aumenta la probabilidad de crítico un 15,0%.\nServicio + Absurdo: aumenta los escudos de Justine y Caroline un 21,0%.\nServicio + Suerte: aumenta la Velocidad en 5 y, en el campo, el daño recibido por todos los enemigos un 24,0%.\nAbsurdo + Suerte: aumenta el daño crítico un 30,0%."
+    },
+    "skill_highlight": {
+      "description": "Elige el HIGHLIGHT de uno de los dos grupos de Personas seleccionados. Sus recargas son independientes.\nTravesura e Inocencia: aumenta el Ataque del grupo un 24.4%/26.9%/25.9%/28.4% y su daño un 34.2%/37.7%/36.3%/39.8% durante 2 turnos.\nServicio y Amonestación: el grupo recupera PS equivalentes al 43.4%/47.9%/46.1%/50.6% del Ataque de las gemelas + 2782/3667/3419/4350. Sus PS máximos aumentan un 9.8%/10.8%/10.4%/11.4% durante 2 turnos.\nAbsurdo y Sinsentido: inflige a un enemigo un golpe de Psicoquinesis equivalente al 244.0%/269.0%/259.0%/284.0% del Ataque y otro Nuclear equivalente al 244.0%/269.0%/259.0%/284.0%. Ambos pueden ser críticos. Aumenta el Ataque de las gemelas y del aliado con mayor Ataque un 34.2%/37.7%/36.3%/39.8%, dando prioridad a Asesinos y Barrenderos.\nSuerte y Pérdida: inflige a todos los enemigos un golpe de Bendición equivalente al 122.0%/134.5%/129.5%/142.0% del Ataque y otro de Maldición equivalente al 122.0%/134.5%/129.5%/142.0%. Ambos pueden ser críticos. Durante 2 turnos, aumenta el Ataque de las gemelas un 29.3%/32.3%/31.1%/34.1% y su daño crítico un 19.5%/21.5%/20.7%/22.7%."
+    },
+    "skill1": {
+      "name": "Máscara de Travesura e Inocencia",
+      "description": "Inflige daño de Fuego a 1 enemigo equivalente al 74.5%/82.1%/79.0%/86.7% del Ataque y daño de Hielo equivalente al 74.5%/82.1%/79.0%/86.7% del Ataque (1 golpe cada uno; aumenta este efecto en un 1% por cada 1 punto de Nivel de Deseo). Además, aumenta el Ataque del equipo en un 39.0%/43.0%/41.4%/45.4% por cada 100 puntos de Nivel de Deseo durante 3 turnos.\nObtén Fachada de Travesura e Inocencia."
+    },
+    "skill2": {
+      "name": "Máscara de Servicio y Amonestación",
+      "description": "Inflige daño Eléctrico a 1 enemigo equivalente al 74.5%/82.1%/79.0%/86.7% del Ataque y daño de Viento equivalente al 74.5%/82.1%/79.0%/86.7% del Ataque (1 golpe cada uno; aumenta este efecto en un 1% por cada 1 punto de Nivel de Deseo). Además, reduce el daño recibido por el equipo en un 9.8%/10.8%/10.4%/11.4% y un 9.8%/10.8%/10.4%/11.4% adicional por cada 100 puntos de Nivel de Deseo durante 3 turnos. También restaura los PS del equipo en un 34.7%/38.3%/36.9%/40.4% del Ataque de Justine y Caroline + 2225/2934/2735/3480.\nObtén Fachada de Servicio y Amonestación."
+    },
+    "skill3": {
+      "name": "Máscara de Absurdo y Sinsentido",
+      "description": "Inflige daño de Psicoquinesis a 1 enemigo igual al 74.5%/82.1%/79.0%/86.7% de Ataque y daño Nuclear igual al 74.5%/82.1%/79.0%/86.7% de Ataque (1 golpe cada uno; aumenta este efecto en un 1% por cada 1 punto de Nivel de deseo). Además, aumenta la tasa de perforación de Justine y Caroline y del aliado Barrenderos o Asesino con el Ataque más alto en un 4.9%/5.4%/5.2%/5.7% y un 4.9%/5.4%/5.2%/5.7% más por cada 100 puntos de Nivel de deseo durante 3 turnos.\nObtén Fachada de Absurdo e Sinsentido."
+    }
+  },
+  "weapon": {
+    "weapon5-1": {
+      "name": "Sentencia del Director",
+      "skill_name": "Mariposa de Una Sola Ala",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Al activar Dos Máscaras en Una, aumenta el nivel de Deseo un 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%. Cuando obtienen una Fachada, aumenta el daño crítico del grupo un 13.0%/17.0%/17.0%/21.0%/21.0%/25.0%/25.0% y su daño un 13.0%/17.0%/17.0%/21.0%/21.0%/25.0%/25.0% durante 2 turnos, hasta 2 veces."
+    },
+    "weapon4-1": {
+      "name": "Liberación de la fuerza",
+      "skill_name": "Luz de la rehabilitación",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al activar Dos Máscaras en Una, aumenta el Ataque un 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0% durante 2 turnos."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Tras obtener a Justine y Caroline, durante la batalla, aumenta en 1 el nivel de las habilidades y de Tácticas de ladrón de Wonder (surte efecto incluso si Justine y Caroline no están en batalla).\nAntes de entrar en batalla, Justine y Caroline pueden seleccionar 2 de sus 4 conjuntos de Personas, y su Habilidad 1 y Habilidad 2 cambiarán en consecuencia. Durante la batalla, Justine y Caroline recibirán el siguiente efecto de rol según los conjuntos seleccionados:\nMáscara de Travesura e Inocencia + Máscara de Servicio y Amonestación: Erudito\nMáscara de Travesura e Inocencia + Máscara de Absurdo y Sinsentido: Estratega\nMáscara de Travesura e Inocencia + Máscara de Suerte y Pérdida: Barrendero\nMáscara de Servicio y Amonestación + Máscara de Absurdo y Sinsentido: Guardián\nMáscara de Servicio y Amonestación + Máscara de Suerte y Pérdida: Saboteador\nMáscara de Absurdo y Sinsentido + Máscara de Suerte y Pérdida: Asesino\nLos efectos de las habilidades se ven afectados por el Nivel de Deseo. Al comienzo de la batalla, aumenta el nivel de Deseo en 25.",
+    "r1_detail": "Al comienzo de la batalla, dependiendo de las Personas seleccionadas, obtiene 2 tipos de Fachada.\nAl comienzo del turno de Justine y Caroline o al final de su acción, si tienen 2 tipos de Fachada, activa automáticamente Dos Máscaras en Una en un objetivo aleatorio 1 vez (priorizando al objetivo del ataque de habilidad anterior utilizado).",
+    "r2_detail": "Cuando se obtiene una Fachada, se obtiene la siguiente mejora según el tipo de Fachada:\nFachada de Travesura e Inocencia: Aumenta el Ataque del equipo en un 30% durante 2 turnos.\nFachada de Servicio y Amonestación: Reduce el daño recibido por el equipo en un 20% durante 2 turnos.\nFachada de Absurdo y Sinsentido: Aumenta el daño crítico del aliado Asesino o Barrendero con el Ataque más alto en un 20% durante 2 turnos.\nFachada de Suerte y Pérdida: Aumenta el daño de habilidad de Justine y Caroline en un 10% durante 2 turnos.",
+    "r3_detail": "Aumenta los niveles de habilidad de Habilidad seleccionada 1 y de Dos Máscaras en Una en 3.",
+    "r4_detail": "Cuando Justine y Caroline activan su HIGHLIGHT, aumenta su Ataque en un 40% y su daño infligido en un 20%, y otorga el 50% de estos efectos a los demás aliados durante 2 turnos.",
+    "r5_detail": "Aumenta los niveles de habilidad de Habilidad seleccionada 2 y Tácticas de ladrón en 3.",
+    "r6_detail": "Al desbloquear esta Conciencia, durante la batalla, aumenta el nivel de habilidad de Wonder y de Tácticas de ladrón en 1 (hace efecto incluso cuando Justine y Caroline no están en batalla). Además, aumenta el Nivel de Deseo en un 20%.\nAl comienzo de la batalla, obtiene Deseo verdadero.\nDespués, vuelve a ganar Deseo Verdadero cada 8 acciones si se ha consumido.\nAl comienzo del turno de Justine y Caroline, pueden consumir 1 acumulación de Deseo verdadero para potenciar el próximo Dos Máscaras en Una que se active.\nEfecto Potenciado: Activa todos los efectos de Fachada para Dos Máscaras en Una. Además, inflige daño adicional al objetivo principal igual al 40% del Ataque (8 golpes. Aumenta el efecto de esta habilidad en un 1% por cada 1 punto de Nivel de deseo. Estos golpes adicionales infligen 1 golpe de daño de Fuego, Hielo, Eléctrico, Viento, Psicoquinesis, Nuclear, Bendición y Maldición cada uno).",
+    "r0": "Guardianas Gemelas",
+    "r1": "Tolerancia Estricta",
+    "r2": "Amabilidad Insensible",
+    "r3": "Misericordia Punitiva",
+    "r4": "Ejecución del Renacimiento",
+    "r5": "Prisión Humanitaria",
+    "r6": "El poder de resistir la ruina"
+  },
+  "review": {
+    "review": "Justine y Caroline fueron las primeras habitantes de la Habitación Terciopelo jugables en la serie Persona 5 y las primeras en estrenarse simultáneamente en todos los servidores. Antes del combate eligen dos de cuatro grupos de Personas y pueden desempeñar **seis roles**, todos salvo el de navegante.\n\nUsa sus dos habilidades seleccionadas y después la habilidad 3. Desde A1, la tercera se activa automáticamente y la rotación pasa de tres turnos a dos. La potencia de las habilidades depende del nivel de Deseo. Empiezan con 25 y, con las estadísticas recomendadas, pueden llegar a 100 al iniciar el combate. Las Revelaciones, su arma exclusiva y A6 permiten aumentarlo más.\n\nSu Ataque base es relativamente bajo para una unidad de 5★. Su rol más habitual, Estratega, carece de probabilidad de crítico propia. Tenlo en cuenta al elegir los atributos.",
+    "pros": [
+      "Pueden elegir uno de seis roles antes del combate.",
+      "Mejoran las habilidades de Persona de Wonder incluso fuera del equipo activo."
+    ],
+    "cons": [
+      "Las resistencias reducen parte del daño de sus ataques de dos elementos.",
+      "Su Ataque base es bajo para una unidad de 5★."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Aumentan en 1/2 el nivel de las habilidades de Wonder incluso fuera del combate."
+      }
+    ]
+  },
+  "operation": {
+    "note": [
+      "· ↺ indica uso automático.",
+      "· A partir de A1, Dos Máscaras en Una se activa automáticamente."
+    ]
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el Ataque de todos los aliados de tipo Todopoderoso."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el daño crítico de todos los aliados de tipo Todopoderoso."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Jueza",
+        "desc": "Aumenta el nivel de Deseo de Justine y Caroline en 25/37/50."
+      },
+      {
+        "name": "Verdugo",
+        "desc": "Mientras las gemelas están presentes, aumenta el daño del grupo un 15.0%/22.5%/30.0%. El rol aporta un efecto adicional. Médico: aumenta la penetración del grupo un 5.0%/7.5%/10.0% y recupera 750/1125/1500 PS al terminar el turno. Estratega: aumenta el daño del grupo un 10.0%/15.0%/20.0%. Barrendero: aumenta el daño de habilidad de las gemelas un 17.5%/26.2%/35.0%. Guardián: aumenta la penetración del grupo un 5.0%/7.5%/10.0% y, al empezar el turno de las gemelas, concede a todos los aliados un escudo de 750/1125/1500 durante 2 turnos. Saboteador: aumenta el daño recibido por todos los enemigos un 10.0%/15.0%/20.0%. Asesino: aumenta el daño de habilidad de las gemelas un 17.5%/26.2%/35.0%."
+      }
+    ]
+  }
+}

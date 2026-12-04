@@ -9,7 +9,7 @@
     var value = String(raw || '').trim().toLowerCase();
     if (value === 'tw') return 'cn';
     if (value === 'sea') return 'en';
-    if (value === 'kr' || value === 'en' || value === 'jp' || value === 'cn') return value;
+    if (['kr', 'en', 'jp', 'cn', 'es'].includes(value)) return value;
     return 'kr';
   }
 
@@ -18,7 +18,7 @@
   }
 
   function detectPathLang(pathname) {
-    var match = String(pathname || '').toLowerCase().match(/^\/(kr|en|jp|cn)(\/|$)/);
+    var match = String(pathname || '').toLowerCase().match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     return match ? match[1] : '';
   }
 
@@ -43,6 +43,7 @@
     var browserLang = String(global.navigator?.language || '').toLowerCase();
     if (browserLang.startsWith('ja')) return 'jp';
     if (browserLang.startsWith('zh')) return 'cn';
+    if (browserLang.startsWith('es')) return 'es';
     if (browserLang.startsWith('en')) return 'en';
     return 'kr';
   }
@@ -60,6 +61,7 @@
     try {
       global.localStorage.setItem(STORAGE_KEY, normalized);
     } catch (_) {}
+    syncMenuLink();
     return normalized;
   }
 
@@ -73,7 +75,14 @@
     if (!isShareTabAvailable(safeLang, safeTab)) {
       safeTab = 'character';
     }
-    return '/' + safeLang + '/share/' + (safeTab === 'revelation' ? 'revelation/' : 'character/');
+    var suffix = '/share/' + safeTab + '/';
+    if (safeLang === 'es') {
+      if (global.__LUFEL_SPANISH_PAGE__?.resolveRoute) {
+        return global.__LUFEL_SPANISH_PAGE__.resolveRoute('/en' + suffix);
+      }
+      return global.shareSpanishRoutes?.[suffix] || '/en' + suffix;
+    }
+    return '/' + safeLang + suffix;
   }
 
   function resolveShareTarget(lang, requestedTab) {
@@ -91,6 +100,15 @@
     };
   }
 
+  function syncMenuLink() {
+    var link = document.querySelector('a[data-nav="share"][data-share-lang]');
+    if (!link) return;
+    var lang = link.dataset.shareLang;
+    var target = resolveShareTarget(lang);
+    var base = typeof BASE_URL === 'string' ? BASE_URL : '';
+    link.setAttribute('href', base + (target.available ? target.url : '/' + lang + '/share/'));
+  }
+
   function appendParams(url, params) {
     var query = '';
     if (params && typeof params.toString === 'function') {
@@ -100,6 +118,7 @@
   }
 
   global.ShareHub = {
+    syncMenuLink: syncMenuLink,
     STORAGE_KEY: STORAGE_KEY,
     NOTICE_PARAM: NOTICE_PARAM,
     NOTICE_REVELATION_UNAVAILABLE: NOTICE_REVELATION_UNAVAILABLE,
@@ -114,4 +133,9 @@
     resolveShareTarget: resolveShareTarget,
     appendParams: appendParams
   };
+  syncMenuLink();
+  global.addEventListener('pageshow', syncMenuLink);
+  global.addEventListener('storage', function (event) {
+    if (event.key === STORAGE_KEY || event.key === null) syncMenuLink();
+  });
 })(window);

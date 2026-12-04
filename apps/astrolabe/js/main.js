@@ -20,6 +20,14 @@
     requestAnimationFrame(() => requestAnimationFrame(prepare));
   }
 
+  function showRegionStatus(nodes) {
+    const status = document.getElementById('astrolabe-region-status');
+    if (status) {
+      status.textContent = AstrolabeI18n.t('noData');
+      status.hidden = Object.keys(nodes).length !== 0;
+    }
+  }
+
   async function init() {
     // Initialize i18n
     await AstrolabeI18n.init();
@@ -44,7 +52,8 @@
     try {
       // Load data
       const data = await AstrolabeDataLoader.loadData(region);
-      const nodes = AstrolabeDataLoader.getNodes(data);
+      const nodes = AstrolabeDataLoader.getNodes(data, region);
+      showRegionStatus(nodes);
 
 
       // Initialize detail panel (Must be before auto-open logic)
@@ -57,6 +66,7 @@
       const canvas = document.getElementById('astrolabe-canvas');
       if (canvas) {
         AstrolabeCanvasRenderer.init(canvas);
+        showRegionStatus(nodes);
         await showNodes(nodes, updateImageProgress);
 
         // Auto-select the first node for visual effect
@@ -97,7 +107,7 @@
           if (next === region) continue;
           try {
             const data = await AstrolabeDataLoader.loadData(next, 'low');
-            await AstrolabeDataLoader.preloadImages(AstrolabeDataLoader.getNodes(data), null, 'low');
+            await AstrolabeDataLoader.preloadImages(AstrolabeDataLoader.getNodes(data, next), null, 'low');
           } catch { /* A later selection can retry a failed preload. */ }
         }
       });
@@ -107,7 +117,7 @@
       const errorEl = document.getElementById('astrolabe-error');
       if (errorEl) {
         errorEl.style.display = 'block';
-        errorEl.textContent = 'Failed to load data. Please try again.';
+        errorEl.textContent = AstrolabeI18n.getLang() === 'es' ? AstrolabeI18n.t('loadError') : 'Failed to load data. Please try again.';
       }
     } finally {
       if (loadingEl) loadingEl.style.display = 'none';
@@ -234,8 +244,9 @@
 
       try {
         const data = await AstrolabeDataLoader.loadData(newRegion);
-        const nodes = AstrolabeDataLoader.getNodes(data);
+        const nodes = AstrolabeDataLoader.getNodes(data, newRegion);
         if (token !== selection) return;
+        showRegionStatus(nodes);
         await showNodes(nodes, (count, total) => {
           if (token === selection) updateImageProgress(count, total);
         });
@@ -246,6 +257,11 @@
         updateCountdown();
       } catch (e) {
         console.error('Failed to load region data:', e);
+        if (token === selection && AstrolabeI18n.getLang() === 'es') {
+          const status = document.getElementById('astrolabe-region-status');
+          status.hidden = false;
+          status.textContent = AstrolabeI18n.t('loadError');
+        }
       } finally {
         if (token === selection && loadingEl) loadingEl.style.display = 'none';
       }

@@ -1,4 +1,4 @@
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -11,6 +11,23 @@
 <script>
 window.LufelPageLifecycle?.hold('synergy');
 window.synergyTabLocales = {{ site.data.synergy_tabs | jsonify }};
+window.synergyAssetHashes = {
+  {%- assign fixed_files = 'friend_num,cyber_freind_num,map_name,gifts-es' | split: ',' -%}
+  {%- for file in fixed_files -%}
+    {%- assign key = file | append: '.json' -%}
+    {%- assign asset = '/apps/synergy/friends/' | append: key -%}
+    {{ key | jsonify }}:{{ site.data.asset_versions.files[asset] | jsonify }},
+  {%- endfor -%}
+  {%- for locale in site.data.synergy_tabs -%}
+    {%- if locale[0] == page.language or locale[0] == 'kr' or locale[0] == 'cn' -%}
+      {%- for entry in locale[1] -%}
+        {%- assign key = locale[0] | append: '/' | append: entry[0] | append: '.json' -%}
+        {%- assign asset = '/apps/synergy/friends/' | append: key -%}
+        {{ key | jsonify }}:{{ site.data.asset_versions.files[asset] | jsonify }},
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+};
 </script>
 
 {% include walking-loader.html entrance=true %}
@@ -29,7 +46,7 @@ window.synergyTabLocales = {{ site.data.synergy_tabs | jsonify }};
     <script defer src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>
 
     <div class="navigation-path page-entrance-part">
-        <a href="../../" id="nav-home" data-i18n="nav.home">-</a>
+        <a href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}../../{% endif %}" id="nav-home" data-i18n="nav.home">-</a>
         <span class="separator">/</span>
         <span class="current-page" id="nav-current" data-i18n="navCurrent">-</span>
     </div>

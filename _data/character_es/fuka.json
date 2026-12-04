@@ -1,0 +1,101 @@
+{
+  "battleEntryStats": "<b>Ataque</b>/ Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones <b>Multiplicador crítico</b>/ Guarida de los Ladrones 2 %",
+  "role": "Navegante que permite cambiar de aliado",
+  "review": {
+    "review": "Fuuka puede incorporar temporalmente a un aliado de reserva mediante Cambio de Oráculo. Ten en cuenta la composición del equipo: Fuuka carece de la reducción de Defensa y de las mejoras de perforación que ofrecen otros navegantes como Oracle o Ange. En A0 suele realizar el cambio en las rondas 2 y 6. En A6, sin turnos adicionales, puede cambiar hasta 4 veces antes de que termine la sexta ronda.\n\n**Cómo funciona el cambio**\n- Al seleccionar a Fuuka, elige a un personaje que esté fuera del equipo como miembro de relevo.\n- El aliado que tiene el turno se retira y el relevo realiza una acción. Después regresa el aliado original y continúa su turno.\n\n**Qué ocurre con las mejoras**\n1. El relevo copia las mejoras que otros personajes otorgaron al aliado que sale. Las mejoras que cada uno se aplica a sí mismo quedan excluidas.\n2. Al volver, el aliado original conserva sus propias mejoras. Las del relevo no se copian.\n3. Al terminar la acción del relevo, la duración de las mejoras copiadas se reduce en 1 turno.\n\nPor ejemplo, si Wonder tiene una mejora de Turbo de 2 turnos y Rebelión de 3, Chord solo copia la de Turbo. Si se activa el HIGHLIGHT de Turbo durante la acción de Chord, su mejora de 2 turnos se queda con ella. Al volver, Wonder conserva la mejora original de Turbo y Rebelión.\n\n**Qué ocurre mientras el relevo está fuera**\n- La mayoría de sus pasivas y talentos quedan inactivos, como si estuviera fuera de combate.\n- Los efectos que exigen su presencia tampoco se activan. Por ejemplo, Mitsuru no activa Hoja de Hielo cuando un aliado golpea a un enemigo con Confinamiento de Escarcha, y Blitz no otorga Ataque cuando los aliados atacan a enemigos derribados.\n- **Los efectos negativos que ya haya aplicado se mantienen.** Por ejemplo, sigue activo el aumento de daño crítico recibido que otorga Mitsuru en A2.",
+    "pros": [
+      "Permite incorporar temporalmente a un aliado adicional.",
+      "Aumenta varios atributos del equipo."
+    ],
+    "cons": [
+      "Por sí misma no reduce la Defensa enemiga ni aumenta la perforación."
+    ]
+  },
+  "operation": {
+    "note": [
+      "· Con Mitsuru en el equipo, la preparación inicial del navegante se acorta en 4 acciones."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Sus habilidades principales son sencillas y otorgan mejoras inmediatas. Es una opción versátil para el relevo."
+      },
+      {
+        "comment": "Su tercera habilidad dura 4 turnos. Una sola entrada basta para mantener las mejoras durante varias rondas."
+      },
+      {
+        "comment": "Mio aporta la reducción de Defensa y la perforación que le faltan a Fuuka. En A6 puede usar la primera y la tercera habilidad nada más entrar."
+      },
+      {
+        "comment": "Runa aporta la reducción de Defensa y la perforación que le faltan a Fuuka. En A6 puede aplicar su efecto negativo más potente en el turno en que entra."
+      },
+      {
+        "comment": "Desde A1, Yukari puede usar su Teúrgia al entrar y otorgar mucha perforación. Después puede potenciar al equipo con su segunda habilidad o cargar la Teúrgia con la tercera."
+      },
+      {
+        "comment": "Requiere a Fuuka en A6. Las mejoras que copia el relevo y las activaciones adicionales de habilidad que Ichigo obtiene una vez por combate en A6 le permiten actuar como atacante adicional."
+      },
+      {
+        "comment": "Requiere a Fuuka en A6. Con cuatro entradas, Katayama usa las habilidades 1 y 3 para derribar enemigos cuando el equipo va a concentrar el daño. Reduce la Defensa en área, causa Electrocución y aumenta el daño contra enemigos derribados."
+      },
+      {
+        "comment": "Koromaru destaca en equipos de Fuego, Hielo y Electricidad. Salvo su pasiva, puede aplicar todos sus efectos negativos al entrar, reducir la Defensa enemiga y cambiar las debilidades."
+      }
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Fuerza Luminosa",
+      "description": "Aumenta el Ataque del grupo en un 12.0%/13.2%/13.4%/14.6% (por cada 100 puntos de Ataque de Fuuka, aumenta en un 1.371% adicional, hasta un máximo del 48.0%/52.8%/53.8%/58.6%) y aumenta el daño en un 12.0%/13.2%/13.4%/14.6% (por cada 100 puntos de Ataque de Fuuka, aumenta en un 1.371% adicional, hasta un máximo del 48.0%/52.8%/53.8%/58.6%). Dura 2 turnos.\nObtienes 1 acumulación de Oráculo Supremo."
+    },
+    "skill2": {
+      "name": "Oración Divina",
+      "description": "Aumenta el Ataque del grupo en un 8.0%/8.8%/9.0%/9.8% (por cada 100 puntos de Ataque de Fuuka, aumenta en un 0.914% adicional, hasta un máximo del 32.0%/35.2%/35.8%/39.0%) durante 3 turnos.\nSi el objetivo principal tiene una Teúrgia, aumenta el medidor de Teúrgia en 35. Además, aumenta el daño de Teúrgia del objetivo en un 8.0%/8.8%/9.0%/9.8% (por cada 100 puntos de Ataque de Fuuka, aumenta en un 0.914% adicional, hasta un máximo del 32.0%/35.2%/35.8%/39.0%) durante 3 turnos.\nSi el objetivo principal tiene un HIGHLIGHT, aumenta el medidor de HIGHLIGHT en un 35%. Además, aumenta el daño de HIGHLIGHT del objetivo en un 8.0%/8.8%/9.0%/9.8% (por cada 100 puntos de Ataque de Fuuka, aumenta en un 0.914% adicional, hasta un máximo del 32.0%/35.2%/35.8%/39.0%) durante 3 turnos.\nEl tiempo de recarga de esta habilidad se calcula de forma independiente y no afecta a otras habilidades de apoyo (el tiempo de recarga restante se muestra en batalla).\nTiempo de recarga inicial: 16 acciones de aliados"
+    },
+    "skill3": {
+      "name": "Ondas Reflexivas",
+      "description": "Aumenta el daño crítico del grupo en un 12.0%/13.2%/13.4%/14.6% (por cada 1% del multiplicador de crítico de Fuuka, aumenta en un 0.75% adicional, hasta un máximo del 48.0%/52.8%/53.8%/58.6%) durante 2 turnos. Además, obtienes 1 acumulación de Oráculo Supremo.\nSi los aliados cumplen ciertas condiciones, activa 1 de los siguientes efectos según el orden de la lista (si no se cumplen las condiciones, activa 1 efecto al azar).\n1. Si los aliados sufren dolencias espirituales, elimina 1 dolencia del objetivo (los dolencias incurables cuentan para la condición, pero no se pueden eliminar).\n2. Si los PS de los aliados son inferiores al 25%, restaura un 15% los PS máximos del aliado con el menor porcentaje de PS restantes.\n3. Si los aliados tienen menos de 30 PE, restaura 30 PE al aliado con menos PE."
+    },
+    "skill_highlight": {
+      "name": "Mejora de atributos",
+      "description": "Aumenta las estadísticas del grupo en un 20% de las estadísticas de Fuuka."
+    },
+    "passive1": {
+      "name": "Misericordia",
+      "description": "Cuando un aliado activa un HIGHLIGHT o una Teúrgia, aumenta el daño crítico del grupo en un 24.0% durante 2 turnos."
+    },
+    "passive2": {
+      "name": "Cortesía",
+      "description": "Al inicio de la batalla, aumenta las estadísticas del grupo en un 4.5% de las estadísticas del Miembro de Relevo."
+    }
+  },
+  "ritual": {
+    "r0_detail": "En la pantalla de selección de grupo, Fuuka puede asignar a 1 aliado como Miembro de Relevo, y durante la batalla puede usar Cambio de Oráculo para incorporar al Miembro de Relevo. Cambio de Oráculo se puede activar 1 vez por ronda gastando 4 acumulaciones de Oráculo Supremo.\nAl inicio de la batalla, obtienes 1/2/3 acumulaciones de Oráculo Supremo (en los niveles 1/50/70, respectivamente), hasta un máximo de 4 acumulaciones.\nCambio de Oráculo: Intercambia temporalmente al aliado en acción por el Miembro de Relevo, lo que le permite realizar 1 acción. En ese momento, se replican los efectos de mejora y desventaja aplicados al objetivo retirado, excluyendo los efectos otorgados por el propio objetivo y ciertos efectos especiales (los efectos replicados solo se mantienen activos durante el intercambio). Cuando el Miembro de Relevo entra por primera vez, se activan todos los efectos de inicio de batalla y luego se reducen los tiempos de recarga de las habilidades como de costumbre según el número de rondas. Tras la acción del Miembro de Relevo, este vuelve a intercambiarse con el objetivo, quien puede continuar con su acción. Sin embargo, los tiempos de recarga de las habilidades de apoyo y los contadores de turnos de las mejoras y desventajas del objetivo retirado no disminuyen con la acción del Miembro de Relevo.",
+    "r1_detail": "Al inicio de la batalla, obtienes 2 acumulaciones más de Oráculo Supremo. Además, aumenta el número máximo de acumulaciones a 8.\nCuando Fuuka usa una habilidad, aumenta la probabilidad de crítico del grupo en un 6% y el daño crítico en un 15% durante 2 turnos. Se acumula hasta 2 veces.",
+    "r2_detail": "Al incorporar a un Miembro de Relevo con Cambio de Oráculo, activa el HIGHLIGHT o la Teúrgia del objetivo (este efecto se puede activar 1 vez cada 3 rondas).\nTras activar Cambio de Oráculo, aumenta la amplificación de daño final del grupo en un 10% durante 1 turno.\nCuando los PS de un aliado caen por debajo del 40% del máximo, restaura un 20% de sus PS máximos, y también restaura un 15% de sus PS máximos cada turno durante 2 turnos. Este efecto se activa una vez por batalla.",
+    "r3_detail": "Aumenta el nivel de las habilidades Oración Divina y Ondas Reflexivas en 3.",
+    "r4_detail": "Cuando un aliado activa un HIGHLIGHT o una Teúrgia, aumenta su daño en un 25%.",
+    "r5_detail": "Aumenta el nivel de la habilidad Fuerza Luminosa en 3.",
+    "r6_detail": "El número de acumulaciones de Oráculo Supremo gastadas al activar Cambio de Oráculo pasa a ser 3.\nAl activar Oración Divina, obtienes 2 acumulaciones de Oráculo Supremo.\nLa duración del efecto de amplificación de daño final de Pros y Contras pasa a ser de 2 turnos y se acumula hasta 2 veces.",
+    "r0": "Apoyo Confiable",
+    "r1": "El Lugar Al Que Pertenezco",
+    "r2": "Pros y Contras",
+    "r3": "Lazos Vinculantes",
+    "r4": "Navegación de la torre",
+    "r5": "Poder Unificador",
+    "r6": "Mi Propio Valor"
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Bailarina bajo la Luz de la Luna",
+      "skill_name": "Expresemos Nuestro Momento",
+      "description": "Aumenta el Ataque en un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nAl activar Cambio de Oráculo, aumenta el Ataque de Fuuka en un 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%."
+    },
+    "weapon5-1": {
+      "name": "Relevo Arcoíris",
+      "skill_name": "Voz de Esperanza",
+      "description": "Aumenta el daño crítico en un 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%.\nAl obtener Oráculo Supremo, aumenta permanentemente el Ataque del grupo en un 2.0%/2.6%/2.6%/3.2%/3.2%/3.8%/3.8%. Este efecto se acumula hasta 5 veces.\nAl activar Cambio de Oráculo, aumenta el daño crítico del grupo en un 15.3%/19.9%/19.9%/24.5%/24.5%/29.1%/29.1% durante 3 turnos."
+    }
+  }
+}

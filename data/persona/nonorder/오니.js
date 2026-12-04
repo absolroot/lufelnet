@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["오니"] = {
+  "es_detail_ready": true,
   "id": "130",
   "key": "오니",
   "name": "오니",
   "name_en": "Oni",
+  "name_es": "Oni",
   "name_jp": "オニ",
   "grade": "2",
   "star": "4",
@@ -24,9 +26,11 @@ window.personaFiles["오니"] = {
     {
       "name": "연쇄 음모",
       "name_en": "Skillful Combo",
+      "name_es": "Combinación hábil",
       "name_jp": "連鎖の手管",
       "desc": "크리티컬 확률이 4.2% 증가한다. 배턴 터치하여 공격 시 1턴 동안 대미지가 28% 증가한다.",
       "desc_en": "Increase critical rate by 4.2%. After a Baton Pass, increase damage by 28% for 1 turn.",
+      "desc_es": "Aumenta la probabilidad de crítico un 4.2%. Tras un relevo, aumenta el daño infligido un 28% durante un turno.",
       "desc_jp": "クリティカル率が４.２%上昇する。バトンタッチ後、１ターンの間、与ダメージが２８%上昇する。",
       "name_cn": "连锁诡计",
       "desc_cn": "暴击率提升4.2%。换手攻击后，造成的伤害提升28%，效果持续1回合。"
@@ -34,9 +38,11 @@ window.personaFiles["오니"] = {
     {
       "name": "연쇄 음모Ⅰ",
       "name_en": "Skillful Combo I",
+      "name_es": "Combinación hábil I",
       "name_jp": "連鎖の手管Ⅰ",
       "desc": "크리티컬 확률이 4.2% 증가한다. 배턴 터치하여 공격 시 1턴 동안 대미지가 33% 증가한다.",
       "desc_en": "Increase critical rate by 4.2%. After a Baton Pass, increase damage by 33% for 1 turn.",
+      "desc_es": "Aumenta la probabilidad de crítico un 4.2%. Tras un relevo, aumenta el daño infligido un 33% durante un turno.",
       "desc_jp": "クリティカル率が４.２%上昇する。バトンタッチ後、１ターンの間、与ダメージが３３%上昇する。",
       "name_cn": "连锁诡计Ⅰ",
       "desc_cn": "暴击率提升4.2%。换手攻击后，造成的伤害提升33%，效果持续1回合。"
@@ -46,9 +52,11 @@ window.personaFiles["오니"] = {
     {
       "name": "민첩의 마음가짐Ⅰ",
       "name_en": "Agility Master I",
+      "name_es": "Maestro de Agilidad I",
       "name_jp": "敏捷の心得Ⅰ",
       "desc": "속도가 6포인트 증가한다.",
       "desc_en": "Increase Speed by 6.",
+      "desc_es": "Aumenta la Velocidad en 6.",
       "desc_jp": "速さが６上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -59,9 +67,11 @@ window.personaFiles["오니"] = {
     {
       "name": "물리 강화Ⅰ",
       "name_en": "Phys Boost I",
+      "name_es": "Aumento Físico I",
       "name_jp": "物理ブースタⅠ",
       "desc": "물리 속성 대미지가 4.7% 증가한다.",
       "desc_en": "Increase Physical damage by 4.7%.",
+      "desc_es": "Aumenta el daño físico un 4.7%.",
       "desc_jp": "物理属性の与ダメージが４.７%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -72,9 +82,11 @@ window.personaFiles["오니"] = {
     {
       "name": "고압 전류Ⅰ",
       "name_en": "Fortified Moxy I",
+      "name_es": "Ímpetu de emboscada I",
       "name_jp": "ハイボルテージⅠ",
       "desc": "선제 공격 시 크리티컬 확률이 4.2% 증가한다.",
       "desc_en": "Increase critical rate by 4.2% when ambushing.",
+      "desc_es": "Aumenta la probabilidad de crítico un 4.2% en las emboscadas.",
       "desc_jp": "先制時のクリティカル率が４.２%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -86,9 +98,11 @@ window.personaFiles["오니"] = {
   "uniqueSkill": {
     "name": "난동 부리기",
     "name_en": "Rampage",
+    "name_es": "Desmadre",
     "name_jp": "暴れまくり",
     "desc": "모든 적에게 공격력 30.0/31.5/33.0%의 물리 속성 대미지를 1~3회 준다.",
     "desc_en": "Deal Physical damage to all foes equal to 30.0/31.5/33.0% of Attack (1 to 3 hits).",
+    "desc_es": "Asesta entre 1 y 3 golpes a todos los enemigos. Cada golpe inflige daño Físico equivalente al 30.0/31.5/33.0% del Ataque.",
     "desc_jp": "敵全体に攻撃力30.0/31.5/33.0%の物理属性ダメージを１～３回与える。",
     "priority": 0,
     "icon": "물리광역",
@@ -99,9 +113,11 @@ window.personaFiles["오니"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "모든 적에게 공격력 180.0%/192.6%/205.2%의 물리 속성 대미지를 준다.",
     "desc_en": "Deal Physical damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
+    "desc_es": "Inflige a todos los enemigos daño físico equivalente al 180.0%/192.6%/205.2% del Ataque.",
     "desc_jp": "敵全体に攻撃力180.0%/192.6%/205.2%の物理属性ダメージを与える。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

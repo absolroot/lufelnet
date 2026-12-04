@@ -30,6 +30,7 @@
   let loadMoreTimer;
 
   function getLang() {
+    if (window.__LUFEL_SPANISH_PAGE__) return 'es';
     try {
       return typeof LanguageRouter !== 'undefined'
         ? LanguageRouter.getCurrentLanguage()
@@ -44,13 +45,6 @@
       return typeof window.t === 'function' ? window.t(key, fallback) : fallback;
     } catch (_) {
       return fallback;
-    }
-  }
-
-  async function waitForI18n(maxRetries = 50, delayMs = 100) {
-    while (typeof window.t !== 'function' && maxRetries > 0) {
-      await new Promise((resolve) => setTimeout(resolve, delayMs));
-      maxRetries -= 1;
     }
   }
 
@@ -88,6 +82,10 @@
         : (typeof characterData === 'object' ? characterData : null);
       const entry = data && data[tag];
       if (!entry) return tag;
+      if (lang === 'es' && entry.name_en) {
+        const name = window.LufelSpanishNames?.character(entry.name_en) || entry.name_en;
+        return fullName ? name : name.split(' ')[0];
+      }
       if (lang === 'en' && entry.name_en) return fullName ? entry.name_en : entry.name_en.split(' ')[0];
       if (lang === 'jp' && entry.name_jp) return entry.name_jp;
       if (lang === 'cn' && entry.name_cn) return entry.name_cn;
@@ -175,7 +173,7 @@
       if (category && !item.category.includes(category)) return false;
       if (tag && !item.tags.map(String).includes(tag)) return false;
       if (!query) return true;
-      return [item.filename, ...item.category, ...item.tags].join(' ').toLowerCase().includes(query);
+      return [item.filename, ...item.category, ...item.tags, ...item.tags.map(tag => getLocalizedTagLabel(tag, item))].join(' ').toLowerCase().includes(query);
     });
   }
 
@@ -205,15 +203,21 @@
     container.querySelectorAll('img[data-src]').forEach((image) => observer.observe(image));
   }
 
+  function describeImage(item) {
+    const type = item.mediaType === 'allout' ? t('tabAllOut', '총공격') : t('tabIllustrations', '일러스트');
+    const labels = item.tags.map(tag => getLocalizedTagLabel(tag, item));
+    return [type, ...labels].join(' · ');
+  }
+
   function buildCard(item) {
     const card = document.createElement('article');
     card.className = `gallery-card${item.mediaType === 'allout' ? ' is-allout' : ''}`;
     const thumb = document.createElement('button');
     thumb.type = 'button';
     thumb.className = 'thumb-wrapper';
-    thumb.setAttribute('aria-label', `${getLocalizedTagLabel(item.tags[0], item)} ${t('openImage', '이미지 열기')}`);
+    thumb.setAttribute('aria-label', `${t('openImage', '이미지 열기')} · ${describeImage(item)}`);
     const image = document.createElement('img');
-    image.alt = item.filename;
+    image.alt = describeImage(item);
     image.dataset.src = buildThumbUrl(item);
     image.addEventListener('load', () => image.classList.add('loaded'), { once: true });
     image.addEventListener('error', () => {
@@ -263,7 +267,7 @@
     if (!item) return;
     modal.classList.toggle('is-allout', item.mediaType === 'allout');
     modalImg.src = buildImageUrl(item);
-    modalImg.alt = item.filename;
+    modalImg.alt = describeImage(item);
     modalCaption.replaceChildren();
     item.tags.forEach((tag) => {
       const chip = document.createElement('span');
@@ -390,7 +394,7 @@
   async function main() {
     try {
       const [illustrations] = await Promise.all([
-        fetchList(gridEl.dataset.illustrationsUrl, 'illustrations'), waitForI18n()
+        fetchList(gridEl.dataset.illustrationsUrl, 'illustrations'), window.galleryLocaleReady
       ]);
       lists.illustrations = illustrations;
       applyI18n();

@@ -191,7 +191,8 @@
         const mark = document.createElement('span');
         mark.className = `el-mark ${labelInfo.cls}`;
         mark.textContent = text;
-        mark.title = `${key}: ${kr}`;
+        mark.title = window.__LUFEL_SPANISH_PAGE__
+          ? `${window.HomeI18n.gameText(key)}: ${window.HomeI18n.gameText(enName)}` : `${key}: ${kr}`;
         mark.style.left = `${x}px`;
         if (text.length <= 3) mark.classList.add('short');
         wrap.appendChild(mark);
@@ -300,10 +301,11 @@
     modeEl.className = 'bosses-mode';
     const modeNameEl = document.createElement('div');
     modeNameEl.className = 'bosses-mode-name';
-    modeNameEl.textContent = `${nightmareLabel()} - ${mode.name || ''}`.trim();
+    const localize = value => window.HomeI18n?.gameText(value) ?? value;
+    modeNameEl.textContent = `${nightmareLabel()} - ${localize(mode.name || '')}`.trim();
     const modeDetailEl = document.createElement('div');
     modeDetailEl.className = 'bosses-mode-detail';
-    modeDetailEl.textContent = mode.detail || '';
+    modeDetailEl.textContent = localize(mode.detail || '');
     modeEl.appendChild(modeNameEl);
     // add per-source countdown for guildboss
     const gbCd = document.createElement('div');
@@ -322,7 +324,7 @@
     bosses.forEach(b => {
       const enemy = b.enemy || {};
       const enemyObj = Array.isArray(enemy) ? enemy[0] : enemy;
-      const name = (enemyObj && enemyObj.name) || '';
+      const name = localize((enemyObj && enemyObj.name) || '');
       const imageUrl = (enemyObj && enemyObj.image) || '';
       const level = '';
       const item = document.createElement('div');
@@ -359,8 +361,8 @@
             displayName = specialEffectLabel;
           }
         }
-        chip.textContent = displayName;
-        if (a.detail) chip.setAttribute('data-tooltip', a.detail);
+        chip.textContent = localize(displayName);
+        if (a.detail) chip.setAttribute('data-tooltip', localize(a.detail));
         affixList.appendChild(chip);
       });
       left.appendChild(affixList);

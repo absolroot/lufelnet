@@ -1,0 +1,85 @@
+{
+  "battleEntryStats": "· Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Navegante que permite repetir una acción",
+  "review": {
+    "review": "Manaka es una navegante de la versión 4.0 con una habilidad única, **Da Capo**. Al terminar su acción, el aliado seleccionado recupera el estado que tenía al iniciarla y puede actuar otra vez.\n\nSi concentras las mejoras en un atacante antes de usar Da Capo, conserva esas mismas mejoras para **repetir su turno de mayor daño**. Esto beneficia especialmente a los personajes que reúnen acumulaciones y las consumen de una vez.\n\nLos medidores de HIGHLIGHT y Teúrgia siguen cargándose durante la repetición. El aliado no recupera de inmediato su HIGHLIGHT ni su Teúrgia, pero la carga adicional puede hacer que estén disponibles antes en turnos posteriores.\n\nDesde **A1**, Manaka puede usar la tercera habilidad en el primer turno y la primera en el segundo. Así aplica **todas sus mejoras en dos turnos**.",
+    "pros": [
+      "Permite a un aliado repetir una acción con Da Capo.",
+      "Otorga una potente mejora de perforación.",
+      "Como navegante, aumenta los atributos del equipo."
+    ],
+    "cons": [
+      "Su voz suena bastante alta."
+    ]
+  },
+  "skill": {
+    "skill2": {
+      "name": "Estribillo de Oración",
+      "description": "Restaura a todos los aliados una cantidad de PS equivalente al 10.0%/10.0%/11.2%/11.2% del Ataque de Manaka + 681/816/989/1124 y elimina 1 efecto negativo. Si Manaka tiene Nota Musical, consume 1 acumulación para reducir la recarga en 1 acción. Puede reducirla hasta en 4 acciones. Si se selecciona esta habilidad manualmente, la curación aumenta un 50%.\nRecarga: 8 acciones aliadas.\nEfecto automático: cada 12 acumulaciones de Nota Musical obtenidas durante el combate, activa una vez la curación de esta habilidad."
+    },
+    "skill_highlight": {
+      "name": "Mejora de atributos",
+      "description": "Aumenta los atributos de todos los aliados en una cantidad equivalente al 20% del atributo correspondiente de Manaka."
+    },
+    "passive1": {
+      "name": "Crescendo",
+      "description": "Aumenta un 37.5% el Ataque de los aliados con Da Capo."
+    },
+    "passive2": {
+      "name": "Voz Celestial",
+      "description": "Cada acumulación de Nota Musical obtenida durante el combate aumenta un 1.0% la perforación del equipo. Se cuentan hasta 12 acumulaciones."
+    },
+    "skill1": {
+      "name": "Canon Alado",
+      "description": "Aumenta el daño del grupo en 7.0%/7.7%/7.8%/8.5% por 2 turnos (por cada 164 puntos de Ataque de Manaka, aumenta un 1% más, hasta un máximo de 28.0%/30.8%/31.4%/34.2%).\nAdemás, obtienes 4 acumulaciones de Nota Musical.\nTiempo de reutilización: 4 acciones de aliado"
+    },
+    "skill3": {
+      "name": "Melodía de Pasos",
+      "description": "Aumenta el Ataque del grupo en un 11% del Ataque de Manaka + 128/140/143/156 por 2 turnos.\nConsume todas las acumulaciones de Nota Musical y, por cada acumulación consumida, aumenta la tasa de perforación del grupo un 0.1% por cada 460 puntos de Ataque de Manaka, y aumenta el Ataque del grupo un 0.1% por cada 460 puntos de Ataque de Manaka. Dura 2 turnos.\nEsta habilidad se aplica hasta 4600/5060/5980/6440 de Ataque de Manaka.\nTiempo de reutilización: 4 acciones de aliado"
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Musa Divina",
+      "skill_name": "Ecualización",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Tras usar una habilidad, el Ataque de Manaka aumenta permanentemente un 11.0%/14.5%/14.5%/18.0%/18.0%/21.5%/21.5%. Se acumula hasta 2 veces."
+    },
+    "weapon5-1": {
+      "name": "Himno de Angel",
+      "skill_name": "Maximizar",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Por cada acumulación de Nota Musical obtenida, otorga 1 acumulación de Coro Angelical a todos los aliados. Cada acumulación aumenta permanentemente su daño un 0.7%/0.9%/0.9%/1.1%/1.1%/1.3%/1.3%, hasta un máximo de 12. Al llegar a 12, su daño crítico aumenta un 15.3%/19.9%/19.9%/24.5%/24.5%/29.1%/29.1%."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Cada vez que un aliado actúa, Manaka obtiene 1 acumulación de Nota Musical, hasta un máximo de 12. Puede activar Da Capo antes de que un aliado actúe. Empieza con 1 uso por combate. Después de usarlo, recupera 1 uso cuando Wonder completa 7 acciones normales. Esta recuperación solo se activa una vez por combate.\nDa Capo elimina 1 efecto negativo de un aliado. Al final de su próxima acción, el objetivo recibe una acción adicional especial. Sus PS, SP, mejoras, efectos negativos y tiempos de recarga vuelven al estado en que se encontraban al inicio de la acción anterior.",
+    "r1_detail": "Al inicio del combate, obtiene el máximo de acumulaciones de Nota Musical y su recarga inicial se reduce en 4 acciones. Además, Melodía de Pasos aumenta la probabilidad de crítico del equipo un 12% durante 2 turnos.",
+    "r2_detail": "Durante las acciones adicionales de Da Capo, la amplificación de daño final del aliado aumenta un 12%. Si un aliado queda fuera de combate, recupera PS equivalentes al 20% del Ataque de Manaka + 2000. Se activa una vez por combate.",
+    "r3_detail": "Aumenta los niveles de habilidad de Refrán de Oración y Melodía de Pasos en 3.",
+    "r4_detail": "Al comienzo de la batalla, o cuando un aliado activa un HIGHLIGHT o Teúrgia, obtienes 2 acumulaciones de Nota Musical. Las acumulaciones obtenidas por este efecto pueden superar el límite máximo hasta 2 veces.",
+    "r5_detail": "Aumenta el nivel de habilidad de Canon Alado en 3.",
+    "r6_detail": "Aumenta el recuento de uso inicial de Da Capo en 1.",
+    "r0": "Andante",
+    "r1": "Allegro",
+    "r2": "Fortissimo",
+    "r3": "Vibrato",
+    "r4": "Symphonia",
+    "r5": "Molto Vivace",
+    "r6": "Con Anima"
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Una vez que Haru ha acumulado sus mejoras, Da Capo permite repetir su turno de disparos."
+      },
+      {
+        "comment": "El medidor de Teúrgia y las acumulaciones especiales siguen aumentando durante la repetición, lo que acorta el ciclo de daño de Makoto."
+      },
+      {
+        "comment": "Después de reunir las acumulaciones de la segunda habilidad, puede repetir su turno de mayor daño."
+      },
+      {
+        "comment": "Tras repetir el turno, Narumi puede activar una acción adicional más."
+      }
+    ]
+  }
+}

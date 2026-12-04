@@ -1,0 +1,94 @@
+{
+  "battleEntryStats": "· Guarida de los Ladrones 1 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Apoyo de perforación con acciones adicionales",
+  "review": {
+    "review": "Mayumi obtiene acumulaciones de Velocidad cada vez que un aliado termina una acción. Al reunir suficientes, puede actuar otra vez. En esa acción adicional, su primera habilidad garantiza un crítico contra el objetivo principal, la segunda otorga un escudo y la tercera aumenta más la perforación. Desde A1 obtiene acumulaciones con mayor facilidad y suele poder actuar otra vez cada 2 turnos.\n\nLa revisión de la perforación, posterior a su lanzamiento, aumentó el valor de sus mejoras. También potencia el Ataque y el daño, y dispone de un HIGHLIGHT útil en muchas composiciones. **Necesita una Velocidad elevada**. Si quieres quitar puntos de derribo con los críticos de la primera habilidad, presta atención también a su probabilidad de crítico.\n\nEl HIGHLIGHT dura 2 turnos, o 3 desde A4. A veces se habla de «2,1» o «3,1 turnos»: si lo activas justo antes de que un aliado actúe, esa acción no descuenta un turno de duración. Así puedes aprovecharlo durante una acción más de tu atacante principal.",
+    "pros": [
+      "Otorga valores altos de perforación.",
+      "Puede actuar una vez más."
+    ],
+    "cons": [
+      "Cuesta alcanzar la Velocidad recomendada."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Onda de Choque",
+      "description": "Inflige daño Físico a todos los enemigos equivalente al 134.2%/148.0%/142.5%/156.2% del Ataque. Aumenta el daño del equipo un 8.8%/9.7%/9.3%/10.2% durante 2 turnos. Por cada 10 puntos de Velocidad, el aumento sube un 2% adicional, hasta un 35.1%/38.7%/37.3%/40.9%. En una acción adicional, el daño de la habilidad aumenta un 50% y el golpe contra el objetivo principal siempre es crítico."
+    },
+    "skill2": {
+      "name": "Ajuste Aerodinámico",
+      "description": "Aumenta el Ataque del equipo un 8.8%/9.7%/9.3%/10.2% durante 2 turnos, más un 2% por cada 10 puntos de Velocidad, hasta un 35.1%/38.7%/37.3%/40.9%. Aumenta también la Defensa del equipo un 9.8%/10.8%/10.4%/11.4% durante 2 turnos, más un 2.22% por cada 10 puntos de Velocidad, hasta un 39.0%/43.0%/41.4%/45.4%. En una acción adicional, otorga además a todos los aliados un escudo de 2204/2354/2294/2444 puntos durante 2 turnos."
+    },
+    "skill3": {
+      "name": "Ajuste de Potencia",
+      "description": "Aumenta la perforación del equipo un 1.0%/1.1%/1.0%/1.1% durante 2 turnos, más un 0.22% por cada 10 puntos de Velocidad, hasta un 3.9%/4.3%/4.1%/4.5%. Aumenta también su Ataque un 12.7%/14.0%/13.5%/14.8% durante 2 turnos, más un 2.89% por cada 10 puntos de Velocidad, hasta un 50.8%/56.0%/53.9%/59.1%. En una acción adicional, aumenta además la perforación del objetivo principal un 2.0%/2.2%/2.1%/2.3% durante 1 turno, más un 0.44% por cada 10 puntos de Velocidad, hasta un 7.8%/8.6%/8.3%/9.1%."
+    },
+    "skill_highlight": {
+      "description": "Aumenta el Ataque del equipo un 5.9%/6.5%/6.2%/6.8% durante 2 turnos, más un 1.33% por cada 10 puntos de Velocidad, hasta un 23.4%/25.8%/24.9%/27.3%. Aumenta su daño un 5.9%/6.5%/6.2%/6.8% durante 2 turnos, más un 1.33% por cada 10 puntos de Velocidad, hasta un 23.4%/25.8%/24.9%/27.3%. La próxima vez que el aliado seleccionado inflija daño directo, el enemigo elegido pierde 1 punto de derribo adicional."
+    },
+    "passive1": {
+      "name": "Embajador del Equipo",
+      "description": "Mientras Mayumi esté presente, el daño del equipo durante las acciones adicionales aumenta un 45.0%."
+    },
+    "passive2": {
+      "name": "Adelantamiento",
+      "description": "Mientras Mayumi esté presente, el daño del equipo contra enemigos derribados aumenta un 30.0%. Cuando ella derriba a un enemigo, inflige daño Físico adicional equivalente al 60.0% de su Ataque."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Banderín de Fórmula",
+      "skill_name": "Lanza de las Rupturas",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al activar Impulso de Torque, el daño aumenta un 18.0%/23.4%/23.4%/28.8%/28.8%/34.2%/34.2%."
+    },
+    "weapon5-1": {
+      "name": "Estandarte Nebuloso",
+      "skill_name": "Lanza del triunfo",
+      "description": "Aumenta la Velocidad en 15/15/20/20/25/25/30. Por cada 10 puntos de Velocidad que superen los 100, el Ataque aumenta un 12.5%/16.2%/16.2%/20.0%/20.0%/23.8%/23.8%, hasta un 100.0%/130.0%/130.0%/160.0%/160.0%/190.0%/190.0%. Tras activar una habilidad, por cada 40 acumulaciones de Velocidad obtenidas en total, el daño del equipo aumenta un 3.4%/4.4%/4.4%/5.4%/5.4%/6.4%/6.4% durante 2 turnos, hasta un 17.0%/22.0%/22.0%/27.0%/27.0%/32.0%/32.0%."
+    }
+  },
+  "ritual": {
+    "r1_detail": "Al final de cada acción aliada, obtiene 10 acumulaciones adicionales de Velocidad. Si usa una habilidad distinta de la anterior durante una acción adicional, activa uno de estos efectos.\nOnda de Choque: aumenta el daño crítico un 50% al activar la habilidad.\nAjuste Aerodinámico: aumenta el escudo un 30% y la Defensa del equipo otro 30%.\nAjuste de Potencia: aumenta la perforación del objetivo principal un 10% adicional.",
+    "r3_detail": "Aumenta en 3 los niveles de Ajuste de Potencia y Tácticas de Ladrón.",
+    "r6_detail": "Mayumi empieza el combate con 120 acumulaciones de Velocidad. En su acción adicional, puede consumir 40 u 80 para potenciar la próxima habilidad.\nCon 40 acumulaciones: Onda de Choque aumenta su probabilidad de crítico un 20% al activarse. Si derriba al objetivo, el Ataque del equipo aumenta un 25% durante 2 turnos. Ajuste Aerodinámico aumenta el escudo un 20% y lo prolonga 1 turno. Si Ajuste de Potencia se usa en un turno adicional, la mejora del objetivo principal se extiende a todo el equipo.\nCon 80 acumulaciones: Onda de Choque aumenta un 15% el daño del equipo contra enemigos derribados durante 1 turno. Ajuste Aerodinámico reduce el daño que recibe el equipo un 20% durante 1 turno. Ajuste de Potencia aumenta el daño del equipo un 25% durante 1 turno.",
+    "r0_detail": "Al comienzo de la batalla, Mayumi obtiene 90 acumulaciones de Velocidad. Al final de cada acción de un aliado, obtiene 4 acumulaciones de Velocidad (si la Velocidad de Mayumi es superior a 100, obtiene 1 acumulación de Velocidad más por cada 10 puntos de Velocidad por encima de 100; hasta un máximo de 6 acumulaciones).\nAl comienzo del turno de Mayumi, si Velocidad supera las 120 acumulaciones, puede consumir Velocidad para obtener una acción adicional al final de su acción actual (tiempo de recarga: 1 turno). Cuando el total de acumulaciones de Velocidad obtenidas durante la batalla alcance las 100/220/350 acumulaciones, activa el nivel 1/2/3 de Impulso de Torque.\nImpulso de Torque: aumenta la tasa de perforación del equipo en un 5%/10%/15%.",
+    "r2_detail": "Al activar Impulso de Torque, activa los siguientes efectos adicionales.\nNivel 1: aumenta el daño crítico del equipo en un 20%.\nNivel 2: aumenta el daño del equipo en un 20%.\nNivel 3: aumenta el Ataque del equipo en un 30%.",
+    "r4_detail": "Mejora el HIGHLIGHT. Aumenta el daño del grupo en un 10% adicional. Además, extiende la duración de los buffs de HIGHLIGHT en 1 turno.",
+    "r5_detail": "Aumenta los niveles de habilidad de Onda de Choque y Ajuste Aerodinámico en 3.",
+    "r0": "Amante de los Juegos de Carreras",
+    "r1": "Cambio de Neumáticos",
+    "r2": "Motor de Alto Rendimiento",
+    "r3": "Control de Salida",
+    "r4": "Posición de Privilegio",
+    "r5": "Control Aerodinámico",
+    "r6": "La Reina del Circuito"
+  },
+  "operation": {
+    "note": [
+      "· Si los aliados consiguen todas las acciones adicionales durante 6 turnos, puedes seguir en A0 la rotación de A1."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Mayumi otorga perforación, Ataque y daño. Sus acciones adicionales permiten ajustar la rotación."
+      },
+      {
+        "comment": "Mayumi otorga perforación, Ataque y daño. Sus acciones adicionales permiten ajustar la rotación."
+      },
+      {
+        "comment": "Mayumi otorga perforación, Ataque y daño. Sus acciones adicionales permiten ajustar la rotación."
+      },
+      {
+        "comment": "Mayumi otorga perforación, Ataque y daño. Sus acciones adicionales permiten ajustar la rotación."
+      },
+      {
+        "comment": "Mayumi otorga perforación, Ataque y daño. Sus acciones adicionales permiten ajustar la rotación."
+      },
+      {
+        "comment": "Mayumi otorga perforación, Ataque y daño. Sus acciones adicionales permiten ajustar la rotación."
+      }
+    ]
+  }
+}

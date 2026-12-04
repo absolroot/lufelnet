@@ -1,0 +1,430 @@
+{
+  "battleEntryStats": "Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones / Mejora de atributos del Elucidador",
+  "role": "Apoyo de Fuego que copia mejoras",
+  "review": {
+    "review": "Kotone Shiomi se incorporó como apoyo de Fuego en la colaboración con Persona 3 Portable. Llegó a los servidores asiáticos y globales a la vez para celebrar el segundo aniversario y medio de P5X en Asia y el 30.º aniversario de Persona. Fue su primera aparición con un modelo 3D oficial en alta definición. La versión asiática recibió ajustes de sincronización de Mindscape para compensar la diferencia entre servidores.\n\nUsa repetidamente la primera habilidad para aumentar el Vínculo Poderoso y el Vínculo Lunar de su atacante principal. La tercera, Fase Lunar Variable, **copia un porcentaje de las mejoras que otro compañero haya otorgado al atacante principal**. Los efectos negativos sobre el enemigo, como la reducción de Defensa y el aumento del daño recibido, quedan fuera. Kotone compensa esta limitación con sus propias mejoras, incluida una potente bonificación a la perforación.\n\n**A Toda Marcha** adelanta sus dos próximos turnos. Kotone puede actuar tres veces en total y después pasa dos turnos sin actuar.\n\n**Fortuna**\n> Al entrar en Fortuna, Kotone gana 2 acciones adicionales. Cuando termina, el aliado con Vínculo de Arcana activa su HIGHLIGHT o su Teúrgia. Kotone queda enferma durante 2 turnos y no puede actuar.",
+    "pros": [
+      "Puede copiar un porcentaje de las mejoras que haya recibido el atacante principal.",
+      "Concede amplificación de daño final por el mero hecho de tenerla."
+    ],
+    "cons": [
+      "Pierde eficacia en equipos centrados en efectos negativos o en mejoras exclusivas que no puede copiar."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Melodía de la Lira",
+      "description": "En función del Ataque de Kotone (hasta 4684/5164/4972/5452), aumenta el daño crítico de un aliado hasta un 19.5%/21.5%/20.7%/22.7% durante 3 turnos. Se acumula hasta 3 veces. Si el objetivo tiene Vínculo de Arcana, obtiene 1 acumulación de Vínculo Poderoso, que dura 3 turnos y se acumula hasta 3 veces. Mientras Kotone esté presente, cada umbral otorga una mejora al objetivo.\n1 acumulación: el Ataque aumenta un 39.0%/43.0%/41.4%/45.4%.\n2 acumulaciones: la perforación aumenta un 14.6%/16.1%/15.5%/17.0%.\n3 acumulaciones: la amplificación de daño final aumenta un 4.9%/5.4%/5.2%/5.7%.\nCon Fortuna, los efectos de esta habilidad duran 2 turnos más."
+    },
+    "skill2": {
+      "name": "Clamor de la Luna Ardiente",
+      "description": "Inflige 3 golpes de Fuego a todos los enemigos, cada uno equivalente al 53.9%/59.4%/57.2%/62.7% del Ataque. Si hay menos de 5 enemigos, el daño aumenta un 25% por cada enemigo que falte. Si el aliado con Vínculo de Arcana tiene 3 acumulaciones de Vínculo Poderoso, aumenta el daño que reciben todos los enemigos durante 1 turno. El aumento depende del Ataque de Kotone (hasta 4684/5164/4972/5452) y llega hasta el 29.3%/32.3%/31.1%/34.1%. Con Fortuna, el daño de la habilidad aumenta un 292.8%/322.8%/310.8%/340.8% adicional y el efecto dura 2 turnos más. Además, todos los objetivos que reciban daño pierden 2/2/2/2 puntos de derribo independientemente de sus afinidades."
+    },
+    "passive2": {
+      "name": "Arrasada Total",
+      "description": "Cuando otorga Vínculo Poderoso, aumenta la perforación del objetivo un 12.0% durante 2 turnos."
+    },
+    "skill3": {
+      "name": "Fase Lunar Variable",
+      "description": "Según el Ataque de Kotone Shiomi (hasta un máximo de 4684/5164/4972/5452), aumenta el Ataque del grupo hasta en un 29.3%/32.3%/31.1%/34.1% durante 1 turno.\nSi el objetivo principal es un aliado sin el estado de Vínculo de Arcana (excluyendo a Kotone Shiomi), copia ciertos efectos de potenciadores otorgados por el objetivo al aliado vinculado con un 30.0%/30.0%/30.0%/30.0% multiplicador de copia basado en su efectividad original. Estos efectos duran 1 turno y ciertas ventajas no se pueden copiar.\nCuando esté en el estado de Fortuna, la duración del efecto de esta habilidad se extiende 1 turno más.\nTiempo de recarga: 2 turnos (no cuenta las acciones adicionales)."
+    },
+    "skill_highlight": {
+      "name": "Highlight",
+      "description": "Aumenta el daño crítico del grupo en un 19.5%/21.5%/20.7%/22.7% y también el Ataque del aliado en el estado de Vínculo de Arcana en un 24.4%/26.9%/25.9%/28.4% durante 2 turnos. Cuando esté en el estado de Fortuna, la duración se extiende 2 turnos más."
+    },
+    "passive1": {
+      "name": "Liderazgo Inspirador",
+      "description": "Al otorgar mejoras a los aliados, aumenta el Ataque del objetivo principal en un 9.0% durante 3 turnos. Se acumula hasta 3 veces."
+    }
+  },
+  "weapon": {
+    "weapon5-1": {
+      "name": "Vetri Vel Muruga",
+      "skill_name": "Sobre las Alas de Paravani",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Cuando el aliado con Vínculo de Arcana alcanza el nivel 5 de Vínculo Lunar o superior, Kotone obtiene un 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% de amplificación de habilidad. Cada acumulación de Vínculo Poderoso aumenta el daño crítico del aliado que la tiene un 6.0%/7.8%/7.8%/9.6%/9.6%/11.4%/11.4%."
+    },
+    "weapon4-1": {
+      "name": "Ame-no-Nuboko",
+      "skill_name": "Implemento de Izanagi",
+      "description": "Aumenta el Ataque en un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nAl otorgar mejoras, aumenta el Ataque de Kotone Shiomi en un 7.3%/9.6%/9.6%/11.9%/11.9%/14.2%/14.2% durante 3 turnos. Se acumula hasta 3 veces."
+    }
+  },
+  "operation": {
+    "note": [
+      "· Las rotaciones recomendadas siguen ajustándose desde el lanzamiento.",
+      "· El fondo rosa indica cuándo se activa A Toda Marcha. Las filas de Vínculo Poderoso y Vínculo Lunar muestran sus acumulaciones actuales.",
+      "· Los puntos junto a S1 y P1 indican cuántas acumulaciones tiene cada habilidad.",
+      "· En las rotaciones de ocho turnos con Miku puedes usar la tercera habilidad en lugar de la primera en el turno 2 si el equipo ya cuenta con suficientes mejoras.",
+      "· Estas rotaciones de ocho turnos llevan a Miku como navegante. La secuencia puede cambiar según cuándo active Ghost Rule."
+    ],
+    "basic": [
+      {
+        "label": "A0",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "2": "Fatiga",
+          "3": "Fatiga"
+        }
+      },
+      {
+        "label": "A0",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "5": "Fatiga"
+        }
+      },
+      {
+        "label": "A0",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "5": "Fatiga"
+        }
+      },
+      {
+        "label": "A0 (Miku)",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "5": "Fatiga",
+          "6": "Fatiga"
+        }
+      },
+      {
+        "label": "A0 (Miku)",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "5": "Fatiga",
+          "6": "Fatiga"
+        }
+      },
+      {
+        "label": "A1",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "2": "Fatiga",
+          "3": "Fatiga"
+        }
+      },
+      {
+        "label": "A1",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "5": "Fatiga"
+        }
+      },
+      {
+        "label": "A1",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "5": "Fatiga"
+        }
+      },
+      {
+        "label": "A1 (Miku)",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "5": "Fatiga",
+          "6": "Fatiga"
+        }
+      },
+      {
+        "label": "A1 (Miku)",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "5": "Fatiga",
+          "6": "Fatiga"
+        }
+      },
+      {
+        "label": "A2",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "2": "Fatiga",
+          "3": "Fatiga"
+        }
+      },
+      {
+        "label": "A2",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "4": "Fatiga",
+          "5": "Fatiga"
+        }
+      },
+      {
+        "label": "A2",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "4": "Fatiga",
+          "5": "Fatiga"
+        }
+      },
+      {
+        "label": "A2 (Miku)",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "5": "Fatiga",
+          "6": "Fatiga"
+        }
+      },
+      {
+        "label": "A2 (Miku)",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "5": "Fatiga",
+          "6": "Fatiga"
+        }
+      },
+      {
+        "label": "A2 (Miku)",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "4": "Fatiga",
+          "5": "Fatiga"
+        }
+      },
+      {
+        "label": "A2 (Miku)",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "4": "Fatiga",
+          "5": "Fatiga"
+        }
+      },
+      {
+        "label": "A6",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "3": "Fatiga",
+          "4": "Fatiga"
+        }
+      },
+      {
+        "label": "A6",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "2": "Fatiga",
+          "3": "Fatiga",
+          "5": "Fatiga"
+        }
+      },
+      {
+        "label": "A6",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "2": "Fatiga",
+          "3": "Fatiga"
+        }
+      },
+      {
+        "label": "A6 (Miku)",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "5": "Fatiga",
+          "6": "Fatiga"
+        }
+      },
+      {
+        "label": "A6 (Miku)",
+        "row_labels": {
+          "turns": "Turno",
+          "skills": "Habilidad",
+          "buffs": "Mejoras",
+          "highlight": "HIGHLIGHT",
+          "powerful_bond": "Vínculo Poderoso",
+          "lunar_bond": "Vínculo Lunar"
+        },
+        "skills": {
+          "3": "Fatiga",
+          "4": "Fatiga",
+          "6": "Fatiga",
+          "7": "Fatiga"
+        }
+      }
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Con la tercera habilidad puede infligir daño coordinado, otorgar mejoras al equipo y aprovechar los valores que copia Kotone."
+      },
+      {
+        "comment": "Kotone puede copiar la amplificación de efecto de habilidad que J&C otorgan a un aliado."
+      },
+      {
+        "comment": "Otorga al equipo mejoras que Kotone puede copiar."
+      },
+      {
+        "comment": "Otorga al equipo mejoras que Kotone puede copiar."
+      },
+      {
+        "comment": "Otorga al equipo mejoras que Kotone puede copiar."
+      },
+      {
+        "comment": "Otorga al equipo mejoras que Kotone puede copiar."
+      }
+    ]
+  },
+  "ritual": {
+    "r0_detail": "Tras obtener a Kotone Shiomi, durante la batalla, por cada personaje de la Vía del Estratega presente (incluyendo la Persona equipada actualmente de Wonder), aumenta la amplificación de daño final del grupo en un 1% (surte efecto incluso si Kotone Shiomi no está en el campo). Al inicio de la batalla, otorga el estado de Vínculo de Arcana al aliado de la Vía del Barrendero o de la Vía del Asesino con el Ataque más alto. Al inicio de su turno, Kotone Shiomi puede volver a seleccionar el objetivo del Vínculo de Arcana. No puede haber varios aliados con este estado a la vez.\nCuando el aliado con Vínculo de Arcana usa una habilidad, o cuando Kotone Shiomi usa una habilidad en él, aumenta el Vínculo Lunar del objetivo (máx. 10). Además, se obtienen los siguientes efectos según el nivel de Vínculo Lunar.\n1: El Ataque aumenta un 50%.\n5: La tasa de perforación aumenta un 15%.\n10: El daño crítico aumenta un 50%.\nAl volver a seleccionar el objetivo del Vínculo de Arcana, el Vínculo Lunar se reinicia.\nAdemás, Kotone Shiomi puede activar A Toda Marcha una vez por batalla. Al hacerlo, entra en el estado de Fortuna.",
+    "r1_detail": "Al entrar en el estado de Fortuna, activa inmediatamente el HIGHLIGHT una vez sin gastar la barra de HIGHLIGHT.\nAl otorgar a un aliado el estado de Vínculo de Arcana, le concede 1 acumulación permanente de Vínculo Poderoso mientras dure dicho estado y establece el Vínculo Lunar en 5.\nSi un aliado tiene 3 acumulaciones de Vínculo Poderoso tras recibir Melodía de la Lira, el daño crítico del objetivo aumenta un 30% adicional durante 5 turnos.",
+    "r2_detail": "Mientras esté en el estado de Fortuna, la duración de todos los efectos otorgados por las habilidades de Kotone Shiomi y por el HIGHLIGHT se extiende 1 turno más. Además, el multiplicador de copia al utilizar Fase Lunar Variable se multiplica por 1.25.",
+    "r3_detail": "Aumenta el nivel de las habilidades Melodía de la Lira y Tácticas de Combate.",
+    "r4_detail": "Mejora el HIGHLIGHT. Aumenta el daño del grupo un 25% durante 2 turnos.",
+    "r5_detail": "Aumenta el nivel de las habilidades Clamor de la Luna Ardiente y Fase Lunar Variable.",
+    "r6_detail": "A Toda Marcha se puede usar 1 vez más.\nAl usar Fase Lunar Variable en aliados que no sean Wonder, si Wonder no está en el estado de Vínculo de Arcana, también copia ciertos efectos de potenciadores otorgados por Wonder al aliado vinculado con un multiplicador de copia basado en su efectividad original. Estos efectos duran 1 turno y ciertas ventajas no se pueden copiar.",
+    "r0": "Momento de la Verdad",
+    "r1": "Cuerdas Resonantes",
+    "r2": "Figura Materna",
+    "r3": "Noche de Luna Llena",
+    "r4": "Vínculos Eternos",
+    "r5": "Llamas Inextinguibles",
+    "r6": "Canción del Alma"
+  }
+}

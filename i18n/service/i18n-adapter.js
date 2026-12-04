@@ -81,27 +81,28 @@
             return false;
         }
 
-        // Initialize i18n service (sets currentPage and loads current lang)
-        if (pageName) {
-            await i18nService.init(pageName);
-        } else {
-            await i18nService.init();
-        }
+        // init selects the language synchronously, then fetches its dictionaries.
+        const initialization = i18nService.init(pageName);
+        const activeLanguage = i18nService.getCurrentLanguage();
 
         // 기존 페이지는 호환성을 위해 전 언어를 미리 로드한다.
         // 선택 적용 페이지는 현재 언어와 KR 폴백만 준비하고 나머지는 전환 시 로드한다.
         const preloadLanguages = options.preloadLanguages === 'active-and-kr'
-            ? Array.from(new Set(['kr', i18nService.getCurrentLanguage()]))
+            ? Array.from(new Set(['kr', activeLanguage]))
             : ['kr', 'en', 'jp', 'cn'];
-        await Promise.all(preloadLanguages.map(async (lang) => {
-            // Load common translations
-            await i18nService.loadCommonTranslations(lang);
-
-            // Load page translations if pageName is provided
+        const loads = [initialization];
+        for (const lang of preloadLanguages) {
+            // Keep the existing retry for an active/fallback dictionary that failed during init.
+            loads.push(lang === activeLanguage || lang === i18nService.fallbackLanguage
+                ? initialization.then(() => i18nService.loadCommonTranslations(lang))
+                : i18nService.loadCommonTranslations(lang));
             if (pageName) {
-                await i18nService.loadPageTranslations(pageName, lang);
+                loads.push(lang === activeLanguage
+                    ? initialization.then(() => i18nService.loadPageTranslations(pageName, lang))
+                    : i18nService.loadPageTranslations(pageName, lang));
             }
-        }));
+        }
+        await Promise.all(loads);
 
         // Build I18N object compatible with existing code
         window.I18N = {
@@ -118,6 +119,11 @@
             jp: buildMustReadContent(i18nService, 'jp', pageName),
             cn: buildMustReadContent(i18nService, 'cn', pageName)
         };
+
+        if (window.__LUFEL_SPANISH_PAGE__) {
+            window.I18N.es = buildI18NObject(i18nService, 'es', pageName);
+            window.MUST_READ_CONTENT.es = buildMustReadContent(i18nService, 'es', pageName);
+        }
 
         // === 함수형 API (권장) ===
         // 모든 페이지에서 일관되게 사용할 수 있는 전역 함수

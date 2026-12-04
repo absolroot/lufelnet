@@ -25,6 +25,7 @@ class TacticUploader {
     }
 
     getCurrentLanguage() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'es';
         // LanguageRouter를 사용하거나 기본값으로 'kr' 반환
         if (typeof LanguageRouter !== 'undefined') {
             return LanguageRouter.getCurrentLanguage();
@@ -39,7 +40,7 @@ class TacticUploader {
     }
 
     getLoginUrl(redirectUrl) {
-        const url = new URL('/login/', window.location.origin);
+        const url = new URL(this.currentLang === 'es' ? '/es/login/' : '/login/', window.location.origin);
         url.searchParams.set('lang', this.getCurrentLanguage());
         if (redirectUrl) {
             url.searchParams.set('redirect', redirectUrl);
@@ -130,7 +131,7 @@ class TacticUploader {
         });
 
         this.setFileName();
-        document.getElementById('tacticMakerLink').href = '/' + this.currentLang + '/tactic-maker/';
+        document.getElementById('tacticMakerLink').href = this.currentLang === 'es' ? (window.__LUFEL_SPANISH_PAGE__.resolveRoute('/tactic-maker/')) : '/' + this.currentLang + '/tactic-maker/';
 
         const navHome = document.getElementById('nav-home');
         const navCurrent = document.getElementById('nav-current');
@@ -157,7 +158,7 @@ class TacticUploader {
     initRegionDropdown() {
         const regionSelect = document.getElementById('tacticRegion');
         // 현재 언어에 따라 기본값 설정
-        regionSelect.value = this.currentLang;
+        regionSelect.value = window.__LUFEL_SPANISH_PAGE__?.dataLanguage || this.currentLang;
     }
 
     async checkAuth() {
@@ -473,8 +474,11 @@ class TacticUploader {
             const charImg = document.createElement('img');
             charImg.className = 'character-img';
             charImg.src = `${BASE_URL}/assets/img/character-half/${member.name}.webp`;
-            charImg.alt = member.name;
-            charImg.title = member.name;
+            const displayName = window.__LUFEL_SPANISH_PAGE__
+                ? window.LufelSpanishNames.character(characterData[member.name]?.name_en || member.name)
+                : member.name;
+            charImg.alt = displayName;
+            charImg.title = displayName;
             container.appendChild(charImg);
 
             const ritualLevel = parseInt(member.ritual);

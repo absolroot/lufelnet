@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["샌드맨"] = {
+  "es_detail_ready": true,
   "id": "198",
   "key": "샌드맨",
   "name": "샌드맨",
   "name_en": "Sandman",
+  "name_es": "Sandman",
   "name_jp": "ザントマン",
   "grade": "3",
   "star": "3",
@@ -24,9 +26,11 @@ window.personaFiles["샌드맨"] = {
     {
       "name": "금야의 안면",
       "name_en": "A Good Night's Sleep",
+      "name_es": "Una buena noche de descanso",
       "name_jp": "今夜の安眠",
       "desc": "효과 명중이 10.5% 증가한다. 수면 효과를 줄 때 효과 명중이 45% 증가한다.",
       "desc_en": "Increase ailment accuracy by 10.5%. Increase accuracy of Sleep by 45%.",
+      "desc_es": "Aumenta la precisión de dolencias un 10.5% y la probabilidad de aplicar Sueño un 45%.",
       "desc_jp": "状態異常命中が１０.５%上昇する。睡眠の命中率が４５%上昇する。",
       "name_cn": "今夜的安眠",
       "desc_cn": "效果命中提升10.5%。造成睡眠效果时，效果命中提升45%。"
@@ -34,9 +38,11 @@ window.personaFiles["샌드맨"] = {
     {
       "name": "금야의 안면Ⅰ",
       "name_en": "A Good Night's Sleep I",
+      "name_es": "Una buena noche de descanso I",
       "name_jp": "今夜の安眠Ⅰ",
       "desc": "효과 명중이 10.5% 증가한다. 수면 효과를 줄 때 효과 명중이 50% 증가한다.",
       "desc_en": "Increase ailment accuracy by 10.5%. Increase accuracy of Sleep by 50%.",
+      "desc_es": "Aumenta la precisión de dolencias un 10.5% y la probabilidad de aplicar Sueño un 50%.",
       "desc_jp": "状態異常命中が１０.５%上昇する。睡眠の命中率が５０%上昇する。",
       "name_cn": "今夜的安眠Ⅰ",
       "desc_cn": "效果命中提升10.5%。造成睡眠效果时，效果命中提升50%。"
@@ -46,9 +52,11 @@ window.personaFiles["샌드맨"] = {
     {
       "name": "저항 강화Ⅱ",
       "name_en": "Resistance Boost II",
+      "name_es": "Aumento de resistencia II",
       "name_jp": "異常抵抗ブースタⅡ",
       "desc": "효과 저항이 10% 증가한다.",
       "desc_en": "Increase ailment resistance by 10%.",
+      "desc_es": "Aumenta la resistencia a dolencias un 10%.",
       "desc_jp": "状態異常抵抗が１０%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -59,9 +67,11 @@ window.personaFiles["샌드맨"] = {
     {
       "name": "갈라",
       "name_en": "Garula",
+      "name_es": "Garula",
       "name_jp": "ガルーラ",
       "desc": "1명의 적에게 공격력 114.0/119.7/125.4%의 질풍 속성 대미지를 주고, 63.3/66.5/69.6%의 기본 확률로 적을 2턴 동안 풍습 상태에 빠뜨린다.",
       "desc_en": "Deal Wind damage to 1 foe equal to 114.0/119.7/125.4% of Attack. 63.3/66.5/69.6% chance to inflict Windswept for 2 turns.",
+      "desc_es": "Inflige a un enemigo daño de Viento equivalente al 114.0/119.7/125.4% del Ataque. Tiene un 63.3/66.5/69.6% de probabilidad de aplicar Azotado por el Viento durante 2 turnos.",
       "desc_jp": "敵単体に攻撃力114.0/119.7/125.4%の疾風属性ダメージを与える。63.3/66.5/69.6%の確率で敵を２ターンの間、風襲状態にする。",
       "cost": "SP 20",
       "level": "6/7/8",
@@ -72,9 +82,11 @@ window.personaFiles["샌드맨"] = {
     {
       "name": "수면 내성Ⅱ",
       "name_en": "Resist Sleep II",
+      "name_es": "Resistencia al Sueño II",
       "name_jp": "睡眠耐性Ⅱ",
       "desc": "수면 효과를 받을 시 효과 저항이 12.5% 증가한다.",
       "desc_en": "Increase Sleep resistance by 12.5%.",
+      "desc_es": "Aumenta la resistencia al Sueño un 12.5%.",
       "desc_jp": "睡眠の抵抗率が１２.５%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -85,9 +97,11 @@ window.personaFiles["샌드맨"] = {
     {
       "name": "도르민 러시",
       "name_en": "Dormin Rush",
+      "name_es": "Embate de Dormin",
       "name_jp": "ドルミンラッシュ",
       "desc": "모든 적에게 공격력 40.8/42.8/44.9%의 물리 속성 대미지를 주고, 2턴 동안 4.5/4.7/5.0%의 기본 확률로 적을 수면 상태에 빠뜨린다.",
       "desc_en": "Deal Physical damage to all foes equal to 40.8/42.8/44.9% of Attack. 4.5/4.7/5.0% chance to inflict Sleep for 2 turns.",
+      "desc_es": "Inflige a todos los enemigos daño físico equivalente al 40.8/42.8/44.9% del Ataque. Tiene un 4.5/4.7/5.0% de probabilidad de causar Sueño durante 2 turnos.",
       "desc_jp": "敵全体に攻撃力40.8/42.8/44.9%の物理属性ダメージを与える。4.5/4.7/5.0%の確率で敵を２ターンの間、睡眠状態にする。",
       "cost": "체력 8.0%",
       "level": "6/7/8",
@@ -99,9 +113,11 @@ window.personaFiles["샌드맨"] = {
   "uniqueSkill": {
     "name": "도르민",
     "name_en": "Dormina",
+    "name_es": "Dormina",
     "name_jp": "ドルミナー",
     "desc": "43.6/45.8/48.0%의 기본 확률로 2턴 동안 적 1명을 수면 상태에 빠뜨린다.",
     "desc_en": "43.6/45.8/48.0% chance to inflict Sleep on 1 foe for 2 turns.",
+    "desc_es": "Tiene un 43.6/45.8/48.0% de probabilidad de aplicar Sueño a un enemigo durante 2 turnos.",
     "desc_jp": "43.6/45.8/48.0%の確率で敵単体を２ターンの間、睡眠状態にする。",
     "priority": 0,
     "icon": "Default",
@@ -112,9 +128,11 @@ window.personaFiles["샌드맨"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "모든 적에게 공격력 90.0%/96.3%/102.6%의 질풍 속성 대미지를 주며, 적이 받는 대미지가 19.6%/21.0%/22.3% 증가한다. 효과는 2턴 동안 지속된다.",
     "desc_en": "Deal Wind damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
+    "desc_es": "Inflige a todos los enemigos daño de Viento equivalente al 90.0%/96.3%/102.6% del Ataque. Aumenta el daño que reciben un 19.6%/21.0%/22.3% durante 2 turnos.",
     "desc_jp": "敵全体に攻撃力90.0%/96.3%/102.6%の疾風属性ダメージを与える。さらに２ターンの間、被ダメージが19.6%/21.0%/22.3%上昇する。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

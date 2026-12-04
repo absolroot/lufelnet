@@ -1,0 +1,79 @@
+{
+  "battleEntryStats": "· Arma exclusiva: Precisión de dolencias / Guarida de los Ladrones 2,3 % (o superior) / Calificación de la Guarida de los Ladrones / Revelación 20 %",
+  "role": "Apoyo de Maldición que enlaza dos objetivos",
+  "skill": {
+    "skill1": {
+      "name": "Grabado prohibido",
+      "description": "Inflige daño de Maldición equivalente al 153.7%/169.5%/160.0%/175.8% del Ataque a un enemigo. Si tiene Sin, aplica 2 acumulaciones de Bad Karma y copia todas sus acumulaciones a los demás enemigos con Sin. Si el objetivo tiene Bad Karma, aumenta este daño un 20%. Cada acumulación reduce la Defensa un 3.9%/4.3%/4.1%/4.5% durante 2 turnos. La reducción aumenta con la precisión de estados alterados de Aran: hasta un 11.7%/12.9%/12.2%/13.4% adicional con un 161.0%/177.5%/167.6%/184.1% de precisión. Se acumula hasta 4 veces."
+    },
+    "skill2": {
+      "name": "Espejo de la venganza",
+      "description": "Durante 2 turnos, cambia las afinidades de todos los aliados a Repeler y eleva la proporción de daño reflejado del 20% al 100%. Puede obtener hasta un 97.6%/107.6%/101.6%/111.6% adicional de daño reflejado al alcanzar un 161.0%/177.5%/167.6%/184.1% de precisión de estados alterados. El efecto termina al comienzo del siguiente turno de Aran o tras reflejar una instancia de daño de habilidad. Al reflejar daño, aplica 2 acumulaciones de Bad Karma a los enemigos con Sin. Ciertas penalizaciones asociadas al daño pueden aplicarse incluso si se refleja."
+    },
+    "skill3": {
+      "name": "Ojo de la condena",
+      "description": "Selecciona dos enemigos y les aplica Sin. Puede elegir dos veces al mismo objetivo. Al reactivarla, cambia los objetivos. Después puede usar otra habilidad. Aumenta la amplificación de la transferencia de Sin un 19.5%/21.5%/20.3%/22.3%. El efecto depende de la precisión de estados alterados de Aran y otorga hasta un 78.1%/86.1%/81.3%/89.3% adicional con un 161.0%/177.5%/167.6%/184.1% de precisión."
+    },
+    "skill_highlight": {
+      "description": "Inflige daño de Maldición equivalente al 361.8%/398.9%/376.6%/413.7% del Ataque a un enemigo. Si tiene Sin, aumenta el daño de HIGHLIGHT que recibe un 14.6%/16.1%/15.2%/16.7% durante 3 turnos y copia el efecto a los demás enemigos con Sin."
+    },
+    "passive1": {
+      "name": "Filo invertido",
+      "description": "Mientras Aran está en el campo, todos los aliados infligen un 24,0% más de daño a los enemigos con Sin."
+    },
+    "passive2": {
+      "name": "Fuego ritual",
+      "description": "Mientras Aran está en el campo, por cada enemigo con Sin aumenta el Ataque de todos los aliados un 18,0%."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Ajuste de cuentas",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Final Reckoning",
+      "skill_name": "Mal presagio",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cuando el portador aplica Bad Karma directamente, aumenta su daño de Maldición un 17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4% durante 2 turnos."
+    },
+    "weapon5-1": {
+      "name": "Reflejos gemelos",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Twin Reflections",
+      "skill_name": "Maldición destructora",
+      "description": "Aumenta la precisión de estados alterados un 36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0% y la amplificación de la transferencia de Sin un 52.0%/68.0%/68.0%/84.0%/84.0%/100.0%/100.0%. Todos los aliados infligen un 13.6%/17.7%/17.7%/21.8%/21.8%/25.9%/25.9% más de daño crítico a los enemigos con Sin."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Aran puede marcar con Sin hasta dos enemigos. El 10% del daño recibido por un enemigo marcado se copia al otro. Si ambas marcas están en el mismo objetivo, recibe de nuevo el 5% del daño. Al derrotar a un enemigo marcado, la marca pasa a otro enemigo. La amplificación de transferencia modifica estos porcentajes.",
+    "r1_detail": "Por cada acumulación de Bad Karma, el enemigo recibe un 5% más de daño. La proporción de daño reflejado de Espejo de la venganza pasa al 400%.",
+    "r2_detail": "Grabado prohibido y Espejo de la venganza aplican 1 acumulación adicional de Bad Karma. Aumenta su máximo en 2 acumulaciones.",
+    "r3_detail": "Aumenta en 2 los niveles de Grabado prohibido y Tácticas de Ladrón.",
+    "r4_detail": "HIGHLIGHT mejorado: recupera 15 puntos de energía de HIGHLIGHT. Durante 3 turnos, al atacar a un enemigo con Sin con un HIGHLIGHT, aumenta un 25% el Ataque para calcular ese daño. Copia este efecto a los demás enemigos con Sin.",
+    "r5_detail": "Aumenta en 2 los niveles de la habilidad de marcado y de Espejo de la venganza.",
+    "r6_detail": "Al seleccionar como objetivos de habilidad a dos enemigos distintos con Sin, aumenta la amplificación de transferencia otro 150%. Los enemigos marcados pueden transmitir a los demás enemigos con Sin el daño a los puntos de Derribo y los estados alterados mentales y elementales.",
+    "r0": "El catalejo de Susana",
+    "r1": "La daga de Judit",
+    "r2": "La huella del martillo de Jael",
+    "r3": "La composición de la diosa de la pintura",
+    "r4": "La marca de la rueda de santa Catalina",
+    "r5": "La penitencia de la Magdalena",
+    "r6": "El trono rebelde de Ester"
+  },
+  "review": {
+    "review": "Aran es un apoyo de Maldición de 4★ que marca a dos enemigos con Sin y comparte entre ellos las acumulaciones de Bad Karma. Puede usar la habilidad 3 una vez por turno sin consumir la acción, lo que permite mantener las dos marcas incluso cuando cambian los enemigos.\n\nLa habilidad 1 acumula Bad Karma en un objetivo y copia las acumulaciones al otro. La habilidad 2 permite al grupo reflejar daño. Además de proteger al equipo, Aran **reduce la Defensa, aumenta el daño de HIGHLIGHT que reciben los enemigos y potencia el Ataque de sus aliados**. Combina especialmente bien con Motoha Radiance, cuyas habilidades ya atacan a dos objetivos.",
+    "pros": [
+      "Mantiene las penalizaciones en dos enemigos sin consumir el turno.",
+      "Reduce la Defensa y aumenta el daño de HIGHLIGHT recibido.",
+      "Permite al grupo reflejar daño."
+    ],
+    "cons": [
+      "La propagación de efectos rinde mejor contra dos objetivos."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Aran transmite y amplifica el daño entre dos enemigos. Por ello esta unidad de 4★ aprovecha especialmente bien los ataques de Motoha."
+      }
+    ]
+  }
+}

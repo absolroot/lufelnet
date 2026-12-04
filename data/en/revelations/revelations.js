@@ -125,7 +125,7 @@ const enRevelationData = {
         "Nativity": ["Power", "Strife"], // 탄생
         "Acuity": ["Wealth", "Satiety", "Hindrance"], // 예리
         "Perseverance": ["Sorrow", "Change", "Gain", "Happiness"], // 돌파
-        "Hope": ["Labor", "Ruin", "Change"], // 희망
+        "Hope": ["Labor", "Ruin", "Change", "Disappointment"], // 희망
         "Creation": ["Worry", "Reconcilation","Tenacity"], // 창조
         "Integrity": ["Pleasure", "Labor", "Ruin"], // 진정성
         "Resolve": ["Virtue", "Labor", "Prudence"], // 결심
@@ -154,7 +154,7 @@ const enRevelationData = {
         "Prudence": ["Resolve"], // 신중
         "Ruin": ["Integrity", "Hope"], // 고집
         "Futility": ["Faith"], // 헛수고
-        "Disappointment": ["Freedom"], // 실망
+        "Disappointment": ["Freedom", "Hope"], // 실망
         "Triumph": ["Freedom"], // 개선
         "Defeat": ["Freedom"], // 좌절
         "Worry": ["Creation"], // 우려
@@ -348,6 +348,7 @@ const enRevelationData = {
             "type": ["총격","미출시"]
         },
     },
+    "preview_combos": { "Hope": ["Disappointment"] }, // KR/CN ConfSkill 5757
     "set_effects": {
         "Ego": {
             "Failure": "Increase Follow Up DMG Amplification by 16%.",
@@ -361,6 +362,7 @@ const enRevelationData = {
             "Happiness": "When all allies' HP is below 10%, increase Critical Effect by 20%. This effect does not stack."
         },
         "Hope": {
+            "Disappointment": "(KR/CN preview, LufelNet translation) When the wearer deals dual-element damage, their Attack increases by 35% and their CRIT DMG increases by 24%. Dealing Highlight damage can also trigger the 4-piece effect of Disappointment.",
             "Labor": "When equipped by an Elucidator Phantom Thief: When granting buffs to allies with a skill, increase the main target's pierce rate by 5% for 1 turn.",
             "Ruin": "Each time damage is dealt with a skill, increase the user's Fire damage by 3%. This effect lasts 3 turns and stacks up to 8 times. When at 8 stacks, also increase user's critical rate by 6%.",
             "Change": "Increase the DMG Dealt to enemies with Down status by 12%, doesn't stack."
@@ -450,7 +452,8 @@ const enRevelationData = {
             "Wealth": "During battle, increase ATK by 20%. After landing a Crit, grant all allies a 12% DMG Bonus for 1 turn.",
             "type": ["미출시"]
         }
-    },
+    }
+,
     "filter_exclusions": {
         "effect": {
             "버프": ["Nativity", "Growth", "Resolve"]

@@ -1,4 +1,7 @@
 {% include character-initial-resource-hashes.html %}
+{% if page.language == 'es' %}
+<script>window.spanishPullCharacterSlugs = new Set([{% for entry in site.data.character_es %}{{ entry[0] | jsonify }},{% endfor %}]);</script>
+{% endif %}
 <script>
 (function () {
     var params = new URLSearchParams(window.location.search || '');
@@ -18,7 +21,7 @@
         params.delete('lang');
         params.delete('v');
         var remainingLegacy = params.toString();
-        history.replaceState(null, '', '/' + effectiveLang + '/pull-calc/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', '/' + effectiveLang + '/pull-calc/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -29,7 +32,7 @@
         params.delete('v');
         var remainingCanonical = params.toString();
         if (before !== remainingCanonical) {
-            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -37,7 +40,7 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/pull-calc/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/pull-calc/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
@@ -50,7 +53,7 @@
 <script src="{{ site.baseurl }}/apps/schedule/data.js?h={{ site.data.asset_versions.files['/apps/schedule/data.js'] }}"></script>
 
 <!-- SEO Meta Tags -->
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -63,7 +66,7 @@
 <div class="main-wrapper pull-calc-page">
     <!-- Navigation Path -->
     <div class="navigation-path page-entrance-part">
-        <a href="../../" id="nav-home">-</a>
+        <a href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}../../{% endif %}" id="nav-home">-</a>
         <span class="separator">/</span>
         <span class="current-page" id="nav-current">-</span>
     </div>
@@ -193,9 +196,10 @@
             <div class="accordion-header" data-target="pityContent">
                 <h3 id="pityTitle">피티 설정</h3>
                 <div class="pity-summary">
-                    <span id="charMedianValue">110회</span>
+                    {% case page.language %}{% when 'es' %}{% assign pull_count_unit = ' tiradas' %}{% when 'en' %}{% assign pull_count_unit = ' pulls' %}{% when 'jp' %}{% assign pull_count_unit = '回' %}{% when 'cn' %}{% assign pull_count_unit = '抽' %}{% else %}{% assign pull_count_unit = '회' %}{% endcase %}
+                    <span id="charMedianValue">110{{ pull_count_unit }}</span>
                     <span class="pity-sep">/</span>
-                    <span id="weaponMedianValue">70회</span>
+                    <span id="weaponMedianValue">70{{ pull_count_unit }}</span>
                 </div>
                 <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2">

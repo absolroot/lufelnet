@@ -1,0 +1,85 @@
+{
+  "battleEntryStats": "Guarida de los Ladrones 2,3 % (o superior) / Calificación de la Guarida de los Ladrones / Futilidad: durante 2 turnos, +30 % de precisión de dolencias",
+  "role": "Apoyo de Hielo especializado en ataques técnicos y reducción de Defensa",
+  "review": {
+    "review": "Mio reduce la Defensa de varios enemigos y potencia **los ataques técnicos contra objetivos con Quemadura**. Al inicio de su turno y al usar la primera habilidad obtiene acumulaciones de Extinción. Al llegar a 4, se potencia su tercera habilidad.\n\nFue la primera ladrona que introdujo estos efectos técnicos. Al golpear con un ataque técnico de Hielo a un enemigo con Quemadura, puede aumentar el daño de Fuego y Hielo que recibe durante 2 turnos. La primera habilidad también permite aumentar la **Precisión Técnica** contra objetivos con Quemadura. Procura causarla al menos a un enemigo, por ejemplo con un objeto de Fuego o con la Persona **Trono**.\n\nCada 100 puntos de Precisión Técnica aumentan la potencia de los efectos adicionales. Los valores intermedios también cuentan de forma proporcional.\n- Incendio: la bonificación de daño de la habilidad aumenta un 10%.\n- Cortocircuito: la bonificación de daño de la habilidad aumenta un 10%.\n- Quemadura de Hielo: el incremento de daño de Fuego y Hielo recibido aumenta un 5%.\n- Quemadura de Viento: el daño adicional aumenta un 6%.\n- Congelación Profunda: la probabilidad base de activación aumenta un 2,5%.\n\nConsulta la [guía de ataques técnicos y Precisión Técnica](/es/article/technical-master/) para ver los cálculos y las interacciones.",
+    "pros": [
+      "Reduce considerablemente la Defensa enemiga.",
+      "Potencia los efectos de los ataques técnicos."
+    ],
+    "cons": [
+      "Necesita enemigos con Quemadura."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Torrente Sub-Cero",
+      "description": "Obtiene 1 acumulación de Extinción e inflige daño de Hielo a todos los enemigos equivalente al 97.6%/107.6%/103.6%/113.6% del Ataque. Tiene un 50% de probabilidad de causar Congelación.\nReduce la Defensa un 7.8%/8.6%/8.3%/9.1% durante 3 turnos. Por cada 5.47% de precisión de dolencias de Mio, la reducción aumenta un 1% adicional, hasta un 31.2%/34.4%/33.2%/36.4%. Cuando un aliado ataca a un enemigo cuya Defensa haya reducido esta habilidad, obtiene 195/195/207/207 puntos de Precisión Técnica. Si al menos un enemigo tiene Quemadura, elimina Quemadura y aplica Escaldadura a todos los enemigos. No se vuelve a aplicar mientras esté activa.\nEscaldadura cuenta como Quemadura y dura 3 turnos. Los aliados que ataquen al enemigo afectado obtienen 1186/1308/1259/1381 puntos de Precisión Técnica."
+    },
+    "skill2": {
+      "name": "Prisión Helada",
+      "description": "Inflige daño de Hielo a un enemigo equivalente al 195.2%/215.2%/207.2%/227.2% del Ataque y puede activar un ataque técnico de Hielo. Cuando se activa Congelación Profunda, tiene un 48.0%/52.9%/51.0%/55.9% de probabilidad de causar Atadura de Hielo."
+    },
+    "skill3": {
+      "name": "Guía de Extinción",
+      "description": "Requiere al menos 2 acumulaciones de Extinción. Consume 2 e inflige daño de Hielo a todos los enemigos equivalente al 109.8%/121.0%/116.6%/127.8% del Ataque. Reduce su Defensa un 7.3%/8.1%/7.8%/8.5% durante 2 turnos. Por cada 5.83% de precisión de dolencias de Mio, la reducción aumenta un 1% adicional, hasta un 29.3%/32.3%/31.1%/34.1%. Puede activar un ataque técnico de Hielo. Si se activa Quemadura de Hielo, siempre se transforma en Llamas Gélidas.\nLlamas Gélidas aumenta el daño recibido un 9.8%/10.8%/10.4%/11.4%. Por cada 4.38% de precisión de dolencias, el aumento sube un 1% adicional, hasta un 39.0%/43.0%/41.4%/45.4%.\nCon 4 o más acumulaciones de Extinción, la habilidad se transforma en Guía Réquiem. Consume 4 acumulaciones e inflige daño de Hielo a todos los enemigos equivalente al 131.8%/145.3%/139.9%/153.4% del Ataque. Reduce su Defensa un 8.8%/9.7%/9.3%/10.2% durante 2 turnos. Por cada 4.86% de precisión de dolencias, la reducción aumenta un 1% adicional, hasta un 35.1%/38.7%/37.3%/40.9%. También puede activar un ataque técnico de Hielo y transformar Quemadura de Hielo en Llamas Gélidas. En este caso, Llamas Gélidas aumenta el daño recibido un 11.7%/12.9%/12.4%/13.6%, más un 1% por cada 3.65% de precisión de dolencias, hasta un 46.8%/51.6%/49.7%/54.5%."
+    },
+    "skill_highlight": {
+      "description": "Inflige daño de Hielo a todos los enemigos equivalente al 39.0%/43.0%/41.4%/45.4% del Ataque. Durante 2 turnos, aumenta el daño que reciben un 1% por cada 5.83% de precisión de dolencias de Mio, hasta un 29.3%/32.3%/31.1%/34.1%. Puede activar un ataque técnico de Hielo. Cuando se activa Congelación Profunda, tiene un 32% de probabilidad de causar Atadura de Hielo. Los enemigos congelados por este HIGHLIGHT reciben un 1% más de daño por cada 17.5% de precisión de dolencias de Mio, hasta un 9.8%/10.8%/10.4%/11.4%. Después, inflige daño de Hielo adicional a todos los enemigos equivalente al 117.1%/129.1%/124.3%/136.3% del Ataque."
+    },
+    "passive1": {
+      "name": "Preparación para Desastres",
+      "description": "Cada vez que Mio activa un ataque técnico, otorga a todos los aliados un escudo que absorbe 1050 puntos de daño durante 2 turnos."
+    },
+    "passive2": {
+      "name": "Frío Penetrante",
+      "description": "Mientras Mio esté presente, los enemigos con Congelación reciben un 27.0% más de daño, y los enemigos con Atadura de Hielo reciben un 27.0% más de daño."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Espina abisal",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Abyssal Thorn",
+      "skill_name": "Agua que apaga el fuego",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cada acumulación de Extinción aumenta la precisión de dolencias un 6.0%/7.8%/7.8%/9.6%/9.6%/11.4%/11.4%."
+    },
+    "weapon5-1": {
+      "name": "Entropía",
+      "skill_name": "Agua Gélida",
+      "description": "Aumenta la precisión de dolencias un 36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%. Durante el combate, Mio obtiene una bonificación de Ataque equivalente al 66.0%/68.0%/68.0%/70.0%/70.0%/72.0%/72.0% de su precisión de dolencias. Cada vez que activa un ataque técnico de Hielo, reduce la Defensa del objetivo un 23.3%/30.3%/30.3%/37.3%/37.3%/44.3%/44.3% adicional durante 2 turnos."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Algunas de sus habilidades y su HIGHLIGHT pueden activar ataques técnicos de Hielo. Cuando inflige daño de Hielo, ignora la resistencia a Hielo del enemigo. Al actuar, Mio obtiene 1 acumulación de Extinción, hasta un máximo de 4. Al usar Guía de Extinción, consume acumulaciones y aplica 1 acumulación de Condenación a todos los enemigos por cada una consumida. Condenación aumenta el daño recibido un 6% durante 2 turnos y se acumula hasta 4 veces.",
+    "r1_detail": "Al usar Torrente Sub-Cero, gana 1 acumulación más de Extinción. Al gastar acumulaciones de Extinción, aumenta el daño crítico que reciben todos los enemigos en un 30% durante 2 turnos.",
+    "r2_detail": "Al gastar acumulaciones de Extinción, aumenta el Ataque del grupo en un 20%, la Defensa en un 30% y el daño infligido en un 15% durante 2 turnos.",
+    "r3_detail": "Aumenta los niveles de habilidad de Guía de Extinción y Tácticas de Ladrón en 3.",
+    "r4_detail": "Mejora el HIGHLIGHT. Extiende la duración del efecto de aumento de daño recibido en 1 turno. Además, cuando el HIGHLIGHT activa Congelación Profunda, la probabilidad de infligir Atadura de Hielo pasa a ser del 44%.",
+    "r5_detail": "Aumenta los niveles de habilidad de Torrente Sub-Cero y Prisión Helada en 3.",
+    "r6_detail": "Si los enemigos tienen Quemadura o Escaldadura en la acción de Natsukawa, activa Torrente Sub-Cero sobre ese enemigo 1 vez.\nAdemás, cuando el mismo enemigo es atacado repetidamente con Guía de Extinción o Guía de Réquiem, aumenta el daño que recibe el objetivo en un 25% más durante 1 turno.\nEl número máximo de acumulaciones de Condenación pasa a ser 6.",
+    "r0": "Agonía Sofoca",
+    "r1": "Spray Refrigerante",
+    "r2": "Puerta Congelada",
+    "r3": "Cañón de Remolino",
+    "r4": "Escalofrío Aterrador",
+    "r5": "Manantial de Dolor",
+    "r6": "Alma de Bombero"
+  },
+  "operation": {
+    "note": [
+      "· ↺ indica uso automático.",
+      "· La primera habilidad necesita que un enemigo tenga Quemadura."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Mio potencia los ataques técnicos y, como Yaoling, aprovecha la Quemadura de los enemigos."
+      },
+      {
+        "comment": "En A6, Mio puede infligir daño dos veces en un turno con habilidades de Persona, lo que da más oportunidades para activar los ataques de seguimiento de Yui."
+      }
+    ]
+  }
+}

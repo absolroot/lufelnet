@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 formatted = formatted.replace(pattern, `<span class="sync-mindscape-value">${value}</span>`);
             });
 
-        return formatted;
+        return window.formatSpanishCharacterNumbers?.(formatted) ?? formatted;
     }
 
     const skillValueAnimation = window.createSkillValueAnimation?.('.skill-level-values, .report-link');
@@ -276,6 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function getLocalizedRevelationStore(lang) {
+        if (window.__CHARACTER_ES_TEXT && window.esRevelationText) return window.esRevelationText.catalog;
         if (lang === 'en') return window.enRevelationData || null;
         if (lang === 'jp') return window.jpRevelationData || null;
         if (lang === 'cn') return window.cnRevelationData || null;
@@ -321,6 +322,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function getCharacterSkillDatasetByLang(lang, characterName) {
+        const spanish = window.getSpanishCharacterResource?.(characterName, 'skill');
+        if (spanish) return spanish;
         if (lang === 'en' && window.enCharacterSkillsData && window.enCharacterSkillsData[characterName]) {
             return window.enCharacterSkillsData[characterName];
         }
@@ -337,6 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 현재 언어별 계시 이름 번역 함수
     function translateRevelationName(koreanName, isMainRevelation = false) {
+        if (window.__CHARACTER_ES_TEXT && window.esRevelationText) return koreanName;
         const currentLang = getCurrentLanguage();
 
         // EN: enRevelationData → main/subTranslated → mapping_en
@@ -1568,7 +1572,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const mergedCharacter2 = { ...characterData2, ...setting2 };
             
             // role 정보 채우기 (언어별)
-            if (currentLang === 'en' && mergedCharacter2.role_en) {
+            if (window.__CHARACTER_ES_TEXT?.role) {
+                roleElement.textContent = window.__CHARACTER_ES_TEXT.role;
+            }
+            else if (currentLang === 'en' && mergedCharacter2.role_en) {
                 roleElement.textContent = mergedCharacter2.role_en;
             }
             else if (currentLang === 'jp' && mergedCharacter2.role_jp) {
@@ -1608,11 +1615,19 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!hasVideoForLang) {
                 tagElement.textContent = characterData2.tag;
 
-                if (currentLang === 'en' && characterData2.tag_en) {
-                    tagElement.textContent = characterData2.tag_en;
+                if (window.__CHARACTER_ES_TEXT) {
+                    const { detailTags = {}, filterLabels = {} } = window.I18N_PAGE_CHARACTER_ES || {};
+                    tagElement.textContent = (characterData2.tag || '').split(',').map(raw => {
+                        const tag = raw.trim();
+                        return detailTags[tag] || filterLabels[tag] || filterLabels[tag.replace(/\s/g, '')];
+                    }).filter(Boolean).join(', ');
                 }
-                else if (currentLang === 'jp' && characterData2.tag_jp) {
-                    tagElement.textContent = characterData2.tag_jp;
+                else if (currentLang === 'en' || currentLang === 'jp') {
+                    const tags = characterData2['tag_' + currentLang] || characterData2.tag || '';
+                    tagElement.textContent = tags.split(',').map(raw => {
+                        const tag = raw.trim();
+                        return window.I18nService?.translateTerm(tag) || tag;
+                    }).join(', ');
                 }
                 else if (currentLang === 'cn' && characterData2.tag_cn) {
                     tagElement.textContent = characterData2.tag_cn;
@@ -1796,8 +1811,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const text = document.createElement('span');
             // 번역된 이름으로 표시
             let translatedName = translateRevelationName(revelation, isMainRevelation);
+            const spanish = window.__CHARACTER_ES_TEXT && window.esRevelationText;
+            if (spanish) translatedName = spanish.names[translatedName] || translatedName;
             // 6글자 넘어가면 4글자까지만 보여주고 ".." 붙여서 6글자로 만들기
-            if (translatedName.length > 6) {
+            if (!spanish && translatedName.length > 6) {
                 translatedName = translatedName.substring(0, 4) + '..';
             }
             text.textContent = translatedName;
@@ -1806,13 +1823,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const icon = document.createElement('img');
             // 아이콘은 항상 한국어 이름(원본)으로 경로 설정
             icon.src = `${BASE_URL}/assets/img/character-detail/revel/${revelation}.webp`;
-            icon.alt = revelation;
+            icon.alt = spanish ? translatedName : revelation;
             icon.className = 'revelation-icon';
 
             if (!isMainRevelation) {
                 // 일월성진 효과 데이터
                 const currentLang = getCurrentLanguage();
-                let effectData, set2Text, set4Text;
+                let effectData, set2Text, set4Text, setTypes;
 
                 // 언어별 효과 데이터 사용
                 // 현재 언어에 맞는 번역 데이터 가져오기
@@ -1832,6 +1849,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         set2Text = effectData.set2;
                         set4Text = effectData.set4;
                         setTypes = effectData.type;
+                        if (spanish?.subEffects?.[localizedKey]) {
+                            set2Text = spanish.subEffects[localizedKey].set2;
+                            set4Text = spanish.subEffects[localizedKey].set4;
+                        }
                     }
                 } else if (isKrLikeLanguage(currentLang)
                     && typeof revelationData !== 'undefined'
@@ -1847,7 +1868,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 if (effectData) {
-                    const translatedTitle = translateRevelationName(revelation, false);
+                    const translatedTitle = spanish ? translatedName : translateRevelationName(revelation, false);
 
                     // 언어별 세트 텍스트
                     const setTexts = {
@@ -1856,13 +1877,15 @@ document.addEventListener('DOMContentLoaded', () => {
                         jp: { set2: '2セット', set4: '4セット' },
                         cn: { set2: '2件套', set4: '4件套' }
                     };
-                    const setText = setTexts[currentLang] || setTexts.kr;
+                    const setText = spanish ? { set2: '2 piezas', set4: '4 piezas' } : (setTexts[currentLang] || setTexts.kr);
 
                     let tooltipText = `[${translatedTitle}]\n${setText.set2}: ${set2Text}\n${setText.set4}: ${set4Text}`;
 
                     // setTypes 에 '미출시'가 있는 경우
                     if (setTypes && setTypes.includes('미출시')) {
-                        if (currentLang === 'en') {
+                        if (spanish) {
+                            tooltipText += '\n\nPendiente de lanzamiento en la versión global.';
+                        } else if (currentLang === 'en') {
                             tooltipText += `\n\n#NOT RELEASED IN GLOBAL SERVER#`;
                         }
                         else if (currentLang === 'jp') {
@@ -1947,6 +1970,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 return '#国际服尚未上线#';
                             }
 
+                            if (spanish) return `[${spanish.names[mainTitle] || mainTitle} - ${spanish.names[subTitle] || subTitle}]\n${spanish.setEffects[mainTitle]?.[subTitle] || effect}`;
                             return `[${mainTitle} - ${subTitle}]\n${effect}`;
                         }).join('\n\n');
                     }
@@ -1958,7 +1982,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         // 선택된 일월성진이 없는 경우 모든 조합 효과 표시
                         const mainTitle = translateRevelationName(revelation, true);
                         const allEffectsText = Object.entries(setEffectsData)
+                            .filter(([key]) => !spanish || key !== 'type')
                             .map(([subRevKey, effect]) => {
+                                if (spanish) return `[${translatedName} - ${spanish.names[subRevKey]}]\n${effect}`;
                                 let subTitle;
                                 if ((currentLang === 'en' || currentLang === 'jp' || currentLang === 'cn') && translationData) {
                                     subTitle = subRevKey;
@@ -1986,7 +2012,7 @@ document.addEventListener('DOMContentLoaded', () => {
             item.appendChild(text);
             item.appendChild(icon);
             if (item.hasAttribute('data-tooltip')) {
-                item.dataset.tooltipTitle = item.dataset.revelationName;
+                item.dataset.tooltipTitle = spanish ? translatedName : item.dataset.revelationName;
                 item.setAttribute('aria-label', item.dataset.tooltipTitle);
             }
             container.appendChild(item);
@@ -2221,7 +2247,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = document.querySelector('.innate-card');
             if (!card) return;
 
-            const data = (window.innateData && window.innateData[characterName]) ? window.innateData[characterName] : null;
+            const spanish = window.getSpanishCharacterResource?.(characterName, 'innate');
+            const data = spanish || window.innateData?.[characterName];
             if (!data) {
                 card.style.display = 'none';
                 return;
@@ -2251,6 +2278,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // 공통: 언어별 desc/name 선택
             const pickDesc = (entry) => {
                 if (!entry) return '';
+                if (spanish) return entry.desc || '';
                 if (currentLang === 'en' && entry.desc_en) return entry.desc_en;
                 if (currentLang === 'jp' && entry.desc_jp) return entry.desc_jp;
                 if (currentLang === 'cn' && entry.desc_cn) return entry.desc_cn;
@@ -2258,6 +2286,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
             const pickName = (entry) => {
                 if (!entry) return '';
+                if (spanish) return entry.name || '';
                 if (currentLang === 'en' && entry.name_en) return entry.name_en;
                 if (currentLang === 'jp' && entry.name_jp) return entry.name_jp;
                 if (currentLang === 'cn' && entry.name_cn) return entry.name_cn;
@@ -2497,7 +2526,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentLang = getCurrentLanguage();
         const operationSettings = document.querySelector('.operation-settings');
         const opData = (typeof window.operationData !== 'undefined') ? window.operationData : {};
-        if (!operationSettings || !opData[characterName]) return;
+        const spanish = window.getSpanishCharacterResource?.(characterName, 'operation');
+        if (!operationSettings || (!spanish && !opData[characterName])) return;
 
         const basicSection = operationSettings.querySelector('.setting-section:first-child');
         const noteSection = operationSettings.querySelector('.setting-section:last-child');
@@ -2505,8 +2535,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const noteContent = operationSettings.querySelector('.operation-notes');
 
         // 현재 언어에 따른 basic 배열 선택
-        let basicArray = opData[characterName].basic; // 기본값은 한국어
-        if (currentLang === 'en' && opData[characterName].basic_en) {
+        let basicArray = opData[characterName]?.basic || [];
+        if (spanish) {
+            basicArray = spanish.basic;
+        } else if (currentLang === 'en' && opData[characterName].basic_en) {
             basicArray = opData[characterName].basic_en;
         } else if (currentLang === 'jp' && opData[characterName].basic_jp) {
             basicArray = opData[characterName].basic_jp;
@@ -2522,9 +2554,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
         // 현재 언어에 따른 note 배열 선택
-        let noteArray = opData[characterName].note; // 기본값은 한국어
+        let noteArray = opData[characterName]?.note;
 
-        if (currentLang === 'en' && opData[characterName].note_en) {
+        if (spanish) {
+            noteArray = spanish.note;
+        } else if (currentLang === 'en' && opData[characterName].note_en) {
             noteArray = opData[characterName].note_en;
         } else if (currentLang === 'jp' && opData[characterName].note_jp) {
             noteArray = opData[characterName].note_jp;
@@ -2634,7 +2668,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // note 섹션 처리
         if (hasNoteContent) {
-            const mobileHiddenNotes = Array.isArray(opData[characterName].mobile_hidden_notes) ? opData[characterName].mobile_hidden_notes : [];
+            const mobileHiddenNotes = (spanish || opData[characterName]).mobile_hidden_notes || [];
             noteContent.innerHTML = noteArray
                 .filter(note => note && note.trim() !== '')
                 .map((note, index) => `<div class="operation-note${mobileHiddenNotes.includes(index) ? ' operation-note--mobile-hidden' : ''}">${note}</div>`)

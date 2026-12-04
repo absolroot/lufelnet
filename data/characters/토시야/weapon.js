@@ -30,6 +30,7 @@ window.enCharacterWeaponData["토시야"] = {
     "health": 1807.87,
     "attack": 592.3,
     "defense": 331.38,
+    "skill_name": "Blood Omen",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. When gaining Verse of Hate, Verse of Healing, or Verse of Passion, increase damage by 2.0%/2.6%/2.6%/3.2%/3.2%/3.8%/3.8% based on the number of current Verses for 1 turn."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["토시야"] = {
     "health": 2259.46,
     "attack": 739.92,
     "defense": 414.04,
+    "skill_name": "Runes of Rebirth",
     "description": "Increase Attack by 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Increase damage of Sonnet of Fate by 33.0%/43.0%/43.0%/53.0%/53.0%/63.0%/63.0%. After gaining a Verse, 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% chance to gain Verse of Zenith. Verse of Zenith has all the effects of Verse of Hate, Verse of Healing, and Verse of Passion."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["토시야"] = {
     "health": 1807.87,
     "attack": 592.3,
     "defense": 331.38,
+    "skill_name": "鮮血の兆し",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。『憎文』 『癒文』 『激文』のどれかを獲得した時、現在の『憎文』『癒文』『激文』の数に応じて、１ターンの間、与ダメージが2.0%/2.6%/2.6%/3.2%/3.2%/3.8%/3.8%上昇する。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["토시야"] = {
     "health": 2259.46,
     "attack": 739.92,
     "defense": 414.04,
+    "skill_name": "輪廻の句",
     "description": "攻撃力が30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%上昇する。『運命の叙情詩』の与ダメージが33.0%/43.0%/43.0%/53.0%/53.0%/63.0%/63.0%上昇する。『破文』を獲得した時、10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%の確率で『至文』を獲得する。『至文』は『憎文』 『癒文』 『激文』の効果を持つ。"
   }
 };

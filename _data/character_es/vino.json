@@ -1,0 +1,67 @@
+{
+  "battleEntryStats": "· Guarida de los Ladrones 2,3 % (o superior) / Calificación de la Guarida de los Ladrones / Conciencia 3: 30 %",
+  "role": "Especialista en debilitar a un objetivo",
+  "review": {
+    "review": "Chizuko es una ladrona de 4★ que destaca por **reducir considerablemente la Defensa enemiga**. Con su arma de 5★ y las cartas de revelación Salida y Control, puede alcanzar una **reducción de Defensa del 124,8%**.\n\nPuede aplicar varias dolencias elementales distintas, una ventaja importante para los equipos de Queen. Sigue siendo una opción habitual mientras no haya un personaje más eficaz para ese puesto.",
+    "pros": [
+      "Reduce considerablemente la Defensa enemiga.",
+      "Puede causar varias dolencias elementales."
+    ],
+    "cons": [
+      "Necesita mucha precisión de dolencias."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Rayo de Inmersión",
+      "description": "Inflige daño Nuclear a un enemigo equivalente al 170.8%/188.3%/177.8%/195.3% del Ataque. Durante 2 turnos, reduce su Defensa en un 22.5% de la precisión de dolencias de Chizuko (hasta un 37.3%/37.3%/38.8%/38.8%) y le causa una dolencia elemental aleatoria que todavía no tenga."
+    },
+    "skill2": {
+      "name": "Filo Contundente",
+      "description": "Inflige daño Nuclear a todos los enemigos equivalente al 91.5%/100.9%/95.2%/104.6% del Ataque. Tiene un 40% de probabilidad de causar a cada enemigo una dolencia elemental aleatoria que todavía no tenga."
+    },
+    "skill3": {
+      "name": "Bombardero Certero",
+      "description": "Inflige daño Nuclear a un enemigo equivalente al 195.2%/215.2%/203.2%/223.2% del Ataque. Durante 2 turnos, por cada dolencia elemental distinta que tenga el objetivo, aumenta el daño que recibe en un 11.3% de la precisión de dolencias de Chizuko (hasta un 18.7%/20.7%/19.5%/21.4%)."
+    },
+    "skill_highlight": {
+      "description": "Inflige daño Nuclear a un enemigo equivalente al 324.5%/357.8%/337.8%/371.1% del Ataque. Tiene un 75% de probabilidad de causarle 2 dolencias elementales aleatorias que todavía no tenga."
+    },
+    "passive1": {
+      "name": "Ojo de águila",
+      "description": "Cuando un enemigo recibe Radiación, el daño Nuclear que recibe aumenta un 15.0% durante 2 turnos."
+    },
+    "passive2": {
+      "name": "Momento Perfecto",
+      "description": "Aumenta el Ataque en un 45.0% de la precisión de dolencias."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Fuerza Gravitacional",
+      "skill_name": "Descomposición atómica",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Los enemigos con alguna dolencia elemental pierden un 9.6%/12.4%/12.4%/15.2%/15.2%/18.0%/18.0% de Defensa. Si también tienen Radiación, su Defensa se reduce un 9.6%/12.4%/12.4%/15.2%/15.2%/18.0%/18.0% adicional."
+    },
+    "weapon5-1": {
+      "name": "Pulso sacudido",
+      "skill_name": "Impacto Devastador",
+      "description": "Aumenta la precisión de dolencias un 36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%. Cuando Chizuko causa una dolencia elemental a un enemigo, su Defensa se reduce un 33.0%/43.0%/43.0%/53.0%/53.0%/63.0%/63.0% durante 2 turnos. Este efecto no se acumula. Cada 2 turnos, al inicio de su acción, Chizuko tiene una probabilidad base del 80.0%/95.0%/95.0%/110.0%/110.0%/125.0%/125.0% de causar a un enemigo una dolencia elemental aleatoria que aún no tenga."
+    }
+  },
+  "ritual": {
+    "r1_detail": "Cuando un enemigo con Radiación recibe además Quemadura, Electrocución, Congelación o Azotado por el Viento, el daño que recibe del elemento correspondiente (Fuego, Electricidad, Hielo o Viento) aumenta un 15%.",
+    "r0_detail": "Inflige Radiación a los enemigos con dolencias elementales durante 2 turnos. Radiación: aumenta el daño recibido en un 15%. La radiación cuenta como una dolencia elemental.",
+    "r2_detail": "Cuando un aliado inflige una dolencia elemental, aumenta la precisión de dolencias de Chizuko un 10% durante 2 turnos. Se acumula hasta 3 veces.",
+    "r3_detail": "Aumenta los niveles de habilidad de Rayo de inmersión y Filo Contundente en 2.",
+    "r4_detail": "Mejora el HIGHLIGHT. Aumenta el daño Nuclear recibido por los enemigos en un 35.2% durante 2 turnos.",
+    "r5_detail": "Aumenta los niveles de habilidad de Bombardero Certero y Tácticas de Ladrón en 2.",
+    "r6_detail": "Cuando un aliado ataca a un enemigo con Radiación, activa los siguientes efectos según la cantidad de dolencias elementales únicos que tenga el enemigo. (Los efectos se acumulan).\n1 o más: aumenta el Ataque en un 10%.\n2 o más: aumenta el daño de Cosmos en un 10%.\n3 o más: aumenta la tasa de perforación en un 8%.",
+    "r0": "Técnica Veterana",
+    "r1": "Cuidado Maternal",
+    "r2": "A partir de Ahora",
+    "r3": "Sesión de Jazz",
+    "r4": "Cuanto Más Mayor, Más Sabio",
+    "r5": "Jugador Veterano",
+    "r6": "Interminable"
+  }
+}

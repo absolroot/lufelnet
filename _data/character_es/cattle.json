@@ -1,0 +1,36 @@
+{
+  "role": "Sanador de Fuego",
+  "review": {
+    "review": "Lufel es un sanador de Fuego y el primer aliado que se une a los Ladrones Fantasma.\n\nAl curar a un compañero con una habilidad, le otorga **Fuego Estelar**, un efecto que aumenta de nivel con el paso de los turnos. Con sus mejoras alcanza tres niveles y puede beneficiar a varios aliados desde el inicio del combate. La bonificación de Ataque es modesta.\n\nEn comparación con Morgana, que también está disponible desde el lanzamiento, **las curaciones de Lufel son más constantes**. Es una buena opción para los primeros compases del juego.",
+    "pros": ["Sus habilidades recuperan una buena cantidad de PS.", "Puede aumentar ligeramente el Ataque de sus compañeros."],
+    "cons": ["Al conseguir sanadores más potentes suele perder el puesto en el equipo."]
+  },
+  "skill": {
+    "skill1": {"name": "Fuego de Búho", "description": "Inflige daño de Fuego a un enemigo equivalente al 113.2%/124.8%/117.9%/129.5% del Ataque, le causa Quemadura durante 2 turnos y reduce un 30% la curación que recibe."},
+    "skill2": {"name": "Verde Búho", "description": "Restaura a un aliado PS equivalentes al 67.4%/67.4%/70.2%/70.2% del Ataque de Lufel + 1920/2334/2209/2623. Si al objetivo le queda menos del 50% de sus PS, la curación aumenta un 19%/19%/20%/20%."},
+    "skill3": {"name": "Satélite de Curación", "description": "Restaura a todo el equipo PS equivalentes al 42.1%/42.1%/43.8%/43.8% del Ataque de Lufel + 1197/1456/1378/1636. La curación del objetivo principal aumenta un 24%/24%/25%/25%."},
+    "skill_highlight": {"name": "HIGHLIGHT", "description": "Restaura a todo el equipo PS equivalentes al 59.7%/59.7%/62.2%/62.2% del Ataque de Lufel + 1700/2067/1956/2323. Aumenta el Ataque de todo el equipo un 33.2%/33.2%/34.5%/34.5% durante 1 turno."},
+    "passive1": {"name": "Sabio del bosque", "description": "Después de atacar con una habilidad, otorga Fuego Estelar a un máximo de 3 aliados."},
+    "passive2": {"name": "Chispas de apoyo", "description": "Aumenta la curación en función de los PS máximos de Lufel. La bonificación alcanza su máximo del 42.0% cuando tiene 12000 PS."}
+  },
+  "weapon": {
+    "weapon4-1": {"name": "Llama de lava", "skill_name": "Llamarada de renacimiento", "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Mientras Fuego Estelar esté activo, la curación aumenta un 6.9%/9.0%/9.0%/11.1%/11.1%/13.2%/13.2% por acumulación de Fuego Estelar."},
+    "weapon5-1": {"name": "Ala caída de Angel", "skill_name": "Pluma del Conocimiento", "description": "Aumenta la curación un 22.0%/22.0%/28.5%/28.5%/35.0%/35.0%/41.5%. Por cada acumulación de Fuego Estelar que tengan los aliados, aumenta la curación recibida un 4.5%/5.9%/5.9%/7.3%/7.3%/8.7%/8.7% y el Ataque un 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%."}
+  },
+  "ritual": {
+    "r0": "Héroe Pelirrojo",
+    "r0_detail": "Al usar una habilidad curativa, otorga Fuego Estelar I al objetivo principal durante 1 turno. Cuando termina, le otorga Fuego Estelar II durante 1 turno.\nFuego Estelar I aumenta el Ataque en una cantidad equivalente al 4% del Ataque de Lufel (hasta 160).\nFuego Estelar II lo aumenta en una cantidad equivalente al 8% del Ataque de Lufel (hasta 320).\nFuego Estelar no se acumula. Solo se otorga 1 acumulación.",
+    "r1": "Ojos de Búho",
+    "r1_detail": "Al empezar el combate, causa Quemadura al enemigo al que le queden más PS. Los aliados con Fuego Estelar también obtienen un 33% de precisión de dolencias elementales.",
+    "r2": "Nocturna",
+    "r2_detail": "Al curar a un aliado con Fuego Estelar II, aumenta la curación un 10%.",
+    "r3": "Ave de presa Planeadora",
+    "r3_detail": "Aumenta en 2 los niveles de Fuego de Búho y Verde Búho.",
+    "r4": "Alas Protectoras de Luz",
+    "r4_detail": "Mejora el HIGHLIGHT. Durante 1 turno, el daño de Fuego de todo el equipo aumenta un 32%.",
+    "r5": "Acicalamiento",
+    "r5_detail": "Aumenta en 2 los niveles de Satélite de Curación y Tácticas de Ladrón.",
+    "r6": "Hoguera de Medianoche",
+    "r6_detail": "Cuando termina Fuego Estelar II, otorga Fuego Estelar III durante 1 turno.\nFuego Estelar III aumenta el Ataque en una cantidad equivalente al 8% del Ataque de Lufel, el daño de Fuego un 20% y la curación recibida un 10%."
+  }
+}

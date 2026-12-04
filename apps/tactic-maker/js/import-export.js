@@ -1135,11 +1135,11 @@ export class ImportExport {
 
             const { data: { session } } = await supabase.auth.getSession();
             
-            const lang = window.LanguageRouter?.getCurrentLanguage() || 'kr';
-            const uploadUrl = `/${lang}/tactic/tactic-upload.html?fromMaker=1`;
+            const lang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : window.LanguageRouter?.getCurrentLanguage() || 'kr';
+            const uploadUrl = lang === 'es' ? '/es/tactic/upload/?fromMaker=1' : `/${lang}/tactic/tactic-upload.html?fromMaker=1`;
             if (!session?.user) {
                 const params = new URLSearchParams({ lang, redirect: uploadUrl });
-                window.location.href = `/login/?${params}`;
+                window.location.href = (lang === 'es' ? '/es/login/?' : '/login/?') + params;
                 return;
             }
 

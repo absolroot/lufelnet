@@ -32,7 +32,31 @@
 
         getLocalizedField(record, field) {
             const lang = this.getCurrentLang();
+            if (lang === 'es') {
+                const original = record?.[`${field}_en`] || record?.[field] || '';
+                if (record?.[`${field}_es`]) return record[`${field}_es`];
+                const pack = window.MapsI18n.getPack('es');
+                const translated = (field === 'name' && pack.enemyNamesById?.[record?.sn]) || pack.enemyText?.[original];
+                const source = /[가-힣]/.test(original) ? 'KO' : 'EN';
+                return translated || (original ? `${original} (${source})` : '');
+            }
             return record?.[`${field}_${lang}`] || record?.[field] || '';
+        },
+
+        getTutorial(encounter, mapDataLanguage) {
+            const source = encounter.tutorial;
+            if (this.getCurrentLang() !== 'es') {
+                return source && { title: this.getLocalizedField(source, 'title'), content: this.getLocalizedField(source, 'content') };
+            }
+            const pack = window.MapsI18n.getPack('es');
+            const region = mapDataLanguage === 'kr' ? 'kr-cn' : 'global';
+            const encounters = pack.encounters || {};
+            const sharedId = encounters.sharedAliases?.[encounter.instSn] || encounter.instSn;
+            const authored = encounters[region]?.[encounter.instSn] || encounters.shared?.[sharedId];
+            const preview = region === 'kr-cn' && window.MAPS_PREVIEW_TUTORIALS_ES?.[encounter.instSn];
+            const content = source?.content_es || authored?.content || preview || this.getLocalizedField(source, 'content');
+            const title = source?.title_es || authored?.title || this.getLocalizedField(source, 'title');
+            return content || title ? { title: title || pack.enemyAbilityTitle, content } : null;
         },
 
         getMapsText(key, fallback = '', lang = null) {
@@ -157,7 +181,7 @@
             wrap.className = 'elements-line';
             const img = document.createElement('img');
             img.className = 'elements-sprite';
-            img.alt = 'elements';
+            img.alt = this.getMapsText('enemyElementFallback', '속성', lang);
             img.src = `${BASE}/assets/img/character-detail/elements.png`;
             const elementFallbackText = this.getMapsText('enemyElementFallback', '속성', lang);
             
@@ -203,7 +227,9 @@
                     const mark = document.createElement('span');
                     mark.className = `el-mark ${labelInfo.cls}`;
                     mark.textContent = text;
-                    mark.title = `${key}: ${kr}`;
+                    const element = window.MapsI18n.getPack(lang).elements?.[kr] || kr;
+                    const affinity = labelInfo.label || (lang === 'en' ? key : text);
+                    mark.title = `${affinity}: ${element}`;
                     mark.style.left = `${x}px`;
                     if (text.length <= 3) mark.classList.add('short');
                     wrap.appendChild(mark);
@@ -230,9 +256,18 @@
             };
 
             // 모달 오버레이 생성
-            const overlay = document.createElement('div');
+            const overlay = document.createElement('dialog');
+            overlay.setAttribute('aria-label', getText('title'));
             overlay.style.cssText = `
                 position: fixed;
+                box-sizing: border-box;
+                width: 100%;
+                height: 100%;
+                max-width: none;
+                max-height: none;
+                margin: 0;
+                border: 0;
+                color: inherit;
                 top: 0;
                 left: 0;
                 right: 0;
@@ -280,6 +315,7 @@
 
             const closeBtn = document.createElement('button');
             closeBtn.textContent = '×';
+            closeBtn.setAttribute('aria-label', window.MapsI18n.getCloseLabel());
             closeBtn.style.cssText = `
                 background: none;
                 border: none;
@@ -338,8 +374,8 @@
                 // 오브젝트 아이콘 추가
                 if (sprite.objectImage) {
                     const iconImg = document.createElement('img');
-                    const BASE = (typeof window !== 'undefined' && (window.BASE_URL || window.SITE_BASEURL)) || '';
-                    iconImg.src = `${BASE}/apps/maps/yishijie-icon/${sprite.objectImage}`;
+                    iconImg.src = window.MapsCore.getObjectImagePath(sprite.objectImage);
+                    iconImg.alt = '';
                     iconImg.style.cssText = `
                         width: 24px;
                         height: 24px;
@@ -377,14 +413,15 @@
                     }
 
                     // 모달 닫기
-                    document.body.removeChild(overlay);
+                    overlay.close();
                 };
 
                 buttonArea.appendChild(actionBtn);
             }
 
             // 1. 튜토리얼 정보 (상단)
-            if (enemyData.tutorial) {
+            const tutorial = this.getTutorial(enemyData, sprite?.mapDataLanguage);
+            if (tutorial) {
                 const tutorialDiv = document.createElement('div');
                 tutorialDiv.style.cssText = `
                     order: 0;
@@ -396,7 +433,7 @@
                 `;
 
                 const tutorialTitle = document.createElement('h4');
-                tutorialTitle.textContent = this.getLocalizedField(enemyData.tutorial, 'title');
+                tutorialTitle.textContent = tutorial.title;
                 tutorialTitle.style.cssText = `
                     margin: 0 0 12px 0;
                     font-size: 16px;
@@ -406,7 +443,7 @@
                 tutorialDiv.appendChild(tutorialTitle);
 
                 const tutorialContent = document.createElement('div');
-                tutorialContent.innerHTML = this.getLocalizedField(enemyData.tutorial, 'content').replace(/\n/g, '<br>');
+                tutorialContent.innerHTML = tutorial.content.replace(/\n/g, '<br>');
                 tutorialContent.style.cssText = `
                     font-size: 14px;
                     color: #ccc;
@@ -450,7 +487,7 @@
                             color: #fff;
                         `;
                         const levelText = enemy.level !== null && enemy.level !== undefined && enemy.level !== ''
-                            ? ` (Lv.${enemy.level})` : '';
+                            ? ` (${lang === 'es' ? 'Niv. ' : 'Lv.'}${enemy.level})` : '';
                         nameSpan.textContent = `${this.getLocalizedField(enemy, 'name')}${levelText}`;
                         infoRow.appendChild(nameSpan);
 
@@ -460,7 +497,7 @@
                             color: #ccc;
                         `;
                         if (enemy.stat?.HP !== null && enemy.stat?.HP !== undefined && enemy.stat.HP !== '' && Number.isFinite(Number(enemy.stat.HP))) {
-                            hpSpan.textContent = `HP: ${Math.round(enemy.stat.HP).toLocaleString()}`;
+                            hpSpan.textContent = `${lang === 'es' ? 'PS' : 'HP'}: ${Math.round(enemy.stat.HP).toLocaleString(lang === 'es' ? 'es' : undefined)}`;
                             infoRow.appendChild(hpSpan);
                         }
 
@@ -511,15 +548,18 @@
             overlay.appendChild(modal);
 
             // 이벤트 핸들러
-            closeBtn.onclick = () => document.body.removeChild(overlay);
+            closeBtn.onclick = () => overlay.close();
             overlay.onclick = (e) => {
                 if (e.target === overlay) {
-                    document.body.removeChild(overlay);
+                    overlay.close();
                 }
             };
 
             // 모달 표시
+            overlay.addEventListener('keydown', event => event.stopPropagation());
+            overlay.addEventListener('close', () => overlay.remove(), { once: true });
             document.body.appendChild(overlay);
+            overlay.showModal();
         },
 
         // 모든 적의 레벨이 1인지 확인

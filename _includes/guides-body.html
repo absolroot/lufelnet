@@ -4,20 +4,20 @@
     var path = String(window.location.pathname || '/');
     var lowerPath = path.toLowerCase();
 
-    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn)(\/|$)/);
+    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     var pathLang = pathLangMatch ? pathLangMatch[1] : '';
     var queryLang = String(params.get('lang') || '').toLowerCase();
     var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn'].indexOf(queryLang) !== -1 ? queryLang : '');
 
     var isLegacyRoot = /^\/article\/?$/.test(lowerPath);
-    var isCanonicalPath = /^\/(kr|en|jp|cn)\/article\/?$/.test(lowerPath);
+    var isCanonicalPath = /^\/(kr|en|jp|cn|es)\/article\/?$/.test(lowerPath);
 
     if (isLegacyRoot && effectiveLang) {
         window.__SEO_PATH_LANG__ = effectiveLang;
         params.delete('lang');
         params.delete('v');
         var remainingLegacy = params.toString();
-        history.replaceState(null, '', '/' + effectiveLang + '/article/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', '/' + effectiveLang + '/article/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -28,7 +28,7 @@
         params.delete('v');
         var remainingCanonical = params.toString();
         if (before !== remainingCanonical) {
-            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -36,11 +36,11 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/article/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/article/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -50,7 +50,7 @@
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <link rel="stylesheet" href="/apps/guides/guides.css?h={{ site.data.asset_versions.files['/apps/guides/guides.css'] }}">
-{% assign guide_card_files = 'categories.json,home-guides.json,guides-list.json,search-kr.json,search-en.json,search-jp.json,search-cn.json' | split: ',' %}
+{% assign guide_card_files = 'categories.json,home-guides.json,guides-list.json,search-kr.json,search-en.json,search-jp.json,search-cn.json,search-es.json' | split: ',' %}
 <script>
 window.guideAssetHashes = {
 {% for name in guide_card_files %}{% assign key = '/apps/guides/data/' | append: name %}{{ name | jsonify }}: {{ site.data.asset_versions.files[key] | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}
@@ -63,7 +63,7 @@ window.guideAssetHashes = {
     <div class="header-container header-container--with-ad">
         <div class="header-title page-entrance-part">
             <div class="navigation-path">
-                <a href="/" id="nav-home" data-i18n="nav.home">-</a>
+                <a href="{% if page.language == 'es' %}/es/{% else %}/{% endif %}" id="nav-home" data-i18n="nav.home">-</a>
                 <span class="separator">/</span>
                 <span class="current-page" id="nav-current" data-i18n="navCurrent">-</span>
             </div>
@@ -82,7 +82,7 @@ window.guideAssetHashes = {
 <script defer src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>
 <script>
     function detectArticleLang() {
-        const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)(\/|$)/i);
+        const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn|es)(\/|$)/i);
         if (pathMatch) {
             return pathMatch[1].toLowerCase();
         }
@@ -111,6 +111,7 @@ window.guideAssetHashes = {
     }
 
     function applyArticleSeoMeta(lang) {
+        if (lang === 'es') return;
         if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
             window.SeoEngine.setContextHint({
                 domain: 'guides',
@@ -125,7 +126,7 @@ window.guideAssetHashes = {
             return;
         }
         const baseUrl = 'https://lufel.net';
-        const isPathLang = /^\/(kr|en|jp|cn)(\/|$)/i.test(window.location.pathname);
+        const isPathLang = /^\/(kr|en|jp|cn|es)(\/|$)/i.test(window.location.pathname);
         const currentUrl = isPathLang ? `${baseUrl}/${lang}/article/` : `${baseUrl}/article/`;
         const locale = lang === 'jp' ? 'ja_JP' : lang === 'en' ? 'en_US' : lang === 'cn' ? 'zh_CN' : 'ko_KR';
 

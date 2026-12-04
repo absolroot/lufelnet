@@ -1,9 +1,32 @@
 <!DOCTYPE html>
-<html lang="{% if page.language == 'kr' %}ko{% elsif page.language == 'jp' %}ja{% elsif page.language == 'cn' %}zh-CN{% else %}en{% endif %}" class="i18n-loading">
+{% assign source_folder = page.path | split: '/' | first %}
+{% if source_folder == 'apps' %}
+  {% assign localized_path = page.url | prepend: '/es' %}
+  {% assign localized_landing = site.pages | where: 'url', localized_path | first %}
+{% endif %}
+<html lang="{% if page.language == 'kr' %}ko{% elsif page.language == 'jp' %}ja{% elsif page.language == 'cn' %}zh-CN{% elsif page.language == 'es' %}es{% else %}en{% endif %}" class="i18n-loading">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {% if localized_landing.language == 'es' %}
+  <script>
+    (() => {
+      const target = new URL(location.href);
+      const requested = target.searchParams.get('lang');
+      let saved;
+      try {
+        saved = localStorage.getItem('preferredDisplayLanguage') || localStorage.getItem('preferredLanguage') || localStorage.getItem('preferred_language');
+      } catch (_) {}
+      const preferred = requested || saved || navigator.language;
+      if (!/^es(?:-|$)/i.test(preferred || '')) return;
+      target.pathname = {{ localized_landing.url | prepend: site.baseurl | jsonify }};
+      target.searchParams.delete('lang');
+      target.searchParams.delete('v');
+      location.replace(target.href);
+    })();
+  </script>
+  {% endif %}
   {% if page.character_kr_name %}
   <script>
     (function () {
@@ -26,15 +49,18 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet"></noscript>
   {% if page.language == 'jp' %}
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
   {% endif %}
   {% assign page_path_for_fonts = page.permalink | default: page.url | downcase %}
   {% if page_path_for_fonts contains 'revelation-setting' %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700&display=swap" rel="stylesheet"></noscript>
   {% endif %}
 
 
@@ -62,6 +88,14 @@
   <link rel="canonical" id="canonical-link" href="{{ site.url }}{{ current_url }}{{ canonical_params }}" />
 
 
+
+  {% if page.spanish_alternate and page.alternate_urls %}
+    {% for alt in page.alternate_urls %}
+      {% if forloop.first %}{% assign first_alternate = alt[1] %}{% endif %}
+      <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
+    {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls.ko | default: first_alternate }}" />
+  {% endif %}
 
   <!-- 페이지별 메타태그 (frontmatter에서 설정 가능) -->
   {% if page.description %}
@@ -96,6 +130,8 @@
   <meta property="og:locale" content="zh_CN">
   {% elsif page.language == 'jp' %}
   <meta property="og:locale" content="ja_JP">
+  {% elsif page.language == 'es' %}
+  <meta property="og:locale" content="es_ES">
   {% else %}
   <meta property="og:locale" content="en_US">
   {% endif %}
@@ -259,7 +295,7 @@
 
     // SEO path-lang flag: permalink이 /{lang}/ 로 시작하면 path 기반 언어 페이지
     {% assign _seg1 = page.url | remove_first: '/' | split: '/' | first %}
-    {% if _seg1 == 'kr' or _seg1 == 'en' or _seg1 == 'jp' or _seg1 == 'cn' %}
+    {% if _seg1 == 'kr' or _seg1 == 'en' or _seg1 == 'jp' or _seg1 == 'cn' or page.language == 'es' %}
     var __SEO_PATH_LANG__ = '{{ _seg1 }}';
     {% endif %}
 
@@ -323,18 +359,26 @@
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/nav.css?h={{ site.data.asset_versions.files['/assets/css/default/nav.css'] }}">
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/version-update.css?h={{ site.data.asset_versions.files['/assets/css/default/version-update.css'] }}">
   <script src="{{ site.baseurl }}/assets/js/responsive-images.js?h={{ site.data.asset_versions.files['/assets/js/responsive-images.js'] }}"></script>
+  {% if page.language == 'es' %}{% include spanish-i18n.html %}{% endif %}
   <script src="{{ site.baseurl }}/assets/js/language-router.js?h={{ site.data.asset_versions.files['/assets/js/language-router.js'] }}"></script>
   <script src="{{ site.baseurl }}/i18n/service/i18n-service.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-service.js'] }}"></script>
   <script src="{{ site.baseurl }}/i18n/service/i18n-compat.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-compat.js'] }}"></script>
-  <script defer src="{{ site.baseurl }}/assets/js/character/character-data-utils.js?h={{ site.data.asset_versions.files['/assets/js/character/character-data-utils.js'] }}"></script>
+  <script defer src="{{ site.baseurl }}/assets/js/share/share-hub.js?h={{ site.data.asset_versions.files['/assets/js/share/share-hub.js'] }}"></script>
+  <script defer src="{{ site.baseurl }}/assets/js/character/character-data-utils.js?h={{ site.data.asset_versions.files['/assets/js/character/character-data-utils.js'] }}"
+    data-kr-src="{{ site.baseurl }}/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}"
+    data-global-src="{{ site.baseurl }}/data/character_info_glb.js?h={{ site.data.asset_versions.files['/data/character_info_glb.js'] }}"></script>
   <!-- <script src="{{ site.baseurl }}/assets/js/april-fools.js?h={{ site.data.asset_versions.files['/assets/js/april-fools.js'] }}&af=20260331-7"></script> -->
+  <script defer src="{{ site.baseurl }}/assets/js/gsap-loader.js?h={{ site.data.asset_versions.files['/assets/js/gsap-loader.js'] }}" data-gsap-src="{{ site.baseurl }}/assets/js/gsap.min.js?h={{ site.data.asset_versions.files['/assets/js/gsap.min.js'] }}"></script>
   <script src="{{ site.baseurl }}/assets/js/nav.js?h={{ site.data.asset_versions.files['/assets/js/nav.js'] }}"></script>
   <script defer src="{{ site.baseurl }}/assets/js/disclosure-motion.js?h={{ site.data.asset_versions.files['/assets/js/disclosure-motion.js'] }}"></script>
   <script defer src="{{ site.baseurl }}/assets/js/allowlist-guide.js?h={{ site.data.asset_versions.files['/assets/js/allowlist-guide.js'] }}"></script>
   <script defer src="{{ site.baseurl }}/assets/js/top_button.js?h={{ site.data.asset_versions.files['/assets/js/top_button.js'] }}"></script>
+  {% unless page.language == 'es' %}
   <script src="{{ site.baseurl }}/assets/js/seo/context-resolver.js?h={{ site.data.asset_versions.files['/assets/js/seo/context-resolver.js'] }}"></script>
   <script src="{{ site.baseurl }}/assets/js/seo/url-normalizer.js?h={{ site.data.asset_versions.files['/assets/js/seo/url-normalizer.js'] }}"></script>
   <script src="{{ site.baseurl }}/assets/js/seo/engine.js?h={{ site.data.asset_versions.files['/assets/js/seo/engine.js'] }}"></script>
+
+  {% endunless %}
 
   {% for css_file in page.custom_css %}
   {% capture css_asset_path %}/assets/css/{{ css_file }}.css{% endcapture %}
@@ -346,6 +390,7 @@
   <script>
     window.__CONFIG_TOOLTIP_URLS__ = {
       {% assign tooltip_langs = 'kr,en,jp,cn' | split: ',' %}
+      {% if page.language == 'es' %}{% assign tooltip_langs = 'es' | split: ',' %}{% endif %}
       {% for tooltip_lang in tooltip_langs %}
       {% capture tooltip_pack %}/data/tooltips/{{ tooltip_lang }}.json{% endcapture %}
       '{{ tooltip_lang }}': '{{ site.baseurl }}{{ tooltip_pack }}?h={{ site.data.asset_versions.files[tooltip_pack] }}'{% unless forloop.last %},{% endunless %}
@@ -357,7 +402,9 @@
   {% for js_file in page.custom_js %}
   {% capture js_asset_path %}/assets/js/{{ js_file }}.js{% endcapture %}
   {% assign js_asset_hash = site.data.asset_versions.files[js_asset_path] %}
-  <script src="{{ site.baseurl }}{{ js_asset_path }}?h={{ js_asset_hash }}"></script>
+  <script src="{{ site.baseurl }}{{ js_asset_path }}?h={{ js_asset_hash }}"{% if js_file == 'character/character-list' %}
+    data-kr-src="{{ site.baseurl }}/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}"
+    data-global-src="{{ site.baseurl }}/data/character_info_glb.js?h={{ site.data.asset_versions.files['/data/character_info_glb.js'] }}"{% endif %}></script>
   {% endfor %}
 
   {% for data_file in page.custom_data %}
@@ -375,6 +422,9 @@
     {% endif %}
     {% assign data_asset_hash = site.data.asset_versions.files[data_asset_path] %}
   <script src="{{ site.baseurl }}{{ data_asset_path | escape }}?h={{ data_asset_hash }}"></script>
+  {% if page.language == 'es' and data_asset_path == '/data/kr/wonder/skills.js' %}
+  <script src="{{ site.baseurl }}/data/es/wonder/skills.js?h={{ site.data.asset_versions.files['/data/es/wonder/skills.js'] }}"></script>
+  {% endif %}
   {% endif %}
   {% endfor %}
 
@@ -435,11 +485,11 @@
     {% endif %}
     <div class="footer-container">
     <div class="footer-text">
-      <p id="footer-disclaimer" data-i18n="footer.disclaimer">{{ site.data.i18n[page.lang].footer_disclaimer }}</p>
-      <p><span id="footer-contact">✉️ contact : superphil722@gmail.com　💬 <a href="https://discord.gg/8S8pnv2MsH"
+      <p id="footer-disclaimer" data-i18n="footer.disclaimer">{% if page.language == 'es' %}LufelNet es una web independiente de guías de Persona 5: The Phantom X. Las marcas y los derechos de autor de los contenidos y materiales del juego pertenecen a SEGA, ATLUS y Perfect World Games.{% else %}{{ site.data.i18n[page.lang].footer_disclaimer }}{% endif %}</p>
+      <p><span id="footer-contact">{% if page.language == 'es' %}✉️ Contacto ·{% else %}✉️ contact :{% endif %} superphil722@gmail.com　💬 <a href="https://discord.gg/8S8pnv2MsH"
             target="_blank" class="discord-link">Discord</a>　@AbsolRoot　<a id="footer-privacy-link"
-            class="privacy-link" href="{{ site.baseurl }}/privacy.html">{% if page.language == 'kr' or page.lang == 'kr' %}개인정보처리방침{% elsif page.language == 'jp' or page.lang == 'jp' %}プライバシーポリシー{% elsif page.language == 'cn' or page.lang == 'cn' %}隐私政策{% else %}Privacy Policy{% endif %}</a>　<a href="/about/"
-            class="discord-link">{% if page.language == 'kr' or page.lang == 'kr' %}사이트 지원{% elsif page.language == 'cn' or page.lang == 'cn' %}支持网站{% else %}Support{% endif %}</a></span></p>
+            class="privacy-link" href="{{ site.baseurl }}{% if page.language == 'es' %}/es/privacy/{% else %}/privacy.html{% endif %}">{% if page.language == 'kr' or page.lang == 'kr' %}개인정보처리방침{% elsif page.language == 'jp' or page.lang == 'jp' %}プライバシーポリシー{% elsif page.language == 'cn' or page.lang == 'cn' %}隐私政策{% elsif page.language == 'es' %}Privacidad{% else %}Privacy Policy{% endif %}</a>　<a href="{% if page.language == 'es' %}{{ site.baseurl }}/es/about/{% else %}/about/{% endif %}"
+            class="discord-link">{% if page.language == 'kr' or page.lang == 'kr' %}사이트 지원{% elsif page.language == 'cn' or page.lang == 'cn' %}支持网站{% elsif page.language == 'es' %}Apoyo{% else %}Support{% endif %}</a></span></p>
       <div id="privacy-controls" class="footer-legal-links">
         <span data-ccpa-link="1"></span>
         <div id="ncmp-consent-link"></div>
@@ -533,13 +583,6 @@
         window.location.reload();
       });
 
-      // 강력 새로고침 시 Service Worker 캐시 우회
-      window.addEventListener('beforeunload', () => {
-        if (navigator.serviceWorker.controller) {
-          // 강력 새로고침 감지를 위해 메시지 전송
-          navigator.serviceWorker.controller.postMessage({ type: 'SKIP_CACHE' });
-        }
-      });
     }
 
     // PWA 설치 프롬프트
@@ -550,7 +593,8 @@
     const dismissBtn = document.getElementById('pwa-dismiss-btn');
 
     // 현재 언어 감지 함수
-    function getCurrentLanguage() {
+    function getPwaDisplayLanguage() {
+      if (window.__LUFEL_SPANISH_PAGE__) return 'es';
       const urlParams = new URLSearchParams(window.location.search);
       const urlLang = urlParams.get('lang');
 
@@ -567,8 +611,16 @@
       return 'en'; // 기본값은 영어
     }
 
+    if (typeof window.getCurrentLanguage !== 'function') window.getCurrentLanguage = getPwaDisplayLanguage;
+
     // PWA 설치 프롬프트 다국어 텍스트
     const pwaInstallTexts = {
+      es: {
+        message: 'Añade LufelNet a la pantalla de inicio.',
+        install: 'Instalar',
+        later: 'Más tarde',
+        alert: 'Para instalar LufelNet, usa el botón de instalación de la barra de direcciones o el menú del navegador.'
+      },
       kr: {
         message: '홈 화면에 추가하여 더 빠르게 접속하세요',
         install: '설치',
@@ -597,7 +649,7 @@
 
     // 프롬프트 텍스트 업데이트
     function updatePWAInstallTexts() {
-      const lang = getCurrentLanguage();
+      const lang = getPwaDisplayLanguage();
       const texts = pwaInstallTexts[lang] || pwaInstallTexts.en;
 
       if (installMessage) {
@@ -615,9 +667,9 @@
     updatePWAInstallTexts();
 
     // 언어 변경 감지 (URL 파라미터 변경 등)
-    let lastLang = getCurrentLanguage();
+    let lastLang = getPwaDisplayLanguage();
     setInterval(() => {
-      const currentLang = getCurrentLanguage();
+      const currentLang = getPwaDisplayLanguage();
       if (currentLang !== lastLang) {
         lastLang = currentLang;
         updatePWAInstallTexts();
@@ -676,13 +728,13 @@
           } catch (error) {
             console.error('[PWA] 설치 프롬프트 오류:', error);
             // 프롬프트가 실패하면 주소창 아이콘 사용 안내
-            const lang = getCurrentLanguage();
+            const lang = getPwaDisplayLanguage();
             const texts = pwaInstallTexts[lang] || pwaInstallTexts.en;
             alert(texts.alert);
           }
         } else {
           // deferredPrompt가 없으면 수동 설치 안내
-          const lang = getCurrentLanguage();
+          const lang = getPwaDisplayLanguage();
           const texts = pwaInstallTexts[lang] || pwaInstallTexts.en;
           alert(texts.alert);
         }

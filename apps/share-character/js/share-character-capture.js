@@ -336,7 +336,7 @@
         const d = normalizeDependencies(deps);
 
         function buildFileName() {
-            const lang = sanitizeFileToken(d.state.lang || 'kr');
+            const lang = sanitizeFileToken(window.__LUFEL_SPANISH_PAGE__ ? 'es' : d.state.lang || 'kr');
             return `roster-share_${lang}_${Date.now()}.png`;
         }
 

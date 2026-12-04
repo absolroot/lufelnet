@@ -1,0 +1,88 @@
+{
+  "role": "Atacante de daño continuo con HIGHLIGHT",
+  "review": {
+    "review": "Ichigo es una atacante de un solo objetivo. Aplica Mal de Amor, un efecto de daño continuo de Maldición, con sus habilidades 1 y 2. Cuando llega al máximo de acumulaciones, **usa la tercera habilidad para renovar su duración e infligir mucho daño**. Su **HIGHLIGHT** activa el daño de las acumulaciones y permite que Mal de Amor aseste golpes críticos.\n\nEl daño de Mal de Amor se activa al final del turno enemigo y también se puede activar con el HIGHLIGHT. Cada acumulación toma en cuenta las mejoras que **Ichigo tenía al aplicarla**. Al renovar las acumulaciones con la tercera habilidad, pasan a contar las mejoras que tenga en ese momento. El daño continuo no cuenta como habilidad de Persona ni como Resonancia, así que Stable Domain no lo potencia. El multiplicador crítico solo se aplica a los golpes críticos.\n\nLa perforación de Ichigo no se aplica al daño continuo del final del turno enemigo. Por eso la reducción de Defensa resulta especialmente valiosa.\n\n| Fuente de daño | Ataque / multiplicador de daño | Probabilidad / multiplicador crítico | Reducción de Defensa | Perforación |\n|---|---|---|---|---|\n| Habilidades 1, 2 y 3 | Sí | Sí | Sí | Sí |\n| Aplicar o renovar Mal de Amor | Sí | — | Sí | — |\n| Mal de Amor ×2 con HIGHLIGHT | — | Al activarse | — | — |\n| Daño continuo activado con HIGHLIGHT | — | — | — | Sin confirmar |\n| Mal de Amor al final del turno | — | Al activarse | — | — |\n| Daño base del HIGHLIGHT | Sí | — | Sí | Sí |\n\nTodavía no se ha confirmado si la perforación se aplica al daño continuo que activa el HIGHLIGHT. El **aumento de daño continuo** de Ichigo se calcula como un multiplicador independiente. El de Nian Shou, disponible antes que Ichigo, se suma a las bonificaciones de daño convencionales.",
+    "pros": [
+      "Su daño continuo escala con el Ataque y resulta eficaz incluso contra jefes que reducen el daño basado en PS.",
+      "Su tercera habilidad y su HIGHLIGHT infligen mucho daño."
+    ],
+    "cons": [
+      "Necesita más preparación cuando la primera habilidad no puede golpear a varios enemigos."
+    ]
+  },
+  "ritual": {
+    "r2_detail": "Al inicio del combate, obtiene 1 acumulación de Cadenas de Amor. El máximo aumenta a 5. Con 4 acumulaciones, el daño crítico aumenta un 36%. Con 5, la primera vez que Ichigo reciba daño letal, sobrevive con 1 PS, entra en un estado especial y obtiene 4 acumulaciones de El poder del amor. Al final del turno de cada aliado consume 1. Cuando se agotan, Ichigo queda fuera de combate.",
+    "r0_detail": "La primera vez que Ichigo active Mariposa Vorpal, obtiene 1 carga de Cadenas de Amor. Además, cada vez que active su HIGHLIGHT, obtiene 1 carga de Cadenas de Amor. Las Cadenas de Amor se acumulan hasta 3 veces.\nObtén los siguientes efectos según las cargas de Cadenas de Amor:\n1: Por cada carga de Mal de Amor aplicada, aumenta un 4% el daño que recibe el objetivo.\n2: +15% de probabilidad de crítico. Además, el daño de todas las habilidades de Ichigo cuenta como daño continuo.\n3: El daño continuo aumenta un 25%.",
+    "r1_detail": "Por cada carga de Mal de Amor aplicada, la Defensa del objetivo disminuye un 3%.\nAdemás, cada vez que se use una habilidad, aplica 1 carga extra de Mal de Amor al objetivo.",
+    "r3_detail": "Aumenta en 3 el nivel de las habilidades Mi Amado Príncipe y Tácticas de Ladrón.",
+    "r4_detail": "HIGHLIGHT mejorado: Cada vez que se active su HIGHLIGHT, aumenta permanentemente el Ataque de Ichigo un 6% (acumulable hasta 5 veces).",
+    "r5_detail": "Aumenta en 3 el nivel de las habilidades Mariposa Vorpal y Rosa Obsesiva.",
+    "r6_detail": "Mal de Amor ahora se acumula hasta 15 veces.\nSegún el total de cargas de Cadenas de Amor, se activan los siguientes efectos:\n1: Tras usar Mariposa Vorpal, la activa 1 vez más contra el objetivo seleccionado.\n2: Tras usar Rosa Obsesiva, la activa 1 vez más contra el objetivo seleccionado.\n3: Tras usar Mi Amado Príncipe, la activa 1 vez más contra el objetivo seleccionado.\n4: Durante su turno, Ichigo puede activar su HIGHLIGHT 1 vez contra el objetivo seleccionado sin consumir la barra (no le afecta su tiempo de recarga).\n(Cada efecto solo se activa una vez por batalla. Si el objetivo es derrotado o la habilidad se anula, refleja o absorbe, el efecto seleccionará a un rival distinto).",
+    "r0": "Solo Mío",
+    "r1": "Latido Palpitante",
+    "r2": "El poder del amor",
+    "r3": "Mi Príncipe por Siempre",
+    "r4": "Verdadera Fuerza de la Doncella",
+    "r5": "Jardín de Devoción",
+    "r6": "Un Mundo Solo Para Nosotros"
+  },
+  "operation": {
+    "note": [
+      "· La probabilidad de crítico base es alta. Ajústala según el equipo.",
+      "· Si hay varios enemigos con pocos PS, repite la primera habilidad para acortar la rotación."
+    ]
+  },
+  "party": {
+    "persona": [
+      {
+        "comment": "El aumento de daño continuo de Vasuki se aplica como un multiplicador independiente."
+      }
+    ],
+    "friends": [
+      {
+        "comment": "Ichigo necesita usar su HIGHLIGHT cuanto antes para aprovechar todos los efectos de A0. Ayaka le permite usarlo con más frecuencia."
+      },
+      {
+        "comment": "Los objetos de Minami potencian el daño continuo mediante un multiplicador independiente."
+      }
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Mariposa Vorpal",
+      "description": "Inflige daño de Maldición a 1 enemigo igual al 129.0%/142.2%/137.0%/150.2% del Ataque e inflige 2 acumulaciones de Mal de Amor. Cuando el objetivo tenga más del 70% de PS restantes, aumenta el daño de la habilidad un 200%. Si esta habilidad derrota a un objetivo, se vuelve a activar (se puede activar consecutivamente)."
+    },
+    "skill2": {
+      "name": "Rosa Obsesiva",
+      "description": "Inflige daño de Maldición a 1 enemigo igual al 106.9%/117.8%/113.4%/124.4% del Ataque e inflige 4 acumulaciones de Mal de Amor."
+    },
+    "skill3": {
+      "name": "Mi Amado Príncipe",
+      "description": "Inflige daño de Maldición a 1 enemigo igual al 254.8%/280.9%/270.4%/296.6% del Ataque + 11.7%/12.9%/12.4%/13.6% por cada acumulación de Mal de Amor. Además, cuando los objetivos tengan 10 o más acumulaciones de Mal de Amor, inflige daño de Maldición adicional igual al 118.7%/130.9%/126.1%/138.2% del Ataque. Tras activar esta habilidad, restablece la duración de las acumulaciones de Mal de Amor."
+    },
+    "skill_highlight": {
+      "name": "Highlight",
+      "description": "HIGHLIGHT: Inflige daño de Maldición a 1 enemigo igual al 457.1%/503.9%/485.2%/532.0% del Ataque, y Mal de Amor puede asestar golpes críticos durante 3 turnos.\nAdemás, activa todos los efectos de daño continuo en el objetivo 1 vez y activa el efecto de Mal de Amor 2 veces más."
+    },
+    "passive1": {
+      "name": "Amor Desbordante",
+      "description": "Por cada acumulación de Cadenas de Amor, aumenta el Ataque de Ichigo un 15.0%."
+    },
+    "passive2": {
+      "name": "Dulzura Fundente Ichi-Go",
+      "description": "Cuando Ichigo esté presente, aumenta el daño continuo del grupo un 15.0%."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Carta de Amor",
+      "skill_name": "Guadaña del Mal de Amor",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nAl activar un HIGHLIGHT, aumenta el daño de Ichigo un 17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4% durante 2 turnos."
+    },
+    "weapon5-1": {
+      "name": "Mi Destino",
+      "skill_name": "Guadaña de la Obsesión",
+      "description": "Aumenta la probabilidad de crítico un 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%.\nCuando Cadenas de Amor tenga 1/2/3 acumulaciones, aumenta el daño de Ichigo un 11.0%/14.2%/14.2%/17.4%/17.4%/20.6%/20.6%/22.0%/28.5%/28.5%/35.0%/35.0%/41.5%/41.5%/34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0%, respectivamente.\nAl activar Mi Amado Príncipe, aumenta el daño crítico un 32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8%."
+    }
+  }
+}

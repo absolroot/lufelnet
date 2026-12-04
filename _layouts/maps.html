@@ -1,20 +1,21 @@
 <!DOCTYPE html>
 {% assign _seg1 = page.url | remove_first: '/' | split: '/' | first %}
-{% if _seg1 == 'kr' or _seg1 == 'en' or _seg1 == 'jp' or _seg1 == 'cn' %}
+{% if _seg1 == 'kr' or _seg1 == 'en' or _seg1 == 'jp' or _seg1 == 'cn' or _seg1 == 'es' %}
 {% assign lang = _seg1 %}
 {% else %}
 {% assign lang = page.url | split: "?" | last | split: "&" | first | replace: "lang=", "" %}
 {% endif %}
-{% unless lang == 'kr' or lang == 'en' or lang == 'jp' or lang == 'cn' %}
+{% unless lang == 'kr' or lang == 'en' or lang == 'jp' or lang == 'cn' or lang == 'es' %}
 {% assign lang = page.language | default: 'kr' %}
 {% endunless %}
-<html lang="{% if lang == 'jp' %}ja{% elsif lang == 'cn' %}zh{% elsif lang == 'en' %}en{% else %}ko{% endif %}">
+<html lang="{% if lang == 'jp' %}ja{% elsif lang == 'cn' %}zh{% elsif lang == 'es' %}es{% elsif lang == 'en' %}en{% else %}ko{% endif %}">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet"></noscript>
 
   <link rel="icon" type="image/x-icon" href="{{ site.baseurl }}/assets/img/favicon/favicon.ico">
   <link rel="icon" type="image/png" href="{{ site.baseurl }}/assets/img/favicon/favicon-96x96.png" sizes="96x96" />
@@ -29,8 +30,8 @@
 
   <link rel="canonical" id="canonical-link" href="{{ site.url }}/{% if lang == 'kr' %}kr{% else %}{{ lang }}{% endif %}/maps/">
   <!-- Open Graph / SNS 공유용 -->
-  <meta id="og-title" property="og:title" content="{% if lang == 'en' %}P5X Maps - Lufelnet{% elsif lang == 'jp' %}P5X マップス - ルフェルネット{% else %}P5X 맵스 - 루페르넷{% endif %}">
-  <meta id="og-description" property="og:description" content="{% if lang == 'en' %}Explore all P5X Palaces and Mementos.{% elsif lang == 'jp' %}P5X マップビューアー{% else %}P5X 맵 뷰어{% endif %}">
+  <meta id="og-title" property="og:title" content="{% if page.title %}{{ page.title | escape }}{% elsif lang == 'en' %}P5X Maps - Lufelnet{% elsif lang == 'jp' %}P5X マップス - ルフェルネット{% else %}P5X 맵스 - 루페르넷{% endif %}">
+  <meta id="og-description" property="og:description" content="{% if page.description %}{{ page.description | escape }}{% elsif lang == 'en' %}Explore all P5X Palaces and Mementos.{% elsif lang == 'jp' %}P5X マップビューアー{% else %}P5X 맵 뷰어{% endif %}">
   <meta property="og:type" content="website">
   <meta id="og-url" property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
   <meta property="og:site_name" content="Lufelnet">
@@ -38,8 +39,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta id="twitter-title" name="twitter:title" content="{% if lang == 'en' %}P5X Maps - Lufelnet{% elsif lang == 'jp' %}P5X マップス - ルフェルネット{% else %}P5X 맵스 - 루페르넷{% endif %}">
-  <meta id="twitter-description" name="twitter:description" content="{% if lang == 'en' %}Explore all P5X Palaces and Mementos.{% elsif lang == 'jp' %}P5X マップビューアー{% else %}P5X 맵 뷰어{% endif %}">
+  <meta id="twitter-title" name="twitter:title" content="{% if page.title %}{{ page.title | escape }}{% elsif lang == 'en' %}P5X Maps - Lufelnet{% elsif lang == 'jp' %}P5X マップス - ルフェルネット{% else %}P5X 맵스 - 루페르넷{% endif %}">
+  <meta id="twitter-description" name="twitter:description" content="{% if page.description %}{{ page.description | escape }}{% elsif lang == 'en' %}Explore all P5X Palaces and Mementos.{% elsif lang == 'jp' %}P5X マップビューアー{% else %}P5X 맵 뷰어{% endif %}">
 
   <script src="{{ site.baseurl }}/assets/js/version-manifest.js?h={{ site.data.asset_versions.files['/assets/js/version-manifest.js'] }}"></script>
   <script src="{{ site.baseurl }}/assets/js/version-runtime.js?h={{ site.data.asset_versions.files['/assets/js/version-runtime.js'] }}"></script>
@@ -78,11 +79,17 @@
   <script data-cfasync="false" async src="https://s.nitropay.com/ads-2620.js"></script>
   <script src="{{ site.baseurl }}/assets/js/nitro-ads.js?h={{ site.data.asset_versions.files['/assets/js/nitro-ads.js'] }}" defer></script>
 
-  {{ content }}
+  {% if page.alternate_urls %}
+{% for alt in page.alternate_urls %}
+<link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] | default: page.alternate_urls.first[1] }}" />
+{% endif %}
 
 </head>
 
 <body>
+  {{ content }}
 </body>
 
 </html>

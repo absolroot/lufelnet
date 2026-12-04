@@ -9,8 +9,8 @@ permalink: /auth/callback
   <div class="auth-box">
     <div class="loading-container">
       <div class="loading-spinner"></div>
-      <h2>인증 처리 중...</h2>
-      <p>잠시만 기다려주세요.</p>
+      <h2 id="auth-progress">인증 처리 중...</h2>
+      <p id="auth-wait">잠시만 기다려주세요.</p>
     </div>
   </div>
 </div>
@@ -98,6 +98,13 @@ body {
 </style>
 
 <script>
+  const callbackLang = sessionStorage.getItem('auth_display_language');
+  if (callbackLang === 'es') {
+    document.documentElement.lang = 'es';
+    document.title = 'Iniciando sesión | LufelNet';
+    document.getElementById('auth-progress').textContent = 'Iniciando sesión…';
+    document.getElementById('auth-wait').textContent = 'Espera un momento.';
+  }
   document.addEventListener('DOMContentLoaded', async () => {
 
     if (window.location.search.includes('lang=')) {
@@ -117,6 +124,7 @@ body {
         localStorage.setItem('user', JSON.stringify(session.user));
   
         const redirectUrl = sessionStorage.getItem('auth_redirect') || '/';
+        sessionStorage.removeItem('auth_display_language');
         sessionStorage.removeItem('auth_redirect');
         window.location.href = redirectUrl;
       }
@@ -130,7 +138,8 @@ body {
       console.log('이미 로그인된 상태:', data.session.user);
       localStorage.setItem('user', JSON.stringify(data.session.user));
       const redirectUrl = sessionStorage.getItem('auth_redirect') || '/';
-      sessionStorage.removeItem('auth_redirect');
+      sessionStorage.removeItem('auth_display_language');
+        sessionStorage.removeItem('auth_redirect');
       window.location.href = redirectUrl;
     }
   });

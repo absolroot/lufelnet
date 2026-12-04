@@ -5,35 +5,39 @@
     var path = String(window.location.pathname || '/');
     var lowerPath = path.toLowerCase();
 
-    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn)(\/|$)/);
+    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     var pathLang = pathLangMatch ? pathLangMatch[1] : '';
     var queryLang = String(params.get('lang') || '').toLowerCase();
     var preferredLang = '';
 
     if (pathLang) {
         preferredLang = pathLang;
-    } else if (['kr', 'en', 'jp', 'cn'].indexOf(queryLang) !== -1) {
+    } else if (['kr', 'en', 'jp', 'cn', 'es'].indexOf(queryLang) !== -1) {
         preferredLang = queryLang;
     } else {
         try {
-            preferredLang = String(localStorage.getItem('preferredLanguage') || '').toLowerCase();
+            preferredLang = String(localStorage.getItem('preferredDisplayLanguage') || localStorage.getItem('preferredLanguage') || '').toLowerCase();
         } catch (_) {
             preferredLang = '';
         }
-        if (['kr', 'en', 'jp', 'cn'].indexOf(preferredLang) === -1) {
+        if (['kr', 'en', 'jp', 'cn', 'es'].indexOf(preferredLang) === -1) {
             preferredLang = 'kr';
         }
     }
 
     var isLegacyRoot = /^\/share\/character\/?$/.test(lowerPath);
-    var isCanonicalPath = /^\/(kr|en|jp|cn)\/share\/character\/?$/.test(lowerPath);
+    var isCanonicalPath = /^\/(kr|en|jp|cn|es)\/share\/character\/?$/.test(lowerPath);
 
     if (isLegacyRoot) {
         window.__SEO_PATH_LANG__ = preferredLang;
         params.delete('lang');
         params.delete('v');
         var legacyRemaining = params.toString();
-        history.replaceState(null, '', '/' + preferredLang + '/share/character/' + (legacyRemaining ? '?' + legacyRemaining : ''));
+        if (preferredLang === 'es') {
+            location.replace('/es/share/character/' + (legacyRemaining ? '?' + legacyRemaining : '') + location.hash);
+            return;
+        }
+        history.replaceState(null, '', '/' + preferredLang + '/share/character/' + (legacyRemaining ? '?' + legacyRemaining : '') + location.hash);
         return;
     }
 
@@ -45,17 +49,17 @@
         var canonicalRemaining = params.toString();
         var canonicalPath = '/' + pathLang + '/share/character/';
         if (path !== canonicalPath || before !== canonicalRemaining) {
-            history.replaceState(null, '', canonicalPath + (canonicalRemaining ? '?' + canonicalRemaining : ''));
+            history.replaceState(null, '', canonicalPath + (canonicalRemaining ? '?' + canonicalRemaining : '') + location.hash);
         }
     }
 })();
 </script>
-{% if page.alternate_urls %}
+{% unless page.spanish_alternate %}{% if page.alternate_urls %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] | default: page.alternate_urls.first[1] }}" />
-{% endif %}
+{% endif %}{% endunless %}
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/character.css?h={{ site.data.asset_versions.files['/assets/css/character.css'] }}">
@@ -64,7 +68,7 @@
 
 <div class="main-wrapper sc-page">
     <div class="navigation-path page-entrance-part">
-        <a href="{{ site.baseurl }}/" data-i18n="nav_home">Home</a>
+        <a href="{{ site.baseurl }}/{% if page.language == 'es' %}es/{% endif %}" data-i18n="nav_home">Home</a>
         <span class="separator">/</span>
         <span class="current-page" data-i18n="nav_current">Share</span>
     </div>
@@ -75,7 +79,7 @@
             <p class="sc-page-description" data-i18n="page_description">Share your character roster with awareness and weapon progress.</p>
         </div>
         <div class="sc-header-side">
-            <div class="character-page-tabs" role="tablist" aria-label="Share tabs">
+            <div class="character-page-tabs" role="tablist" aria-label="{% if page.language == 'es' %}Opciones para compartir{% else %}Share tabs{% endif %}">
                 <a id="scShareCharacterTab" class="character-page-tab active" role="tab" data-i18n="nav_share_character" href="/share/character/">Character</a>
                 <a id="scShareRevelationTab" class="character-page-tab" role="tab" data-i18n="nav_share_revelation" href="/share/revelation/">Revelation <span id="scShareRevelationTabNote" class="character-page-tab-note" hidden></span></a>
             </div>
@@ -316,7 +320,6 @@
 <div id="scToastHost" class="sc-toast-host" aria-live="polite" aria-atomic="true"></div>
 
 <script defer src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>
-<script src="{{ site.baseurl }}/assets/js/share/share-hub.js?h={{ site.data.asset_versions.files['/assets/js/share/share-hub.js'] }}"></script>
 <script defer src="{{ site.baseurl }}/assets/js/capture-library.js?h={{ site.data.asset_versions.files['/assets/js/capture-library.js'] }}"></script>
 <script src="{{ site.baseurl }}/apps/share-character/js/share-character-capture.js?h={{ site.data.asset_versions.files['/apps/share-character/js/share-character-capture.js'] }}"></script>
 <script src="{{ site.baseurl }}/apps/share-character/js/share-character-share-backup.js?h={{ site.data.asset_versions.files['/apps/share-character/js/share-character-share-backup.js'] }}"></script>

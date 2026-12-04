@@ -12,7 +12,7 @@ export function handlePersonaRouting() {
 
     const resolvePathSlug = () => {
         const path = String(window.location.pathname || '');
-        const match = path.match(/^\/(?:kr|en|jp|cn)\/persona\/([^/]+)\/?$/i);
+        const match = path.match(/^\/(?:kr|en|jp|cn|es)\/persona\/([^/]+)\/?$/i);
         if (!match) return '';
         return normalizeToken(safeDecode(match[1]));
     };
@@ -60,8 +60,8 @@ export function handlePersonaRouting() {
             const key = keys[i];
             const persona = source[key] || {};
             if (key.toLowerCase() === lowered) return key;
-            if (String(persona.name_en || '').toLowerCase() === lowered) return key;
-            if (String(persona.name_jp || '').toLowerCase() === lowered) return key;
+            if ([persona.name_en, persona.name_jp, persona.name_es, persona.name_cn, window.personaSpanishNames?.[key]]
+                .some(name => name && name.toLowerCase() === lowered)) return key;
         }
         return '';
     };
@@ -77,7 +77,7 @@ export function handlePersonaRouting() {
             normalizeToken(urlParams.get('persona')),
             normalizeToken(urlParams.get('name')),
             resolvePathSlug(),
-            seoEntity,
+            /\/persona\/?$/.test(location.pathname) ? '' : seoEntity,
             normalizeToken(window.__PERSONA_DEFAULT)
         ].filter(Boolean);
 
@@ -191,3 +191,13 @@ export function handlePersonaRouting() {
         }
     };
 }
+
+window.addEventListener('popstate', () => {
+    const url = new URL(location.href);
+    if (/\/persona\/[^/]+\/?$/.test(url.pathname) || url.searchParams.has('persona') || url.searchParams.has('name')) {
+        handlePersonaRouting();
+    } else if (window.__LAST_ROUTED_PERSONA__) {
+        // Restore the list document and its own language links.
+        location.reload();
+    }
+});

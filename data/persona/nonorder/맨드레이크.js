@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["맨드레이크"] = {
+  "es_detail_ready": true,
   "id": "163",
   "key": "맨드레이크",
   "name": "맨드레이크",
   "name_en": "Mandrake",
+  "name_es": "Mandrágora",
   "name_jp": "マンドレイク",
   "grade": "1",
   "star": "2",
@@ -24,9 +26,11 @@ window.personaFiles["맨드레이크"] = {
     {
       "name": "뚫고 나오는 비명",
       "name_en": "Earth-Splitting Wail",
+      "name_es": "Gemido que parte la tierra",
       "name_jp": "地を裂く絶叫",
       "desc": "공격력이 2.9% 증가한다. 전투 시작 시 3턴 동안 공격력이 15% 증가한다.",
       "desc_en": "Increase Attack by 2.9%. At the start of battle, increase Attack by 15%. Lasts for 3 turns.",
+      "desc_es": "Aumenta el Ataque un 2.9%. Al comenzar el combate, el Ataque aumenta otro 15% durante 3 turnos.",
       "desc_jp": "攻撃力が２.９%上昇する。戦闘開始時、３ターンの間、攻撃力が１５%上昇する。",
       "name_cn": "破土而出的尖叫",
       "desc_cn": "攻击力提升2.9%。战斗开始时攻击力提升15%，效果持续3回合。"
@@ -34,9 +38,11 @@ window.personaFiles["맨드레이크"] = {
     {
       "name": "뚫고 나오는 비명Ⅰ",
       "name_en": "Earth-Splitting Wail I",
+      "name_es": "Gemido que parte la tierra I",
       "name_jp": "地を裂く絶叫Ⅰ",
       "desc": "공격력이 2.9% 증가한다. 전투 시작 시 공격력이 3턴 동안 17.5% 증가한다.",
       "desc_en": "Increase Attack by 2.9%. At the start of battle, increase Attack by 17.5%. Lasts for 3 turns.",
+      "desc_es": "Aumenta el Ataque un 2.9%. Al comenzar el combate, el Ataque aumenta otro 17.5% durante 3 turnos.",
       "desc_jp": "攻撃力が２.９%上昇する。戦闘開始時、３ターンの間、攻撃力が１７.５%上昇する。",
       "name_cn": "破土而出的尖叫Ⅰ",
       "desc_cn": "攻击力提升2.9%。战斗开始时攻击力提升17.5%，效果持续3回合。"
@@ -46,9 +52,11 @@ window.personaFiles["맨드레이크"] = {
     {
       "name": "현기증 내성Ⅰ",
       "name_en": "Resist Dizzy I",
+      "name_es": "Resistencia al Mareo I",
       "name_jp": "目眩耐性Ⅰ",
       "desc": "현기증 효과를 받을 시 효과 저항이 8.8% 증가한다.",
       "desc_en": "Increase Dizzy resistance by 8.8%.",
+      "desc_es": "Aumenta la resistencia al Mareo un 8.8%.",
       "desc_jp": "目眩の抵抗率が８.８%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -59,9 +67,11 @@ window.personaFiles["맨드레이크"] = {
     {
       "name": "공격 강화Ⅰ",
       "name_en": "Attack Boost I",
+      "name_es": "Aumento de Ataque I",
       "name_jp": "アタックブースタⅠ",
       "desc": "공격력이 5.8% 증가한다.",
       "desc_en": "Increase Attack by 5.8%.",
+      "desc_es": "Aumenta el Ataque un 5.8%.",
       "desc_jp": "攻撃力が５.８%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -73,9 +83,11 @@ window.personaFiles["맨드레이크"] = {
   "uniqueSkill": {
     "name": "돌격",
     "name_en": "Lunge",
+    "name_es": "Estocada",
     "name_jp": "突撃",
     "desc": "1명의 적에게 공격력 116.4/122.2/128.0%의 물리 속성 대미지를 준다.",
     "desc_en": "Deal Physical damage to 1 foe equal to 116.4/122.2/128.0% of Attack.",
+    "desc_es": "Inflige a un enemigo daño físico equivalente al 116.4/122.2/128.0% del Ataque.",
     "desc_jp": "敵単体に攻撃力116.4/122.2/128.0%の物理属性ダメージを与える。",
     "priority": 0,
     "icon": "물리",
@@ -86,9 +98,11 @@ window.personaFiles["맨드레이크"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "1명의 적에게 공격력 360.0%/385.2%/410.4%의 물리 속성 대미지를 준다.",
     "desc_en": "Deal Physical damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
+    "desc_es": "Inflige a un enemigo daño físico equivalente al 360.0%/385.2%/410.4% del Ataque.",
     "desc_jp": "敵単体に攻撃力360.0%/385.2%/410.4%の物理属性ダメージを与える。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

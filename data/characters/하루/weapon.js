@@ -31,7 +31,7 @@ window.enCharacterWeaponData["하루"] = {
     "health": 1712.28,
     "attack": 607.79,
     "defense": 341.44,
-    "skill_name": "",
+    "skill_name": "Decisive Edge",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nIncrease Attack and ailment accuracy by 3.3%/4.3%/4.3%/5.3%/5.3%/6.3%/6.3% for each foe with a debuff (up to 9.9%/12.9%/12.9%/15.9%/15.9%/18.9%/18.9%)."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["하루"] = {
     "health": 2140.53,
     "attack": 759.73,
     "defense": 427.25,
-    "skill_name": "",
+    "skill_name": "Final Judgment",
     "description": "Increase ailment accuracy by 36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%.\nWhen dealing Psychokinesis damage, if Haru has Target Audience, increase Psychokinesis damage by 24.0%/31.0%/31.0%/38.0%/38.0%/45.0%/45.0%. Also, for each Thoughtful Round gained, increase Attack by 34.0%/43.0%/43.0%/52.0%/52.0%/61.0%/61.0% for 1 turn."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["하루"] = {
     "health": 1712.28,
     "attack": 607.79,
     "defense": 341.44,
-    "skill_name": "",
+    "skill_name": "果断の戦斧",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n弱体状態の敵１体ごとに、攻撃力と状態異常命中が3.3%/4.3%/4.3%/5.3%/5.3%/6.3%/6.3%上昇し、最大で9.9%/12.9%/12.9%/15.9%/15.9%/18.9%/18.9%まで上昇する。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["하루"] = {
     "health": 2140.53,
     "attack": 759.73,
     "defense": 427.25,
-    "skill_name": "",
+    "skill_name": "決断の戦斧",
     "description": "状態異常命中が36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%上昇する。\n念動属性のダメージを与える時、自身が『標的層』を獲得している場合、ダメージが24.0%/31.0%/31.0%/38.0%/38.0%/45.0%/45.0%上昇する。さらに『想いの弾丸』を獲得するごとに、１ターンの間、攻撃力が34.0%/43.0%/43.0%/52.0%/52.0%/61.0%/61.0%上昇する。"
   }
 };

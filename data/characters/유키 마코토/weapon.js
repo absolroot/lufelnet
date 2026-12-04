@@ -31,7 +31,7 @@ window.enCharacterWeaponData["유키 마코토"] = {
     "health": 1728.63,
     "attack": 628.77,
     "defense": 313.75,
-    "skill_name": "Silent Resolve",
+    "skill_name": "Bond of Swordsmanship",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nWhen Makoto grants a buff to an ally, increase party's damage by 8.8%/11.6%/11.6%/14.4%/14.4%/17.2%/17.2%, and also increase Makoto's damage by 8.8%/11.6%/11.6%/14.4%/14.4%/17.2%/17.2% more for 2 turns."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["유키 마코토"] = {
     "health": 2160.41,
     "attack": 786.22,
     "defense": 391.98,
-    "skill_name": "Hour of Reversal",
+    "skill_name": "Radiance of Life",
     "description": "Increase Attack by 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%.\nFor every 3 Moon Phase or Full Moon stacks gained, increase critical rate by 16.3%/21.2%/21.2%/26.1%/26.1%/31.0%/31.0% for 2 turns.\nWhen Makoto deals 4 or more hits of damage with 1 skill or Theurgy, increase that skill or Theurgy's damage by 34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0%."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["유키 마코토"] = {
     "health": 1728.63,
     "attack": 628.77,
     "defense": 313.75,
-    "skill_name": "精粋の意志",
+    "skill_name": "絆の太刀筋",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n自身が味方に強化効果を付与した時、２ターンの間、味方全体の与ダメージが8.8%/11.6%/11.6%/14.4%/14.4%/17.2%/17.2%上昇し、さらに自身の与ダメージが追加で8.8%/11.6%/11.6%/14.4%/14.4%/17.2%/17.2%上昇する。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["유키 마코토"] = {
     "health": 2160.41,
     "attack": 786.22,
     "defense": 391.98,
-    "skill_name": "逆転の瞬間",
+    "skill_name": "生命の輝き",
     "description": "攻撃力が30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%上昇する。\n『ムーンフェイズ』または『フルムーン』を累計で３つ獲得するごとに、２ターンの間、クリティカル率が16.3%/21.2%/21.2%/26.1%/26.1%/31.0%/31.0%上昇する。\n一度のスキル／テウルギア発動で４回以上のダメージを与える時、そのスキル／テウルギアの与ダメージが34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0%上昇する。"
   }
 };

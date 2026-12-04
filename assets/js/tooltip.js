@@ -500,6 +500,7 @@ function bindTooltipElement(el) {
 const skillTooltipRuns = new WeakMap();
 
 function skillTooltipLanguage() {
+    if (window.__LUFEL_SPANISH_PAGE__) return 'es';
     return window.LanguageRouter?.getCurrentLanguage() || window.getCurrentLanguage?.() || 'kr';
 }
 

@@ -11,6 +11,7 @@
     try {
       var u = new URLSearchParams(window.location.search);
       var p = u.get('lang');
+      if (p === 'es' || window.location.pathname.startsWith('/es/')) return 'es';
       if (p === 'en') return 'en';
       if (p === 'jp') return 'jp';
       var path = window.location.pathname || '';
@@ -23,6 +24,39 @@
   var BASE = (typeof window.BASE_URL !== 'undefined') ? window.BASE_URL : '';
 
   var I18N = {
+    es: {
+      cardTitle: 'Calculadora de atributos de Riko',
+      goalLabel: 'Selecciona un objetivo',
+      spRecovery: 'Recuperación de PE',
+      critEffect: 'Daño crítico',
+      charPage: 'Página del personaje',
+      baseStat: 'Atributo base (Nv. 80)',
+      awareness0: 'Conciencia 0',
+      revelationSet: 'Conjunto de Revelación',
+      revelationJin: 'Cielo · Recuperación de PE',
+      revSubMain: 'Secundario · Espacio',
+      revSubSun: 'Secundario · Sol',
+      revSubMoon: 'Secundario · Luna',
+      revSubStar: 'Secundario · Estrella',
+      revSubJin: 'Secundario · Cielo',
+      passive: 'Pasiva',
+      revelationStar: 'Estrella · Daño crítico',
+      myPalace: 'Guarida de los Ladrones',
+      naviPower: 'Mejora del navegante',
+      total: 'Total',
+      goal: 'Objetivo',
+      battleEntry: 'Al entrar en combate',
+      inBattle: 'En combate',
+      weapon: 'Arma exclusiva',
+      cycle: 'Rotación',
+      enhance: 'Forja',
+      goalBtnLV10: 'Nv. 10',
+      goalBtnLV10M: 'Nv. 10 + Imagen 5',
+      goalBtnLV13: 'Nv. 13',
+      goalBtnLV13M: 'Nv. 13 + Imagen 5',
+      spOverWarn: 'Superar el 450,1% solo aporta ventajas al usar la habilidad 3 en turnos consecutivos. En otras rotaciones, prioriza el daño crítico.',
+      mindscape: 'Imagen mental'
+    },
     kr: {
       cardTitle: '리코 권장 스탯 계산기',
       goalLabel: '목표 선택',

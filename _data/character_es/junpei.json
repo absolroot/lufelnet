@@ -1,0 +1,102 @@
+{
+  "battleEntryStats": "· Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 260 / Guarida de los Ladrones Nv. 70: 560 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Defensor para equipos de Fuego",
+  "review": {
+    "review": "Junpei, de Persona 3, protege al equipo y potencia a sus atacantes de Fuego. **En equipos de Fuego, sus bonificaciones ofensivas son excepcionalmente altas para un defensor.**\n\nLa segunda habilidad ofrece una alternativa física, aunque normalmente aporta menos que la primera. La rotación habitual alterna la tercera habilidad con la Teúrgia y la primera habilidad en ciclos de 2 turnos.",
+    "pros": [
+      "Otorga mejoras muy potentes a los atacantes de Fuego.",
+      "Aumenta la supervivencia del equipo."
+    ],
+    "cons": [
+      "Su rendimiento baja considerablemente sin un atacante de Fuego en el equipo."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Golpe abrasador",
+      "description": "Inflige daño de Fuego a un enemigo equivalente al 77.1%/85.0%/81.8%/89.7% de los PS máximos de Junpei. Si el objetivo tiene Clean Hit, consume todas las marcas de ese tipo del campo e inflige daño de Fuego a todos los enemigos equivalente al 38.6%/42.5%/40.9%/44.9% de sus PS máximos. Reduce la Defensa de todos los enemigos un 7.8%/8.6%/8.3%/9.1% durante 2 turnos. La reducción adicional depende de los PS máximos de Junpei (hasta 19520/21520/20720/22720 PS, con un máximo del 31.2%/34.4%/33.2%/36.4%). Además, aumenta el daño de Fuego del equipo un 18.7%/20.7%/19.9%/21.8% durante 2 turnos. La bonificación adicional depende también de sus PS máximos (hasta 19520/21520/20720/22720 PS, con un máximo del 75.0%/82.6%/79.6%/87.2%)."
+    },
+    "skill2": {
+      "name": "Tajo de ala afilada",
+      "description": "Inflige daño Físico a un enemigo equivalente al 41.9%/46.2%/44.4%/48.7% de los PS máximos de Junpei. Si el objetivo tiene Clean Hit, consume todas las marcas del campo y el golpe siempre es crítico. Reduce la Defensa del objetivo un 7.8%/8.6%/8.3%/9.1% durante 2 turnos. La reducción adicional depende de los PS máximos de Junpei (hasta 19520/21520/20720/22720 PS, con un máximo del 31.2%/34.4%/33.2%/36.4%). Aumenta el daño del equipo un 7.8%/8.6%/8.3%/9.1% durante 2 turnos. La bonificación adicional depende de sus PS máximos (hasta 19520/21520/20720/22720 PS, con un máximo del 31.2%/34.4%/33.2%/36.4%)."
+    },
+    "skill3": {
+      "name": "Todas las miradas en mí",
+      "description": "Junpei entra en Center of Attention durante 2 turnos y provoca a todos los enemigos. Aumenta el daño crítico del equipo un 5.9%/6.5%/6.2%/6.8% durante 2 turnos. La bonificación adicional depende de sus PS máximos (hasta 19520/21520/20720/22720 PS, con un máximo del 23.4%/25.8%/24.9%/27.3%). Los aliados de Fuego con rol de atacante en área o asesino reciben un 14.1%/15.5%/14.9%/16.4% adicional de daño crítico durante 2 turnos. Este aumento también depende de sus PS máximos (hasta 19520/21520/20720/22720 PS, con un máximo del 56.2%/62.0%/59.7%/65.4%).\nCenter of Attention: anula el derribo y las dolencias mentales. Junpei recibe el 40% del daño en lugar de sus aliados. Cuando reciben daño que no sea continuo, el daño se reduce según el número de objetivos (1/2/3/4) hasta el 75%/55%/45%/40%, respectivamente. Cuando Junpei recibe daño que no sea continuo, causa Quemadura al atacante. Si pasa 1 turno sin recibir ese tipo de daño y puede activar Batter Up, lo activa."
+    },
+    "skill_highlight": {
+      "name": "Ráfaga incisiva",
+      "description": "Requiere 140 puntos de Teúrgia. Inflige daño Físico a un enemigo equivalente al 138.3%/152.5%/146.8%/161.0% de los PS máximos de Junpei y elimina 4 puntos de derribo independientemente de la afinidad. Si derriba al objetivo, los puntos de derribo sobrantes reducen los de los demás enemigos. Este efecto no se activa si el objetivo es derrotado.\nOtorga Voltage Up a todo el equipo durante 4 turnos. El aumento de Ataque depende de los PS máximos de Junpei (hasta 19520/21520/20720/22720 PS, con un máximo del 19.5%/21.5%/20.7%/22.7%). El aumento de daño crítico también depende de sus PS máximos (hasta 19520/21520/20720/22720 PS, con un máximo del 14.6%/16.1%/15.5%/17.0%). Se acumula hasta 2 veces. Si al inicio del combate hay un aliado de Fuego con rol de atacante en área o asesino, el medidor de Teúrgia de Junpei se carga al doble de velocidad."
+    },
+    "skill_support": {
+      "name": "Asistencia",
+      "description": "Otorga a todos los aliados un escudo equivalente al 10% de los PS máximos de Junpei durante 3 turnos."
+    },
+    "passive1": {
+      "name": "Ardor intenso",
+      "description": "Mientras Junpei esté presente, el Ataque del equipo aumenta un 30.0%. Si al inicio del combate hay un aliado de Fuego con rol de atacante en área o asesino, el daño del equipo aumenta un 12.0%."
+    },
+    "passive2": {
+      "name": "Justicia inspiradora",
+      "description": "Al final de su acción, Junpei recupera un 6.0% de sus PS. Si algún aliado queda por debajo del 30% de sus PS, Junpei cura a todo el equipo en una cantidad equivalente al 6.0% de sus PS máximos. Puede activar esta curación cada vez que usa la tercera habilidad."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Espada de elixir",
+      "nameSource": "Persona 3 Reload",
+      "nameOriginal": "Elixir Sword",
+      "skill_name": "Corazón de guardián",
+      "description": "Aumenta los PS máximos un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Tras infligir daño, los PS máximos de Junpei aumentan un 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0% durante 2 turnos."
+    },
+    "weapon5-1": {
+      "name": "Balmung",
+      "nameSource": "Persona 3 Reload",
+      "nameOriginal": "Balmung",
+      "skill_name": "Espada del héroe",
+      "description": "Aumenta los PS máximos un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Tras usar la tercera habilidad, aumenta la reducción de daño de Junpei un 12.0%/15.6%/15.6%/19.2%/19.2%/22.8%/22.8% durante 2 turnos. Tras activar Batter Up, aumenta el daño crítico del equipo un 30.6%/39.8%/39.8%/49.0%/49.0%/58.2%/58.2% durante 2 turnos."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Al final de cada acción aliada, Junpei obtiene 1 acumulación de Vigor, hasta un máximo de 15. Con 10 acumulaciones, aumenta el Ataque del equipo un 20% y su daño de Fuego un 25%. Con 15, la reducción de daño de Junpei aumenta un 5% y el equipo obtiene otro 20% de Ataque y otro 25% de daño de Fuego.\nCada 2 turnos obtiene 1 acumulación de Batter Up. Al recibir daño que no sea continuo, la consume para contraatacar al enemigo. El contraataque inflige daño Físico equivalente al 42.2% de los PS máximos, cuenta como Resonancia y siempre es crítico. Aplica Clean Hit a todos los enemigos durante 2 turnos, otorga a todos los aliados un escudo equivalente al 12% de los PS máximos de Junpei durante 3 turnos y le concede 6 acumulaciones de Vigor. Cuando usa la primera o segunda habilidad contra un objetivo con Clean Hit, consume todas las marcas del campo y activa el efecto adicional de la habilidad. Si un enemigo marcado es derrotado, la marca pasa al que más PS tenga.",
+    "r1_detail": "Al inicio del combate, obtiene 15 acumulaciones de Vigor. El máximo aumenta a 30. Con 25 acumulaciones, el daño crítico del equipo aumenta un 20%. Los atacantes de Fuego en área o asesinos obtienen otro 40%. Con 30 acumulaciones, el Ataque del equipo aumenta un 20% y los atacantes de Fuego en área o asesinos obtienen otro 40%.",
+    "r2_detail": "Al activar Batter Up, el daño del equipo aumenta permanentemente un 25%. Se acumula hasta 3 veces.",
+    "r3_detail": "Aumenta en 3 los niveles de la tercera habilidad y de Tácticas de Combate.",
+    "r4_detail": "Al activar una Teúrgia, Junpei recupera todos sus PS.",
+    "r5_detail": "Aumenta en 3 los niveles de la primera y la segunda habilidad.",
+    "r6_detail": "Por cada 15 acumulaciones de Vigor obtenidas, el ataque cuerpo a cuerpo se transforma en Batter Up y puede usarse sin consumir el turno. Esta variante aplica Clean Hit a todos los enemigos. Si un objetivo ya tiene Clean Hit, la marca se transforma en Perfect Hit durante 2 turnos. Al atacar a un objetivo con Perfect Hit con la primera o segunda habilidad, consume todas las marcas de ambos tipos del campo. Durante 1 turno, los enemigos derribados reciben un 20% más de daño y el daño de Fuego recibido aumenta un 80%. Los atacantes de Fuego en área o asesinos infligen además un 20% más de daño a enemigos derribados durante 1 turno. El medidor de Teúrgia de Junpei se carga al doble de velocidad incluso sin un atacante de Fuego en área o asesino al inicio del combate.",
+    "r0": "Ambición heroica",
+    "r1": "El alma de la fiesta",
+    "r2": "Dejar atrás las dudas",
+    "r3": "Compañero despreocupado",
+    "r4": "El peso de la vida",
+    "r5": "¡Te protegeré!",
+    "r6": "Potencial desconocido"
+  },
+  "operation": {
+    "basic": [
+      {
+        "value": "3 › TH+1 › 3 › TH+1 › 3 › TH+1"
+      },
+      {
+        "value": "3 › TH+Cuerpo a cuerpo+1 › 3 › TH+Cuerpo a cuerpo+1 › 3 › TH+Cuerpo a cuerpo+1"
+      }
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Makoto es un atacante de Fuego y aprovecha especialmente bien las mejoras de Junpei."
+      },
+      {
+        "comment": "Las mejoras de Junpei se aplican a todo el equipo. Mitsuru puede copiar el elemento de sus compañeros para infligir daño de Fuego."
+      },
+      {
+        "comment": "Yaoling aprovecha las mejoras para atacantes de Fuego y la Quemadura que causa Junpei con su tercera habilidad."
+      },
+      {
+        "comment": "Ann aprovecha las mejoras para atacantes de Fuego y la Quemadura que causa Junpei con su tercera habilidad."
+      }
+    ]
+  }
+}

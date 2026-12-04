@@ -6,15 +6,18 @@
           [
             {
               "content": "과하지 않아서 좋아",
-              "reward": 50
+              "reward": 50,
+              "content_jp": "媚びすぎてないのが良い"
             },
             {
               "content": "솔직함과 성실함이 마음에 와닿아",
-              "reward": 60
+              "reward": 60,
+              "content_jp": "素直さや真面目さがグッとくる"
             },
             {
               "content": "과하면 부자연스러워",
-              "reward": 40
+              "reward": 40,
+              "content_jp": "やりすぎたら違和感"
             }
           ]
         ],
@@ -22,22 +25,28 @@
           "from": 2,
           "to": 3
         },
-        "unlock_cond": "친절 Lv.3"
+        "unlock_cond": "친절 Lv.3",
+        "dialog_source_ids": [
+          "COOP310227"
+        ]
       },
       {
         "good_answers": [
           [
             {
               "content": "하지만 지금은 달라",
-              "reward": 50
+              "reward": 50,
+              "content_jp": "でも今は違う"
             },
             {
               "content": "옛날은 옛날이야",
-              "reward": 40
+              "reward": 40,
+              "content_jp": "昔は昔だ"
             },
             {
               "content": "변했기 때문에 지금이 있는 거야",
-              "reward": 60
+              "reward": 60,
+              "content_jp": "変わったから今がある"
             }
           ]
         ],
@@ -45,22 +54,28 @@
           "from": 4,
           "to": 5
         },
-        "unlock_cond": "친절 Lv.5"
+        "unlock_cond": "친절 Lv.5",
+        "dialog_source_ids": [
+          "COOP310340"
+        ]
       },
       {
         "good_answers": [
           [
             {
               "content": "나루루~!",
-              "reward": 60
+              "reward": 60,
+              "content_jp": "ナルルー！"
             },
             {
               "content": "멋있어!",
-              "reward": 40
+              "reward": 40,
+              "content_jp": "かっこいい！"
             },
             {
               "content": "심쿵~",
-              "reward": 50
+              "reward": 50,
+              "content_jp": "ずきゅーん"
             }
           ]
         ],
@@ -68,22 +83,28 @@
           "from": 6,
           "to": 7
         },
-        "unlock_cond": "친절 Lv.6"
+        "unlock_cond": "친절 Lv.6",
+        "dialog_source_ids": [
+          "COOP310447"
+        ]
       },
       {
         "good_answers": [
           [
             {
               "content": "신경 쓰지 마",
-              "reward": 40
+              "reward": 40,
+              "content_jp": "気にしても仕方ない"
             },
             {
               "content": "나루루 나름대로 노력하면 돼",
-              "reward": 50
+              "reward": 50,
+              "content_jp": "ナルルなりに頑張ればいい"
             },
             {
               "content": "무슨 생각해?",
-              "reward": 60
+              "reward": 60,
+              "content_jp": "思うところがあるのか？"
             }
           ],
           [
@@ -97,22 +118,29 @@
           "from": 8,
           "to": 9
         },
-        "unlock_cond": "친절 Lv.8"
+        "unlock_cond": "친절 Lv.8",
+        "dialog_source_ids": [
+          "COOP310543",
+          null
+        ]
       },
       {
         "good_answers": [
           [
             {
               "content": "언제든 꿈꿔도 괜찮아",
-              "reward": 40
+              "reward": 40,
+              "content_jp": "いつ夢を抱いたっていい"
             },
             {
               "content": "그동안 쌓아온 노력은 진짜잖아",
-              "reward": 50
+              "reward": 50,
+              "content_jp": "積み重ねた努力は本物だ"
             },
             {
               "content": "팬들을 봐",
-              "reward": 60
+              "reward": 60,
+              "content_jp": "ファンを見てくれ"
             }
           ]
         ],
@@ -120,22 +148,28 @@
           "from": 10,
           "to": 11
         },
-        "unlock_cond": "친절 Lv.10"
+        "unlock_cond": "친절 Lv.10",
+        "dialog_source_ids": [
+          "COOP310653"
+        ]
       },
       {
         "good_answers": [
           [
             {
               "content": "나루루답게 힘내",
-              "reward": 50
+              "reward": 50,
+              "content_jp": "ナルルらしく頑張れ"
             },
             {
               "content": "꿈이 이루어지는 날까지 응원할게",
-              "reward": 60
+              "reward": 60,
+              "content_jp": "夢が叶う日まで支える"
             },
             {
               "content": "한 명의 팬으로서 응원할게",
-              "reward": 40
+              "reward": 40,
+              "content_jp": "いちファンとして応援する"
             }
           ],
           [
@@ -149,7 +183,11 @@
           "from": 12,
           "to": 13
         },
-        "unlock_cond": "친절 Lv.11"
+        "unlock_cond": "친절 Lv.11",
+        "dialog_source_ids": [
+          "COOP310757",
+          null
+        ]
       },
       {
         "good_answers": [
@@ -1179,33 +1217,50 @@
           [
             {
               "content": "어떤 감상이야?",
-              "reward": 40
+              "reward": 40,
+              "content_en": "What kind of vibe?",
+              "content_jp": "どういう感想？"
             },
             {
               "content": "혹시 말하기 곤란한 거라도…?",
-              "reward": 40
+              "reward": 40,
+              "content_en": "What does that mean?",
+              "content_jp": "何か言いにくいことが…？"
             }
           ],
           [
             {
               "content": "좀 쉬고 할까?",
-              "reward": 40
+              "reward": 40,
+              "content_en": "Then let's take it easy for a bit.",
+              "content_jp": "少しゆっくりしようか"
             },
             {
               "content": "일단 차라도 한잔 마실까?",
-              "reward": 40
+              "reward": 40,
+              "content_en": "How about we have some tea?",
+              "content_jp": "一旦お茶でも飲もうか"
             }
           ],
           [
             {
               "content": "잠깐 쉴까?",
-              "reward": 50
+              "reward": 50,
+              "content_en": "Maybe just for a bit?",
+              "content_jp": "一瞬ゆっくりする？"
             },
             {
               "content": "우선 할 일부터 하고",
-              "reward": 60
+              "reward": 60,
+              "content_en": "Let's do what we came for first.",
+              "content_jp": "まずはやることやってから"
             }
           ]
+        ],
+        "dialog_source_ids": [
+          "COOP504213",
+          "COOP504225",
+          "COOP504233"
         ]
       }
     ],
@@ -1259,13 +1314,20 @@
           [
             {
               "content": "여동생을 많이 생각하는구나",
-              "reward": 60
+              "reward": 60,
+              "content_en": "You really care about your sister.",
+              "content_jp": "妹想いだな"
             },
             {
               "content": "몬자야키가 생각보다 깊이가 있네",
-              "reward": 50
+              "reward": 50,
+              "content_en": "There's lots you can do with monja.",
+              "content_jp": "もんじゃは奥が深いんだな"
             }
           ]
+        ],
+        "dialog_source_ids": [
+          "COOP504025"
         ]
       },
       {
@@ -1274,13 +1336,20 @@
           [
             {
               "content": "히어로 영화",
-              "reward": 50
+              "reward": 50,
+              "content_en": "Something with superheroes.",
+              "content_jp": "ヒーロー映画"
             },
             {
               "content": "공포 영화",
-              "reward": 60
+              "reward": 60,
+              "content_en": "A horror movie.",
+              "content_jp": "ホラー映画"
             }
           ]
+        ],
+        "dialog_source_ids": [
+          "COOP504052"
         ]
       },
       {
@@ -1289,13 +1358,20 @@
           [
             {
               "content": "안 즐기면 손해지!",
-              "reward": 50
+              "reward": 50,
+              "content_en": "It'd be a waste not to enjoy it.",
+              "content_jp": "楽しまないと損"
             },
             {
               "content": "즐겨야 얻는 게 있지!",
-              "reward": 60
+              "reward": 60,
+              "content_en": "That's how you're supposed to feel.",
+              "content_jp": "楽しんでこそ身になる"
             }
           ]
+        ],
+        "dialog_source_ids": [
+          "COOP504084"
         ]
       },
       {
@@ -1304,13 +1380,20 @@
           [
             {
               "content": "같은 아이돌이네",
-              "reward": 60
+              "reward": 60,
+              "content_en": "Are you really so different?",
+              "content_jp": "同じ肩書きだ"
             },
             {
               "content": "도전해 볼만한 가치가 있겠어",
-              "reward": 50
+              "reward": 50,
+              "content_en": "It's a challenge worth taking on.",
+              "content_jp": "挑戦しがいがあるな"
             }
           ]
+        ],
+        "dialog_source_ids": [
+          "COOP504117"
         ]
       },
       {
@@ -1319,13 +1402,18 @@
           [
             {
               "content": "기준이 달라도 좋은 곡은 좋은 곡이야",
-              "reward": 50
+              "reward": 50,
+              "content_jp": "基準が違っても良い曲は良い曲"
             },
             {
               "content": "다 사람의 마음을 움직이는 음악이야",
-              "reward": 60
+              "reward": 60,
+              "content_jp": "どちらも人の心を動かす音楽だ"
             }
           ]
+        ],
+        "dialog_source_ids": [
+          "COOP504145"
         ]
       }
     ],

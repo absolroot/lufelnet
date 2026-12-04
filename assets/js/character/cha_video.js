@@ -10,6 +10,7 @@
         if (langParam === 'jp') return 'jp';
 
         const path = window.location.pathname;
+        if (path.startsWith('/es/')) return 'en';
         if (path.includes('/en/')) return 'en';
         if (path.includes('/jp/')) return 'jp';
         return 'kr';

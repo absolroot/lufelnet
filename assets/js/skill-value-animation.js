@@ -2,7 +2,7 @@
     'use strict';
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const numberPattern = /^\d+(?:\.(\d+))?(%)?$/;
+    const numberPattern = /^\d+(?:[.,](\d+))?(\s*%)?$/;
 
     function warmWhenNear(...sections) {
         const targets = sections.filter(Boolean);
@@ -37,14 +37,17 @@
             const to = next.match(numberPattern);
             if (!from || !to || from[2] !== to[2] || span.childElementCount) return;
 
-            const start = parseFloat(previous);
-            const end = parseFloat(next);
+            const start = parseFloat(previous.replace(',', '.'));
+            const end = parseFloat(next.replace(',', '.'));
             if (start === end) return;
 
             const suffix = to[2] || '';
             const precision = Math.min(100, Math.max(from[1]?.length || 0, to[1]?.length || 0));
             const width = integerDigits + (precision ? precision + 1 : 0);
-            const format = value => value.toFixed(precision).padStart(width, '0') + suffix;
+            const format = value => {
+                const digits = value.toFixed(precision).padStart(width, '0');
+                return (next.includes(',') ? digits.replace('.', ',') : digits) + suffix;
+            };
             const target = document.createElement('span');
             target.className = 'skill-level-count-target';
             target.append(...span.childNodes);
@@ -107,8 +110,8 @@
                     if (!span.isConnected) return;
                     const number = span.textContent.match(numberPattern);
                     if (!number) return;
-                    const integerDigits = number[0].split(/[.%]/, 1)[0].length;
-                    const decimals = number[1] ? '.' + '0'.repeat(number[1].length) : '';
+                    const integerDigits = number[0].match(/^\d+/)[0].length;
+                    const decimals = number[1] ? (number[0].includes(',') ? ',' : '.') + '0'.repeat(number[1].length) : '';
                     addCounter(span, '0'.repeat(integerDigits) + decimals + (number[2] || ''), integerDigits);
                 });
                 play(gsap, 0.82, Math.min(0.026, 0.14 / Math.max(1, counters.size - 1)), 'sine.out');

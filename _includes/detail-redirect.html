@@ -1,0 +1,67 @@
+{%- assign detail_redirect_prefix = page.permalink | slice: 0, 4 -%}
+<!doctype html>
+<html lang="{% if detail_redirect_prefix == '/es/' %}es{% else %}en{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{% if detail_redirect_prefix == '/es/' %}Redirigiendo…{% else %}Redirecting...{% endif %}</title>
+</head>
+<body>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search || "");
+      var requestedLang = params.get("lang");
+      params.delete("lang");{% for param in page.obsolete_params %}
+      params.delete({{ param | jsonify }});{% endfor %}
+      var languageTargets = {{ page.language_targets | jsonify }};
+      var defaultPath = {{ page.redirect_path | jsonify }};
+      function normalizeLang(raw) {
+        var value = String(raw || "").toLowerCase();
+        if (value === "kr" || value === "en" || value === "jp" || value === "cn" || value === "es") return value;
+        if (value === "tw" || value === "sea") return "en";
+        return "";
+      }
+      function detectReferrerLang() {
+        try {
+          var ref = document.referrer || "";
+          if (!ref) return "";
+          var refUrl = new URL(ref, window.location.origin);
+          if (refUrl.origin !== window.location.origin) return "";
+          var match = refUrl.pathname.match(/^\/(kr|en|jp|cn|tw|sea|es)(?:\/|$)/i);
+          return match ? normalizeLang(match[1]) : "";
+        } catch (_) {
+          return "";
+        }
+      }
+      function resolveLang() {
+        var queryLang = normalizeLang(requestedLang);
+        if (queryLang) return queryLang;
+        try {
+          if (languageTargets.es && window.localStorage.getItem("preferredDisplayLanguage") === "es") return "es";
+          var savedLang = normalizeLang(window.localStorage.getItem("preferredLanguage"));
+          if (savedLang) return savedLang;
+        } catch (_) {}
+        return detectReferrerLang();
+      }
+      var nextPath = defaultPath;
+      if (languageTargets && typeof languageTargets === "object") {
+        var effectiveLang = resolveLang();
+        if (effectiveLang && languageTargets[effectiveLang]) {
+          nextPath = languageTargets[effectiveLang];
+        } else if (languageTargets.en) {
+          nextPath = languageTargets.en;
+        } else if (languageTargets.kr) {
+          nextPath = languageTargets.kr;
+        } else if (languageTargets.jp) {
+          nextPath = languageTargets.jp;
+        }
+      }
+      var query = params.toString();
+      var next = nextPath + (query ? ("?" + query) : "") + window.location.hash;
+      window.location.replace(next);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ page.redirect_path }}"></noscript>
+  <a href="{{ page.redirect_path }}">{% if detail_redirect_prefix == '/es/' %}Continuar{% else %}Continue{% endif %}</a>
+</body>
+</html>

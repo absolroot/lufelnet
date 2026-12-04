@@ -1,0 +1,28 @@
+<div class="main-wrapper">
+  <nav class="navigation-path" aria-label="Ruta de navegación">
+    <a href="{{ site.baseurl }}/es/">Inicio</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ site.baseurl }}/es/pull-tracker/">Registro de contratos</a>
+  </nav>
+  <header class="header-container"><h1>Cómo importar tu historial de contratos</h1></header>
+  <section class="card-style">
+    <h2>Si ya tienes la URL del historial</h2>
+    <p>Abre el registro de contratos de Lufelnet, pega la URL de tu propio historial y pulsa «Obtener datos». La URL es temporal y sirve para consultar tus tiradas. Evita compartirla.</p>
+    <p>El servidor del juego facilita los últimos 90 días. Si has hecho muchas tiradas, mantén abierta la pestaña hasta que termine la importación. Exporta una copia de los registros anteriores antes de añadir una nueva URL.</p>
+  </section>
+  <section class="card-style">
+    <h2>Si guardaste una copia</h2>
+    <p>Pulsa «Importar archivo» y selecciona el archivo que exportaste desde Lufelnet. «Combinar» conserva los registros actuales y añade los importados. «Reemplazar» sustituye los registros actuales por el contenido del archivo.</p>
+    <p>Si guardaste tu copia en Google Drive, inicia sesión en la misma cuenta y selecciona «Cargar desde Drive».</p>
+  </section>
+  <section class="card-style">
+    <h2>Añadir tiradas a mano</h2>
+    <p>Abre el tipo de contrato correspondiente y selecciona «Añadir 5★» o «Añadir 4★». Elige el personaje o el arma, indica la fecha y el número de tirada en el que lo conseguiste y guarda el registro.</p>
+    <p>Los registros locales se guardan en este navegador. Usa «Exportar» para conservar una copia antes de borrar los datos de navegación o cambiar de dispositivo.</p>
+    <a href="{{ site.baseurl }}/es/pull-tracker/">Abrir mi registro de contratos</a>
+  </section>
+</div>
+
+<script>
+  if (typeof Navigation !== 'undefined') Navigation.load('pullTracker');
+</script>

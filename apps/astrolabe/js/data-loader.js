@@ -32,8 +32,20 @@ const AstrolabeDataLoader = (function() {
     return new Date(millis);
   }
 
-  function getNodes(data) {
-    return data?.data?.nodes || {};
+  function getNodes(data, region) {
+    const nodes = data?.data?.nodes || {};
+    if (AstrolabeI18n.getLang() !== 'es') return nodes;
+    const dictionary = window.I18N_PAGE_ASTROLABE_ES.nodeText;
+    const source = { kr: 'KO', jp: 'JA', en: 'EN', sea: 'EN', cn: 'ZH', tw: 'ZH' }[region];
+    const translate = text => text && (dictionary[text] || (source ? text + ' (' + source + ')' : text));
+    const translateNames = items => (items || []).map(item => ({ ...item, name: translate(item.name) }));
+    return Object.fromEntries(Object.entries(nodes).map(([id, node]) => [id, {
+      ...node,
+      name: translate(node.name),
+      enemy: translateNames(node.enemy),
+      award: translateNames(node.award),
+      affix: (node.affix || []).map(item => ({ ...item, name: translate(item.name), desc: translate(item.desc) }))
+    }]));
   }
 
   function getEndTime(data, region) {

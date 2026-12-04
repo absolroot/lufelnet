@@ -1,16 +1,18 @@
 (() => {
     const fieldSelector = 'input[data-lufel-search]';
     const actionSelector = 'button[data-lufel-search-action]';
+    const controlsSelector = fieldSelector + ',' + actionSelector;
     const labels = {
         kr: { search: '검색', clear: '검색어 지우기' },
         en: { search: 'Search', clear: 'Clear search' },
         jp: { search: '検索', clear: '検索語を消去' },
+        es: { search: 'Buscar', clear: 'Borrar búsqueda' },
         cn: { search: '搜索', clear: '清除搜索词' }
     };
     const generatedLabels = new WeakSet();
 
     function getLabels() {
-        const lang = window.LanguageRouter?.getCurrentLanguage?.()
+        const lang = (window.__LUFEL_SPANISH_PAGE__ ? 'es' : window.LanguageRouter?.getCurrentLanguage?.())
             || document.documentElement.lang.toLowerCase().split('-')[0];
         return labels[lang === 'ko' ? 'kr' : lang === 'ja' ? 'jp' : lang === 'zh' ? 'cn' : lang] || labels.en;
     }
@@ -24,7 +26,8 @@
         const name = control.matches(actionSelector)
             ? (control.dataset.lufelSearchAction === 'clear' ? copy.clear : copy.search)
             : (placeholder?.replace(/(?:\.{3}|\u2026)$/, '').trim() || copy.search);
-        control.setAttribute('aria-label', name === '-' ? copy.search : name);
+        const label = name === '-' ? copy.search : name;
+        if (control.getAttribute('aria-label') !== label) control.setAttribute('aria-label', label);
         generatedLabels.add(control);
     }
 
@@ -54,7 +57,8 @@
 
         function refresh() {
             highlight(-1);
-            options = menu.getClientRects().length ? [...menu.querySelectorAll('.dropdown-item')] : [];
+            options = menu.hidden || menu.style.display === 'none' ? [] : [...menu.querySelectorAll('.dropdown-item')];
+            if (options.length && !menu.getClientRects().length) options = [];
             input.setAttribute('aria-expanded', String(options.length > 0));
             options.forEach((option, index) => {
                 option.id ||= `${menu.id}-option-${index + 1}`;
@@ -87,19 +91,23 @@
 
     document.querySelectorAll('input[data-lufel-search-results]').forEach(bindSuggestions);
 
-    function labelTree(root) {
-        if (root.nodeType !== Node.ELEMENT_NODE && root !== document) return;
-        if (root.matches?.(fieldSelector + ',' + actionSelector)) labelControl(root);
-        root.querySelectorAll(fieldSelector + ',' + actionSelector).forEach(labelControl);
-    }
-
-    labelTree(document);
+    document.querySelectorAll(controlsSelector).forEach(labelControl);
     new MutationObserver(records => {
+        // A grid render can add hundreds of card subtrees in one delivery.
+        if ((records.length > 8 && records.some(record => record.addedNodes.length)) ||
+            records.some(record => record.addedNodes.length > 8)) {
+            document.querySelectorAll(controlsSelector).forEach(labelControl);
+            return;
+        }
         for (const record of records) {
             if (record.type === 'attributes') {
                 if (record.target.matches(fieldSelector)) labelControl(record.target);
             } else {
-                record.addedNodes.forEach(labelTree);
+                for (const node of record.addedNodes) {
+                    if (node.nodeType !== Node.ELEMENT_NODE || !node.isConnected) continue;
+                    if (node.matches(controlsSelector)) labelControl(node);
+                    if (node.firstElementChild) node.querySelectorAll(controlsSelector).forEach(labelControl);
+                }
             }
         }
     }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['placeholder'] });

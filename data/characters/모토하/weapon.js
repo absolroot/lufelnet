@@ -30,6 +30,7 @@ window.enCharacterWeaponData["모토하"] = {
     "health": 1712.28,
     "attack": 581.37,
     "defense": 363.22,
+    "skill_name": "Shock of Atonement",
     "description": "Increase Attack by 12.0/12.0/16.0/16.0/20.0/20.0/24.0%. If there are any Shocked foes, increase Attack by 20/26/26/32/32/38/38%."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["모토하"] = {
     "health": 2140.53,
     "attack": 726.72,
     "defense": 453.66,
+    "skill_name": "Thunderstorm",
     "description": "Increase Electric damage by 24.2%/24.2%/31.5%/31.5%/38.8%/38.8%/46.1%. After using a skill, gain 1 Thundercloud stack: Increase own Attack by 11.0%/16.0%/16.0%/21.0%/21.0%/26.0%/26.0%. Gain 1 more stack if there are any Shocked foes. Lasts 2 turns. Stacks up to 3 times. When Thundercloud is at max stacks, increase party's Electric damage by 10.0%/14.6%/14.6%/19.2%/19.2%/23.8%/23.8%."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["모토하"] = {
     "health": 1712.28,
     "attack": 581.37,
     "defense": 363.22,
+    "skill_name": "贖いの雷",
     "description": "攻撃力が12.0/12.0/16.0/16.0/20.0/20.0/24.0%上昇する。感電状態の敵がいる時、攻撃力が20/26/26/32/32/38/38%上昇する。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["모토하"] = {
     "health": 2140.53,
     "attack": 726.72,
     "defense": 453.66,
+    "skill_name": "サンダーストーム",
     "description": "電撃属性の与ダメージが24.2/24.2/31.5/31.5/38.8/38.8/46.1%上昇する。スキルを使用した時、『雷雲』を１つ獲得する：自身の攻撃力が11.0/16.0/16.0/21.0/21.0/26.0/26.0%上昇し、感電状態の敵がいる時、さらに１つ獲得する。『雷雲』は２ターン持続し、最大３つまで累積できる。『雷雲』が最大になると、味方全体の電撃属性の与ダメージが10.0/14.6/14.6/19.2/19.2/23.8/23.8%上昇する。"
   }
 };

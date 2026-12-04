@@ -46,6 +46,7 @@
       id: 'TRICK_PURE',
       label: '장난과 천진',
       label_en: 'Mischief & Innocence',
+      label_es: 'Travesura e Inocencia',
       label_jp: '悪戯と無邪気',
       iconFile: 'J&C 잭프로스트&잭오랜턴.png',
       maskLabel: '장난과 천진의 페르소나',
@@ -57,6 +58,7 @@
       id: 'SERV_WARN',
       label: '헌신과 경고',
       label_en: 'Service & Admonition',
+      label_es: 'Servicio y Amonestación',
       label_jp: '奉仕と警告',
       iconFile: 'J&C 아가시온&스다마.png',
       maskLabel: '헌신과 경고의 페르소나',
@@ -68,6 +70,7 @@
       id: 'ABSURD_ILLOGIC',
       label: '부조리와 비합리',
       label_en: 'Absurdity & Nonsense',
+      label_es: 'Absurdo y Sinsentido',
       label_jp: '不条理と非合理',
       iconFile: 'J&C 맨드레이크&온모라키.png',
       maskLabel: '부조리와 비합리의 페르소나',
@@ -79,6 +82,7 @@
       id: 'FORTUNE_CALAMITY',
       label: '복과와 화근',
       label_en: 'Luck & Loss',
+      label_es: 'Suerte y Pérdida',
       label_jp: '福果と禍因',
       iconFile: 'J&C 시사&벅스.png',
       maskLabel: '복과와 화근의 페르소나',
@@ -166,6 +170,7 @@
 
   // 롤 이름 로컬 폴백 번역 (TranslationLoader 미존재 시 사용)
   const JC_ROLE_TRANSLATIONS = {
+    es: { '구원': 'Médico', '굴복': 'Saboteador', '반항': 'Asesino', '방위': 'Guardián', '우월': 'Estratega', '지배': 'Barrendero', '해명': 'Navegante' },
     en: {
       '구원': 'Medic',
       '굴복': 'Saboteur',
@@ -194,6 +199,7 @@
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const langParam = urlParams.get('lang');
+      if (langParam === 'es' || window.location.pathname.startsWith('/es/')) return 'es';
       if (langParam === 'en') return 'en';
       if (langParam === 'jp') return 'jp';
 
@@ -347,6 +353,7 @@
   function getLocalizedPersonaLabel(p) {
     const lang = getCurrentLanguage();
     if (lang === 'en' && p.label_en) return p.label_en;
+    if (lang === 'es') return p.label_es;
     if (lang === 'jp' && p.label_jp) return p.label_jp;
     return p.label;
   }
@@ -563,6 +570,8 @@
           `${maskLabel.replace(/&/g, '&amp;')}:`
         ];
       }).flat();
+    } else if (lang === 'es') {
+      headers = JC_PERSONAS.map(p => p.label_es + ':');
     } else if (lang === 'jp') {
       headers = JC_PERSONAS.map(p => `『${p.maskLabel_jp}』：`);
     } else {
@@ -577,7 +586,7 @@
         ? (p.maskLabel_en || ('Mask of ' + p.label_en))
         : (lang === 'jp' ? p.maskLabel_jp : p.maskLabel);
       
-      const headerVariants = lang === 'en' 
+      const headerVariants = lang === 'es' ? [p.label_es + ':'] : lang === 'en'
         ? [ `${maskLabel}:`, `${maskLabel.replace(/&/g, '&amp;')}:` ]
         : lang === 'jp'
         ? [`『${maskLabel}』：`]
@@ -620,6 +629,10 @@
 
     function makeHeader(a, b) {
       if (!a || !b) return '';
+      if (lang === 'es') {
+        const first = a.label_es.split(' ')[0], second = b.label_es.split(' ')[0];
+        return [first + ' + ' + second + ':', second + ' + ' + first + ':'];
+      }
       if (type === 'skill5') {
         if (lang === 'en') {
           const labelA = a.label_en;
@@ -757,7 +770,9 @@
           const b = JC_PERSONAS.find(p => p.id === selectedIds[1]);
           const roleLabel = getLocalizedRoleLabel(roleKey) || roleKey;
           let pairText;
-          if (lang === 'en') {
+          if (lang === 'es') {
+            pairText = a && b ? a.label_es + ' + ' + b.label_es + ' (' + roleLabel + ')' : roleLabel;
+          } else if (lang === 'en') {
             if (a && b) {
               const comboLabel = `${a.maskLabel_en} + ${b.maskLabel_en}`;
               pairText = `Current combo: ${comboLabel} (${roleLabel})`;
@@ -795,7 +810,9 @@
           const b = JC_PERSONAS.find(p => p.id === selectedIds[1]);
           const roleLabel = getLocalizedRoleLabel(roleKey) || roleKey;
           let pairText;
-          if (lang === 'en') {
+          if (lang === 'es') {
+            pairText = a && b ? a.label_es + ' + ' + b.label_es : roleLabel;
+          } else if (lang === 'en') {
             if (a && b) {
               const comboLabel = `${a.maskLabel_en} + ${b.maskLabel_en}`;
               pairText = `Current combo: ${comboLabel}`;

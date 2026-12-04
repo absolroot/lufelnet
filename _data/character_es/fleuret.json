@@ -1,0 +1,66 @@
+{
+  "role": "Atacante de Viento contra un objetivo",
+  "review": {
+    "review": "Seiji es un atacante de Viento de 4★ que se especializa en un solo objetivo. Cada golpe de sus habilidades puede otorgarle acumulaciones de Derecho de ataque, que aumentan su Ataque. Su tercera habilidad inflige varios golpes de Viento.\n\nSus atributos de 4★ limitan su rendimiento, pero inflige buen daño al principio del juego. Procura reunir **al menos 3 acumulaciones antes de usar la tercera habilidad por primera vez** para activar su efecto adicional.\n\nAntes de A6, la probabilidad de obtener una acumulación es del 40%. Conviene empezar con la primera habilidad porque golpea más veces. A partir de A6 suele ser mejor abrir directamente con la tercera.",
+    "pros": [
+      "Inflige buen daño."
+    ],
+    "cons": [
+      "Sus atributos de 4★ limitan su rendimiento."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Épée Tempestuosa",
+      "description": "Inflige 4 golpes de Viento a un enemigo con un multiplicador del 42.9%/47.3%/44.7%/49.0% del Ataque. Tiene una probabilidad del 19.2%/19.2%/20.0%/20.0% de causar Azotado por el Viento durante 2 turnos."
+    },
+    "skill2": {
+      "name": "Vendaval elegante",
+      "description": "Inflige 3 golpes de Viento a todos los enemigos con un multiplicador del 24.2%/26.6%/25.2%/27.6% del Ataque. Puede obtener 1 acumulación de Derecho de ataque. La probabilidad es igual al número de enemigos presentes al usar la habilidad multiplicado por 48.8%/48.8%/50.8%/50.8%."
+    },
+    "skill3": {
+      "name": "Oleada de Sable",
+      "description": "Inflige 3 golpes de Viento a un enemigo con un multiplicador del 53.2%/58.6%/55.4%/60.8% del Ataque. Si Seiji tiene al menos 3 acumulaciones de Derecho de ataque, inflige 1 golpe adicional y la probabilidad de crítico aumenta un 20%."
+    },
+    "skill_highlight": {
+      "name": "Highlight",
+      "description": "Inflige 4 golpes de Viento a un enemigo con un multiplicador del 58.6%/64.6%/61.0%/67.0% del Ataque. Si Seiji tiene al menos 3 acumulaciones de Derecho de ataque, inflige 1 golpe adicional."
+    },
+    "passive1": {
+      "name": "Espíritu caballeroso",
+      "description": "Cuando Oleada de Sable ataca a un enemigo con Azotado por el Viento, tiene un 100.0% de probabilidad de infligir 1 golpe adicional."
+    },
+    "passive2": {
+      "name": "Golpe recto",
+      "description": "Al final de su acción, Seiji tiene un 60.0% de probabilidad de obtener 1 acumulación de Derecho de ataque."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Recompensa del caballero",
+      "skill_name": "Espíritu de Caballería",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al golpear varias veces al mismo enemigo, cada golpe tiene un 30% de probabilidad de aumentar el daño un 3.8%/4.9%/4.9%/6.0%/6.0%/7.1%/7.1%, hasta un 19.0%/24.5%/24.5%/30.0%/30.0%/35.5%/35.5%."
+    },
+    "weapon5-1": {
+      "name": "Amanecer de Venus",
+      "skill_name": "Destello en la Noche",
+      "description": "Aumenta la probabilidad de crítico un 18.0%/18.0%/23.5%/23.5%/29.0%/29.0%/34.5%. Al inicio del combate, Seiji obtiene 1 acumulación de Derecho de ataque y su daño crítico aumenta un 12%. Cada vez que obtiene Derecho de ataque, su daño aumenta durante 1 turno en una cantidad igual al número actual de acumulaciones multiplicado por 7.5%/9.8%/9.8%/12.1%/12.1%/14.4%/14.4%."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Cada vez que una habilidad de Seiji inflige daño, tiene un 40% de probabilidad de obtener 1 acumulación de Derecho de ataque, hasta un máximo de 3. Cada acumulación aumenta su Ataque un 7% y su Velocidad en 4 durante 2 turnos. La duración de cada acumulación se cuenta por separado.",
+    "r1_detail": "Aumenta a 5 el máximo de acumulaciones de Derecho de ataque. Cada acumulación aumenta la probabilidad de crítico un 4%.",
+    "r2_detail": "Al recibir un ataque, tiene un 12% de probabilidad de esquivarlo.",
+    "r3_detail": "Aumenta en 2 los niveles de Épée Tempestuosa y Vendaval elegante.",
+    "r4_detail": "Mejora el HIGHLIGHT. Si Seiji tiene al menos 3 acumulaciones de Derecho de ataque, inflige 1 golpe adicional y causa Azotado por el Viento al objetivo.",
+    "r5_detail": "Aumenta en 2 los niveles de Oleada de Sable y Tácticas de Ladrón.",
+    "r6_detail": "Aumenta un 20% la probabilidad de obtener Derecho de ataque. Con 5 acumulaciones, Épée Tempestuosa, Vendaval elegante y Oleada de Sable infligen 1 golpe adicional.",
+    "r0": "Attaque au Fer",
+    "r1": "Presión",
+    "r2": "Desfile",
+    "r3": "Espada de la Búsqueda de la Verdad",
+    "r4": "En Guardia",
+    "r5": "Libro Favorito Antes del Partido",
+    "r6": "Espadachín Torpe"
+  }
+}

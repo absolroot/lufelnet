@@ -8,6 +8,8 @@
     {% if raw_code == "ko" or raw_code == "kr" %}
       {% assign mapped_code = "ko" %}
       {% assign x_default_path = alt[1] %}
+    {% elsif raw_code == "es" %}
+      {% assign mapped_code = "es" %}
     {% elsif raw_code == "en" %}
       {% assign mapped_code = "en" %}
     {% elsif raw_code == "ja" or raw_code == "jp" %}

@@ -32,6 +32,13 @@ export class PersonaModal extends EventEmitter {
         this.createModal();
     }
 
+    displayName(key) {
+        const entry = this.personaSource[key] || {};
+        if (window.__LUFEL_SPANISH_PAGE__) return window.tacticSpanishNames.personas[key] || entry.name_es || entry.name_en || key;
+        const lang = window.LanguageRouter?.getCurrentLanguage?.();
+        return entry['name_' + lang] || key;
+    }
+
     createModal() {
         const t = (k, f) => (window.I18nService && window.I18nService.t ? window.I18nService.t(k, f) : (f || k));
 
@@ -158,7 +165,7 @@ export class PersonaModal extends EventEmitter {
         return elements.map(el => `
             <label class="persona-filter-label">
                 <input type="checkbox" name="element" value="${el}">
-                <img src="${this.baseUrl}/assets/img/persona/속성_${el}.png" alt="${el}" onerror="this.style.display='none'">
+                <img src="${this.baseUrl}/assets/img/persona/속성_${el}.png" alt="${DataLoader.getElementName(el)}" onerror="this.style.display='none'">
             </label>
         `).join('');
     }
@@ -168,7 +175,7 @@ export class PersonaModal extends EventEmitter {
         return positions.map(pos => `
             <label class="persona-filter-label">
                 <input type="checkbox" name="position" value="${pos}">
-                <img src="${this.baseUrl}/assets/img/persona/직업_${pos}.png" alt="${pos}" onerror="this.style.display='none'">
+                <img src="${this.baseUrl}/assets/img/persona/직업_${pos}.png" alt="${DataLoader.getJobName(pos)}" onerror="this.style.display='none'">
             </label>
         `).join('');
     }
@@ -364,20 +371,10 @@ export class PersonaModal extends EventEmitter {
             });
 
         } else if (this.sortMode === 'name') {
-            const currentLang = window.LanguageRouter?.getCurrentLanguage?.() || 'kr';
+
             this.sortedPersonas = [...allIds].sort((a, b) => {
-                let nameA = a;
-                let nameB = b;
-                if (currentLang === 'en') {
-                    nameA = this.personaSource[a].name_en || a;
-                    nameB = this.personaSource[b].name_en || b;
-                } else if (currentLang === 'jp') {
-                    nameA = this.personaSource[a].name_jp || a;
-                    nameB = this.personaSource[b].name_jp || b;
-                } else if (currentLang === 'cn') {
-                    nameA = this.personaSource[a].name_cn || a;
-                    nameB = this.personaSource[b].name_cn || b;
-                }
+                const nameA = this.displayName(a);
+                const nameB = this.displayName(b);
                 return nameA.localeCompare(nameB, undefined, { sensitivity: 'base' });
             });
         }
@@ -395,7 +392,6 @@ export class PersonaModal extends EventEmitter {
         container.innerHTML = '';
         if (noneOption) container.appendChild(noneOption);
 
-        const currentLang = window.LanguageRouter?.getCurrentLanguage?.() || 'kr';
         let visibleCount = 0;
 
         const filtered = this.sortedPersonas.filter(personaName => {
@@ -405,10 +401,7 @@ export class PersonaModal extends EventEmitter {
             // Search filter
             if (this.searchQuery) {
                 const query = this.searchQuery.toLowerCase();
-                let displayName = personaName;
-                if (currentLang === 'en') displayName = persona.name_en || personaName;
-                else if (currentLang === 'jp') displayName = persona.name_jp || personaName;
-                else if (currentLang === 'cn') displayName = persona.name_cn || personaName;
+                const displayName = this.displayName(personaName);
 
                 if (!displayName.toLowerCase().includes(query) && !personaName.toLowerCase().includes(query)) {
                     return false;
@@ -447,10 +440,7 @@ export class PersonaModal extends EventEmitter {
             const persona = this.personaSource[personaName];
             const element = persona.element || 'phys';
 
-            let displayName = personaName;
-            if (currentLang === 'en') displayName = persona.name_en || personaName;
-            else if (currentLang === 'jp') displayName = persona.name_jp || personaName;
-            else if (currentLang === 'cn') displayName = persona.name_cn || personaName;
+            const displayName = this.displayName(personaName);
 
             const bgImg = `${this.baseUrl}/assets/img/persona/persona-card-${element}.webp`;
             const pImg = `${this.baseUrl}/assets/img/persona/${personaName}.webp`;
@@ -474,7 +464,7 @@ export class PersonaModal extends EventEmitter {
             // Build Repression Medal
             let wildEmblemHtml = '';
             if (persona.wild_emblem_rainbow) {
-                wildEmblemHtml = `<img src="${this.baseUrl}/assets/img/persona/wild-emblem-rainbow.png" alt="Repression Medal" class="wild-emblem" loading="lazy">`;
+                wildEmblemHtml = `<img src="${this.baseUrl}/assets/img/persona/wild-emblem-rainbow.png" alt="${window.I18nService.t('repressionMedal', 'Repression Medal')}" class="wild-emblem" loading="lazy">`;
             }
 
             cardItem.innerHTML = `
@@ -486,9 +476,9 @@ export class PersonaModal extends EventEmitter {
                         </div>
                         <img ${ResponsiveImages.attributes(coverStar, '(max-width: 480px) 60px, (max-width: 768px) 70px, 90px')} class="cover-star" loading="lazy" onerror="this.style.display='none'">
                         <div class="position-container">
-                            <img src="${posIcon}" alt="${persona.position}" class="position-icon" loading="lazy" onerror="this.style.display='none'">
+                            <img src="${posIcon}" alt="${DataLoader.getJobName(persona.position)}" class="position-icon" loading="lazy" onerror="this.style.display='none'">
                         </div>
-                        <img src="${elIcon}" alt="${element}" class="element-icon" loading="lazy" onerror="this.style.display='none'">
+                        <img src="${elIcon}" alt="${DataLoader.getElementName(element)}" class="element-icon" loading="lazy" onerror="this.style.display='none'">
                         ${wildEmblemHtml}
                         ${tierHtml}
                     </div>

@@ -182,6 +182,7 @@
     };
 
     function getCurrentLanguage() {
+        if (window.__CHARACTER_ES_TEXT) return 'es';
         try {
             if (window.LanguageRouter && typeof window.LanguageRouter.getCurrentLanguage === 'function') {
                 const lang = window.LanguageRouter.getCurrentLanguage();
@@ -197,7 +198,7 @@
         const paramLang = params.get('lang');
         if (paramLang) return paramLang;
 
-        const pathLang = (/\/(kr|en|jp|cn)\//.exec(window.location.pathname || '') || [])[1];
+        const pathLang = (/\/(kr|en|jp|cn|es)\//.exec(window.location.pathname || '') || [])[1];
         return pathLang || 'kr';
     }
 
@@ -206,6 +207,7 @@
             ? LANG_TEXT_FALLBACK[activeLang][key]
             : (Object.prototype.hasOwnProperty.call(TEXT_FALLBACK, key) ? TEXT_FALLBACK[key] : key);
         const i18nKey = TEXT_KEYS[key];
+        if (activeLang === 'es' && window.I18N_PAGE_CHARACTER_ES?.[i18nKey]) return window.I18N_PAGE_CHARACTER_ES[i18nKey];
         if (i18nKey && typeof window.t === 'function') {
             try {
                 const translated = window.t(i18nKey, fallback);
@@ -220,6 +222,7 @@
     }
 
     function getRecommendedLabel() {
+        if (window.__CHARACTER_ES_TEXT) return 'Recomendado';
         const fallback = activeLang === 'en'
             ? 'Recommended'
             : (activeLang === 'jp' ? '推奨' : (activeLang === 'cn' ? '推荐' : '추천'));
@@ -240,11 +243,8 @@
         return typeof window.BASE_URL === 'string' ? window.BASE_URL : '';
     }
 
-    function getAppVersionQuery() {
-        return typeof window.APP_VERSION !== 'undefined' ? `?v=${encodeURIComponent(window.APP_VERSION)}` : '';
-    }
-
     function getDataLang(lang) {
+        if (lang === 'es') return window.__CHARACTER_ES_TEXT?.mechanicsRegion === 'kr-cn' ? 'kr' : 'en';
         return SUPPORTED_DATA_LANGS.includes(lang) ? lang : 'kr';
     }
 
@@ -254,6 +254,10 @@
     }
 
     function getNatureLabel(nature) {
+        if (window.__CHARACTER_ES_TEXT) {
+            const label = window.NatureSkillData.element(nature);
+            if (label) return label;
+        }
         return (NATURE_LABELS_BY_LANG[activeLang] && NATURE_LABELS_BY_LANG[activeLang][nature])
             || NATURE_LABELS[nature]
             || nature;
@@ -274,9 +278,10 @@
     }
 
     function formatSkillDescription(description) {
-        return escapeHtml(description).replace(/(\d+(?:\.\d+)?%?|\[제보\])(\/(\d+(?:\.\d+)?%?|\[제보\])){1,3}/g, (match) => {
+        const formatted = escapeHtml(description).replace(/(\d+(?:\.\d+)?%?|\[제보\])(\/(\d+(?:\.\d+)?%?|\[제보\])){1,3}/g, (match) => {
             return match.split('/').map((value) => `<span class="skill-level-values">${value}</span>`).join('/');
         });
+        return window.formatSpanishCharacterNumbers?.(formatted) ?? formatted;
     }
 
     function getCharacterName() {
@@ -334,19 +339,19 @@
     async function loadNatureSkillsForLang(lang) {
         const dataLang = getDataLang(lang);
         if (skillCacheByLang[dataLang]) return skillCacheByLang[dataLang];
-        const dataPath = `/data/skills/nature_skill_${dataLang}.json`;
-        const url = `${getBaseUrl()}${dataPath}${getAppVersionQuery()}`;
-        const fetcher = typeof window.fetchWithRevalidate === 'function' ? window.fetchWithRevalidate : fetch;
-        const response = await fetcher(url, { cache: 'no-cache' });
-        if (!response || !response.ok) throw new Error(`Failed to load ${dataPath}`);
-        skillCacheByLang[dataLang] = normalizeNatureSkillPayload(await response.json());
+        skillCacheByLang[dataLang] = normalizeNatureSkillPayload(await window.NatureSkillData.fetchData(dataLang));
         return skillCacheByLang[dataLang];
     }
 
     async function loadNatureSkills() {
         if (allSkills.length) return allSkills;
-        allSkills = await loadNatureSkillsForLang(activeLang);
-        krSkills = getDataLang(activeLang) === 'kr' ? allSkills : await loadNatureSkillsForLang('kr');
+        const locale = getDataLang(activeLang);
+        const original = loadNatureSkillsForLang(locale);
+        const region = locale === 'kr' || locale === 'cn' ? 'kr-cn' : 'global';
+        [allSkills, krSkills] = await Promise.all([
+            window.NatureSkillData.localize(original, region),
+            locale === 'kr' ? original : loadNatureSkillsForLang('kr')
+        ]);
         return allSkills;
     }
 
@@ -404,7 +409,8 @@
         if (currentSetting && Object.keys(currentSetting).length) return Promise.resolve(true);
 
         window.characterSetting = window.characterSetting || {};
-        const src = `${getBaseUrl()}/data/characters/${encodeURIComponent(currentCharacterName)}/setting.js${getAppVersionQuery()}`;
+        const hash = window.__CHARACTER_INITIAL_RESOURCE_HASHES?.[currentCharacterName]?.setting;
+        const src = `${getBaseUrl()}/data/characters/${encodeURIComponent(currentCharacterName)}/setting.js${hash ? '?h=' + hash : ''}`;
         return new Promise((resolve) => {
             try {
                 const script = document.createElement('script');
@@ -681,7 +687,7 @@
 
         const noteEl = document.getElementById('nature-skill-global-note');
         if (noteEl) {
-            const noteText = activeLang === 'en' || activeLang === 'jp' ? text('globalNote') : '';
+            const noteText = ['en', 'jp'].includes(getDataLang(activeLang)) ? text('globalNote') : '';
             noteEl.textContent = noteText;
             noteEl.style.display = noteText ? '' : 'none';
         }
@@ -867,7 +873,7 @@
 
     async function init() {
         activeLang = getCurrentLanguage();
-        if (!SUPPORTED_DATA_LANGS.includes(activeLang)) {
+        if (activeLang !== 'es' && !SUPPORTED_DATA_LANGS.includes(activeLang)) {
             hideCard();
             return;
         }

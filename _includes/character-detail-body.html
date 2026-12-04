@@ -1,9 +1,24 @@
+{% assign detail_language = page.language | default: 'kr' %}
+{% assign detail_labels = site.data.character_detail_labels[detail_language] %}
 {% if page.character_kr_name %}
 <script>
   window.__CHARACTER_DEFAULT = {{ page.character_kr_name | jsonify }};
+  {% if page.language == 'es' %}
+  window.__CHARACTER_ES_TEXT = {{ site.data.character_es[page.character_slug] | jsonify }};
+  window.__CHARACTER_WONDER_WEAPON_ES = {
+    {% for pick in site.data.wonder_weapon_recommendations[page.character_kr_name] %}
+    {% assign weapon_key = pick | remove: '!' %}
+    {{ weapon_key | jsonify }}: {{ site.data.wonder_weapon_es[weapon_key] | jsonify }},
+    {% endfor %}
+  };
+  window.__CHARACTER_PERSONA_NAMES_ES = {{ site.data.persona_es_names | jsonify }};
+  {% endif %}
 </script>
 {% endif %}
 {% include character-initial-resource-hashes.html detail=true %}
+{% if page.language == 'es' %}
+<script src="{{ site.baseurl }}/assets/js/character/spanish-detail.js?h={{ site.data.asset_versions.files['/assets/js/character/spanish-detail.js'] }}"></script>
+{% endif %}
 <script>
   (function preloadInitialCharacterData() {
     const name = new URLSearchParams(location.search).get('name') || window.__CHARACTER_DEFAULT;
@@ -23,7 +38,13 @@
 </script>
 {% if site.data.character_slugs %}
 <script>
-  window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
+  {% if page.language == 'es' %}
+  window.__CHARACTER_ES_SLUGS = window.__LUFEL_SPANISH_PAGE__.characterSlugs;
+  {% else %}
+  if (new URLSearchParams(location.search).get('lang') === 'es') {
+    window.__CHARACTER_ES_SLUGS = new Set([{% for record in site.data.character_es %}{{ record[0] | jsonify }},{% endfor %}]);
+  }
+  {% endif %}
 </script>
 {% endif %}
 <script>
@@ -77,7 +98,6 @@
 <script defer src="{{ site.baseurl }}/assets/js/character/character-calc-base.js?h={{ site.data.asset_versions.files['/assets/js/character/character-calc-base.js'] }}"></script>
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/character-calc.css?h={{ site.data.asset_versions.files['/assets/css/character-calc.css'] }}">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/skill-value-animation.css?h={{ site.data.asset_versions.files['/assets/css/skill-value-animation.css'] }}">
-<script defer src="{{ site.baseurl }}/assets/js/gsap-loader.js?h={{ site.data.asset_versions.files['/assets/js/gsap-loader.js'] }}" data-gsap-src="{{ site.baseurl }}/assets/js/gsap.min.js?h={{ site.data.asset_versions.files['/assets/js/gsap.min.js'] }}"></script>
 <script defer src="{{ site.baseurl }}/assets/js/SplitText.min.js?h={{ site.data.asset_versions.files['/assets/js/SplitText.min.js'] }}"></script>
 <script defer src="{{ site.baseurl }}/assets/js/skill-value-animation.js?h={{ site.data.asset_versions.files['/assets/js/skill-value-animation.js'] }}"></script>
 
@@ -105,8 +125,9 @@
     }
   }
   if (!entry || !entry.slug) return;
-  var lang = params.get('lang') || 'kr';
-  if (['kr','en','jp','cn'].indexOf(lang) === -1) lang = 'kr';
+  var lang = params.get('lang') || (window.location.pathname.split('/')[1] || 'kr');
+  if (lang === 'es' && window.__CHARACTER_ES_SLUGS && !window.__CHARACTER_ES_SLUGS.has(entry.slug)) lang = 'en';
+  if (['kr','en','jp','cn','es'].indexOf(lang) === -1) lang = 'kr';
   // Set __CHARACTER_DEFAULT so get('name') fallbacks work after replaceState
   window.__CHARACTER_DEFAULT = canonicalName;
   // Set SEO flag so LanguageRouter skips redirect logic after replaceState
@@ -116,7 +137,12 @@
   params.delete('lang');
   params.delete('v');
   var remaining = params.toString();
-  history.replaceState(null, '', newPath + (remaining ? '?' + remaining : ''));
+  var target = newPath + (remaining ? '?' + remaining : '') + location.hash;
+  if (newPath !== location.pathname && (lang === 'es' || window.__CHARACTER_ES_TEXT)) {
+    location.replace(target);
+  } else {
+    history.replaceState(null, '', target);
+  }
 })();
 </script>
 
@@ -124,16 +150,16 @@
 <script>
 (function(){
   var path = window.location.pathname;
-  if (!/^\/(kr|en|jp|cn)\//.test(path)) return;
+  if (!/^\/(kr|en|jp|cn|es)\//.test(path)) return;
   var params = new URLSearchParams(window.location.search);
   if (!params.has('lang')) return;
   params.delete('lang');
   var remaining = params.toString();
-  history.replaceState(null, '', path + (remaining ? '?' + remaining : ''));
+  history.replaceState(null, '', path + (remaining ? '?' + remaining : '') + location.hash);
 })();
 </script>
 
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% assign char_alt_ko = page.alternate_urls['ko'] | default: page.alternate_urls.first[1] %}
 <link rel="alternate" hreflang="ko" href="{{ site.url }}{{ char_alt_ko }}" />
 {% for alt in page.alternate_urls %}
@@ -155,7 +181,8 @@
 
     window.setCharacterHeaderName = function(value) {
         const name = document.querySelector(nameSelector);
-        const text = String(value ?? '');
+        const identity = window.LufelSpanishNames?.identity(window.__CHARACTER_DEFAULT);
+            const text = String(identity?.name ?? value ?? '');
         if (!name || name.textContent === text) return;
         nameEntrance?.progress(1);
         name.textContent = text;
@@ -250,7 +277,7 @@
     setTimeout(function(){ root.classList.remove('character-header-loading'); }, 3500);
     var p = new URLSearchParams(window.location.search).get('lang');
     var path = window.location.pathname || '';
-    var pathLang = (/^\/(kr|en|jp|cn)\//.exec(path) || [])[1];
+    var pathLang = (/^\/(kr|en|jp|cn|es)\//.exec(path) || [])[1];
     var lang = p || pathLang || 'kr';
     if (lang !== 'kr') {
         document.documentElement.classList.add('skel');
@@ -280,7 +307,8 @@
             <div class="navigation-path">
                 <script>
                     // 현재 언어 확인
-                    function getCurrentLanguage() {
+                    function getCharacterDataLanguage() {
+                        if (location.pathname.startsWith('/es/')) return 'en';
                         const urlParams = new URLSearchParams(window.location.search);
                         const langParam = urlParams.get('lang');
                         if (langParam) return langParam;
@@ -314,7 +342,8 @@
             </div>
             <div class="name-section">
                 <div class="name-row">
-                    <h1 class="character-name p5-layer-box"><span class="character-name-text">Character Name</span></h1>
+                    <h1 class="character-name p5-layer-box"><span class="character-name-text">{{ page.character_display_name | escape }}</span></h1>
+                    {% if page.language == 'es' and site.data.character_es[page.character_slug].mechanicsRegion == 'kr-cn' %}<p>Avance de KR/CN</p>{% endif %}
                     <div class="icon-group">
                         <div class="element-icons"></div>
                         <div class="position-icon"></div>
@@ -325,9 +354,9 @@
                     <div class="chracter-role"></div>
                 </div>
                 <div class="sub-info">
-                    <p class="code-name">{% if page.language == 'cn' %}代号: {% else %}코드네임: {% endif %}</p>
+                    <p class="code-name">{{ detail_labels.characterDetailCodeName | escape }}: </p>
                     <p class="sees" style="font-weight: bold; display: none;">S.E.E.S</p>
-                    <p class="persona-name"><span class="label">{% unless page.permalink == '/character.html' %}{% case page.language %}{% when 'en' %}Persona{% when 'jp' %}ペルソナ{% when 'cn' %}人格面具{% else %}페르소나{% endcase %} {% endunless %}</span></p>
+                    <p class="persona-name"><span class="label">{% unless page.permalink == '/character.html' %}{{ detail_labels.characterDetailPersona | escape }} {% endunless %}</span></p>
                 </div>
             </div>
             <div class="basic-info">
@@ -416,7 +445,7 @@
 
     <!-- 리뷰 섹션 -->
     <div class="review-card card-style section-card-cut">
-        <h2>{% unless page.permalink == '/character.html' %}{% case page.language %}{% when 'en' %}Character Review{% when 'jp' %}キャラクター レビュー{% when 'cn' %}怪盗评测{% else %}캐릭터 리뷰{% endcase %}{% endunless %}</h2>
+        <h2>{% unless page.permalink == '/character.html' %}{{ detail_labels.characterDetailReview | escape }}{% endunless %}</h2>
         <div class="review-content" id="character-review">
             <!-- 리뷰 내용이 여기에 동적으로 로드됩니다 -->
         </div>
@@ -424,55 +453,55 @@
 
     <!-- 세팅 섹션 -->
     <div class="settings-card card-style section-card-cut">
-        <h2>{% if page.language == 'cn' %}推荐配置{% else %}추천 세팅{% endif %}</h2>
+        <h2>{{ detail_labels.characterDetailRecommendedSetup | escape }}</h2>
         <div class="settings-content">
 
 
             <!-- 계시 섹션 -->
             <div class="setting-group revelation-settings">
                 <div class="setting-section">
-                    <h3>{% if page.language == 'cn' %}启示{% else %}계시{% endif %} <span class="help-icon tooltip-text" data-help-type="revelation" tabindex="0">?</span></h3>
+                    <h3>{{ detail_labels.revelations | escape }} <span class="help-icon tooltip-text" data-help-type="revelation" tabindex="0">?</span></h3>
                     <div class="revelation-set">
                         <div class="main-revelation">
-                            <span class="label">{% if page.language == 'cn' %}宙{% else %}주{% endif %}
-                                <img src="{{ site.baseurl }}/assets/img/revelation/icon-주.png" alt="{% if page.language == 'cn' %}宙{% else %}주{% endif %}"
+                            <span class="label">{{ detail_labels.characterDetailMainLabel | escape }}
+                                <img src="{{ site.baseurl }}/assets/img/revelation/icon-주.png" alt="{{ detail_labels.characterDetailMainLabel | escape }}"
                                     class="option-icon">
                             </span>
                             <span class="value"></span>
                         </div>
                         <div class="sub-revelation">
-                            <span class="label">{% if page.language == 'cn' %}日月星辰{% else %}일월성진{% endif %}</span>
+                            <span class="label">{{ detail_labels.characterDetailSunMoonStarEarth | escape }}</span>
                             <span class="value"></span>
                         </div>
                     </div>
                 </div>
                 <div class="setting-section">
-                    <h3>{% if page.language == 'cn' %}主属性{% else %}주 옵션{% endif %} <span class="help-icon tooltip-text" data-help-type="main-option" tabindex="0">?</span></h3>
+                    <h3>{{ detail_labels.characterDetailMainOption | escape }} <span class="help-icon tooltip-text" data-help-type="main-option" tabindex="0">?</span></h3>
                     <div class="main-options">
                         <div class="option-row">
                             <span class="label">
-                                {% if page.language == 'cn' %}日{% else %}일{% endif %} <img src="{{ site.baseurl }}/assets/img/revelation/icon-일.png" alt="{% if page.language == 'cn' %}日{% else %}일{% endif %}"
+                                {{ detail_labels.characterDetailSun | escape }} <img src="{{ site.baseurl }}/assets/img/revelation/icon-일.png" alt="{{ detail_labels.characterDetailSun | escape }}"
                                     class="option-icon">
                             </span>
                             <span class="value">생명</span>
                         </div>
                         <div class="option-row">
                             <span class="label">
-                                {% if page.language == 'cn' %}月{% else %}월{% endif %} <img src="{{ site.baseurl }}/assets/img/revelation/icon-월.png" alt="{% if page.language == 'cn' %}月{% else %}월{% endif %}"
+                                {{ detail_labels.characterDetailMoon | escape }} <img src="{{ site.baseurl }}/assets/img/revelation/icon-월.png" alt="{{ detail_labels.characterDetailMoon | escape }}"
                                     class="option-icon">
                             </span>
                             <span class="value"></span>
                         </div>
                         <div class="option-row">
                             <span class="label">
-                                {% if page.language == 'cn' %}星{% else %}성{% endif %} <img src="{{ site.baseurl }}/assets/img/revelation/icon-성.png" alt="{% if page.language == 'cn' %}星{% else %}성{% endif %}"
+                                {{ detail_labels.characterDetailStar | escape }} <img src="{{ site.baseurl }}/assets/img/revelation/icon-성.png" alt="{{ detail_labels.characterDetailStar | escape }}"
                                     class="option-icon">
                             </span>
                             <span class="value"></span>
                         </div>
                         <div class="option-row">
                             <span class="label">
-                                {% if page.language == 'cn' %}辰{% else %}진{% endif %} <img src="{{ site.baseurl }}/assets/img/revelation/icon-진.png" alt="{% if page.language == 'cn' %}辰{% else %}진{% endif %}"
+                                {{ detail_labels.characterDetailSky | escape }} <img src="{{ site.baseurl }}/assets/img/revelation/icon-진.png" alt="{{ detail_labels.characterDetailSky | escape }}"
                                     class="option-icon">
                             </span>
                             <span class="value"></span>
@@ -480,18 +509,18 @@
                     </div>
                 </div>
                 <div class="setting-section">
-                    <h3>{% if page.language == 'cn' %}副属性{% else %}부 옵션{% endif %} <span class="help-icon tooltip-text" data-help-type="sub-option" tabindex="0">?</span></h3>
+                    <h3>{{ detail_labels.characterDetailSubOption | escape }} <span class="help-icon tooltip-text" data-help-type="sub-option" tabindex="0">?</span></h3>
                     <div class="sub-options">
                         <div class="option-row">
-                            <span class="priority">{% if page.language == 'cn' %}优先级1{% else %}1순위{% endif %}</span>
+                            <span class="priority">{{ detail_labels.characterDetailPriority1 | escape }}</span>
                             <span class="value"></span>
                         </div>
                         <div class="option-row">
-                            <span class="priority">{% if page.language == 'cn' %}优先级2{% else %}2순위{% endif %}</span>
+                            <span class="priority">{{ detail_labels.characterDetailPriority2 | escape }}</span>
                             <span class="value"></span>
                         </div>
                         <div class="option-row">
-                            <span class="priority">{% if page.language == 'cn' %}优先级3{% else %}3순위{% endif %}</span>
+                            <span class="priority">{{ detail_labels.characterDetailPriority3 | escape }}</span>
                             <span class="value"></span>
                         </div>
                     </div>
@@ -501,7 +530,7 @@
             <!-- 스탯 요구사항 섹션 -->
             <div class="setting-group stats-requirements">
                 <div class="setting-section">
-                    <h3>{% if page.language == 'cn' %}推荐养成属性{% else %}권장 육성 스탯{% endif %} <span class="help-icon tooltip-text" data-help-type="recommended-stats" tabindex="0">?</span></h3>
+                    <h3>{{ detail_labels.characterDetailRecommendedStats | escape }} <span class="help-icon tooltip-text" data-help-type="recommended-stats" tabindex="0">?</span></h3>
                     <div class="stat-levels">
                         <div class="stat-level">
                             <span class="label">LV10</span>
@@ -526,7 +555,7 @@
                     </div>
                 </div>
                 <div class="setting-section">
-                    <h3>{% if page.language == 'cn' %}战斗开始时 +{% else %}전투 진입 시 +{% endif %} <span class="help-icon tooltip-text" data-help-type="battle-entry" tabindex="0">?</span></h3>
+                    <h3>{{ detail_labels.characterDetailBattleEntry | escape }} <span class="help-icon tooltip-text" data-help-type="battle-entry" tabindex="0">?</span></h3>
                     <p class="battle-plus-stats"></p>
                 </div>
             </div>
@@ -535,49 +564,49 @@
             <!-- 스킬&심상 섹션 -->
             <div class="setting-group skill-mind-settings">
                 <div class="setting-section">
-                    <h3>{% if page.language == 'cn' %}技能{% else %}스킬{% endif %} <span class="help-icon tooltip-text" data-help-type="skill" tabindex="0">?</span></h3>
+                    <h3>{{ detail_labels.characterDetailSkills | escape }} <span class="help-icon tooltip-text" data-help-type="skill" tabindex="0">?</span></h3>
                     <div class="skill-levels">
                         <div class="skill-level">
-                            <span class="label">{% if page.language == 'cn' %}技能1{% else %}스킬 1{% endif %}</span>
+                            <span class="label">{{ detail_labels.characterDetailSkill1 | escape }}</span>
                             <span class="value"></span>
                         </div>
                         <div class="skill-level">
-                            <span class="label">{% if page.language == 'cn' %}技能2{% else %}스킬 2{% endif %}</span>
+                            <span class="label">{{ detail_labels.characterDetailSkill2 | escape }}</span>
                             <span class="value"></span>
                         </div>
                         <div class="skill-level">
-                            <span class="label">{% if page.language == 'cn' %}技能3{% else %}스킬 3{% endif %}</span>
+                            <span class="label">{{ detail_labels.characterDetailSkill3 | escape }}</span>
                             <span class="value"></span>
                         </div>
                         <div class="skill-level">
-                            <span class="label" data-text="highlight">{% if page.language == 'cn' %}战斗技巧{% else %}하이라이트{% endif %}</span>
+                            <span class="label" data-text="highlight">{{ detail_labels.characterDetailSkillHighlight | escape }}</span>
                             <span class="value"></span>
                         </div>
                     </div>
                 </div>
                 <div class="setting-section">
-                    <h3>{% if page.language == 'cn' %}心象 (LV 5){% else %}심상 (LV 5){% endif %} <span class="help-icon tooltip-text" data-help-type="mind-lv5" tabindex="0">?</span></h3>
+                    <h3>{{ detail_labels.characterDetailMindLv5 | escape }} <span class="help-icon tooltip-text" data-help-type="mind-lv5" tabindex="0">?</span></h3>
                     <div class="mind-settings">
                         <div class="mind-stats">
                             <div class="stat-row">
-                                <span class="label">{% if page.language == 'cn' %}进阶强化 1{% else %}진급강화 1{% endif %}</span>
+                                <span class="label">{{ detail_labels.characterDetailMindStat1 | escape }}</span>
                                 <span class="value"></span>
                                 <span class="skill-item"></span>
                             </div>
                             <div class="stat-row">
-                                <span class="label">{% if page.language == 'cn' %}进阶强化 2{% else %}진급강화 2{% endif %}</span>
+                                <span class="label">{{ detail_labels.characterDetailMindStat2 | escape }}</span>
                                 <span class="value"></span>
                                 <span class="skill-item"></span>
                             </div>
                         </div>
                         <div class="mind-skills">
                             <div class="skill-row">
-                                <span class="label">{% if page.language == 'cn' %}技能领悟 1{% else %}스킬깨달음 1{% endif %}</span>
+                                <span class="label">{{ detail_labels.characterDetailMindSkill1 | escape }}</span>
                                 <span class="value"></span>
                                 <span class="skill-item"></span>
                             </div>
                             <div class="skill-row">
-                                <span class="label">{% if page.language == 'cn' %}技能领悟 2{% else %}스킬깨달음 2{% endif %}</span>
+                                <span class="label">{{ detail_labels.characterDetailMindSkill2 | escape }}</span>
                                 <span class="value"></span>
                                 <span class="skill-item"></span>
                             </div>
@@ -588,13 +617,13 @@
             <!-- 운영 섹션 -->
             <div class="setting-group operation-settings">
                 <div class="setting-section">
-                    <h3>{% if page.language == 'cn' %}推荐操作{% else %}추천 운영{% endif %} <span class="help-icon tooltip-text" data-help-type="recommended-operation" tabindex="0">?</span></h3>
+                    <h3>{{ detail_labels.characterDetailRecommendedOperation | escape }} <span class="help-icon tooltip-text" data-help-type="recommended-operation" tabindex="0">?</span></h3>
                     <div class="operation-levels">
                         <!-- 운영 내용이 여기에 동적으로 추가됨 -->
                     </div>
                 </div>
                 <div class="setting-section">
-                    <h3>{% if page.language == 'cn' %}注意事项{% else %}참고사항{% endif %}</h3>
+                    <h3>{{ detail_labels.characterDetailNotes | escape }}</h3>
                     <div class="operation-notes">
                         <!-- 참고 사항 내용이 여기에 동적으로 추가됨 -->
                     </div>
@@ -607,7 +636,7 @@
 
     <!-- 스킬 섹션 -->
     <div class="skills-card card-style section-card-cut drag-me">
-        <h2>{% if page.language == 'cn' %}技能{% else %}스킬{% endif %}</h2>
+        <h2>{{ detail_labels.characterDetailSkills | escape }}</h2>
         <div class="skills-grid">
         </div>
     </div>
@@ -615,7 +644,7 @@
     <!-- 의식 섹션 -->
     <div class="ritual-card card-style section-card-cut drag-me">
         <div class="ritual-header">
-            <h2>{% if page.language == 'cn' %}意识{% else %}의식{% endif %}</h2>
+            <h2>{{ detail_labels.characterDetailRitual | escape }}</h2>
         </div>
         <div class="ritual-grid">
             <div class="ritual-item" data-ritual="0">
@@ -681,27 +710,27 @@
 
     <!-- 스텟 섹션 -->
     <div class="stats-card card-style section-card-cut">
-        <h2>스탯</h2>
+        <h2>{{ detail_labels.characterStatsSectionTitle | escape }}</h2>
         <div class="setting-group stats-settings" style="display:flex; gap:40px; align-items:stretch;">
             <!-- 기초 스탯 (왼쪽 3/4) -->
             <div class="setting-section" style="flex:1; display:flex; flex-direction:column;">
-                <h3>기초 스탯</h3>
+                <h3>{{ detail_labels.characterStatsBaseTitle | escape }}</h3>
                 <div class="stats-main">
                     <div class="stats-grid">
                         <div class="stat-row">
-                            <span class="label">생명</span>
+                            <span class="label">{{ detail_labels.characterStatsLabelHp | escape }}</span>
                             <span class="value"></span>
                         </div>
                         <div class="stat-row">
-                            <span class="label">공격력</span>
+                            <span class="label">{{ detail_labels.characterStatsLabelAtk | escape }}</span>
                             <span class="value"></span>
                         </div>
                         <div class="stat-row">
-                            <span class="label">방어력</span>
+                            <span class="label">{{ detail_labels.characterStatsLabelDef | escape }}</span>
                             <span class="value"></span>
                         </div>
                         <div class="stat-row">
-                            <span class="label">속도</span>
+                            <span class="label">{{ detail_labels.characterStatsAwakeSpeed | escape }}</span>
                             <span class="value"></span>
                         </div>
                     </div>
@@ -709,9 +738,9 @@
             </div>
             <!-- 잠재력 LV 7 (오른쪽 1/4) -->
             <div class="setting-section" style="flex:1; display:flex; flex-direction:column;">
-                <h3>잠재력 LV 7</h3>
+                <h3>{{ detail_labels.characterStatsAwakeTitle | escape }}</h3>
                 <div class="stats-awake" style="display:flex; flex-direction:column; gap:8px;">
-                    <h3 class="awake-title" style="display:none;">잠재력 Lv7</h3>
+                    <h3 class="awake-title" style="display:none;">{{ detail_labels.characterStatsAwakeTitle | escape }}</h3>
                     <div class="awake-row" style="display:flex; gap:8px;">
                         <span class="label"></span>
                         <span class="value"></span>
@@ -723,11 +752,11 @@
 
     <!-- 무기 섹션 -->
     <div class="weapons-card card-style section-card-cut drag-me">
-        <h2>{% if page.language == 'cn' %}专属武器{% else %}전용 무기{% endif %}</h2>
+        <h2>{{ detail_labels.characterDetailWeapon | escape }}</h2>
         <div class="weapon-enhancement-buttons character-segmented-strip">
             <div class="character-segmented-group">
-                <button class="enhancement-btn active" data-stage="mixed" aria-pressed="true">5성 개조0 / 4성 개조6</button>
-                <button class="enhancement-btn" data-stage="all" aria-pressed="false">전체</button>
+                <button class="enhancement-btn active" data-stage="mixed" aria-pressed="true">{{ detail_labels.characterDetailEnhancementMixed | escape }}</button>
+                <button class="enhancement-btn" data-stage="all" aria-pressed="false">{{ detail_labels.characterDetailEnhancementAll | escape }}</button>
             </div>
             <div class="character-segmented-group enhancement-stages">
                 <button class="enhancement-btn" data-stage="0" aria-pressed="false">0</button>
@@ -749,16 +778,16 @@
     <!-- 속성 심상 섹션 (KR 우선 적용, 기본 숨김) -->
     <div id="nature-skill-card" class="nature-skill-card card-style section-card-cut drag-me" style="display:none;">
         <div class="nature-skill-header">
-            <h2 data-nature-skill-label="title">속성 심상</h2>
+            <h2 data-nature-skill-label="title">{{ detail_labels.characterNatureSkillTitle | escape }}</h2>
             <p id="nature-skill-global-note" class="nature-skill-global-note" style="display:none;"></p>
         </div>
-        <div id="nature-skill-tabs" class="nature-skill-tabs" aria-label="속성 선택"></div>
+        <div id="nature-skill-tabs" class="nature-skill-tabs" aria-label="{% if page.language == 'es' %}Seleccionar elemento{% else %}속성 선택{% endif %}"></div>
         <div id="nature-skill-slots" class="nature-skill-slots"></div>
     </div>
 
     <!-- 심상 코어 섹션 (innate.js 존재 캐릭터 전용, 기본 숨김) -->
     <div class="innate-card card-style section-card-cut drag-me" style="display:none;">
-        <h2>심상 코어</h2>
+        <h2>{{ detail_labels.characterInnateCoreTitle | escape }}</h2>
         <div class="skills-grid innate-grid">
             <!-- 심상 코어 카드들이 동적으로 추가됨 -->
         </div>
@@ -769,7 +798,7 @@
     <div id="recommended-sections" style="display: none;">
         <!-- 추천 페르소나 -->
         <div class="recommended-persona-card card-style section-card-cut">
-            <h2>{% if page.language == 'cn' %}推荐装配{% else %}추천 조합{% endif %}</h2>
+            <h2>{{ detail_labels.characterDetailRecommendedCombination | escape }}</h2>
             <div id="recommended-persona-content" class="recommended-persona-content">
                 <!-- 페르소나 내용이 여기에 동적으로 추가됨 -->
             </div>
@@ -777,7 +806,7 @@
 
         <!-- 추천 파티 -->
         <div class="recommended-party-card card-style section-card-cut">
-            <h2>{% if page.language == 'cn' %}推荐队伍示例{% else %}추천 파티{% endif %}</h2>
+            <h2>{{ detail_labels.characterDetailRecommendedPartyExample | escape }}</h2>
             <p id="recommended-party-note" class="recommended-party-note" style="display:none;"></p>
             <div id="recommended-party-content" class="recommended-party-content">
                 <!-- 파티 내용이 여기에 동적으로 추가됨 -->
@@ -925,7 +954,7 @@
             } catch (e) { console.warn(`[SAFE:addEvent:${name}]`, e); }
         };
 
-        const pageLang = getCurrentLanguage();
+        const pageLang = getCharacterDataLanguage();
         const currentLang = pageLang;
         const characterName = new URLSearchParams(location.search).get('name') || window.__CHARACTER_DEFAULT || '';
         const character = window.characterData?.[characterName];
@@ -944,14 +973,14 @@
 
         try {
             if (window.I18nService && typeof window.I18nService.init === 'function') {
-                await window.I18nService.init('character', pageLang);
+                await window.I18nService.init('character', window.__CHARACTER_ES_TEXT ? 'es' : pageLang);
             }
         } catch (e) { console.warn('[SAFE:I18nService.init]', e); }
 
         try {
             const homeLink = document.getElementById('character-home-link');
             const listLink = document.getElementById('character-list-link');
-            const pathLangMatch = (window.location.pathname || '').match(/^\/(kr|en|jp|cn)\//);
+            const pathLangMatch = (window.location.pathname || '').match(/^\/(kr|en|jp|cn|es)\//);
             const langPrefix = pathLangMatch
                 ? `/${pathLangMatch[1]}`
                 : (pageLang && pageLang !== 'kr' ? `/${pageLang}` : '');
@@ -980,8 +1009,9 @@
                 window[globalVarName] = window[globalVarName] || {};
                 const _BASE = (typeof window !== 'undefined' && window.BASE_URL) ? window.BASE_URL : '';
                 const resourceHashes = window.__CHARACTER_RESOURCE_HASHES && window.__CHARACTER_RESOURCE_HASHES[name];
-                const contentHash = window.__CHARACTER_INITIAL_RESOURCE_HASHES[name]?.[fileBase]
-                    || resourceHashes?.[fileBase];
+                const initialHashes = window.__CHARACTER_INITIAL_RESOURCE_HASHES[name];
+                const contentHash = initialHashes?.[fileBase] || resourceHashes?.[fileBase];
+                if (initialHashes && !contentHash && (fileBase === 'innate' || fileBase === 'party')) return false;
                 const cacheQuery = contentHash ? `h=${encodeURIComponent(contentHash)}` : `v=${encodeURIComponent(APP_VERSION)}`;
                 const baseJs = `${_BASE}/data/characters/${encodeURIComponent(name)}/${fileBase}.js?${cacheQuery}`;
 
@@ -1216,7 +1246,7 @@
         }
 
         async function loadLanguageData() {
-            const currentLang = getCurrentLanguage();
+            const currentLang = getCharacterDataLanguage();
             if (currentLang !== 'en' && currentLang !== 'jp') return;
 
             try {
@@ -1265,15 +1295,18 @@
             const codeNameLabel = `${getCharacterI18nText('characterDetailCodeName', '코드네임')} `;
             const codeEl = document.querySelector('.code-name');
             if (codeEl) {
+                const code = window.CharacterDataUtils?.getDisplayCodename?.(character, currentLang)
+                    || (currentLang === 'en' && character.codename_en) || character.codename || '';
+                const displayCode = window.LufelSpanishNames?.identity(characterName)?.codename || code;
                 codeEl.innerHTML = `
-                    <span class="label">${codeNameLabel}</span><span class="value">${(window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function') ? window.CharacterDataUtils.getDisplayCodename(character, currentLang) : ((currentLang === 'en' && character.codename_en) ? character.codename_en : (character.codename || ''))}</span>
+                    <span class="label">${codeNameLabel}</span><span class="value">${displayCode}</span>
                 `;
             }
             const personaLabels = { kr: '페르소나', en: 'Persona', jp: 'ペルソナ', cn: '人格面具' };
             const personaFallback = personaLabels[currentLang] || personaLabels.kr;
             const translatedPersonaLabel = getCharacterI18nText('characterDetailPersona', personaFallback);
             const personaLabel = translatedPersonaLabel === personaLabels.kr ? personaFallback : translatedPersonaLabel;
-            const personaValue = currentLang === 'en' && character.persona_en ? character.persona_en :
+            const personaValue = currentLang === 'en' && character.persona_en ? (window.I18N_PAGE_CHARACTER_ES?.partnerPersonaNames?.[character.persona_en] || character.persona_en) :
                 currentLang === 'jp' && character.persona_jp ? character.persona_jp :
                     currentLang === 'cn' ? (character.persona_cn || '') :
                     character.persona || '';
@@ -1374,7 +1407,19 @@
             safeRun('applyCharacterVideo', () => window.applyCharacterVideo?.(characterName, character));
         });
         const basicStatsReady = statsReady.then(() => safeRun('fillBasicStats', () => fillBasicStats(characterName)));
-        const renderedReview = reviewReady.then(renderCharacterReview);
+        let spanishReview = window.__CHARACTER_ES_TEXT?.review;
+        const renderedReview = reviewReady.then(() => {
+            const review = window.characterReview?.[characterName];
+            const es = window.__CHARACTER_ES_TEXT;
+            if (es?.reviewTableHeaders && spanishReview) {
+                const reference = es.mechanicsRegion === 'kr-cn' ? review?.review : review?.review_en;
+                const table = reference?.match(/<table\b[^>]*>[\s\S]*?<\/table>/i)?.[0] || '';
+                const translatedTable = table.replace(/<th>([^<]*)<\/th>/g, (_, title) => `<th>${es.reviewTableHeaders[title] || title}</th>`);
+                const reviewText = spanishReview.review.replace('{table}', translatedTable);
+                spanishReview = { ...spanishReview, review: window.formatSpanishCharacterNumbers(reviewText) };
+            }
+            renderCharacterReview();
+        });
 
         await Promise.all([
             headerReady, basicStatsReady, renderedReview,
@@ -1400,7 +1445,11 @@
         if (currentLang !== 'kr') {
             // 언어별 데이터 파일 동적 로드
             try {
-                if (currentLang === 'en') {
+                if (window.getSpanishCharacterResource && characterName === window.__CHARACTER_DEFAULT) {
+                    localizedSkills = window.getSpanishCharacterResource(characterName, 'skill');
+                    localizedRitual = window.getSpanishCharacterResource(characterName, 'ritual');
+                    localizedWeapon = window.getSpanishCharacterResource(characterName, 'weapon');
+                } else if (currentLang === 'en') {
                     // 영어 데이터는 window 객체에서 직접 접근
                     if (window.enCharacterSkillsData && window.enCharacterSkillsData[characterName]) {
                         localizedSkills = window.enCharacterSkillsData[characterName];
@@ -1453,8 +1502,9 @@
                 const reviewContainer = document.getElementById('character-review');
                 if (!reviewContainer) throw new Error('reviewContainer not found');
                 const ReviewCard = document.querySelector('.review-card');
-                const characterReviewData = characterReview[characterName] || {};
+                const characterReviewData = window.characterReview?.[characterName] || {};
                 const getLocalizedField = (baseKey) => {
+                    if (window.__CHARACTER_ES_TEXT) return spanishReview?.[baseKey] ?? '';
                     if (currentLang === 'en' && typeof characterReviewData[`${baseKey}_en`] !== 'undefined') {
                         return characterReviewData[`${baseKey}_en`];
                     } else if (currentLang === 'jp' && typeof characterReviewData[`${baseKey}_jp`] !== 'undefined') {
@@ -1517,7 +1567,7 @@
                     'jp': { pros: '長所', cons: '短所' },
                     'cn': { pros: '优点', cons: '缺点' }
                 };
-                const labels = labelMap[currentLang] || labelMap['kr'];
+                const labels = window.__CHARACTER_ES_TEXT ? { pros: 'Puntos fuertes', cons: 'Puntos débiles' } : (labelMap[currentLang] || labelMap.kr);
 
                 // 기존 Pros/Cons 섹션 제거 후 다시 생성 (중복 방지)
                 const existingPC = document.querySelector('.pros-cons-group');
@@ -1670,7 +1720,7 @@
 
         function getRitualDataForCurrentLanguage() {
             if (currentLang === 'en') {
-                return (window.enCharacterRitualData && window.enCharacterRitualData[characterName]) || ritual || {};
+                return localizedRitual || ritual || {};
             }
             if (currentLang === 'jp') {
                 return (window.jpCharacterRitualData && window.jpCharacterRitualData[characterName]) || ritual || {};
@@ -1691,7 +1741,8 @@
                 const description = item.querySelector('.ritual-description');
 
                 title.textContent = ritualToUse[`r${level}`] || '';
-                description.innerHTML = ritualToUse[`r${level}_detail`] || '';
+                const detail = ritualToUse[`r${level}_detail`] || '';
+                description.innerHTML = window.formatSpanishCharacterNumbers?.(detail) ?? detail;
             });
 
         }
@@ -1723,7 +1774,9 @@
             const setting = (characterName && window.characterSetting && window.characterSetting[characterName]) ? window.characterSetting[characterName] : {};
             const mergedCharacter = { ...character, ...setting };
             // 언어 별 battle-plus-stats
-            if (currentLang === 'en' && mergedCharacter.battle_plus_stats_en) {
+            if (window.__CHARACTER_ES_TEXT?.battleEntryStats) {
+                battlePlusStats.textContent = window.__CHARACTER_ES_TEXT.battleEntryStats;
+            } else if (currentLang === 'en' && mergedCharacter.battle_plus_stats_en) {
                 battlePlusStats.textContent = mergedCharacter.battle_plus_stats_en;
             } else if (currentLang === 'jp' && mergedCharacter.battle_plus_stats_jp) {
                 battlePlusStats.textContent = mergedCharacter.battle_plus_stats_jp;
@@ -1742,10 +1795,20 @@
             // console.log('Original battle_plus_stats:', character.battle_plus_stats);
 
             // <b> 태그의 수 확인
+            const ratingTexts = {
+                kr: '마이팰리스 평점', en: 'Thieves Den Rating', jp: 'マイパレス評価', cn: '怪盗评分',
+                es: window.I18N_PAGE_CHARACTER_ES?.qevelRatingLabel
+            };
+            const ratingText = ratingTexts[window.__CHARACTER_ES_TEXT ? 'es' : currentLang] || ratingTexts.kr;
             const getBattlePlusTranslationDict = () => {
                 if (currentLang === 'kr') return null;
                 const fallbackStaticDictByLang = {
                     en: {
+                        '계시': 'Revelation',
+                        '패시브': 'Passive',
+                        '4성 무기': '4★ Weapon',
+                        '효과 명중': 'Ailment Accuracy',
+                        '의식': 'Awareness ',
                         '(이상)': '(or higher)',
                         '해명의힘': 'Eludi. Stat Buff',
                         '해명의 힘': 'Eludi. Stat Buff',
@@ -1768,6 +1831,11 @@
                         '대미지감면': 'Damage Reduction'
                     },
                     jp: {
+                        '계시': '啓示',
+                        '패시브': 'パッシブ',
+                        '4성 무기': '星4武器',
+                        '효과 명중': '状態異常命中',
+                        '의식': '意識',
                         '(이상)': '（以上）',
                         '해명의힘': 'ステータス強化',
                         '해명의 힘': 'ステータス強化',
@@ -1836,12 +1904,17 @@
             };
 
             const translateBattlePlusText = (text) => {
-                if (!text || currentLang === 'kr') return text;
+                if (!text || currentLang === 'kr' || window.__CHARACTER_ES_TEXT?.battleEntryStats) return text;
                 const dict = getBattlePlusTranslationDict();
                 if (!dict) return text;
 
                 const sortedKeys = Object.keys(dict).sort((a, b) => b.length - a.length);
-                let output = text;
+                let output = window.__CHARACTER_ES_TEXT
+                    ? text.replace(/의식\s*(\d+)/g, 'A$1')
+                        .replace(/패시브(?=\s*\d)/g, 'Pasiva')
+                        .replace(/계시\s*(?=\d)/g, 'Revelación ')
+                        .replace(/(\d+)성 무기\s*:\s*효과\s*명중\s*([\d.]+)%/g, 'Arma de $1★: $2 % de precisión de estados alterados')
+                    : text;
                 for (const source of sortedKeys) {
                     const target = dict[source];
                     if (!source || !target || !output.includes(source)) continue;
@@ -1871,7 +1944,7 @@
             };
 
             const scheduleBattlePlusTranslationRetry = () => {
-                if (currentLang === 'kr') return;
+                if (currentLang === 'kr' || window.__CHARACTER_ES_TEXT?.battleEntryStats) return;
                 let attempts = 0;
                 const retry = () => {
                     attempts += 1;
@@ -1894,19 +1967,12 @@
                 battlePlusStats.style.gap = '20px';
 
                 // 마이팰리스 평점 버튼 추가를 위한 텍스트 정의
-                const ratingTexts = {
-                    kr: '마이팰리스 평점',
-                    en: 'Thieves Den Rating',
-                    jp: 'マイパレス評価',
-                    cn: '怪盗评分'
-                };
-                const ratingText = ratingTexts[currentLang] || ratingTexts.kr;
 
                 // <b> 태그로 분할하여 각 섹션을 div로 래핑
                 const sections = battlePlusStats.textContent.split(/<b>/).filter(Boolean);
                 battlePlusStats.innerHTML = sections.map(section => {
-                    const processedSection = translateBattlePlusText(section.trim()).replace(/\s*\/\s*/g, '<br>·');
-                    const finalSection = processedSection.replace(/<<br>·b><br>/, '</b>');
+                    const [heading, entries = ''] = section.trim().split('</b>');
+                    const finalSection = translateBattlePlusText(heading) + '</b>' + translateBattlePlusText(entries).replace(/\s*\/\s*/g, '<br>·');
                     // 마이팰리스 평점 텍스트가 있으면 버튼 추가 (섹션 스타일은 변경하지 않음)
                     let sectionWithBtn = finalSection;
                     if (finalSection.includes(ratingText)) {
@@ -1994,16 +2060,9 @@
                         processedItem = translateBattlePlusText(processedItem);
 
                         // 마이팰리스 평점 텍스트 확인 및 버튼 추가
-                        const ratingTexts = {
-                            kr: '마이팰리스 평점',
-                            en: 'Thieves Den Rating',
-                            jp: 'マイパレス評価',
-                            cn: '怪盗评分'
-                        };
-                        const ratingText = ratingTexts[currentLang] || ratingTexts.kr;
 
                         // 모든 언어의 텍스트를 확인 (원본 텍스트가 다른 언어일 수 있음)
-                        const allRatingTexts = Object.values(ratingTexts);
+                        const allRatingTexts = Object.values(ratingTexts).filter(Boolean);
                         let hasRating = false;
                         let displayItem = processedItem;
 
@@ -2214,7 +2273,7 @@
                 const weaponStats = document.createElement('div');
                 weaponStats.className = 'weapon-stats';
                 // 현재 언어 라벨 계산 (I18NUtils 폴백 포함)
-                const _lang = (typeof getCurrentLanguage === 'function') ? getCurrentLanguage() : 'kr';
+                const _lang = (typeof getCharacterDataLanguage === 'function') ? getCharacterDataLanguage() : 'kr';
                 const _fallbackStatLabel = {
                     kr: { hp: 'HP', atk: 'ATK', def: 'DEF' },
                     en: { hp: 'HP', atk: 'ATK', def: 'DEF' },
@@ -2269,6 +2328,7 @@
                     let description = weaponData.description || '';
                     description = transformEnhancementValues(description, stage, weapon.stars);
                     description = description.replace(/(?<!\d)\.(?!\d)(?!\s*<br>)(?!\s*\n)/g, '.\n');
+                    if (window.formatSpanishCharacterNumbers) description = window.formatSpanishCharacterNumbers(description);
 
                     // 스킬명이 있으면 표시, 없으면 설명만 표시
                     if (weaponData.skill_name) {
@@ -2287,6 +2347,18 @@
                 weaponHeader.appendChild(weaponStars);
 
                 weaponInfo.appendChild(weaponHeader);
+                const spanishName = window.__CHARACTER_ES_TEXT?.weapon?.[weapon.key];
+                if (spanishName?.nameSource && spanishName.nameOriginal) {
+                    const credit = document.createElement('small');
+                    credit.textContent = spanishName.nameSource === 'LufelNet'
+                        ? 'Traducción de LufelNet'
+                        : `Nombre en ${spanishName.nameSource}`;
+                    const reference = window.getSpanishCharacterMechanics(characterName, 'weapon', window.__CHARACTER_ES_TEXT.mechanicsRegion);
+                    const originalLang = reference?.locale.toUpperCase();
+                    if (originalLang) credit.textContent += ` · ${originalLang}: ${spanishName.nameOriginal}`;
+                    if (spanishName.namePatch) credit.textContent += ` · P5XTES: ${spanishName.namePatch}`;
+                    weaponInfo.appendChild(credit);
+                }
                 weaponInfo.appendChild(weaponStats);
                 weaponInfo.appendChild(weaponSkill);
 
@@ -2315,7 +2387,7 @@
         // 글로벌 서버 캐릭터 목록/출시 상태를 먼저 반영
         await safeAwait('loadCharacterList', loadCharacterList());
         try {
-            const currentLang = getCurrentLanguage();
+            const currentLang = getCharacterDataLanguage();
             if (characterName && currentLang !== 'kr') {
                 const selfReleased = await isCharacterReleased(characterName);
                 if (!selfReleased) spoilerDisabled = true;
@@ -2353,6 +2425,7 @@
 
 
 
+        {% unless page.language == 'es' %}
         // SEO 메타데이터 동적 업데이트
         const baseUrl = 'https://lufel.net'; // 실제 도메인으로 변경 필요
 
@@ -2427,6 +2500,7 @@
                 canonicalLink.setAttribute('href', canonicalUrl);
             }
         } catch (e) { console.warn('[SAFE:seo-meta]', e); }
+        {% endunless %}
 
         // 번역 적용 (캐릭터 데이터 로드 후)
         safeRun('applyTranslations', () => applyTranslations());
@@ -2523,7 +2597,8 @@
 
     // 언어별 계시 데이터 로드
     function loadRevelationDataByLanguage() {
-        const currentLang = getCurrentLanguage();
+        if (window.__CHARACTER_ES_TEXT && window.esRevelationText) return Promise.resolve();
+        const currentLang = getCharacterDataLanguage();
 
         return new Promise((resolve) => {
             if (currentLang === 'en') {
@@ -2587,12 +2662,12 @@
     async function loadRecommendations(characterName) {
         // 추천 파티 이름이 항상 동일한 기준(KR 메타)으로 동작하도록 보장
         await ensureKrNameData();
-        if (!characterName || !(window.recommendParty && window.recommendParty[characterName])) {
+        const data = window.getSpanishCharacterResource?.(characterName, 'party') || window.recommendParty?.[characterName];
+        if (!characterName || !data) {
             document.getElementById('recommended-sections').style.display = 'none';
             return;
         }
 
-        const data = window.recommendParty[characterName];
         document.getElementById('recommended-sections').style.display = 'block';
 
         // friends 유무 확인 (name이 하나라도 있을 때만 사용)
@@ -2624,7 +2699,7 @@
             if (personaCardEl) personaCardEl.style.display = '';
 
             // 다국어 안내 노트 (비한국어) - 페르소나 카드가 표시될 때만 추가
-            const currentLang = getCurrentLanguage();
+            const currentLang = getCharacterDataLanguage();
             if (currentLang !== 'kr' && !document.querySelector('.unreleased-note')) {
                 const noteContainer = document.createElement('div');
                 noteContainer.className = 'unreleased-note';
@@ -2660,7 +2735,7 @@
 
         // 추천 파티 로드 (실제 파티 데이터가 있을 때만)
         const partyNoteEl = document.getElementById('recommended-party-note');
-        if (partyNoteEl) partyNoteEl.style.display = hasParty && ['en', 'jp'].includes(getCurrentLanguage()) ? '' : 'none';
+        if (partyNoteEl) partyNoteEl.style.display = hasParty && ['en', 'jp'].includes(getCharacterDataLanguage()) ? '' : 'none';
 
         if (hasParty) {
             loadRecommendedParty(data.party, hasFriends);
@@ -2682,7 +2757,8 @@
 
     // 페르소나 이름 다국어 지원 (data/persona 기반)
     function getLocalizedPersonaName(personaName) {
-        const currentLang = getCurrentLanguage();
+        if (window.__CHARACTER_PERSONA_NAMES_ES?.[personaName]) return window.__CHARACTER_PERSONA_NAMES_ES[personaName];
+        const currentLang = getCharacterDataLanguage();
         const store = (typeof window !== 'undefined' && window.personaFiles && Object.keys(window.personaFiles).length)
             ? window.personaFiles
             : ((typeof window !== 'undefined' && window.personaIndex && Object.keys(window.personaIndex).length)
@@ -2737,7 +2813,7 @@
 
     // 캐릭터 이름 다국어 지원
     function getLocalizedCharacterName(characterName) {
-        const currentLang = getCurrentLanguage();
+        const currentLang = getCharacterDataLanguage();
         const base = (krNameData && krNameData[characterName])
             || (characterData && characterData[characterName])
             || null;
@@ -2745,6 +2821,13 @@
 
         const c = (characterData && characterData[characterName]) || base;
 
+        if (window.__CHARACTER_ES_TEXT && window.LufelSpanishNames) {
+            const codename = c.codename_en || c.codename || base.codename_en || base.codename;
+            const identity = window.LufelSpanishNames.identity(characterName);
+            if (identity?.codename) return identity.codename;
+            if (codename) return window.LufelSpanishNames.codename(codename);
+            return identity?.name || window.LufelSpanishNames.character(c.name_en || base.name_en || characterName);
+        }
         // 영어: 우선 코드네임, 없으면 영어 이름, 그래도 없으면 원본
         if (currentLang === 'en') {
             if (c.codename_en) return c.codename_en;
@@ -2806,28 +2889,30 @@
     }
 
     function buildCharacterDetailUrl(characterName) {
-        const lang = getCurrentLanguage();
+        const lang = getCharacterDataLanguage();
         const safeName = characterName ? String(characterName).trim() : '';
         if (!safeName) return '#';
 
         const slug = resolveCharacterSlug(safeName);
+        if (slug && window.__CHARACTER_ES_TEXT && window.__CHARACTER_ES_SLUGS?.has(slug)) return `/es/character/${slug}/`;
         if (slug) return `/${lang}/character/${slug}/`;
 
         return `/character.html?name=${encodeURIComponent(safeName)}&lang=${lang}`;
     }
 
     function formatRecommendedWeaponEffect(effect, levelCount) {
-        return effect.replace(/\d+(?:\.\d+)?%?(?:[^\S\r\n]*\/[^\S\r\n]*\d+(?:\.\d+)?%?)+/g, values => {
+        const selected = effect.replace(/\d+(?:\.\d+)?%?(?:[^\S\r\n]*\/[^\S\r\n]*\d+(?:\.\d+)?%?)+/g, values => {
             const levels = values.split('/');
             if (levels.length % levelCount !== 0) return values;
             return levels.filter((_, index) => (index + 1) % levelCount === 0)
                 .map(value => value.trim()).join('/');
         });
+        return window.formatSpanishCharacterNumbers?.(selected) ?? selected;
     }
 
-    function buildRecommendedWeaponTabs(weapon, lang, weaponItem) {
+    function buildRecommendedWeaponTabs(weapon, lang, weaponItem, spanish) {
         if (!weapon?.lightning_stamp?.length) return;
-        const inKrCnGroup = lang === 'kr' || lang === 'cn';
+        const inKrCnGroup = lang === 'kr' || lang === 'cn' || window.__CHARACTER_ES_TEXT?.mechanicsRegion === 'kr-cn';
         const { mainParty, supportParty } = currentLangCharacterList;
         const stamps = weapon.lightning_stamp
             .filter(stamp => stamp && (inKrCnGroup || mainParty.includes(stamp.release) || supportParty.includes(stamp.release)))
@@ -2845,8 +2930,9 @@
         stamps.forEach(stamp => {
             const entry = document.createElement('div');
             const name = document.createElement('strong');
-            name.textContent = `${stamp[`name_${lang}`] || stamp.name} (Ⅳ)`;
-            const effect = stamp[`effect_${lang}`] || stamp.effect || '';
+            const localizedStamp = spanish?.stamps?.[stamp.item_id];
+            name.textContent = `${localizedStamp?.name || stamp[`name_${lang}`] || stamp.name} (Ⅳ)`;
+            const effect = localizedStamp?.effect || stamp[`effect_${lang}`] || stamp.effect || '';
             entry.append(name, formatRecommendedWeaponEffect(effect, 4));
             content.append(entry);
         });
@@ -2864,10 +2950,11 @@
         // Get character name from URL
         const urlParams = new URLSearchParams(window.location.search);
         const characterName = urlParams.get('name') || window.__CHARACTER_DEFAULT || '';
-        const currentLang = getCurrentLanguage();
+        const currentLang = getCharacterDataLanguage();
 
         // Add Wonder Weapons section if character has weapons
-        if (characterName && window.recommendParty && window.recommendParty[characterName]?.weapon?.length > 0) {
+        const recommendedWeapons = window.recommendParty?.[characterName]?.weapon?.filter(Boolean) || [];
+        if (recommendedWeapons.length > 0) {
             const weaponSection = document.createElement('div');
             weaponSection.className = 'persona-attribute-section';
 
@@ -2878,10 +2965,11 @@
             const weaponList = document.createElement('div');
             weaponList.className = 'persona-list';
 
-            window.recommendParty[characterName].weapon.forEach(recommendation => {
+            recommendedWeapons.forEach(recommendation => {
                 const weaponId = recommendation.replace(/!+$/, '');
                 const weapon = matchWeapons?.[weaponId];
-                const weaponName = weapon?.[`name_${currentLang}`] || weaponId;
+                const spanish = window.__CHARACTER_WONDER_WEAPON_ES?.[weaponId];
+                const weaponName = spanish?.name || weapon?.[`name_${currentLang}`] || weaponId;
                 const weaponItem = document.createElement('button');
                 weaponItem.type = 'button';
                 weaponItem.className = 'persona-item recommended-weapon';
@@ -2901,15 +2989,15 @@
                 const slug = window.__WONDER_WEAPON_SLUG_MAP?.[weaponId]?.slug;
                 const rankLabel = getCharacterI18nText('characterRecommendedWeaponRank6', '+6');
                 weaponItem.dataset.tooltipTitle = `${weaponName} (${rankLabel})`;
-                const effect = weapon?.[`effect_${currentLang}`]
+                const effect = spanish?.effect || weapon?.[`effect_${currentLang}`]
                     || (currentLang === 'cn' ? '' : weapon?.effect)
                     || getCharacterI18nText('characterWeaponNoEffect', 'No effect information available.');
                 weaponItem.dataset.tooltip = formatRecommendedWeaponEffect(effect, 7);
-                weaponItem.dataset.tooltipLink = `/${currentLang}/wonder-weapon/${slug ? slug + '/' : ''}`;
+                weaponItem.dataset.tooltipLink = `/${spanish ? 'es' : currentLang}/wonder-weapon/${slug ? slug + '/' : ''}`;
                 weaponItem.dataset.tooltipLinkLabel = getCharacterI18nText('characterDetailLinkLabel', 'Detail →');
 
                 weaponItem.append(img, name);
-                const tabs = buildRecommendedWeaponTabs(weapon, currentLang, weaponItem);
+                const tabs = buildRecommendedWeaponTabs(weapon, currentLang, weaponItem, spanish);
                 bindContextTooltip(weaponItem, tabs);
                 weaponList.append(weaponItem);
             });
@@ -2941,10 +3029,12 @@
 
             const title = document.createElement('h3');
             // 속성 이름 다국어 처리
-            const currentLang = getCurrentLanguage();
+            const currentLang = getCharacterDataLanguage();
             const attribute = category.type;
 
-            if (currentLang === 'en' && attributeTranslations[attribute]?.en) {
+            if (window.__CHARACTER_ES_TEXT) {
+                title.textContent = { ATK: 'Ataque', DEF: 'Defensa', CRITICAL: 'Crítico', 'REDUCE DEF': 'Reducción de defensa', BUFF: 'Potenciación', HEAL: 'Curación', DEBUFF: 'Debilitación', SUPPORT: 'Apoyo' }[attribute] || attribute;
+            } else if (currentLang === 'en' && attributeTranslations[attribute]?.en) {
                 title.textContent = attributeTranslations[attribute].en;
             } else if (currentLang === 'jp' && attributeTranslations[attribute]?.jp) {
                 title.textContent = attributeTranslations[attribute].jp;
@@ -2963,7 +3053,9 @@
                 const commentEl = document.createElement('p');
                 commentEl.className = 'persona-comment';
 
-                if (currentLang === 'en' && category.comment_en) {
+                if (window.__CHARACTER_ES_TEXT) {
+                    commentEl.textContent = category.comment || '';
+                } else if (currentLang === 'en' && category.comment_en) {
                     commentEl.textContent = category.comment_en;
                 } else if (currentLang === 'jp' && category.comment_jp) {
                     commentEl.textContent = category.comment_jp;
@@ -2981,7 +3073,7 @@
             personaList.className = 'persona-list';
 
             try {
-                category.list.forEach(personaName => {
+                category.list.filter(Boolean).forEach(personaName => {
                     const personaItem = document.createElement('div');
                     personaItem.className = 'persona-item';
                     // 이름 끝의 ! 표시 여부에 따라 하이라이트 적용
@@ -2990,17 +3082,13 @@
 
                     personaName = personaName.replace(/!+$/, '');
                     const personaLink = document.createElement('a');
-                    personaLink.href = '#';
-                    personaLink.onclick = function (e) {
-                        e.preventDefault();
-                        // Open persona page in new tab with search parameter
-                        const personaPageUrl = `${window.location.origin}/${currentLang}/persona/?persona=${encodeURIComponent(personaName)}`;
-                        window.open(personaPageUrl, '_blank');
-                    };
+                    personaLink.href = `/${window.__CHARACTER_ES_TEXT ? 'es' : currentLang}/persona/?persona=${encodeURIComponent(personaName)}`;
+                    personaLink.target = '_blank';
+                    personaLink.rel = 'noopener';
 
                     const img = document.createElement('img');
                     ResponsiveImages.set(img, `/assets/img/persona/${personaName}.webp`, '(max-width: 1200px) 50px, 60px');
-                    img.alt = personaName;
+                    img.alt = getLocalizedPersonaName(personaName);
                     img.onerror = function () {
                         this.onerror = null;
                         this.removeAttribute('srcset');
@@ -3102,10 +3190,10 @@
     let characterListLoaded = false;
 
     async function loadCharacterList() {
-        const currentLang = getCurrentLanguage();
-        if (currentLang === 'kr') {
+        const currentLang = getCharacterDataLanguage();
+        if (currentLang === 'kr' || currentLang === 'cn') {
             characterListLoaded = true;
-            return; // No need to load for Korean
+            return;
         }
 
         try {
@@ -3147,8 +3235,8 @@
     let spoilerDisabled = false;
 
     async function isCharacterReleased(koreanName) {
-        const currentLang = getCurrentLanguage();
-        if (currentLang === 'kr') return true; // Always show all characters in KR
+        const currentLang = getCharacterDataLanguage();
+        if (currentLang === 'kr' || currentLang === 'cn') return true;
 
         // 현재 페이지가 미출시 캐릭터면 스포일러 기능 전체 비활성화
         if (spoilerDisabled) return true;
@@ -3240,7 +3328,7 @@
             const list = document.createElement('div');
             list.className = 'friends-list';
 
-            const currentLang = getCurrentLanguage();
+            const currentLang = getCharacterDataLanguage();
 
             const currentPageChar = new URLSearchParams(window.location.search).get('name') || window.__CHARACTER_DEFAULT || '';
 
@@ -3295,7 +3383,7 @@
                             const elemIcon = document.createElement('img');
                             elemIcon.className = 'friend-element-icon';
                             ResponsiveImages.set(elemIcon, `{{ site.baseurl }}/assets/img/character-cards/속성_${friendChar.element}.png`, '16px');
-                            elemIcon.alt = friendChar.element;
+                            elemIcon.alt = window.I18nService?.translateTerm(friendChar.element) || friendChar.element;
                             elemIcon.loading = 'lazy';
                             nameRow.appendChild(elemIcon);
                         }
@@ -3304,7 +3392,7 @@
                             const roleIcon = document.createElement('img');
                             roleIcon.className = 'friend-role-icon';
                             ResponsiveImages.set(roleIcon, `{{ site.baseurl }}/assets/img/character-cards/직업_${friendChar.position}.png`, '16px');
-                            roleIcon.alt = friendChar.position;
+                            roleIcon.alt = window.I18nService?.translateTerm(friendChar.position) || friendChar.position;
                             roleIcon.loading = 'lazy';
                             nameRow.appendChild(roleIcon);
                         }
@@ -3314,7 +3402,9 @@
                 const commentEl = document.createElement('div');
                 commentEl.className = 'friend-comment';
                 let commentText = '';
-                if (currentLang === 'en' && friend.comment_en) {
+                if (window.__CHARACTER_ES_TEXT) {
+                    commentText = friend.comment || '';
+                } else if (currentLang === 'en' && friend.comment_en) {
                     commentText = friend.comment_en;
                 } else if (currentLang === 'jp' && friend.comment_jp) {
                     commentText = friend.comment_jp;
@@ -3443,11 +3533,13 @@
             // 파티 코멘트 컨테이너 생성 (나중에 추가하기 위해)
             let commentEl = null;
             if (party.comment || party.comment_en || party.comment_jp || party.comment_cn) {
-                const currentLang = getCurrentLanguage();
+                const currentLang = getCharacterDataLanguage();
                 commentEl = document.createElement('p');
                 commentEl.className = 'party-comment';
 
-                if (currentLang === 'en' && party.comment_en) {
+                if (window.__CHARACTER_ES_TEXT) {
+                    commentEl.textContent = party.comment || '';
+                } else if (currentLang === 'en' && party.comment_en) {
                     commentEl.textContent = party.comment_en;
                 } else if (currentLang === 'jp' && party.comment_jp) {
                     commentEl.textContent = party.comment_jp;
@@ -3619,4 +3711,5 @@
     </div>
 </div>
 
+{% include nature-skill-sources.html %}
 <script src="{{ site.baseurl }}/assets/js/character/nature-skill.js?h={{ site.data.asset_versions.files['/assets/js/character/nature-skill.js'] }}"></script>

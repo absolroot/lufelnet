@@ -17,7 +17,7 @@
         params.delete('lang');
         params.delete('v');
         var remainingLegacy = params.toString();
-        history.replaceState(null, '', '/' + effectiveLang + '/about/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', '/' + effectiveLang + '/about/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -28,7 +28,7 @@
         params.delete('v');
         var remainingCanonical = params.toString();
         if (before !== remainingCanonical) {
-            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -36,16 +36,11 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/about/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/about/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
-{% if page.alternate_urls %}
-{% for alt in page.alternate_urls %}
-<link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
-{% endfor %}
-<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] | default: page.alternate_urls.first[1] }}" />
-{% endif %}
+
 
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/support-dialog.css?h={{ site.data.asset_versions.files['/assets/css/default/support-dialog.css'] }}">
@@ -61,16 +56,19 @@
         <div class="about-overview section-card-cut">
         <div class="about-section about-intro">
             <h1 id="site-title">
+                {% if page.language == 'es' %}<span lang="es">LufelNet</span>{% else %}
                 <span class="korean-content">&#47336;&#54168;&#47476;&#45367;</span>
                 <span class="english-content" style="display: none;">LufelNet</span>
                 <span class="japanese-content" style="display: none;">LufelNet</span>
                 <span class="chinese-content" style="display: none;">&#36335;&#33778;&#23572;&#32593;</span>
+                {% endif %}
             </h1>
             <p id="site-description" class="korean-content">
                 루페르넷은 '페르소나5 더 팬텀 X' 플레이어를 위해 개인이 만든 비공식 정보 사이트입니다.
                 <br>
                 보다 많은 사람들이 P5X를 즐겼으면 좋겠다는 마음가짐에서 시작했습니다.
             </p>
+            {% if page.language == 'es' %}<p data-i18n-html="siteDescription"></p>{% endif %}
             <p id="site-description-en" class="english-content" style="display: none;">
                 LufelNet is an independent fan site for Persona 5: The Phantom X. I started it to help more people enjoy the game.
             </p>
@@ -90,6 +88,7 @@
             <div class="about-section about-contact">
                 <h2 id="contact-title">문의 및 피드백</h2>
                 <p class="korean-content">버그나 잘못된 정보를 발견했거나 의견이 있다면 알려주세요.</p>
+                {% if page.language == 'es' %}<p data-i18n="contactDescription">Si encuentras un error, escríbenos.</p>{% endif %}
                 <p class="english-content" style="display: none;">Found a bug or incorrect information? Send us your feedback.</p>
                 <p class="japanese-content" style="display: none;">不具合や情報の誤りにお気づきの際は、お知らせください。ご意見もお待ちしています。</p>
                 <p class="chinese-content" style="display: none;">如果发现网站故障或信息有误，或有任何建议，欢迎联系我们。</p>
@@ -115,10 +114,12 @@
                 <div class="about-section about-support-actions">
                     <h2>
                         <span class="korean-content">지원</span>
+                        {% if page.language == 'es' %}<span>Apoyar LufelNet</span>{% endif %}
                         <span class="english-content" style="display: none;">Support</span>
                         <span class="japanese-content" style="display: none;">サイトへのご支援</span>
                         <span class="chinese-content" style="display: none;">&#25903;&#25345;&#26412;&#31449;</span>
                     </h2>
+                    {% if page.language == 'es' %}<p data-i18n="donateDescription"></p>{% endif %}
                     <p id="donate-description" class="korean-content">{% include support-intro.html lang="kr" %}</p>
                     <p class="english-content" style="display: none;">{% include support-intro.html lang="en" %}</p>
                     <p class="japanese-content" style="display: none;">{% include support-intro.html lang="jp" %}</p>
@@ -144,16 +145,17 @@
                     <div class="supporter-tier">
                         <h4 data-about-thanks-label="specialThanksTitle">Special Thanks</h4>
                         <ul>
-                            <li style="color:#ffd34e; font-weight:700;">Data/Pull Tracker : Iant</li>
-                            <li>Translation : RedHarv (EN)</li>
-                            <li>Translation : Em (EN)</li>
-                            <li>Translation : kai (JP)</li>
+                            <li style="color:#ffd34e; font-weight:700;">{% if page.language == 'es' %}Datos e historial de contratos · Iant{% else %}Data/Pull Tracker : Iant{% endif %}</li>
+                            <li>{% if page.language == 'es' %}Traducción · {% else %}Translation : {% endif %}RedHarv (EN)</li>
+                            <li>{% if page.language == 'es' %}Traducción · {% else %}Translation : {% endif %}Em (EN)</li>
+                            <li>{% if page.language == 'es' %}Traducción · {% else %}Translation : {% endif %}kai (JP)</li>
+                            <li>Shinoesp · <a href="https://github.com/Darkusze/P5XTES" target="_blank" rel="noopener">P5XTES</a> (ES)</li>
                             <li>카이류</li>
                             <li>Sages</li>
                         </ul>
                     </div>
                     <div class="supporter-tier">
-                        <h4 data-about-thanks-label="supportersListTitle">Supporters</h4>
+                        <h4 data-about-thanks-label="supportersListTitle">{% if page.language == 'es' %}Personas que apoyan LufelNet{% else %}Supporters{% endif %}</h4>
                         <ul>
                             {% for supporter in site.data.supporters %}
                             <li{% case supporter.highlight %}{% when 'gold' %} style="color:#ffd34e; font-weight:700;"{% when 'cream' %} style="color:#fff8e1"{% when 'bronze' %} style="color:#c38d54"{% endcase %}>{{ supporter.name | escape }}</li>
@@ -245,6 +247,7 @@
 <script defer src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>
 <script>
     function detectAboutLang() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'es';
         const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)(\/|$)/i);
         if (pathMatch) {
             return pathMatch[1].toLowerCase();
@@ -334,7 +337,7 @@
             languageNoticeText.innerHTML = aboutText('languageNotice', '');
         }
         if (notice) {
-            notice.style.display = 'none';
+            notice.style.display = currentLang === 'es' ? 'block' : 'none';
         }
 
         // 언어별 콘텐츠 표시/숨김
@@ -376,6 +379,7 @@
 
     // 언어별 SEO 설정 함수
     function updateSEOContent() {
+        if (window.__LUFEL_SPANISH_PAGE__) return;
         const metaDescription = document.querySelector('meta[name="description"]');
         const ogTitle = document.querySelector('meta[property="og:title"]');
         const ogDescription = document.querySelector('meta[property="og:description"]');
@@ -421,8 +425,8 @@
 
         const currentLang = detectAboutLang();
         if (typeof initPageI18n === 'function') {
-            await initPageI18n('about');
-            if (typeof setLang === 'function') {
+            await initPageI18n('about', { preloadLanguages: 'active-and-kr' });
+            if (typeof setLang === 'function' && window.getCurrentLang?.() !== currentLang) {
                 await setLang(currentLang);
             }
         } else if (window.I18nService && typeof window.I18nService.init === 'function') {
@@ -612,6 +616,18 @@
             const content = document.createElement('p');
             content.className = 'content';
             content.textContent = String(update.content).replaceAll('\\n', '\n');
+            {% if page.language == 'es' %}
+            if (update.spanishContent) {
+                content.textContent = update.spanishContent;
+            } else {
+                if (/[가-힣]/.test(update.content)) content.lang = 'ko';
+                else if (/[ぁ-ヿ]/.test(update.content)) content.lang = 'ja';
+                else if (!/[㐀-鿿]/.test(update.content)) content.lang = 'en';
+                const language = document.createElement('small');
+                language.textContent = window.I18N_PAGE_ABOUT_ES.originalUpdate;
+                meta.append(language);
+            }
+            {% endif %}
             meta.append(date, version);
             row.append(meta, content);
             return row;

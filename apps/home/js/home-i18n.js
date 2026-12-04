@@ -9,6 +9,7 @@
     }
 
     function detectRawLang() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'en';
         try {
             const urlLang = normalizeLang(new URLSearchParams(window.location.search).get('lang'));
             if (RAW_LANGS.includes(urlLang)) return urlLang;
@@ -91,6 +92,10 @@
     }
 
     function t(key, fallback, rawLang) {
+        if (window.__LUFEL_SPANISH_PAGE__) {
+            return window.I18N_PAGE_HOME_ES?.[key] ?? window.I18N_COMMON_ES?.[key]
+                ?? window.I18N_PAGE_HOME_EN?.[key] ?? fallback ?? key;
+        }
         const uiLang = resolveUiLang(rawLang || detectRawLang());
         const value = getTranslationByLang(uiLang, key);
         if (value !== undefined) return value;
@@ -173,6 +178,11 @@
         detectRawLang,
         resolveUiLang,
         t,
+        gameText(value) {
+            return window.__LUFEL_SPANISH_PAGE__
+                ? (window.HOME_ES_GAME_TEXT?.[value] ?? window.LufelSpanishWeaponNames?.[value] ?? window.LufelSpanishNames?.character(value) ?? value)
+                : value;
+        },
         formatRelativeDate
     };
 

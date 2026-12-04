@@ -3,7 +3,7 @@
 
   function normalizeLang(raw) {
     const value = String(raw || '').toLowerCase();
-    if (value === 'kr' || value === 'en' || value === 'jp' || value === 'cn') return value;
+    if (value === 'kr' || value === 'en' || value === 'jp' || value === 'cn' || value === 'es') return value;
     return 'kr';
   }
 
@@ -15,7 +15,7 @@
   }
 
   function getPathLang(pathname) {
-    const match = String(pathname || '').toLowerCase().match(/^\/(kr|en|jp|cn)(\/|$)/);
+    const match = String(pathname || '').toLowerCase().match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     return match ? normalizeLang(match[1]) : '';
   }
 
@@ -23,7 +23,7 @@
     const path = String(window.location.pathname || '/').toLowerCase();
     const params = new URLSearchParams(window.location.search || '');
 
-    const detailPathMatch = path.match(/^\/(?:kr|en|jp|cn)\/velvet-trial\/chapter-(\d+)\/stage-(\d+)\/?$/);
+    const detailPathMatch = path.match(/^\/(?:kr|en|jp|cn|es)\/velvet-trial\/chapter-(\d+)\/stage-(\d+)\/?$/);
     if (detailPathMatch) {
       return {
         chapterSn: toPositiveInt(detailPathMatch[1]),
@@ -111,6 +111,11 @@
 
     const next = `${url.pathname}${url.search}${url.hash || ''}`;
     const current = `${window.location.pathname}${window.location.search}${window.location.hash || ''}`;
+    const codes = {ko:'kr',en:'en',ja:'jp','zh-CN':'cn',es:'es','x-default':'kr'};
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => {
+      const code = codes[link.hreflang];
+      if (code) link.href = new URL(buildDetailPath(code, selection), link.href);
+    });
     if (next === current) return;
 
     const state = {
@@ -150,6 +155,13 @@
   function applyDetailSeo(selection) {
     if (!selection) return;
     const entityName = buildDetailEntityName(selection);
+    if (window.__LUFEL_SPANISH_PAGE__) {
+      const path = buildDetailPath('es', selection);
+      const meta = window.velvetSpanishMeta;
+      if (meta) window.SeoEngine?.updateSpanishPage(path,
+        meta.title.replace('{name}', entityName), meta.description.replace('{name}', entityName));
+      return;
+    }
     const entityKey = `chapter-${selection.chapterSn}/stage-${selection.stageNum}`;
 
     if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {

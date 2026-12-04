@@ -45,7 +45,7 @@ Each item gets its own page per language.
 - Generated output: `pages/synergy/{kr,en,jp}/{codename}.html`
 - Also generates: `pages/synergy/roots/*.html` (language root redirects), `pages/synergy/redirects/*.html` (legacy redirects)
 - Permalink pattern: `/{lang}/synergy/{codename}/`
-- Front matter includes: `layout: default`, `title`, `description`, `image`, `language`, `permalink`, `alternate_urls`, app-specific keys (e.g. `synergy_character`)
+- Set `layout: default` explicitly so the social-image generator discovers the page. Front matter supplies the title, description, image, language, permalink, alternate URLs, and app-specific keys such as `synergy_character`. Shared asset lists can also come from directory-scoped Jekyll defaults.
 - Body: `{% include synergy-body.html %}`
 
 ### Type B: Single-Page Apps (home)

@@ -1,11 +1,11 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { mkdir, readFile, readdir, rename, stat, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rename, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import { personaCardScaleRules, personaCardPixelRatio } from './persona-card-sizes.mjs';
 
 const imageRoot = 'assets/img';
-const cacheFile = '.cache/responsive-images.json';
+const cacheFile = 'scripts/build/_responsive-images.json';
 const widthsFile = '_data/responsive_images.json';
 const runtimeFile = 'assets/js/responsive-images.js';
 const iconWidths = [16, 24, 32, 48, 64, 96];
@@ -56,9 +56,9 @@ const groups = [
   ['persona', /^(?!persona-(?:grade|card-|cover-star)|star[3-5]\.webp$).*\.webp$/, [32, 64, 96, 144, 192, 288, 320, 384]]
 ];
 
-async function readOptional(file) {
+async function readOptional(file, encoding = 'utf8') {
   try {
-    return await readFile(file, 'utf8');
+    return await readFile(file, encoding);
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
     return '';
@@ -101,61 +101,79 @@ const synergyFiles = {};
 const synergySlotWidths = {};
 
 const previous = JSON.parse(await readOptional(cacheFile) || '{}');
-const previousWidths = JSON.parse(await readOptional(widthsFile) || '{}');
 const cache = {};
 const files = {};
 const personaRatios = {};
 const scaleRules = personaCardScaleRules(await readFile('apps/persona/persona-img.css', 'utf8'));
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+const recipe = digest((await readFile(new URL(import.meta.url), 'utf8')).replace(/\r\n/g, '\n'));
 let generated = 0;
-for (const group of groups) {
-  const [folder, match, sizes, displayHeight] = group;
-  const sourceFolder = folder === personaIconDirectory ? folder : path.join(imageRoot, folder);
-  const names = (await readdir(sourceFolder)).sort();
-  for (const name of names.filter(name => match instanceof Set ? match.has(name) : match.test(name))) {
-    const key = folder + '/' + name;
-    const source = await readFile(path.join(sourceFolder, name));
-    const isBanner = bannerGroups.get(folder)?.has(name);
-    const options = isBanner ? { quality: 100 } : name.endsWith('.png') ? { lossless: true } : { quality: 80 };
-    const signature = createHash('sha256').update(source).update(JSON.stringify([options, sharp.versions])).digest('hex');
-    const { width, height } = await sharp(source).metadata();
-    if (isBanner) bannerDimensions[key] = [width, height];
-    if (folder === 'persona' && !name.startsWith('persona-')) {
-      const ratio = personaCardPixelRatio(name, width, height, scaleRules);
-      if (ratio !== 1) personaRatios[name] = ratio;
+async function buildVariants(group, sourceFolder, name) {
+  const [folder, , sizes, displayHeight] = group;
+  const key = folder + '/' + name;
+  const source = await readFile(path.join(sourceFolder, name));
+  const isBanner = bannerGroups.get(folder)?.has(name);
+  const options = isBanner ? { quality: 100 } : name.endsWith('.png') ? { lossless: true } : { quality: 80 };
+  const signature = createHash('sha256').update(source).update(JSON.stringify([options, sharp.versions, recipe])).digest('hex');
+  const { width, height } = await sharp(source).metadata();
+
+  const ratio = folder === 'persona' && !name.startsWith('persona-')
+    ? personaCardPixelRatio(name, width, height, scaleRules) : 1;
+  const slot = displayHeight && Math.ceil(width * displayHeight / height);
+  const widths = (slot ? [slot, slot * 2, slot * 3] : sizes).filter(size => size < width);
+  const saved = previous[key]?.signature === signature ? previous[key].outputs : {};
+  const outputs = {};
+  const candidates = [];
+  for (const size of widths) {
+    const output = variantPath(folder, name, size);
+    if (saved[size] === null) {
+      outputs[size] = null;
+      continue;
     }
-    const slot = displayHeight && Math.ceil(width * displayHeight / height);
-    if (slot) synergySlotWidths[name] = slot;
-    const widths = (slot ? [slot, slot * 2, slot * 3] : sizes).filter(size => size < width);
-    const unchanged = previous[key] === signature;
-    cache[key] = signature;
-    const candidates = [];
-    for (const size of widths) {
-      const output = variantPath(folder, name, size);
-      let bytes = unchanged ? await stat(output).then(entry => entry.size, () => 0) : 0;
-      if (!bytes) {
-        const variant = await sharp(source).resize({ width: size }).webp(options).toBuffer();
-        if (isBanner && variant.length >= source.length) continue;
-        await publish(output, variant);
-        bytes = variant.length;
-        generated++;
+    let variant = saved[size] && await readOptional(output, null);
+    if (!variant || digest(variant) !== saved[size]) {
+      variant = await sharp(source).resize({ width: size }).webp(options).toBuffer();
+      if (isBanner && variant.length >= source.length) {
+        outputs[size] = null;
+        continue;
       }
-      if (bytes < source.length) candidates.push(size);
+      await publish(output, variant);
+      generated++;
     }
-    files[key] = [...candidates, width];
-    if (synergyGroups.includes(group)) synergyFiles[key] = files[key];
+    outputs[size] = digest(variant);
+    if (variant.length < source.length) candidates.push(size);
+  }
+  return { key, name, signature, outputs, widths: [...candidates, width], ratio, slot, dimensions: isBanner && [width, height] };
+}
+
+for (const group of groups) {
+  const [folder, match] = group;
+  const sourceFolder = folder === personaIconDirectory ? folder : path.join(imageRoot, folder);
+  const names = (await readdir(sourceFolder)).sort().filter(name =>
+    match instanceof Set ? match.has(name) : match.test(name));
+  // Bound decoded buffers and keep manifest ordering independent of worker completion.
+  for (let start = 0; start < names.length; start += 8) {
+    const batch = await Promise.all(names.slice(start, start + 8).map(name => buildVariants(group, sourceFolder, name)));
+    for (const { key, name, signature, outputs, widths, ratio, slot, dimensions } of batch) {
+      cache[key] = { signature, outputs };
+      files[key] = widths;
+      if (ratio !== 1) personaRatios[name] = ratio;
+      if (slot) synergySlotWidths[name] = slot;
+      if (dimensions) bannerDimensions[key] = dimensions;
+      if (synergyGroups.includes(group)) synergyFiles[key] = widths;
+    }
   }
 }
 
 // Limit cleanup to variants previously recorded by this generator.
-for (const [key, widths] of Object.entries(previousWidths)) {
+for (const [key, record] of Object.entries(previous)) {
+  // Only generated paths below the two variant roots may be removed.
+  if (key.includes('\\') || key.includes(':') || key.split('/').some(part => !part || part === '.' || part === '..')) continue;
   const folder = path.posix.dirname(key);
   const name = path.posix.basename(key);
-  if (!groups.some(([directory]) => directory === folder) || name.includes('\\')) continue;
-  for (const width of widths.slice(0, -1)) {
-    if (!Number.isSafeInteger(width) || width <= 0) continue;
-    if (files[key]?.slice(0, -1).includes(width)) continue;
-    const output = variantPath(folder, name, width);
-    await unlink(output).catch(error => { if (error.code !== 'ENOENT') throw error; });
+  for (const [width, oldHash] of Object.entries(record.outputs)) {
+    if (!oldHash || !/^[1-9]\d*$/.test(width) || cache[key]?.outputs[width]) continue;
+    await unlink(variantPath(folder, name, width)).catch(error => { if (error.code !== 'ENOENT') throw error; });
   }
 }
 

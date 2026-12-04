@@ -22,7 +22,7 @@ window.ritualData["후카"] = {
 };
 
 window.enCharacterRitualData["후카"] = {
-  "name": "야마기시 후카",
+  "name": "Fuuka Yamagishi",
   "r0": "Reliable Support",
   "r0_detail": "At the party selection screen, Fuuka can set 1 ally as a Shift Member, and during battle she can use Oracle Shift to swap in the Shift Member. Oracle Shift can be activated 1 time per round by spending 4 Over Oracle stacks.\nAt the start of battle, gain 1/2/3 Over Oracle stacks (at level 1/50/70, respectively), up to a maximum of 4 stacks.\nOracle Shift: Temporarily swap the currently acting ally with the Shift Member, allowing them to take 1 action. At this time, replicate buff and debuff effects granted to the swapped-out target, excluding effects granted by the target and certain special effects (replicated effects are active only during the swap). When the Shift Member first swaps, activate all start-of-battle effects, and then reduce skill cooldown times as usual based on the number of rounds. After the Shift Member's action, they swap back with the target, who can continue acting. However, support skill cooldown times and the swapped-out target's buff and debuff effect turn counters are not decreased from the Shift Member's action.",
   "r1": "Where I Belong",

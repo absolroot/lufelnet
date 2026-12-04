@@ -157,7 +157,8 @@
     }
 
     // buff as mode
-    const buff = data && data.data && data.data.buff; let bn='', bd='';
+    const localize = value => window.HomeI18n?.gameText(value) ?? value;
+    const buff = localize(data && data.data && data.data.buff); let bn='', bd='';
     if (typeof buff === 'string') {
       const idx=buff.indexOf(':');
       if (idx>=0){
@@ -182,7 +183,7 @@
       const enemyArr = b.enemy || [];
       const enemy = Array.isArray(enemyArr) ? enemyArr[0] : enemyArr;
       const imageUrl=(enemy && enemy.image) || '';
-      const name = (enemy && enemy.name) || '';
+      const name = localize((enemy && enemy.name) || '');
       const image=document.createElement('img'); image.className='boss-image'; image.src=`${BASE}/assets/img/enemy/${imageUrl}`; image.alt=name; image.onerror=function(){this.style.display='none';};
       const item=document.createElement('div'); item.className='boss-item';
       const row=document.createElement('div'); row.className='boss-row';
@@ -195,7 +196,7 @@
       left.appendChild(head);
 
       // bonus rule (if present) - place between name and elements
-      const bonusRule = (b && b.bonusRule) ? String(b.bonusRule).trim() : '';
+      const bonusRule = (b && b.bonusRule) ? localize(String(b.bonusRule).trim()) : '';
       if (bonusRule) { const br=document.createElement('div'); br.className='boss-bonus'; br.textContent=bonusRule; left.appendChild(br); }
 
       // reuse adapt sprite if provided

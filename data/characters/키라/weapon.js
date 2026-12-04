@@ -31,7 +31,7 @@ window.enCharacterWeaponData["키라"] = {
     "health": 1966.49,
     "attack": 596.93,
     "defense": 288.61,
-    "skill_name": "",
+    "skill_name": "Ashes, Ashes",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nWhenever inflicting Bleed on foes, increase Attack by 1.8%/2.4%/2.4%/3.0%/3.0%/3.6%/3.6% more. This effect is permanent and stacks up to 10 times."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["키라"] = {
     "health": 2457.7,
     "attack": 746.53,
     "defense": 361.15,
-    "skill_name": "",
+    "skill_name": "Dark Humors",
     "description": "Increase Attack by 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Increase ailment accuracy by 15%.\nIncrease pierce rate of Rending damage by 25.0%/32.5%/32.5%/40.0%/40.0%/47.5%/47.5%.\nIncrease damage dealt to foes inflicted with Bleed by 25.0%/32.5%/32.5%/40.0%/40.0%/47.5%/47.5%."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["키라"] = {
     "health": 1966.49,
     "attack": 596.93,
     "defense": 288.61,
-    "skill_name": "",
+    "skill_name": "陰陽",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n敵に『出血』を付与するごとに、攻撃力がさらに1.8%/2.4%/2.4%/3.0%/3.0%/3.6%/3.6%上昇する。この効果は永続し、最大１０個まで累積できる。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["키라"] = {
     "health": 2457.7,
     "attack": 746.53,
     "defense": 361.15,
-    "skill_name": "",
+    "skill_name": "血の契約",
     "description": "攻撃力が30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%上昇する。状態異常命中が１５％上昇する。\n『烈痛』ダメージの貫通力が25.0%/32.5%/32.5%/40.0%/40.0%/47.5%/47.5%上昇する。\n『出血』状態の敵への与ダメージが25.0%/32.5%/32.5%/40.0%/40.0%/47.5%/47.5%上昇する。"
   }
 };

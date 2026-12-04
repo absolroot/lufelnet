@@ -1,4 +1,15 @@
 window.I18N_PAGE_TACTIC_MAKER_EN = {
+    element: "Element",
+    job: "Role",
+    rarity: "Rarity",
+    grade: "Grade",
+    repressionMedal: "Repression Medal",
+
+    addDefaultPatternPrompt: "Add the default pattern?",
+    yes: "Yes",
+    no: "No",
+    search: "Search",
+
     pageTitle: "Tactic Maker",
     home: "Home",
     navPath: "Tactics / Tactic Maker",

@@ -144,6 +144,13 @@ class VersionChecker {
             const lines = text.split(/\r?\n/).filter(l => l.trim().length);
             if (!lines.length) return [];
             const body = lines.slice(1);
+            let spanishNotes = {};
+            if (window.__LUFEL_SPANISH_PAGE__?.releaseNotesUrl) {
+                try {
+                    const translation = await fetch(window.__LUFEL_SPANISH_PAGE__.releaseNotesUrl);
+                    if (translation.ok) spanishNotes = await translation.json();
+                } catch (_) { /* The original release notes remain available offline. */ }
+            }
             const records = body.map(line => {
                 // CSV 안전 분리: 앞의 2개 컬럼 고정 후 나머지는 content로 결합
                 const parts = line.split(',');
@@ -152,7 +159,9 @@ class VersionChecker {
                 const content = parts.slice(2).join(',').trim();
                 const contentPatched = content.replace(/\|/g, ', ');
                 const hasLegacyVersion = Object.prototype.hasOwnProperty.call(legacyVersions, version);
-                return { date, version, content: contentPatched, legacyVersion: legacyVersions[version] || version, hasLegacyVersion };
+                const localized = spanishNotes[version];
+                const spanishContent = localized?.source === content ? localized.text : '';
+                return { date, version, spanishContent, content: contentPatched, legacyVersion: legacyVersions[version] || version, hasLegacyVersion };
             });
             return records;
         } catch (err) {
@@ -181,10 +190,17 @@ class VersionChecker {
 
     static async showUpdateNotification(oldVersion, newVersion, useLegacyVersions = false) {
         // 현재 언어 확인
-        const currentLang = typeof LanguageRouter !== 'undefined' ? LanguageRouter.getCurrentLanguage() : 'kr';
+        const currentLang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : typeof LanguageRouter !== 'undefined' ? LanguageRouter.getCurrentLanguage() : 'kr';
 
         // 언어별 텍스트 정의
         const i18nTexts = {
+            es: {
+                title: "Nueva versión de LufelNet",
+                message: useLegacyVersions ? `Se ha actualizado LufelNet a la versión ${newVersion}.` : `LufelNet se ha actualizado de la versión ${oldVersion} a la ${newVersion}.`,
+                changes: "Cambios",
+                reload: "Volver a cargar",
+                close: "Cerrar"
+            },
             kr: {
                 title: "✨ 업데이트 안내",
                 message: useLegacyVersions ? `새로운 버전이 적용되었습니다. (v${newVersion})` : `새로운 버전이 적용되었습니다. (v${oldVersion} → v${newVersion})`,
@@ -245,12 +261,15 @@ class VersionChecker {
                         el.className = 'update-item';
                         const displayContent = currentLang === 'cn'
                             ? this.localizeCnServerLabel(u.content || '')
-                            : (u.content || '');
-                        const safeContent = displayContent.split('\\n').join('<br>');
+                            : (u.spanishContent || u.content || '');
+                        const originalLabel = currentLang === 'es' && !u.spanishContent ? ' · Texto original' : '';
                         el.innerHTML = `
-                            <div class="update-item-head" style="font-weight:600; margin-top:6px;">${u.version} <span style="opacity:.7; font-weight:400;">${u.date}</span></div>
-                            <div class="update-item-body" style="margin:2px 0 6px 0; line-height:1.4;">${safeContent}</div>
+                            <div class="update-item-head" style="font-weight:600; margin-top:6px;">${u.version} <span style="opacity:.7; font-weight:400;">${u.date}${originalLabel}</span></div>
+                            <div class="update-item-body" style="margin:2px 0 6px 0; line-height:1.4;"></div>
                         `;
+                        const body = el.querySelector('.update-item-body');
+                        body.style.whiteSpace = 'pre-line';
+                        body.textContent = displayContent.replaceAll('\\n', '\n');
                         frag.appendChild(el);
                     });
                     wrap.appendChild(frag);

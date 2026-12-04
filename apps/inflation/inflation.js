@@ -18,6 +18,7 @@
 
   const POSITION_LABELS = {
     kr: { 지배: '지배', 반항: '반항' },
+    es: { 지배: 'Barrendero', 반항: 'Asesino' },
     en: { 지배: 'Sweeper', 반항: 'Assassin' },
     jp: { 지배: '支配', 반항: '反抗' },
     cn: { 지배: '支配', 반항: '反抗' }
@@ -25,6 +26,7 @@
 
   const PHASE_LABELS = {
     kr: { first: '전반', second: '후반' },
+    es: { first: 'Primera mitad', second: 'Segunda mitad' },
     en: { first: 'First Half', second: 'Second Half' },
     jp: { first: '前半', second: '後半' },
     cn: { first: '上半', second: '下半' }
@@ -57,6 +59,7 @@
   document.addEventListener('DOMContentLoaded', init);
 
   async function init() {
+    if (typeof Navigation !== 'undefined') Navigation.load('inflation');
     await initI18n();
     updateStaticText();
     state.data = cloneData(window.InflationData || { unit: 'eok', entries: [] });
@@ -77,6 +80,9 @@
   }
 
   function t(key, fallback) {
+    if (window.__LUFEL_SPANISH_PAGE__ && window.I18N_PAGE_INFLATION_ES?.[key] !== undefined) {
+      return window.I18N_PAGE_INFLATION_ES[key];
+    }
     if (window.I18nService && typeof window.I18nService.t === 'function') {
       return window.I18nService.t(key, fallback || key);
     }
@@ -84,6 +90,7 @@
   }
 
   function getLang() {
+    if (window.__LUFEL_SPANISH_PAGE__) return 'es';
     if (window.I18nService && typeof window.I18nService.getCurrentLanguage === 'function') {
       return window.I18nService.getCurrentLanguage();
     }
@@ -1365,7 +1372,8 @@
     let visibleCount = 0;
     modal.querySelectorAll('.inflation-edit-picker-card').forEach((card) => {
       const haystack = card.getAttribute('data-search') || '';
-      const visible = !query || haystack.includes(query);
+      const meta = window.characterData?.[card.dataset.characterKey];
+      const visible = !query || haystack.includes(query) || window.LufelSpanishNames?.matches?.(meta, input.value);
       card.hidden = !visible;
       if (visible) visibleCount += 1;
     });
@@ -1799,6 +1807,13 @@
   }
 
   function getCharacterDisplayName(name) {
+    const lang = getLang();
+    const character = window.characterData?.[name];
+    if (lang === 'es') {
+      const english = character?.name_en || name;
+      return window.LufelSpanishNames?.character(english) || english || '';
+    }
+    if (lang !== 'kr' && character) return character['name_' + lang] || character.name_en || name;
     return String(name || '');
   }
 
@@ -1849,6 +1864,7 @@
       name,
       data.name,
       data.name_en,
+      getCharacterDisplayName(name),
       data.name_jp,
       data.name_cn,
       data.codename,
@@ -1888,7 +1904,7 @@
     const parts = String(dateString || '').split('-').map(Number);
     if (parts.length !== 3 || parts.some((part) => !Number.isFinite(part))) return dateString;
     const date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
-    const locale = ({ kr: 'ko-KR', en: 'en-US', jp: 'ja-JP', cn: 'zh-CN' })[getLang()] || 'ko-KR';
+    const locale = ({ kr: 'ko-KR', en: 'en-US', es: 'es-ES', jp: 'ja-JP', cn: 'zh-CN' })[getLang()] || 'ko-KR';
     return date.toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
   }
 
@@ -1896,7 +1912,7 @@
     const number = Number(value);
     if (Number.isFinite(number) && number > 0 && number < 1) {
       const manScore = formatNumber(number * 10000);
-      if (getLang() === 'en') return `${manScore} ${t('scoreUnitManFull', '10K unit')}`;
+      if (['en', 'es'].includes(getLang())) return `${manScore} ${t('scoreUnitManFull', '10K unit')}`;
       return `${manScore}${t('scoreUnitMan', '만')}`;
     }
     const formatted = formatNumber(value);
@@ -1908,6 +1924,7 @@
     const num = Number(value);
     if (!Number.isFinite(num)) return '0';
     const fixed = Math.round(num * 10) / 10;
+    if (getLang() === 'es') return fixed.toLocaleString('es-ES', { maximumFractionDigits: 1 });
     return Number.isInteger(fixed) ? String(fixed) : fixed.toFixed(1);
   }
 

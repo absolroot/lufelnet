@@ -81,12 +81,12 @@ document.addEventListener('DOMContentLoaded', function () {
 <script defer src="/apps/home/js/popular-characters.js?h={{ site.data.asset_versions.files['/apps/home/js/popular-characters.js'] }}"></script>
 <script defer src="/apps/home/js/guides-home.js?h={{ site.data.asset_versions.files['/apps/home/js/guides-home.js'] }}"></script>
 
-{% if page.alternate_urls %}
+{% unless page.spanish_alternate %}{% if page.alternate_urls %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] | default: page.alternate_urls.first[1] }}" />
-{% endif %}
+{% endif %}{% endunless %}
 
 {% include supabase-config.html after_render=true %}
 
@@ -128,35 +128,32 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <!-- Header (logo, etc.) -->
     <div class="header-container page-entrance-part">
-        <h1 id="site-title">P5X 루페르넷</h1>
+        <h1 id="site-title">{% if page.language == 'es' %}P5X · LufelNet{% else %}P5X 루페르넷{% endif %}</h1>
         <div class="language-selector-container">
             <div class="custom-select">
-                <div class="selected-option">
-                    <img src="{{ site.baseurl }}/assets/img/flags/kr.png" alt="kr" class="flag-icon">
-                    <span>한국어</span>
-                </div>
-                <div class="options-container">
-                    <div class="option ${currentLang === 'kr' ? 'selected' : ''}" data-value="kr" role="button"
-                        tabindex="0" onclick="return false;">
+                <button type="button" class="selected-option" aria-expanded="false" aria-controls="home-language-options">
+                    <img src="{{ site.baseurl }}/assets/img/flags/{{ page.language | default: 'kr' }}.png" alt="" class="flag-icon">
+                    <span>{% if page.language == 'es' %}Español (beta){% else %}한국어{% endif %}</span>
+                </button>
+                <div class="options-container" id="home-language-options" inert>
+                    <a class="option" data-value="kr" href="/kr/">
                         <img src="{{ site.baseurl }}/assets/img/flags/kr.png" alt="kr" class="flag-icon">
                         <span>한국어</span>
-                    </div>
+                    </a>
 
-                    <div class="option ${currentLang === 'en' ? 'selected' : ''}" data-value="en" role="button"
-                        tabindex="0" onclick="return false;">
+                    <a class="option" data-value="en" href="/en/">
                         <img src="{{ site.baseurl }}/assets/img/flags/en.png" alt="en" class="flag-icon">
                         <span>English</span>
-                    </div>
-                    <div class="option ${currentLang === 'jp' ? 'selected' : ''}" data-value="jp" role="button"
-                        tabindex="0" onclick="return false;">
+                    </a>
+                    <a class="option" data-value="jp" href="/jp/">
                         <img src="{{ site.baseurl }}/assets/img/flags/jp.png" alt="jp" class="flag-icon">
                         <span>日本語</span>
-                    </div>
-                    <div class="option ${currentLang === 'cn' ? 'selected' : ''}" data-value="cn" role="button"
-                        tabindex="0" onclick="return false;">
+                    </a>
+                    <a class="option" data-value="cn" href="/cn/">
                         <img src="{{ site.baseurl }}/assets/img/flags/cn.png" alt="cn" class="flag-icon">
                         <span>中文(Beta)</span>
-                    </div>
+                    </a>
+                    <a class="option" data-value="es" hreflang="es" lang="es" href="/es/"><img src="{{ site.baseurl }}/assets/img/flags/es.png" alt="" class="flag-icon"><span>Español (beta)</span></a>
                 </div>
             </div>
         </div>
@@ -271,9 +268,11 @@ document.addEventListener('DOMContentLoaded', function () {
 <script defer src="/i18n/pages/home/kr.js?h={{ site.data.asset_versions.files['/i18n/pages/home/kr.js'] }}"></script>
 {% endunless %}
 <script defer src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>
+{% if page.language == 'es' %}
+<script defer src="/i18n/pages/pull-tracker/weapon-names-es.js?h={{ site.data.asset_versions.files['/i18n/pages/pull-tracker/weapon-names-es.js'] }}"></script>
+{% endif %}
 <script defer src="/apps/home/js/home-i18n.js?h={{ site.data.asset_versions.files['/apps/home/js/home-i18n.js'] }}"></script>
 <!-- Carousel JS -->
-<script defer src="{{ site.baseurl }}/assets/js/gsap-loader.js?h={{ site.data.asset_versions.files['/assets/js/gsap-loader.js'] }}" data-gsap-src="{{ site.baseurl }}/assets/js/gsap.min.js?h={{ site.data.asset_versions.files['/assets/js/gsap.min.js'] }}"></script>
 <script defer src="/apps/home/js/carousel-motion.js?h={{ site.data.asset_versions.files['/apps/home/js/carousel-motion.js'] }}"></script>
 <script defer src="/apps/home/js/carousel.js?h={{ site.data.asset_versions.files['/apps/home/js/carousel.js'] }}"></script>
 <!-- Tooltip (for affix hover) -->
@@ -394,13 +393,16 @@ document.addEventListener('DOMContentLoaded', function () {
             { selector: '.menu-card a[href*="./revelations/"]', path: '/revelations/' },
             { selector: '.menu-card a[href*="./tactic"]', path: '/tactic/library/' },
             { selector: '#popular-characters-title', path: '/character/' },
+            { selector: '#guides-title', path: '/article/' },
+            { selector: '#show-more-guides-btn', path: '/article/' },
             { selector: '#show-more-characters-btn', path: '/character/' }
         ];
 
         menuLinks.forEach((linkInfo) => {
             const link = document.querySelector(linkInfo.selector);
             if (link) {
-                link.href = toLangPath(linkInfo.path);
+                const path = toLangPath(linkInfo.path);
+                link.href = window.__LUFEL_SPANISH_PAGE__?.resolveRoute?.(path) || path;
             }
         });
 
@@ -410,7 +412,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const pathMatch = url.pathname.match(/^\/(?:(kr|en|jp|cn)\/)?character\/([^/]+)\/?$/i);
 
             if (pathMatch && pathMatch[2]) {
-                link.href = `/${currentLang}/character/${pathMatch[2]}/`;
+                const lang = window.__LUFEL_SPANISH_PAGE__?.characterSlugs.has(pathMatch[2]) ? 'es' : currentLang;
+                link.href = `/${lang}/character/${pathMatch[2]}/`;
                 return;
             }
 
@@ -431,7 +434,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const tacticLinks = document.querySelectorAll('a[href*="./tactic/library"], a[href*="/tactic/library"]');
         tacticLinks.forEach((link) => {
-            link.href = `/${currentLang}/tactic/library/`;
+            const path = `/${currentLang}/tactic/library/`;
+            link.href = window.__LUFEL_SPANISH_PAGE__?.resolveRoute?.(path) || path;
         });
 
         const payCalcLink = document.querySelector('a[href*="https://lufel.net/pay-calc"]');
@@ -544,6 +548,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // 언어별 SEO 설정 함수
     async function updateSEOContent() {
+        if (window.__LUFEL_SPANISH_PAGE__) return;
         await waitHomeI18nReady();
         const currentLang = detectHomeRawLang();
         if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
@@ -562,7 +567,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // 첫 방문자 언어 감지 함수
     async function checkAndDetectLanguage() {
         // path 기반 언어 페이지에서는 IP 감지 스킵
-        if (/^\/(kr|en|jp|cn)\/$/.test(window.location.pathname)) return;
+        if (/^\/(kr|en|jp|cn|es)\/$/.test(window.location.pathname)) return;
 
         if (window.homeSupabaseAuthReady) await window.homeSupabaseAuthReady;
         const hasLanguagePreference = localStorage.getItem('preferredLanguage');
@@ -685,10 +690,10 @@ document.addEventListener('DOMContentLoaded', function () {
             // 현재 언어로 선택된 옵션 업데이트
             const flagImg = headerSelectedOption.querySelector('.flag-icon');
             const langText = headerSelectedOption.querySelector('span');
-            const displayFlagLang = ['kr', 'en', 'jp', 'cn', 'tw'].includes(currentLang) ? currentLang : 'kr';
+            const displayFlagLang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : ['kr', 'en', 'jp', 'cn', 'tw'].includes(currentLang) ? currentLang : 'kr';
             if (flagImg) flagImg.src = `${BASE_URL}/assets/img/flags/${displayFlagLang}.png`;
             if (langText) {
-                langText.textContent = getLanguageLabel(currentLang);
+                langText.textContent = window.__LUFEL_SPANISH_PAGE__ ? 'Español (beta)' : getLanguageLabel(currentLang);
             }
 
             // 클릭 이벤트 추가
@@ -697,8 +702,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 e.stopPropagation();
                 const optionsContainer = headerSelectedOption.nextElementSibling;
                 if (optionsContainer) {
-                    optionsContainer.classList.toggle('active');
+                    const open = optionsContainer.classList.toggle('active');
+                    optionsContainer.inert = !open;
+                    headerSelectedOption.setAttribute('aria-expanded', String(open));
                 }
+            });
+            headerSelectedOption.parentElement.addEventListener('keydown', e => {
+                if (e.key !== 'Escape') return;
+                headerSelectedOption.nextElementSibling.classList.remove('active');
+                headerSelectedOption.nextElementSibling.inert = true;
+                headerSelectedOption.setAttribute('aria-expanded', 'false');
+                headerSelectedOption.focus();
             });
         }
 
@@ -733,11 +747,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // 클릭 이벤트 감지하여 언어 선택기 닫기
         document.addEventListener('click', (e) => {
-            const optionsContainers = document.querySelectorAll('.options-container');
+            const optionsContainers = document.querySelectorAll('.header-container .options-container');
             optionsContainers.forEach(container => {
                 if (!container.contains(e.target) &&
                     !e.target.closest('.selected-option')) {
                     container.classList.remove('active');
+                    container.inert = true;
+                    headerSelectedOption.setAttribute('aria-expanded', 'false');
                 }
             });
         });

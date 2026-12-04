@@ -371,6 +371,14 @@
     }
 
     async function loadRevelationData() {
+        if (window.__LUFEL_SPANISH_PAGE__) {
+            const es = window.esRevelationText;
+            if (!es) throw new Error('Missing Spanish Revelation catalog');
+            state.revelationDataKr = es.catalog;
+            state.revelationDataLocalized = es.catalog;
+            state.revelationMapping = Object.fromEntries(Object.entries(es.cards).map(([key, card]) => [key, card.name]));
+            return;
+        }
         await loadScript(`${state.baseUrl}/data/kr/revelations/revelations.js${state.version}`);
         state.revelationDataKr = window.revelationData || null;
         state.revelationDataLocalized = null;
@@ -396,6 +404,8 @@
     }
 
     function getCharacterLabel(krName) {
+        const identity = window.LufelSpanishNames?.identity(krName);
+        if (identity) return identity.codename || identity.name;
         const data = (window.characterData || {})[krName] || null;
         if (!data) return krName;
 
@@ -403,7 +413,7 @@
             const displayCodename = (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function')
                 ? window.CharacterDataUtils.getDisplayCodename(data, 'en')
                 : (data.codename_en || data.codename || '');
-            return displayCodename || data.name_en || data.name || krName;
+            return window.LufelSpanishNames?.codename(displayCodename) || displayCodename || window.LufelSpanishNames?.character(data.name_en) || data.name_en || data.name || krName;
         }
         if (state.lang === 'jp') {
             return data.name_jp || data.name || krName;
@@ -463,7 +473,16 @@
     function toRevelationLabel(krName) {
         if (!krName) return '';
         if (state.lang === 'kr') return krName;
-        return state.revelationMapping[krName] || krName;
+        const clientLabel = state.revelationMapping[krName] || krName;
+        return window.esRevelationText?.names[krName] || clientLabel;
+    }
+
+    function displayStatValue(value) {
+        return window.esRevelationText ? window.esRevelationText.formatValue(value) : value;
+    }
+
+    function canonicalStatInput(value) {
+        return window.esRevelationText ? String(value).replace(',', '.').replace(/\s*%$/, '%') : value;
     }
 
     function translateSubStatOption(rawLabel) {
@@ -485,6 +504,10 @@
 
         const krSubEffects = (state.revelationDataKr && state.revelationDataKr.sub_effects) || {};
         const krEffect = krSubEffects[subName] || {};
+        if (window.esRevelationText) {
+            const spanish = window.esRevelationText.subEffects[subName];
+            if (spanish) return spanish;
+        }
 
         if (state.lang === 'kr') {
             return {
@@ -511,6 +534,10 @@
 
         const krSetEffects = (state.revelationDataKr && state.revelationDataKr.set_effects) || {};
         const krText = ((krSetEffects[mainName] || {})[subName]) || '';
+        if (window.esRevelationText) {
+            const effect = window.esRevelationText.setEffects[mainName]?.[subName];
+            if (effect) return effect;
+        }
 
         if (state.lang === 'kr') {
             return String(krText || '');
@@ -2093,7 +2120,7 @@
 
         const value = document.createElement('strong');
         value.className = 'rs-main-value-row-value';
-        value.textContent = valueLabel || t('label_none', '-');
+        value.textContent = displayStatValue(valueLabel) || t('label_none', '-');
 
         row.appendChild(labelWrap);
         row.appendChild(value);
@@ -2151,7 +2178,7 @@
 
         const value = document.createElement('strong');
         value.className = 'rs-main-pair-row-value';
-        value.textContent = `${primaryValue || t('label_none', '-')} / ${secondaryValue || t('label_none', '-')}`;
+        value.textContent = `${displayStatValue(primaryValue) || t('label_none', '-')} / ${displayStatValue(secondaryValue) || t('label_none', '-')}`;
 
         row.appendChild(labelWrap);
         row.appendChild(value);
@@ -2251,7 +2278,7 @@
             const mainValue = document.createElement('strong');
             mainValue.className = 'rs-main-inline-value';
             mainValue.textContent = (mainDisplayRows[0] && mainDisplayRows[0].value)
-                ? mainDisplayRows[0].value
+                ? displayStatValue(mainDisplayRows[0].value)
                 : t('label_none', '-');
 
             mainInlineRow.appendChild(mainDropdownHost);
@@ -2364,19 +2391,19 @@
             valueInput.className = 'rs-sub-value-input';
             valueInput.type = 'text';
             valueInput.placeholder = t('placeholder_value', 'Value');
-            valueInput.value = subRowState.value || '';
+            valueInput.value = displayStatValue(subRowState.value) || '';
             valueInput.disabled = isSharedReadonlyMode();
             valueInput.addEventListener('input', (event) => {
                 if (isSharedReadonlyMode()) return;
-                subRowState.value = String(event.target.value || '');
+                subRowState.value = canonicalStatInput(String(event.target.value || ''));
                 persistSelectedCharacterSetting();
                 renderPreview();
             });
             valueInput.addEventListener('blur', (event) => {
                 if (isSharedReadonlyMode()) return;
-                const formatted = normalizePercentValue(subRowState.option, event.target.value);
+                const formatted = normalizePercentValue(subRowState.option, canonicalStatInput(event.target.value));
                 subRowState.value = formatted;
-                event.target.value = formatted;
+                event.target.value = displayStatValue(formatted);
                 persistSelectedCharacterSetting();
                 renderPreview();
             });
@@ -2513,7 +2540,7 @@
                                     ${defenseIcon ? `<img ${ResponsiveImages.attributes(defenseIcon, '14px')} alt="">` : ''}
                                     <span>${escapeHtml(attackLabel)} / ${escapeHtml(defenseLabel)}</span>
                                 </span>
-                                <span class="rs-preview-sub-value">${escapeHtml(attackValue)} / ${escapeHtml(defenseValue)}</span>
+                                <span class="rs-preview-sub-value">${escapeHtml(displayStatValue(attackValue))} / ${escapeHtml(displayStatValue(defenseValue))}</span>
                             </div>
                         `;
                     })()
@@ -2527,7 +2554,7 @@
                                     ${icon ? `<img ${ResponsiveImages.attributes(icon, '14px')} alt="">` : ''}
                                     <span>${escapeHtml(optionLabel)}</span>
                                 </span>
-                                <span class="rs-preview-sub-value">${escapeHtml(value)}</span>
+                                <span class="rs-preview-sub-value">${escapeHtml(displayStatValue(value))}</span>
                             </div>
                         `;
                     }).join(''))
@@ -2555,7 +2582,7 @@
                             <span>${escapeHtml(optionLabel)}</span>
                         </span>
                         ${upgradeBadgeHtml}
-                        <span class="rs-preview-sub-value">${escapeHtml(valueLabel)}</span>
+                        <span class="rs-preview-sub-value">${escapeHtml(displayStatValue(valueLabel))}</span>
                     </div>
                 `;
             }).join('');
@@ -2702,6 +2729,7 @@
                 escapeHtml,
                 getStatIconPath,
                 translateSubStatOption,
+                displayStatValue,
                 minimumStatTargetSet: state.minimumStatsTargetSet,
                 isMinimumTargetStat: (key) => state.minimumStatsTargetSet.has(toCanonicalStatKey(key)),
                 statTotals: totals,
@@ -3196,11 +3224,13 @@
     function applyShareTabs() {
         if (!window.ShareHub) return;
         if (dom.shareCharacterTab) {
-            dom.shareCharacterTab.href = `${state.baseUrl}${window.ShareHub.buildShareUrl(state.lang, 'character')}`;
+            const route = window.ShareHub.buildShareUrl(state.lang, 'character');
+            dom.shareCharacterTab.href = `${state.baseUrl}${window.__LUFEL_SPANISH_PAGE__?.resolveRoute?.(route) || route}`;
             dom.shareCharacterTab.onclick = () => window.ShareHub.setLastShareTab('character');
         }
         if (dom.shareRevelationTab) {
-            dom.shareRevelationTab.href = `${state.baseUrl}${window.ShareHub.buildShareUrl(state.lang, 'revelation')}`;
+            const route = window.ShareHub.buildShareUrl(state.lang, 'revelation');
+            dom.shareRevelationTab.href = `${state.baseUrl}${window.__LUFEL_SPANISH_PAGE__?.resolveRoute?.(route) || route}`;
             dom.shareRevelationTab.classList.remove('is-disabled');
             dom.shareRevelationTab.setAttribute('aria-disabled', 'false');
             dom.shareRevelationTab.onclick = () => window.ShareHub.setLastShareTab('revelation');
@@ -3218,7 +3248,7 @@
                 window.I18nService.updateDOM();
             }
         }
-        state.lang = getCurrentLang();
+        state.lang = window.__LUFEL_SPANISH_PAGE__?.dataLanguage || getCurrentLang();
         if (window.ShareHub && typeof window.ShareHub.setLastShareTab === 'function') {
             window.ShareHub.setLastShareTab('revelation');
         }

@@ -21,6 +21,31 @@ defaults:
       layout: "default"
       language: kr
 
+  - scope:
+      path: "pages/character"
+    values:
+      custom_css: [cha_detail, cha_detail_img, tactic-posts, tactic-share]
+      custom_js: [character/cha_video, character/cha_detail, tooltip, detail/dot-carousel,
+        marked.min, character/cha_stats, character/character-i18n, character/helpmodal, character/QEVEL]
+      custom_data: [/data/character_info.js, revelations/revelations.js, tooltip.js, wonder/weapons.js]
+  - scope:
+      path: "pages/character/es"
+    values:
+      custom_data: [/data/character_info.js, /data/es/revelations/revelations.js, tooltip.js, wonder/weapons.js]
+  - scope:
+      path: "pages/persona"
+    values:
+      custom_js: [tooltip]
+      custom_data: [tooltip.js, wonder/skills.js]
+  - scope:
+      path: "pages/wonder-weapon"
+    values:
+      custom_css: [wonder-weapon]
+  - scope:
+      path: "pages/velvet-trial"
+    values:
+      image: "/assets/img/home/SEO.png"
+
   # 리다이렉트 설정
   - scope:
       path: "apps/character"

@@ -30,7 +30,7 @@ window.enCharacterWeaponData["마사키"] = {
     "health": 1870.83,
     "attack": 443.81,
     "defense": 429.53,
-    "skill_name": "",
+    "skill_name": "Ruthbriar",
     "description": "Increase shield by 8.7%/8.7%/11.3%/11.3%/13.9%/13.9%/16.5%.\nAlso increase shield granted by Ashiya to allies with less than 60% HP by 13.7%/17.8%/17.8%/21.9%/21.9%/26.0%/26.0%."
   },
   "weapon5-1": {
@@ -38,7 +38,7 @@ window.enCharacterWeaponData["마사키"] = {
     "health": 2338.77,
     "attack": 554.96,
     "defense": 537.33,
-    "skill_name": "",
+    "skill_name": "Oathbriar",
     "description": "Increase Defense by 45.0%/45.0%/59.0%/59.0%/73.0%/73.0%/87.0%.\nIncrease Knight's Protection shield by 30.0%/40.0%/40.0%/50.0%/50.0%/60.0%/60.0%.\nAlso increase the target's damage dealt by 8.0%/10.5%/10.5%/13.0%/13.0%/15.5%/15.5% for each Knight's Protection shield granted. This effect can stack up to 2 times."
   }
 };
@@ -50,7 +50,7 @@ window.jpCharacterWeaponData["마사키"] = {
     "health": 1870.83,
     "attack": 443.81,
     "defense": 429.53,
-    "skill_name": "",
+    "skill_name": "慈愛のいばら",
     "description": "シールド量が8.7%/8.7%/11.3%/11.3%/13.9%/13.9%/16.5%上昇する。\nさらにＨＰ６０%未満の味方に付与するシールド量が13.7%/17.8%/17.8%/21.9%/21.9%/26.0%/26.0%上昇する。"
   },
   "weapon5-1": {
@@ -58,7 +58,7 @@ window.jpCharacterWeaponData["마사키"] = {
     "health": 2338.77,
     "attack": 554.96,
     "defense": 537.33,
-    "skill_name": "",
+    "skill_name": "誓約のいばら",
     "description": "防御力が45.0%/45.0%/59.0%/59.0%/73.0%/73.0%/87.0%上昇する。\n『騎士の守り』のシールド量が30.0%/40.0%/40.0%/50.0%/50.0%/60.0%/60.0%上昇する。\nまた付与されている『騎士の守り』が１つごとに対象の与ダメージが8.0%/10.5%/10.5%/13.0%/13.0%/15.5%/15.5%上昇し、この効果は最大２つまで累積できる。"
   }
 };

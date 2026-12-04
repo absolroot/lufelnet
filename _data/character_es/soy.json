@@ -1,0 +1,67 @@
+{
+  "battleEntryStats": "· Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 260 / Guarida de los Ladrones Nv. 70: 560 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Guardián de Hielo",
+  "review": {
+    "review": "Shun protege al equipo aumentando los PS máximos de sus compañeros y atrayendo los ataques enemigos. **Sus habilidades ofensivas se basan en sus PS máximos**, así que reforzar su resistencia también mejora su daño.\n\nDispone de tres formas de **reducir la Defensa enemiga**: la segunda habilidad, el ataque a distancia y el efecto de su arma exclusiva de 5★.",
+    "pros": [
+      "Dispone de varias formas de reducir la Defensa enemiga.",
+      "Aumenta los PS máximos de sus aliados."
+    ],
+    "cons": [
+      "Ha perdido presencia a medida que se han incorporado personajes más potentes."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Hachuela de hielo",
+      "description": "Inflige daño de Hielo a un enemigo equivalente al 55.6%/61.3%/57.9%/63.6% de los PS máximos de Shun. Tiene un 70% de probabilidad de causar Congelación."
+    },
+    "skill2": {
+      "name": "Golpe Certero",
+      "description": "Inflige daño físico a un enemigo equivalente al 56.9%/62.7%/59.2%/65.1% de los PS máximos de Shun y reduce su Defensa un 30.0%/30.0%/31.2%/31.2% durante 2 turnos. Con Forajido activo, la reducción pasa al 59.9%/59.9%/62.4%/62.4%."
+    },
+    "skill3": {
+      "name": "Defensa Helada",
+      "description": "Aumenta durante 2 turnos los PS máximos de todo el equipo en una cantidad equivalente al 15% de los PS máximos de Shun (hasta 14100/14100/15600/15600). También restaura a todo el equipo PS equivalentes al 16.5%/18.2%/17.2%/18.9% de los PS máximos de Shun. Aumenta considerablemente la probabilidad de que los enemigos ataquen a Shun durante 2 turnos.\nTiempo de espera: 1 turno."
+    },
+    "skill_highlight": {
+      "description": "Durante 2 turnos, aumenta los PS máximos del equipo en una cantidad equivalente al 10.3% de los PS máximos de Shun (hasta 14100/14100/15600/15600). Restaura al equipo PS equivalentes al 10.1%/11.1%/10.5%/11.5% de los PS máximos de Shun e inflige a un enemigo daño de Hielo equivalente al 75.3%/83.1%/78.4%/86.2% de sus PS máximos."
+    },
+    "passive1": {
+      "name": "Potencia de Fuego Abrumadora",
+      "description": "Aumenta en 18 la munición de los ataques a distancia. Al atacar a distancia, tiene un 10.0% de probabilidad de infligir daño adicional equivalente al 9% de los PS máximos de Shun y reducir la Defensa del enemigo un 35% durante 3 turnos. Los disparos consecutivos contra un mismo enemigo infligen menos daño."
+    },
+    "passive2": {
+      "name": "Para tu Beneficio",
+      "description": "Si Shun recibe un ataque mientras Defensa Helada está activa, tiene un 30.0% de probabilidad de activar Forajido."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Mordida del Demonio",
+      "skill_name": "Hoja robusta",
+      "description": "Aumenta los PS máximos un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Mientras Forajido esté activo, aumenta además los PS máximos un 11.0%/14.3%/14.3%/17.7%/17.7%/21.0%/21.0%, la Defensa un 11.0%/14.3%/14.3%/17.7%/17.7%/21.0%/21.0% y la resistencia a dolencias un 11.0%/14.3%/14.3%/17.7%/17.7%/21.0%/21.0%."
+    },
+    "weapon5-1": {
+      "name": "Permafrost",
+      "skill_name": "Eminencia de la Tundra",
+      "description": "Aumenta los PS máximos un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Cuando se activa la curación de Forajido, tiene un 52.0%/68.0%/68.0%/84.0%/84.0%/100.0%/100.0% de probabilidad de aplicar la misma curación al aliado con menos PS. Cuando Shun recibe un ataque, la Defensa del atacante disminuye un 30.0%/39.0%/39.0%/48.0%/48.0%/57.0%/57.0% durante 1 turno."
+    }
+  },
+  "ritual": {
+    "r0": "Corredor Salvaje",
+    "r0_detail": "Aumenta la probabilidad de que los enemigos ataquen a Shun. Al recibir un ataque, activa Forajido. Al terminar su turno, Forajido termina y Shun recupera el 30% de sus PS.",
+    "r1": "Resistencia Férrea",
+    "r1_detail": "Mientras Forajido esté activo, Shun recibe un 8% menos de daño.",
+    "r2": "Rocío de Sangre",
+    "r2_detail": "Si a Shun le queda menos del 50% de sus PS, la curación aumenta un 25%.",
+    "r3": "Hombre de Integridad",
+    "r3_detail": "Aumenta en 2 los niveles de Hachuela de hielo y Golpe Certero.",
+    "r4": "La Espalda de un Hombre",
+    "r4_detail": "Mejora el HIGHLIGHT. Todo el equipo recibe un 16% menos de daño durante 2 turnos.",
+    "r5": "Habilidades de Corte Magistrales",
+    "r5_detail": "Aumenta en 2 los niveles de Defensa Helada y Tácticas de Ladrón.",
+    "r6": "Robo y Contrabando",
+    "r6_detail": "Durante Forajido, al atacar a un enemigo, inflige daño adicional equivalente al 10% de los PS máximos de Shun y recupera PS equivalentes al daño infligido."
+  }
+}

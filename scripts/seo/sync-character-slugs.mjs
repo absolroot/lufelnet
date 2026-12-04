@@ -92,7 +92,7 @@ function loadExistingSlugMap() {
   return mapRaw;
 }
 
-function buildSyncedSlugMap(allCharacters, characterData, mapRaw) {
+export function buildSyncedSlugMap(allCharacters, characterData, mapRaw) {
   const nextMap = {};
 
   for (const krName of allCharacters) {
@@ -106,14 +106,11 @@ function buildSyncedSlugMap(allCharacters, characterData, mapRaw) {
       throw new Error(`Missing character data entry for "${krName}" in characterData`);
     }
 
-    const rawCodename = String(charEntry.codename || '').trim();
-    const codenameSlug = slugify(rawCodename);
-    if (!codenameSlug) {
-      throw new Error(`Missing or invalid codename for "${krName}" in data/character_info.js`);
-    }
-
-    const rawSlug = String(existingObj?.slug || '').trim();
-    const slug = rawSlug ? ensureSlugValue(rawSlug, `${krName}.slug`) : codenameSlug;
+    const registered = String(existingObj?.slug || '').trim();
+    const id = String(charEntry.id || '');
+    const slug = registered ? ensureSlugValue(registered, krName + '.slug')
+      : slugify(charEntry.codename || '') || (/^\d+$/.test(id) ? 'character-' + id : '');
+    if (!slug) throw new Error('Register a stable character slug for ' + krName);
 
     const aliasesRaw = Array.isArray(existingObj?.aliases) ? existingObj.aliases : [];
     const aliases = [];
@@ -203,4 +200,4 @@ function main() {
   console.log('Updated _data/character_slugs.json');
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) main();

@@ -30,6 +30,7 @@ window.enCharacterWeaponData["슌"] = {
     "health": 2299.15,
     "attack": 449.24,
     "defense": 306.25,
+    "skill_name": "Sturdy Blade",
     "description": "Increase max HP by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. While Desperado is active, increase max HP by 11.0%/14.3%/14.3%/17.7%/17.7%/21.0%/21.0% more, Defense by 11.0%/14.3%/14.3%/17.7%/17.7%/21.0%/21.0%, and ailment resistance by 11.0%/14.3%/14.3%/17.7%/17.7%/21.0%/21.0%."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["슌"] = {
     "health": 2873.92,
     "attack": 561.56,
     "defense": 383.2,
+    "skill_name": "Tundra's Eminence",
     "description": "Increase max HP by 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. When activating Desperado's healing effect, 52.0%/68.0%/68.0%/84.0%/84.0%/100.0%/100.0% chance to grant the same effect to the ally with the lowest remaining HP. When taking an attack, decrease the attacker's Defense by 30.0%/39.0%/39.0%/48.0%/48.0%/57.0%/57.0% for 1 turn."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["슌"] = {
     "health": 2299.15,
     "attack": 449.24,
     "defense": 306.25,
+    "skill_name": "堅牢な刃",
     "description": "最大ＨＰが12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。『タフガイ』状態の時、さらに自身の最大ＨＰが11.0%/14.3%/14.3%/17.7%/17.7%/21.0%/21.0%、防御力が11.0%/14.3%/14.3%/17.7%/17.7%/21.0%/21.0%、状態異常抵抗が11.0%/14.3%/14.3%/17.7%/17.7%/21.0%/21.0%上昇する。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["슌"] = {
     "health": 2873.92,
     "attack": 561.56,
     "defense": 383.2,
+    "skill_name": "氷原礼賛",
     "description": "最大ＨＰが30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%上昇する。『タフガイ』の回復効果が発動した時、52.0%/68.0%/68.0%/84.0%/84.0%/100.0%/100.0%の確率で残りＨＰの割合が最も低い仲間に同じ効果を付与する。自身が攻撃を受けた時、１ターンの間、攻撃してきた敵の防御力を30.0%/39.0%/39.0%/48.0%/48.0%/57.0%/57.0%低下させる。"
   }
 };

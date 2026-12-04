@@ -1,0 +1,485 @@
+{
+  "data": {
+    "item": [
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303204.png",
+        "name": "Auriculares de alta tecnología",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 52000,
+            "resetType": "Sin reposición",
+            "shopName": "Triple Siete"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 260
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303211.png",
+        "name": "Paquete de Valor de ChocoStick",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 24000,
+            "resetType": "Sin reposición",
+            "shopName": "Un millón de caramelos"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 120
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303219.png",
+        "name": "Taza negra",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 18000,
+            "resetType": "Sin reposición",
+            "shopName": "Triple Siete"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 90
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303207.png",
+        "name": "Brazalete de plata",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 13600,
+            "resetType": "Sin reposición",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 68
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303242.png",
+        "name": "Guía gastronómica gourmet",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 6400,
+            "resetType": "Sin reposición",
+            "shopName": "Librería Taiheido"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 32
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303253.png",
+        "name": "Pesas de muñeca",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 11600,
+            "resetType": "Sin reposición",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 58
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303222.png",
+        "name": "Funda para maceta",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 6000,
+            "resetType": "Sin reposición",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 30
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303277.png",
+        "name": "Guía de juegos de tiro",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 10400,
+            "resetType": "Sin reposición",
+            "shopName": "Librería Taiheido"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 52
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303256.png",
+        "name": "Omni-Vitaminas",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 10400,
+            "resetType": "Sin reposición",
+            "shopName": "Aohige"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 52
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-303236.png",
+        "name": "Funda de libro japonesa",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 8000,
+            "resetType": "Sin reposición",
+            "shopName": "Librería Taiheido"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 40
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-606311.png",
+        "name": "Gafas de montura negra",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 16000,
+            "resetType": "Sin reposición",
+            "shopName": "Triple Siete"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 80
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-606312.png",
+        "name": "Dardos personales",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 10000,
+            "resetType": "Sin reposición",
+            "shopName": "Rocinante"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 50
+      },
+      {
+        "bonus_synergy": 0,
+        "compound": [],
+        "image": "item-606313.png",
+        "name": "Juego de herramientas",
+        "new_gift_synergy": 0,
+        "seed": [],
+        "shop": [
+          {
+            "isHidden": 0,
+            "mapName": null,
+            "maxBuy": 1,
+            "moneyName": "Moneda del evento",
+            "price": 13600,
+            "resetType": "Sin reposición",
+            "shopName": "Triple Siete"
+          }
+        ],
+        "source": [
+          "shop"
+        ],
+        "synergy": 68
+      }
+    ],
+    "name": "Ren Amamiya",
+    "special_award": [
+      {
+        "award": {
+          "name": null
+        },
+        "quest": 30303,
+        "rank": 1,
+        "skill": {
+          "affix": "206",
+          "description": "En el modo de combate de la aventura distorsionada, sube en 1 el nivel de Conciencia de la unidad de prueba Ren Amamiya Starlight. Además, aumenta el daño del grupo un 5% en la aventura distorsionada.",
+          "effect": "2",
+          "icon": "PC001_03_12_19_03.png",
+          "name": "Ritmo de resonancia"
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 2,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": 30307,
+        "rank": 3,
+        "skill": {
+          "affix": "207",
+          "description": "En el modo de combate de la aventura distorsionada, sube en 1 el nivel de Conciencia de la unidad de prueba Ren Amamiya Starlight. Además, aumenta el daño del grupo un 5% en la zona donde se cruzan las aventuras.",
+          "effect": "1",
+          "icon": "PC001_03_12_19_01.png",
+          "name": "Pasos libres"
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 4,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": 30311,
+        "rank": 5,
+        "skill": {
+          "affix": "208",
+          "description": "En el modo de combate de la aventura distorsionada, sube en 1 el nivel de Conciencia de la unidad de prueba Ren Amamiya Starlight. Además, aumenta el daño del grupo un 10% en la aventura distorsionada.",
+          "effect": "2",
+          "icon": "PC001_03_12_19_03.png",
+          "name": "Alegría del baile en grupo"
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 6,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": 30315,
+        "rank": 7,
+        "skill": {
+          "affix": "209",
+          "description": "En el modo de combate de la aventura distorsionada, sube en 1 el nivel de Conciencia de la unidad de prueba Ren Amamiya Starlight. Además, aumenta el daño del grupo un 10% en la zona donde se cruzan las aventuras.",
+          "effect": "1",
+          "icon": "PC001_03_12_19_01.png",
+          "name": "Improvisación del alma"
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 8,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": 30320,
+        "rank": 9,
+        "skill": {
+          "affix": "210",
+          "description": "En el modo de combate de la aventura distorsionada, sube en 1 el nivel de Conciencia de la unidad de prueba Ren Amamiya Starlight. Además, aumenta el daño del grupo un 2% en todos los contenidos.",
+          "effect": "-1",
+          "icon": "PC001_03_12_19_02.png",
+          "name": "Un eco extraordinario"
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 10,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 11,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      },
+      {
+        "award": {
+          "name": null
+        },
+        "quest": null,
+        "rank": 12,
+        "skill": {
+          "affix": null,
+          "description": null,
+          "effect": null,
+          "icon": null,
+          "name": null
+        }
+      }
+    ],
+    "unlock_quest": [
+      {
+        "details": "Has visto una figura familiar en un lugar inesperado… Acércate a hablar con ella.",
+        "name": "Una noche estrellada de baile"
+      }
+    ],
+    "spanishSource": "kr-cn"
+  },
+  "msg": "OK",
+  "status": 0
+}

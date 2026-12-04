@@ -9,6 +9,12 @@
   var CalcBase = window.CharacterCalcBase;
   var t = CalcBase.t;
   var COPY = {
+    es: {
+      title: 'Calculadora de Velocidad de Katayama',
+      weapon3SuperLimit: 'Arma de 3★ (con Super Limit activo)',
+      weapon5: 'Forja del arma de 5★',
+      revelationSet: 'Conjunto de Revelación (Reconciliación + Creación)'
+    },
     kr: {
       title: '카타야마 속도 계산기',
       weapon3SuperLimit: '3성 무기 (초극한 보유 시)',
@@ -39,11 +45,13 @@
     try {
       var params = new URLSearchParams(window.location.search);
       var queryLang = params.get('lang');
+      if (queryLang === 'es') return 'es';
       if (queryLang === 'en' || queryLang === 'jp' || queryLang === 'cn') return queryLang;
     } catch (_) {}
 
     try {
       var path = window.location.pathname || '';
+      if (path.indexOf('/es/') !== -1) return 'es';
       if (path.indexOf('/en/') !== -1) return 'en';
       if (path.indexOf('/jp/') !== -1) return 'jp';
       if (path.indexOf('/cn/') !== -1) return 'cn';

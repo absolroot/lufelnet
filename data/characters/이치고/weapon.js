@@ -31,7 +31,7 @@ window.enCharacterWeaponData["이치고"] = {
     "health": 1902.74,
     "attack": 618.71,
     "defense": 288.61,
-    "skill_name": "Love Dependence",
+    "skill_name": "Scythe of Lovesickness",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nWhen activating a Highlight, increase Ichigo's damage by 17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4% for 2 turns."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["이치고"] = {
     "health": 2378.39,
     "attack": 773.01,
     "defense": 361.15,
-    "skill_name": "Possessive Desire",
+    "skill_name": "Scythe of Obsession",
     "description": "Increase critical rate by 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%.\nWhen Chains of Love is at 1/2/3 stacks, increase Ichigo's damage by 11.0%/14.2%/14.2%/17.4%/17.4%/20.6%/20.6%/22.0%/28.5%/28.5%/35.0%/35.0%/41.5%/41.5%/34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0%, respectively.\nWhen activating My Beloved Prince, increase critical damage by 32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8%."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["이치고"] = {
     "health": 1902.74,
     "attack": 618.71,
     "defense": 288.61,
-    "skill_name": "恋愛依存",
+    "skill_name": "愛執の大鎌",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\nハイライトを発動した時、２ターンの間、自身の与ダメージが17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4%上昇する。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["이치고"] = {
     "health": 2378.39,
     "attack": 773.01,
     "defense": 361.15,
-    "skill_name": "独占欲",
+    "skill_name": "狂愛の大鎌",
     "description": "クリティカル率が18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%上昇する。\n『独占欲』が１／２／３に達した時、自身の与ダメージが11.0%/14.2%/14.2%/17.4%/17.4%/20.6%/20.6%／22.0%/28.5%/28.5%/35.0%/35.0%/41.5%/41.5%／34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0%上昇する。\n『プリンス・マイ・ラヴ』を発動する時、クリティカルダメージが32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8%上昇する。"
   }
 };

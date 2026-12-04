@@ -11,7 +11,7 @@ class CriticalCalc {
         this.selectedSelfItems = new Set();
         this.skillEffectAmpState = this.loadSkillEffectAmpState();
         this.characterPresets = new CalculatorPresets({
-            getLang: () => this.getCurrentLang(),
+            getLang: () => window.__LUFEL_SPANISH_PAGE__ ? 'es' : this.getCurrentLang(),
             onChange: () => this.updateTotal()
         });
         this.kotoneCopyState = this.loadKotoneCopyState();
@@ -168,6 +168,7 @@ class CriticalCalc {
     }
 
     getCriticalPagePack(lang = this.getCurrentLang()) {
+        if (window.__LUFEL_SPANISH_PAGE__) return window.I18N_PAGE_CRITICAL_CALC_ES;
         const varMap = {
             kr: 'I18N_PAGE_CRITICAL_CALC_KR',
             en: 'I18N_PAGE_CRITICAL_CALC_EN',
@@ -181,7 +182,7 @@ class CriticalCalc {
     }
 
     syncI18nServiceLanguage() {
-        const lang = this.getCurrentLang();
+        const lang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : this.getCurrentLang();
         try {
             if (window.I18nService && window.I18nService.currentLang !== lang) {
                 window.I18nService.currentLang = lang;
@@ -225,6 +226,7 @@ class CriticalCalc {
     }
 
     getCurrentLang() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'en';
         try {
             const pathMatch = String(window.location.pathname || '').match(/^\/(kr|en|jp|cn)(\/|$)/i);
             if (pathMatch && pathMatch[1]) {
@@ -353,7 +355,7 @@ class CriticalCalc {
                     const displayCodename = (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function')
                         ? window.CharacterDataUtils.getDisplayCodename(meta, 'en')
                         : (meta.codename_en || meta.codename || '');
-                    return displayCodename || groupName;
+                    return window.LufelSpanishNames?.codename(displayCodename) || displayCodename || groupName;
                 }
                 if (lang === 'jp') return meta.name_jp || groupName;
                 if (lang === 'cn') return meta.name_cn || groupName;
@@ -378,6 +380,7 @@ class CriticalCalc {
     }
 
     normalizeTextForLang(text) {
+        if (window.LufelSpanishCalculator) return window.LufelSpanishCalculator.text(text);
         const lang = this.getCurrentLang();
         if (!text || lang === 'kr') return text || '';
         let out = String(text).replace(/의식\s*3/g, '의식2');
@@ -486,6 +489,7 @@ class CriticalCalc {
         });
     }
     getKotoneAwarenessLabel(value) {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'Conciencia ' + value.slice(1);
         const labels = { kr: { r0: '의식0', r2: '의식2', r6: '의식6' }, en: { r0: 'Awareness 0', r2: 'Awareness 2', r6: 'Awareness 6' }, jp: { r0: '意識0', r2: '意識2', r6: '意識6' }, cn: { r0: '意识0', r2: '意识2', r6: '意识6' } };
         return (labels[this.getCurrentLang()] || labels.kr)[value];
     }
@@ -930,6 +934,7 @@ class CriticalCalc {
             ? data.type_cn
             : this.normalizeTextForLang(data.type || '');
         
+        if (localizedName && window.LufelSpanishCalculator) localizedName = window.LufelSpanishCalculator.text(localizedName);
         const nameSpan = document.createElement('span');
         nameSpan.className = 'skill-name-text';
         
@@ -1103,9 +1108,9 @@ class CriticalCalc {
         const total = Math.max(0, buffSum + selfSum + custom1 + custom2);
         const needed = Math.max(0, 100 - total);
         
-        if (this.totalValue) this.totalValue.textContent = `${total.toFixed(1)}%`;
-        if (this.buffSumValue) this.buffSumValue.textContent = `${buffSum.toFixed(1)}%`;
-        if (this.selfSumValue) this.selfSumValue.textContent = `${selfSum.toFixed(1)}%`;
-        if (this.neededValue) this.neededValue.textContent = `${needed.toFixed(1)}%`;
+        if (this.totalValue) this.totalValue.textContent = this.normalizeTextForLang(`${total.toFixed(1)}%`);
+        if (this.buffSumValue) this.buffSumValue.textContent = this.normalizeTextForLang(`${buffSum.toFixed(1)}%`);
+        if (this.selfSumValue) this.selfSumValue.textContent = this.normalizeTextForLang(`${selfSum.toFixed(1)}%`);
+        if (this.neededValue) this.neededValue.textContent = this.normalizeTextForLang(`${needed.toFixed(1)}%`);
     }
 }

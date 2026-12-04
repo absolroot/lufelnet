@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["백호"] = {
+  "es_detail_ready": true,
   "id": "149",
   "key": "백호",
   "name": "백호",
   "name_en": "Byakko",
+  "name_es": "Byakko",
   "name_jp": "ビャッコ",
   "grade": "5",
   "star": "5",
@@ -24,9 +26,11 @@ window.personaFiles["백호"] = {
     {
       "name": "전의의 용솟음",
       "name_en": "Raise Morale",
+      "name_es": "Subir la moral",
       "name_jp": "戦意昂揚",
       "desc": "크리티컬 확률이 12.5% 증가한다. 턴 종료 시 『전의』를 획득하여 공격력이 10% 증가하고, 최대 6회 중첩된다. 적 격파 시 『전의』 2중첩을 획득한다.",
       "desc_en": "Increase critical rate by 12.5%. At the end of the turn, gain Fighting Spirit, increasing Attack by 10%. After defeating a foe, gain 2 Fighting Spirit stacks. Stacks up to 6 times.",
+      "desc_es": "Aumenta la probabilidad de crítico un 12.5%. Al final del turno obtiene Fighting Spirit, que aumenta el Ataque un 10%. Al derrotar a un enemigo, obtiene 2 cargas de Fighting Spirit. Se acumula hasta 6 veces.",
       "desc_jp": "クリティカル率が１２.５%上昇する。ターン終了時に『戦意』を獲得する。攻撃力が１０%上昇する。この効果は最大６つまで累積できる。敵を倒した時に『戦意』を２つ獲得する。",
       "name_cn": "战意的奔涌",
       "desc_cn": "暴击率提升12.5%。回合结束时，获得『战意』，提升10%攻击力，最多叠加6层，击败敌人时，获得2层『战意』。"
@@ -34,9 +38,11 @@ window.personaFiles["백호"] = {
     {
       "name": "전의의 용솟음Ⅰ",
       "name_en": "Raise Morale I",
+      "name_es": "Levantar la Moral I",
       "name_jp": "戦意昂揚Ⅰ",
       "desc": "크리티컬 확률이 12.5% 증가한다. 턴 종료 시 『전의』를 획득하여 공격력이 11.5% 증가하고, 최대 6회 중첩된다. 적 격파 시 『전의』 2중첩을 획득한다.",
       "desc_en": "Increase critical rate by 12.5%. At the end of the turn, gain Fighting Spirit, increasing Attack by 11.5%. After defeating a foe, gain 2 Fighting Spirit stacks. Stacks up to 6 times.",
+      "desc_es": "Aumenta la probabilidad de crítico un 12.5%. Al final del turno obtiene Fighting Spirit, que aumenta el Ataque un 11.5%. Al derrotar a un enemigo, obtiene 2 cargas de Fighting Spirit. Se acumula hasta 6 veces.",
       "desc_jp": "クリティカル率が１２.５%上昇する。ターン終了時に『戦意』を獲得する。攻撃力が１１.５%上昇する。この効果は最大６つまで累積できる。敵を倒した時に『戦意』を２つ獲得する。",
       "name_cn": "战意的奔涌Ⅰ",
       "desc_cn": "暴击率提升12.5%。回合结束时，获得『战意』，提升11.5%攻击力，最多叠加6层，击败敌人时，获得2层『战意』。"
@@ -44,9 +50,11 @@ window.personaFiles["백호"] = {
     {
       "name": "전의의 용솟음Ⅱ",
       "name_en": "Raise Morale II",
+      "name_es": "Subir la moral II",
       "name_jp": "戦意昂揚Ⅱ",
       "desc": "크리티컬 확률이 12.5% 증가한다. 턴 종료 시 『전의』를 획득하여 공격력이 11.5%, 크리티컬 확률이 1.2% 증가하고, 최대 6회 중첩된다. 적 처치 시 『전의』 2중첩을 획득한다.",
       "desc_en": "Increase critical rate by 12.5%. At the end of the turn, gain Fighting Spirit, increasing Attack by 11.5% and critical rate by 1.2%. After defeating a foe, gain 2 Fighting Spirit stacks. Stacks up to 6 times.",
+      "desc_es": "Aumenta la probabilidad de crítico un 12.5%. Al final del turno, obtiene Espíritu de lucha, que aumenta el Ataque un 11.5% y la probabilidad de crítico un 1.2%. Al derrotar a un enemigo, obtiene 2 cargas de Espíritu de lucha. Se acumula hasta 6 veces.",
       "desc_jp": "クリティカル率が１２.５%上昇する。ターン終了時に『戦意』を獲得する。攻撃力が１１.５%上昇し、クリティカル率が１.２%上昇する。この効果は最大６つまで累積できる。敵を倒した時に『戦意』を２つ獲得する。",
       "name_cn": "战意的奔涌Ⅱ",
       "desc_cn": "暴击率提升12.5%。回合结束时，获得『战意』，提升11.5%攻击力，1.2%暴击率，最多叠加6层，击败敌人时，获得2层『战意』。"
@@ -56,9 +64,11 @@ window.personaFiles["백호"] = {
     {
       "name": "부흐다인",
       "name_en": "Bufudyne",
+      "name_es": "Bufudyne",
       "name_jp": "ブフダイン",
       "desc": "1명의 적에게 공격력 121.7/127.8/133.9%의 빙결 속성 대미지를 주고, 67.6/71.0/74.4%의 기본 확률로 적을 2턴 동안 동결 상태에 빠뜨린다.",
       "desc_en": "Deal Ice damage to 1 foe equal to 121.7/127.8/133.9% of Attack. 67.6/71.0/74.4% chance to inflict Freeze for 2 turns.",
+      "desc_es": "Inflige a un enemigo daño de Hielo equivalente al 121.7/127.8/133.9% del Ataque. Tiene un 67.6/71.0/74.4% de probabilidad de aplicar Congelación durante 2 turnos.",
       "desc_jp": "敵単体に攻撃力121.7/127.8/133.9%の氷結属性ダメージを与える。67.6/71.0/74.4%の確率で敵を２ターンの間、凍結状態にする。",
       "cost": "SP 21",
       "level": "6/7/8",
@@ -69,9 +79,11 @@ window.personaFiles["백호"] = {
     {
       "name": "빙결 강화Ⅲ",
       "name_en": "Ice Boost III",
+      "name_es": "Aumento de Hielo III",
       "name_jp": "氷結ブースタⅢ",
       "desc": "빙결 속성 대미지가 8.7% 증가한다.",
       "desc_en": "Increase Ice damage by 8.7%.",
+      "desc_es": "Aumenta el daño de Hielo un 8.7%.",
       "desc_jp": "氷結属性の与ダメージが８.７%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -82,9 +94,11 @@ window.personaFiles["백호"] = {
     {
       "name": "물리 강화Ⅲ",
       "name_en": "Phys Boost III",
+      "name_es": "Aumento Físico III",
       "name_jp": "物理ブースタⅢ",
       "desc": "물리 속성 대미지가 8.7% 증가한다.",
       "desc_en": "Increase Physical damage by 8.7%.",
+      "desc_es": "Aumenta el daño físico un 8.7%.",
       "desc_jp": "物理属性の与ダメージが８.７%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -95,9 +109,11 @@ window.personaFiles["백호"] = {
     {
       "name": "어드바이스Ⅲ",
       "name_en": "Apt Pupil III",
+      "name_es": "Alumno hábil III",
       "name_jp": "アドバイスⅢ",
       "desc": "크리티컬 확률이 6.5% 증가한다.",
       "desc_en": "Increase critical rate by 6.5%.",
+      "desc_es": "Aumenta la probabilidad de crítico un 6.5%.",
       "desc_jp": "クリティカル率が６.５%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -109,9 +125,11 @@ window.personaFiles["백호"] = {
   "uniqueSkill": {
     "name": "날카로운 발톱",
     "name_en": "Sharp Claws",
+    "name_es": "Garras afiladas",
     "name_jp": "クローアサルト",
     "desc": "1명의 적에게 공격력 148.0%/155.4%/162.8%의 물리 속성 대미지를 준다. 적의 생명이 50% 미만일 시 해당 대미지가 40% 추가 증가한다.",
     "desc_en": "Deal Physical damage to 1 foe equal to 148.0%/155.4%/162.8% of Attack. If target's HP is below 50%, increase damage by 40%.",
+    "desc_es": "Inflige a un enemigo daño físico equivalente al 148.0%/155.4%/162.8% del Ataque. Si los PS del objetivo están por debajo del 50%, el daño aumenta un 40%.",
     "desc_jp": "敵単体に攻撃力148.0%/155.4%/162.8%の物理属性ダメージを与える。敵のＨＰが５０%未満になると、この与ダメージがさらに４０%上昇する。",
     "priority": 0,
     "icon": "물리",
@@ -122,9 +140,11 @@ window.personaFiles["백호"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "1명의 적에게 공격력 360.0%/385.2%/410.4%의 물리 속성 대미지를 준다.",
     "desc_en": "Deal Physical damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
+    "desc_es": "Inflige a un enemigo daño físico equivalente al 360.0%/385.2%/410.4% del Ataque.",
     "desc_jp": "敵単体に攻撃力360.0%/385.2%/410.4%の物理属性ダメージを与える。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

@@ -1,0 +1,89 @@
+{
+  "battleEntryStats": "<b>Ataque</b>/ Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones <b>Multiplicador crítico</b>/ Mejora de atributos del Elucidador / Guarida de los Ladrones 2 %",
+  "role": "Apoyo y atacante Todopoderoso",
+  "skill": {
+    "skill1": {
+      "name": "Primer movimiento",
+      "description": "Aumenta el daño crítico de todos los aliados un 7.8%/8.6%/8.3%/9.1%, con hasta un 31.2%/34.4%/33.2%/36.4% adicional al alcanzar Ren un 197.6%/207.6%/203.6%/213.6% de daño crítico. Dura 2 turnos. Ren entra en Forma fantasma. Al potenciarla, también otorga un 15.6%/17.2%/16.6%/18.2% de probabilidad de crítico. La mejora de daño crítico pasa a un 19.5%/21.5%/20.7%/22.7%, con hasta un 78.1%/86.1%/82.9%/90.9% adicional al alcanzar Ren un 197.6%/207.6%/203.6%/213.6% de daño crítico. El aliado con mayor Ataque, excepto Ren, también entra en Forma fantasma."
+    },
+    "skill2": {
+      "name": "Notas sincopadas",
+      "description": "Inflige daño de Maldición equivalente al 124.6%/137.4%/132.3%/145.1% del Ataque a todos los enemigos. Reduce su Defensa un 9.8%/10.8%/10.4%/11.4% durante 2 turnos, con hasta un 39.0%/43.0%/41.4%/45.4% adicional al alcanzar Ren 3904/4304/4144/4544 de Ataque. Ren entra en Forma fantasma. Al potenciarla, también aumenta el daño recibido por los enemigos un 48.8%/53.8%/51.8%/56.8% durante 2 turnos. La reducción de Defensa pasa a un 19.5%/21.5%/20.7%/22.7%, con hasta un 78.1%/86.1%/82.9%/90.9% adicional al alcanzar Ren 3904/4304/4144/4544 de Ataque. La siguiente Gala fantasma ignora afinidades y quita 4 puntos de Derribo al objetivo. El aliado con mayor Ataque, excepto Ren, también entra en Forma fantasma."
+    },
+    "skill3": {
+      "name": "Gala fantasma",
+      "description": "Requiere Forma fantasma. Todos los aliados realizan un golpe coordinado: Ren inflige daño Todopoderoso equivalente al 162.7%/179.4%/172.7%/189.4% del Ataque a todos los enemigos y se añade daño coordinado Todopoderoso equivalente al 180.8%/199.3%/191.9%/210.4% del Ataque. Todos abandonan Forma fantasma. Se puede potenciar hasta dos veces al gastar 2 Pulso rapsódico por mejora. La primera eleva los multiplicadores de ambos golpes al 271.1%/298.9%/287.8%/315.6% y 301.3%/332.2%/319.8%/350.7%, respectivamente. La segunda los eleva al 298.2%/328.7%/316.5%/347.0% y 331.4%/365.4%/351.8%/385.8%.\nEl golpe coordinado cuenta como ataque combinado y recibe las bonificaciones de ataque combinado de quien lo activa. Convierte la probabilidad de crítico y el daño crítico en daño final y no asesta críticos. Por cada enemigo que falte para llegar a cinco, inflige un 25% más de daño. El daño coordinado toma por separado el mayor Ataque, bono de daño, probabilidad de crítico y daño crítico entre los demás aliados. Forma fantasma concede inmunidad a estados mentales, de control y a Derribo durante 2 turnos. Si solo Ren puede actuar, abandona el estado."
+    },
+    "skill_highlight": {
+      "name": "HIGHLIGHT",
+      "description": "Durante 3 turnos, aumenta el Ataque de todos los aliados un 24.4%/26.9%/25.9%/28.4% y su daño crítico un 19.5%/21.5%/20.7%/22.7%. Recupera 1 Pulso rapsódico."
+    },
+    "passive1": {
+      "name": "Anacrusa",
+      "description": "Cuando Ren entra en Forma fantasma, aumenta su Ataque un 42,0% y el de los demás aliados un 30,0% durante 2 turnos."
+    },
+    "passive2": {
+      "name": "Ritmo",
+      "description": "Tras usar Tiempo de Fiebre, aumenta el daño de todos los aliados un 24,0% durante 2 turnos. Los personajes Starlight obtienen un 36,0% en su lugar."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Baselarda",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Baselard",
+      "skill_name": "Daga baselarda",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Gastar Pulso rapsódico aumenta el daño del portador un 17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4% durante 2 turnos."
+    },
+    "weapon5-1": {
+      "name": "Filo de jazz",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Jazz Blade",
+      "skill_name": "Filo nocturno",
+      "description": "Aumenta la probabilidad de crítico un 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%. Durante Forma fantasma, aumenta el daño de ataque combinado un 12.0%/15.6%/15.6%/19.2%/19.2%/22.8%/22.8%. Al abandonar el estado, aumenta el daño crítico de todos los aliados un 18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3% durante 2 turnos."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Al obtener a Ren Starlight, los ataques combinados del grupo infligen 10000/20000/40000 de daño fijo adicional más 15000/30000/60000 por nivel de Conciencia de Ren. Los valores corresponden a los niveles 1/50/70. Cada enemigo que falte para llegar a tres aumenta el daño fijo un 30%. Funciona incluso fuera del equipo activo. Ren puede gastar Pulso rapsódico para potenciar Gala fantasma. Su habilidad especial Tiempo de Fiebre recupera inmediatamente 1 Pulso rapsódico y potencia la próxima Primer movimiento o Notas sincopadas. Tiene 1 turno de recarga y permite usar otra habilidad después. Los personajes Starlight comparten los pulsos rapsódicos, recuperan 1 al inicio de cada uno de sus turnos y pueden acumular hasta 8.",
+    "r1_detail": "Tiempo de Fiebre recupera 1 Pulso rapsódico adicional. Tras usarla, aumenta la probabilidad de crítico de Ren un 20% y el daño crítico de todos los aliados un 50% durante 2 turnos.",
+    "r2_detail": "Cuando el grupo obtiene 1 Pulso rapsódico, Ren aumenta el Ataque de todos los aliados un 20%, hasta 4 veces. Al alcanzar el máximo, aumenta el daño de ataque combinado de Ren un 30%.",
+    "r3_detail": "Aumenta en 3 los niveles de Gala fantasma y Tácticas de Ladrón.",
+    "r4_detail": "Tras usar HIGHLIGHT, aumenta además el daño de todos los aliados un 25% durante 3 turnos.",
+    "r5_detail": "Aumenta en 3 los niveles de Primer movimiento y Notas sincopadas.",
+    "r6_detail": "Primer movimiento potenciada aumenta la amplificación de daño total del grupo un 20% durante 2 turnos. Notas sincopadas potenciada aumenta el daño recibido por enemigos derribados un 20% durante 2 turnos. Al usar Gala fantasma, activa otro golpe coordinado con la máxima mejora. Este golpe no consume Pulso rapsódico y obtiene un 50% de daño de habilidad.",
+    "r0": "Gala de la fiebre del baile",
+    "r1": "Pícaro",
+    "r2": "Noche estrellada sin descanso",
+    "r3": "Parque de las estrellas",
+    "r4": "Baile fantasma",
+    "r5": "Libertad al compás",
+    "r6": "La danza del deseo"
+  },
+  "review": {
+    "review": "Ren, de Persona 5: Dancing in Starlight, desempeña el papel de Estratega o Saboteador según sus habilidades. La habilidad 1 refuerza los críticos del grupo. La 2 reduce la Defensa y permite quitar puntos de Derribo. La 3 combina un golpe basado en las estadísticas de Ren con otro que toma por separado las mejores estadísticas de sus compañeros.\n\nDesde A0, el elevado multiplicador del segundo golpe le permite actuar como atacante secundario. También puede ser el atacante principal: su golpe coordinado inflige daño Todopoderoso, ignora la Defensa, aprovecha las bonificaciones de ataque combinado y transforma los atributos críticos en daño final. Frente a un solo objetivo, llega a duplicar el daño.\n\nBasta con obtenerlo para añadir daño fijo a los ataques combinados incluso cuando no participa. Resulta especialmente útil en Pruebas Terciopelo y con aliados que aprovechan ese tipo de daño. Por el valor que aportan A1 y A2, se recomienda priorizar la Conciencia antes que el arma exclusiva.\n\nLa Forma fantasma protege contra estados mentales, control y daño a los puntos de Derribo. Ren abandona el estado si es el único que puede actuar.",
+    "pros": [
+      "Aumenta la probabilidad de crítico y el daño crítico del grupo.",
+      "Aprovecha las mejores estadísticas de sus aliados para infligir daño.",
+      "Alterna entre mejorar al grupo y debilitar al enemigo.",
+      "El daño Todopoderoso se adapta al número de enemigos."
+    ],
+    "cons": [
+      "—"
+    ]
+  },
+  "operation": {
+    "note": [
+      "F = Tiempo de Fiebre."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "La amplificación de habilidad de las gemelas potencia considerablemente la habilidad 3 de Ren."
+      },
+      {
+        "comment": "Ren aprovecha las estadísticas de Akechi para infligir daño, y el daño de Ren fortalece a Akechi."
+      }
+    ]
+  }
+}

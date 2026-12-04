@@ -16,13 +16,14 @@
         }
         const urlParams = new URLSearchParams(window.location.search);
         const urlLang = urlParams.get('lang');
-        if (urlLang && ['kr', 'en', 'jp', 'cn'].includes(urlLang)) {
+        if (urlLang && ['kr', 'en', 'jp', 'cn', 'es'].includes(urlLang)) {
             return urlLang;
         }
         try {
             const htmlLang = document.documentElement.lang || document.querySelector('html')?.getAttribute('lang');
             if (htmlLang) {
                 if (htmlLang.startsWith('ko') || htmlLang.startsWith('kr')) return 'kr';
+                if (htmlLang.startsWith('es')) return 'es';
                 if (htmlLang.startsWith('en')) return 'en';
                 if (htmlLang.startsWith('ja') || htmlLang.startsWith('jp')) return 'jp';
                 if (htmlLang.startsWith('zh') || htmlLang.startsWith('cn')) return 'cn';
@@ -90,6 +91,7 @@
 
         // characterNamesMap이 없으면 friend_num.json과 characters.js에서 직접 확인
         const char = characterList[characterName];
+        if (window.LufelSpanishNames?.matches?.(window.characterData?.[characterName] || char, query)) return true;
         if (char) {
             // friend_num.json의 name_en, name_jp 검색
             if (char.name_en && char.name_en.toLowerCase().includes(query)) {
@@ -115,9 +117,10 @@
     }
 
     // 언어 파일 존재 여부 확인
-    async function hasLanguageFile(characterName, lang) {
+    function hasLanguageFile(characterName, lang) {
         if ((window.isKrLikeLanguage && window.isKrLikeLanguage(lang)) || lang === 'kr') return true; // KR-like languages always true
-        return !!window.synergyTabLocales[lang]?.[characterName];
+        const tab = window.synergyTabLocales[lang]?.[characterName];
+        return !!tab && tab.releaseRegion !== 'kr-cn';
     }
 
     // 언어 필터링
@@ -196,14 +199,9 @@
                 showSpoiler = e.target.checked;
                 applyFilters();
 
-                // Spoiler 체크 후 첫 번째 보이는 탭 선택
                 const visibleTabs = Array.from(document.querySelectorAll('.character-tab:not([style*="display: none"])'));
-                if (visibleTabs.length > 0) {
-                    const firstTab = visibleTabs[0];
-                    const firstCharacter = firstTab.dataset.character;
-                    if (window.selectCharacter) {
-                        window.selectCharacter(firstCharacter, true);
-                    }
+                if (!visibleTabs.some(tab => tab.classList.contains('active')) && visibleTabs.length) {
+                    window.selectCharacter?.(visibleTabs[0].dataset.character, true);
                 }
             });
         }

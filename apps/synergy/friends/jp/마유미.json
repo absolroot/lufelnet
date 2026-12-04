@@ -953,6 +953,16 @@
         "good_answers": [
           [
             {
+              "content": "意外だった",
+              "reward": 40
+            },
+            {
+              "content": "こういうのも好きなんだ？",
+              "reward": 40
+            }
+          ],
+          [
+            {
               "content": "よくわかる",
               "reward": 60
             },
@@ -961,6 +971,10 @@
               "reward": 50
             }
           ]
+        ],
+        "dialog_source_ids": [
+          "COOP502244",
+          "COOP502251"
         ]
       }
     ],

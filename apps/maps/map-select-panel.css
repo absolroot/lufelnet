@@ -96,6 +96,12 @@
   scale: 125%;
 }
 
+@media screen and (min-width: 1201px) {
+  .map-tab[data-map-id="palace"] {
+    transform-origin: right center;
+  }
+}
+
 /* 메멘토스 탭 이미지 크기 조정 */
 .map-tab[data-map-id="mementoes"] {
   background-size: 90%;

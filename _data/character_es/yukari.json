@@ -1,0 +1,119 @@
+{
+  "battleEntryStats": "· Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Apoyo y curación para equipos de Teúrgia",
+  "review": {
+    "review": "Yukari es una sanadora especializada en **cargar la energía de Teúrgia**. Sus mejoras benefician sobre todo a los equipos de Persona 3, y su curación resulta especialmente valiosa en combates de supervivencia.\n\nAplica Erosión a los enemigos. Cuando sus compañeros los atacan, el equipo puede recuperar PS y cargar Teúrgia. **La curación adicional solo puede activarse una vez entre el inicio de un turno de Yukari y el inicio del siguiente.**",
+    "pros": [
+      "Carga el medidor de Teúrgia.",
+      "Proporciona una curación potente.",
+      "Puede eliminar dolencias de sus aliados."
+    ],
+    "cons": [
+      "Su rendimiento baja considerablemente con aliados ajenos a S.E.E.S.",
+      "Ofrece mejoras más débiles que los personajes especializados en potenciar al equipo."
+    ]
+  },
+  "skill": {
+    "skill_highlight": {
+      "name": "Flecha ciclónica",
+      "description": "Requiere 70 puntos de Teúrgia. Inflige daño de Viento a un enemigo equivalente al 406.0%/447.6%/431.0%/472.6% del Ataque. Elimina 2 mejoras del objetivo y le causa Azotado por el Viento y Erosión. Además, por cada 100 puntos de Ataque de Yukari, aumenta el daño del equipo un 0.48%, hasta un máximo del 19.5%/21.5%/20.7%/22.7%, durante 2 turnos."
+    },
+    "skill1": {
+      "name": "Ráfaga de Viento",
+      "description": "Inflige daño de Viento a 1 enemigo igual al 200.1%/220.6%/212.4%/232.9% del Ataque. Además, inflige Azotado por el Viento y Erosión durante 2 turnos. No se puede infligir Erosión a múltiples enemigos al mismo tiempo. Si un enemigo con Erosión es derrotado, Erosión se transfiere al enemigo con los PS más altos.\nPasiva: Cuando un aliado ataca a un enemigo con una habilidad, si algún objetivo está bajo el efecto de Erosión, aumenta el Ataque de esa habilidad en un 8.8%/9.7%/9.3%/10.2% + 0.72% por cada 100 puntos de Ataque de Yukari (hasta un máximo de 29.3%/32.3%/31.1%/34.1%)."
+    },
+    "skill2": {
+      "name": "Aliento de Viento a Favor",
+      "description": "Reduce el daño recibido del grupo en un 29.3%/32.3%/31.1%/34.1% durante 3 turnos.\nAdemás, aumenta el Ataque del objetivo principal en un 7.8%/8.6%/8.3%/9.1% + 0.78% por cada 100 puntos de Ataque de Yukari (hasta un máximo de 31.2%/34.4%/33.2%/36.4%), y aumenta el daño en un 0.24% por cada 100 puntos de Ataque de Yukari (hasta un máximo de 9.8%/10.8%/10.4%/11.4%) durante 2 turnos."
+    },
+    "skill3": {
+      "name": "Flecha de la Vida",
+      "description": "Restaura PS a todos los aliados en una cantidad igual al 39.1%/43.1%/41.5%/45.6% del Ataque de Yukari + 2507/3158/3081/3773.\nConsume acumulaciones de Susurro del Viento, y por cada acumulación consumida, aumenta el indicador de Teúrgia del objetivo principal en 17.5, y la próxima vez que el objetivo active una Teúrgia, aumenta el Ataque en un 29.3%/32.3%/31.1%/34.1% durante 2 turnos. Este efecto se acumula hasta 2 veces. Si el indicador de Teúrgia aumenta por encima del máximo, la cantidad excedente se reserva temporalmente por hasta 2 turnos y se devuelve después de activar la Teúrgia.\nSi el objetivo principal tiene un HIGHLIGHT, la próxima vez que active un HIGHLIGHT, aumenta la amplificación de daño final en un 9.8%/10.8%/10.4%/11.4% por cada acumulación de Susurro del Viento consumida."
+    },
+    "skill_support": {
+      "name": "Asistencia",
+      "description": "Elimina 1 efecto negativo de 1 aliado."
+    },
+    "passive1": {
+      "name": "Aura de Viento a Favor",
+      "description": "Cuando Yukari está presente, aumenta el daño de HIGHLIGHT y Teúrgia del grupo en un 45.0%. Cuando un aliado activa un HIGHLIGHT o Teúrgia, aumenta el daño de ese aliado en un 20.0% durante 2 turnos."
+    },
+    "passive2": {
+      "name": "Valor de una arquera",
+      "description": "Durante la batalla, aumenta los PS máximos en 60 por cada 100 puntos de Ataque de Yukari (hasta un máximo de 2700)."
+    }
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de todos los aliados de Viento."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el multiplicador de daño de Viento de todos los aliados de ese elemento."
+        },
+        {
+          "desc": "Reduce el daño de Viento que reciben los aliados de ese elemento."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Porte heroico",
+        "desc": "Cuando un aliado usa una Teúrgia o un HIGHLIGHT, su daño crítico aumenta un 30.0%/45.0%/60.0% durante 2 turnos. Flecha de la Vida también aumenta el daño un 20.0%/30.0%/40.0% y el Ataque un 20.0%/30.0%/40.0% durante 2 turnos de los miembros de S.E.E.S. y los personajes de Viento."
+      },
+      {
+        "name": "Delicadeza",
+        "desc": "Al usar Aliento de Viento a Favor, si el objetivo principal pertenece a S.E.E.S., su amplificación de daño de Teúrgia aumenta un 3.0%/4.5%/6.0% más un 6% por nivel de Conciencia de Yukari. Si es un personaje de Viento, su multiplicador de daño final aumenta un 1.5%/2.2%/3.0% más un 4.5% por nivel de Conciencia de Yukari. Dura 2 turnos."
+      }
+    ]
+  },
+  "operation": {
+    "note": [
+      "· La variante 2 de A1 corresponde a la rotación con Manaka en A6 y Makoto Yuki."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Ayuda a Makoto a recuperar energía de Teúrgia, lo que le permite activarla más veces y obtener acumulaciones adicionales."
+      },
+      {
+        "comment": "La energía de Teúrgia que recupera Akihiko le permite usarla más veces e infligir mucho daño."
+      }
+    ]
+  },
+  "ritual": {
+    "r0_detail": "Yukari puede infligir Erosión a los enemigos.\nCuando otros aliados infligen daño de habilidad a un enemigo afectado por Erosión, restauran PS a todos los aliados en una cantidad igual al 24.5% del Ataque de Yukari + 800/1600/2400 (el efecto cambia en el Nv. 1/50/70, respectivamente), y obtienen 1 acumulación de Susurro del Viento (se acumula hasta 2 veces). Este efecto solo se puede activar una vez entre el inicio del turno de Yukari y el inicio de su siguiente turno.",
+    "r1_detail": "Al inicio de la batalla, obtiene hasta el número máximo de acumulaciones de Susurro del Viento y llena el indicador de Teúrgia en 70. Si el indicador de Teúrgia aumenta por encima del máximo en el primer turno, se pueden reservar hasta 35 por encima del máximo.\nAdemás, al usar una habilidad en un aliado, aumenta la tasa de perforación del objetivo principal en un 20% más durante 2 turnos. Si usa Aliento de Viento a Favor, restaura 1200 más de PS a todos los aliados y restaura un 30% más de PS al objetivo principal.",
+    "r2_detail": "Al activar una Teúrgia, anula las dolencias espirituales de Yukari y también aumenta el daño crítico del grupo en un 30%. Dura 2 turnos.",
+    "r3_detail": "Aumenta los niveles de habilidad de Ráfaga de Viento y Flecha de la Vida en 3.",
+    "r4_detail": "Al usar una Teúrgia, también restaura PS al aliado con los PS más bajos en una cantidad igual al 5% del Ataque de Yukari + 500, y también aumenta el daño del grupo en un 10% durante 2 turnos.",
+    "r5_detail": "Aumenta los niveles de habilidad de Aliento de Viento a Favor y Tácticas de Combate en 3.",
+    "r6_detail": "Duplica el aumento del indicador de Teúrgia de Flecha de la Vida.\nAdemás, cuando un aliado usa una Teúrgia, aumenta el daño crítico en un 30% durante 2 turnos.",
+    "r0": "Sentimiento Inolvidable",
+    "r1": "Apretar el Gatillo",
+    "r2": "Emblema de los Amantes",
+    "r3": "Jovencita de Rosa",
+    "r4": "Maestría de Curación",
+    "r5": "Búsqueda de la Duda",
+    "r6": "Encuentro de Primavera"
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Arco Kishin",
+      "nameSource": "Persona 3 Reload",
+      "nameOriginal": "Kishin Bow",
+      "namePatch": "Arco de Kishin",
+      "skill_name": "Flecha de Viento Feroz",
+      "description": "Aumenta el Ataque en un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nCuando se usa Flecha de la Vida, aumenta la recuperación de PS en un 13.0%/16.9%/16.9%/20.9%/20.9%/24.8%/24.8%."
+    },
+    "weapon5-1": {
+      "name": "Sarnga",
+      "skill_name": "Flecha de Brisa Fresca",
+      "description": "Aumenta el Ataque en un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%.\nCuando un aliado ataca a un enemigo bajo el efecto de Erosión y se recuperan sus PS, aumenta la recuperación de PS en un 15.7%/20.3%/20.3%/24.9%/24.9%/29.5%/29.5% + 600/800/800/1000/1000/1200/1200.\nCuando se usa Flecha de la Vida, por cada acumulación de Susurro del Viento consumida, aumenta el daño de todos los aliados en un 18.0%/23.5%/23.5%/29.0%/29.0%/34.5%/34.5% durante 2 turnos. Se acumula hasta 2 veces."
+    }
+  }
+}

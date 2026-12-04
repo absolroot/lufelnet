@@ -11,6 +11,8 @@
  *   node scripts/seo/generate-persona-pages.mjs --generate-slugs
  */
 
+import { renderDetailRedirectStub } from './detail-redirect.mjs';
+import { normalizeNewline, readJson, runCheck, runGenerate, toPosix, yamlQuote } from './page-files.mjs';
 import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
@@ -24,25 +26,13 @@ const OUTPUT_DIR = path.join(ROOT, 'pages', 'persona');
 const ROOT_STUB_DIR = path.join(OUTPUT_DIR, 'roots');
 
 const DETAIL_LANGS = ['kr', 'en', 'jp', 'cn'];
-const LIST_PAGE_LANGS = ['kr', 'en', 'jp', 'cn'];
+const LIST_PAGE_LANGS = ['kr', 'en', 'jp', 'cn', 'es'];
 const ROOT_REDIRECT_LANGS = [];
 
 const orderPath = path.join(ROOT, 'data', 'persona', 'order.js');
 const nonorderPath = path.join(ROOT, 'data', 'persona', 'nonorder.js');
 const seoMetaPath = path.join(ROOT, 'i18n', 'pages', 'persona', 'seo-meta.json');
 const slugMapPath = path.join(ROOT, '_data', 'persona_slugs.json');
-
-function normalizeNewline(text) {
-  return String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-}
-
-function yamlQuote(value) {
-  return `"${String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-}
-
-function toPosix(relPath) {
-  return relPath.split(path.sep).join('/');
-}
 
 function sortByCodePoint(values) {
   return [...values].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
@@ -65,13 +55,8 @@ function slugify(value) {
     .replace(/^-+|-+$/g, '');
 }
 
-function readJson(filePath) {
-  const raw = fs.readFileSync(filePath, 'utf8');
-  return JSON.parse(raw);
-}
-
 function ensureSeoMetaShape(meta) {
-  for (const lang of DETAIL_LANGS) {
+  for (const lang of LIST_PAGE_LANGS) {
     const langMeta = meta?.[lang];
     if (!langMeta || typeof langMeta !== 'object') {
       throw new Error(`Missing seo meta language entry: ${lang}`);
@@ -154,8 +139,7 @@ function loadPersonaData() {
   return { allPersonas, personaData };
 }
 
-function loadSlugMap(allPersonas) {
-  const mapRaw = readJson(slugMapPath);
+function loadSlugMap(allPersonas, mapRaw = readJson(slugMapPath)) {
   if (!mapRaw || typeof mapRaw !== 'object' || Array.isArray(mapRaw)) {
     throw new Error('_data/persona_slugs.json must be an object map.');
   }
@@ -214,7 +198,7 @@ function getImagePath(krName) {
   return `/assets/img/persona/${encodeURIComponent(krName)}.webp`;
 }
 
-function renderPersonaPage({ lang, slug, personaKrName, title, description, imagePath }) {
+function renderPersonaPage({ lang, slug, personaKrName, title, description, imagePath, spanish }) {
   const permalink = `/${lang}/persona/${slug}/`;
   const altKo = `/kr/persona/${slug}/`;
   const altEn = `/en/persona/${slug}/`;
@@ -223,9 +207,6 @@ function renderPersonaPage({ lang, slug, personaKrName, title, description, imag
   return [
     '---',
     'layout: default',
-    'custom_css: []',
-    'custom_js: [tooltip]',
-    'custom_data: [tooltip.js, wonder/skills.js]',
     `title: ${yamlQuote(title)}`,
     `description: ${yamlQuote(description)}`,
     `image: ${yamlQuote(imagePath)}`,
@@ -233,11 +214,13 @@ function renderPersonaPage({ lang, slug, personaKrName, title, description, imag
     `permalink: ${permalink}`,
     `persona_kr_name: ${yamlQuote(personaKrName)}`,
     `persona_slug: ${slug}`,
+    ...(spanish ? ['spanish_alternate: true', 'i18n_scope: persona'] : []),
     'alternate_urls:',
     `  ko: ${altKo}`,
     `  en: ${altEn}`,
-    `  jp: ${altJp}`,
+    `  ${spanish ? 'ja' : 'jp'}: ${altJp}`,
     `  'zh-CN': ${altCn}`,
+    ...(spanish ? [`  es: /es/persona/${slug}/`] : []),
     '---',
     '{% include persona-body.html %}',
     ''
@@ -249,19 +232,20 @@ function renderPersonaListPage({ lang, title, description }) {
   return [
     '---',
     'layout: default',
-    'custom_css: []',
-    'custom_js: [tooltip]',
-    'custom_data: [tooltip.js, wonder/skills.js]',
     `title: ${yamlQuote(title)}`,
     `description: ${yamlQuote(description)}`,
     'image: "/assets/img/home/SEO.png"',
     `language: ${lang}`,
     `permalink: ${permalink}`,
+    'spanish_alternate: true',
+    'i18n_scope: persona',
+    ...(lang === 'es' ? ['spanish_nav: true'] : []),
     'alternate_urls:',
     '  ko: /kr/persona/',
     '  en: /en/persona/',
-    '  jp: /jp/persona/',
+    '  ja: /jp/persona/',
     "  'zh-CN': /cn/persona/",
+    '  es: /es/persona/',
     '---',
     '{% include persona-body.html %}',
     ''
@@ -287,88 +271,6 @@ function buildDetailLangTargets(domain, slug) {
     jp: `/jp/${domain}/${slug}/`,
     cn: `/cn/${domain}/${slug}/`
   };
-}
-
-function renderDetailRedirectStub({ fromPath, toPath, languageTargets = null }) {
-  const fallbackPath = (languageTargets && (
-    languageTargets.en ||
-    languageTargets.kr ||
-    languageTargets.jp
-  )) || toPath;
-  return [
-    '---',
-    'layout: null',
-    `permalink: ${fromPath}`,
-    'sitemap: false',
-    '---',
-    '<!doctype html>',
-    '<html lang="en">',
-    '<head>',
-    '  <meta charset="utf-8">',
-    '  <meta name="robots" content="noindex,nofollow">',
-    '  <title>Redirecting...</title>',
-    '</head>',
-    '<body>',
-    '  <script>',
-    '    (function () {',
-    '      var params = new URLSearchParams(window.location.search || "");',
-    '      var requestedLang = params.get("lang");',
-    '      params.delete("lang");',
-    '      params.delete("name");',
-    '      params.delete("persona");',
-    `      var languageTargets = ${JSON.stringify(languageTargets)};`,
-    `      var defaultPath = ${JSON.stringify(fallbackPath)};`,
-    '      function normalizeLang(raw) {',
-    '        var value = String(raw || "").toLowerCase();',
-    '        if (value === "kr" || value === "en" || value === "jp" || value === "cn") return value;',
-    '        if (value === "tw" || value === "sea") return "en";',
-    '        return "";',
-    '      }',
-    '      function detectReferrerLang() {',
-    '        try {',
-    '          var ref = document.referrer || "";',
-    '          if (!ref) return "";',
-    '          var refUrl = new URL(ref, window.location.origin);',
-    '          if (refUrl.origin !== window.location.origin) return "";',
-    '          var match = refUrl.pathname.match(/^\\/(kr|en|jp|cn|tw|sea)(?:\\/|$)/i);',
-    '          return match ? normalizeLang(match[1]) : "";',
-    '        } catch (_) {',
-    '          return "";',
-    '        }',
-    '      }',
-    '      function resolveLang() {',
-    '        var queryLang = normalizeLang(requestedLang);',
-    '        if (queryLang) return queryLang;',
-    '        try {',
-    '          var savedLang = normalizeLang(window.localStorage.getItem("preferredLanguage"));',
-    '          if (savedLang) return savedLang;',
-    '        } catch (_) {}',
-    '        return detectReferrerLang();',
-    '      }',
-    '      var nextPath = defaultPath;',
-    '      if (languageTargets && typeof languageTargets === "object") {',
-    '        var effectiveLang = resolveLang();',
-    '        if (effectiveLang && languageTargets[effectiveLang]) {',
-    '          nextPath = languageTargets[effectiveLang];',
-    '        } else if (languageTargets.en) {',
-    '          nextPath = languageTargets.en;',
-    '        } else if (languageTargets.kr) {',
-    '          nextPath = languageTargets.kr;',
-    '        } else if (languageTargets.jp) {',
-    '          nextPath = languageTargets.jp;',
-    '        }',
-    '      }',
-    '      var query = params.toString();',
-    '      var next = nextPath + (query ? ("?" + query) : "");',
-    '      window.location.replace(next);',
-    '    })();',
-    '  </script>',
-    `  <noscript><meta http-equiv="refresh" content="0; url=${fallbackPath}"></noscript>`,
-    `  <a href="${fallbackPath}">Continue</a>`,
-    '</body>',
-    '</html>',
-    ''
-  ].join('\n');
 }
 
 function renderRootRedirectPage(lang, permalinkPath = `/${lang}/persona/`) {
@@ -404,6 +306,11 @@ function renderRootRedirectPage(lang, permalinkPath = `/${lang}/persona/`) {
 }
 
 function buildExpectedFiles(allPersonas, personaData, seoMeta, slugMap) {
+  const spanishNames = readJson(path.join(ROOT, '_data/persona_es_names.json'));
+  const skillsContext = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/kr/wonder/skills.js'), 'utf8'), skillsContext);
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data/es/wonder/skills.js'), 'utf8'), skillsContext);
+  const recommendedSkills = skillsContext.window.personaSkillList;
   const expected = new Map();
   const slugOwner = new Map();
   const redirectOwner = new Map();
@@ -437,7 +344,8 @@ function buildExpectedFiles(allPersonas, personaData, seoMeta, slugMap) {
       renderDetailRedirectStub({
         fromPath: from,
         toPath: to,
-        languageTargets: normalizedTargets
+        languageTargets: normalizedTargets,
+        obsoleteParams: ['name', 'persona']
       })
     );
     expected.set(fileRel, content);
@@ -485,8 +393,32 @@ function buildExpectedFiles(allPersonas, personaData, seoMeta, slugMap) {
 
     const imagePath = getImagePath(krName);
 
-    for (const lang of DETAIL_LANGS) {
-      const displayName = getDisplayName(krName, lang, personaEntry);
+    const spanish = personaEntry.es_detail_ready === true;
+    if (spanish) {
+      const requireTranslation = (entry, field) => {
+        if (!entry?.[`${field}_es`]?.trim()) throw new Error(`Missing Spanish ${field} for ${krName}: ${entry?.name_en || entry?.name || field}`);
+      };
+      requireTranslation(personaEntry, 'name');
+      if (spanishNames[krName] !== personaEntry.name_es) {
+        throw new Error(`Spanish Persona list and detail names differ for ${krName}: ${spanishNames[krName]} / ${personaEntry.name_es}`);
+      }
+      for (const field of ['tier_desc', 'comment']) {
+        if (personaEntry[field]?.trim() || personaEntry[`${field}_en`]?.trim()) requireTranslation(personaEntry, field);
+      }
+      for (const skill of [...(personaEntry.passive_skill || []), ...(personaEntry.innate_skill || []), personaEntry.uniqueSkill, personaEntry.highlight]) {
+        if (!skill) continue;
+        if (skill.name || skill.name_en || skill.desc || skill.desc_en) requireTranslation(skill, 'name');
+        if (skill.desc || skill.desc_en) requireTranslation(skill, 'desc');
+      }
+      for (const skill of personaEntry.recommendSkill || []) {
+        const displayedSkill = recommendedSkills[skill.name];
+        if (!displayedSkill) continue; // The global guide only renders registered skill cards.
+        requireTranslation(displayedSkill, 'name');
+        requireTranslation(displayedSkill, 'description');
+      }
+    }
+    for (const lang of spanish ? [...DETAIL_LANGS, 'es'] : DETAIL_LANGS) {
+      const displayName = lang === 'es' ? personaEntry.name_es : getDisplayName(krName, lang, personaEntry);
       const titleTemplate = seoMeta[lang].title;
       const descriptionTemplate = seoMeta[lang].description;
 
@@ -501,6 +433,7 @@ function buildExpectedFiles(allPersonas, personaData, seoMeta, slugMap) {
           personaKrName: krName,
           title,
           description,
+          spanish,
           imagePath
         })
       );
@@ -508,13 +441,16 @@ function buildExpectedFiles(allPersonas, personaData, seoMeta, slugMap) {
     }
 
     const canonicalKoPath = `/kr/persona/${slug}/`;
-    addRedirectStub(`/persona/${slug}/`, canonicalKoPath, buildDetailLangTargets('persona', slug));
+    const languageTargets = buildDetailLangTargets('persona', slug);
+    if (spanish) languageTargets.es = `/es/persona/${slug}/`;
+    addRedirectStub(`/persona/${slug}/`, canonicalKoPath, languageTargets);
 
     for (const alias of aliasSlugs) {
-      addRedirectStub(`/persona/${alias}/`, canonicalKoPath, buildDetailLangTargets('persona', slug));
+      addRedirectStub(`/persona/${alias}/`, canonicalKoPath, languageTargets);
       addRedirectStub(`/kr/persona/${alias}/`, canonicalKoPath);
       addRedirectStub(`/en/persona/${alias}/`, `/en/persona/${slug}/`);
       addRedirectStub(`/jp/persona/${alias}/`, `/jp/persona/${slug}/`);
+      if (spanish) addRedirectStub(`/es/persona/${alias}/`, languageTargets.es);
     }
   }
 
@@ -527,104 +463,32 @@ function buildExpectedFiles(allPersonas, personaData, seoMeta, slugMap) {
   return expected;
 }
 
-function listExistingFiles(rootDir) {
-  const files = [];
-  if (!fs.existsSync(rootDir)) return files;
-
-  const walk = (currentDir) => {
-    for (const entry of fs.readdirSync(currentDir, { withFileTypes: true })) {
-      const fullPath = path.join(currentDir, entry.name);
-      if (entry.isDirectory()) {
-        walk(fullPath);
-      } else {
-        files.push(fullPath);
-      }
+export function extendPersonaSlugs(allPersonas, personaData, existing) {
+  const registered = loadSlugMap(Object.keys(existing), existing);
+  const slugMap = {};
+  const slugOwners = new Map();
+  for (const krName of sortByCodePoint(allPersonas)) {
+    const persona = personaData[krName];
+    const stableId = String(persona?.id || '');
+    const newSlug = slugify(persona?.name_en || '') || (/^\d+$/.test(stableId) ? 'persona-' + stableId : '');
+    const entry = registered[krName] || { slug: newSlug, aliases: [] };
+    if (!entry.slug) throw new Error('Register a stable Persona slug for ' + krName);
+    for (const urlKey of [entry.slug, ...entry.aliases]) {
+      if (slugOwners.has(urlKey)) throw new Error('Persona slug or alias collision: ' + urlKey);
+      slugOwners.set(urlKey, krName);
     }
-  };
-
-  walk(rootDir);
-  return files;
-}
-
-function runCheck(expectedFiles) {
-  const missing = [];
-  const changed = [];
-
-  for (const [relativePath, expectedContent] of expectedFiles.entries()) {
-    const fullPath = path.join(ROOT, relativePath);
-    if (!fs.existsSync(fullPath)) {
-      missing.push(relativePath);
-      continue;
-    }
-    const actualContent = normalizeNewline(fs.readFileSync(fullPath, 'utf8'));
-    if (actualContent !== expectedContent) {
-      changed.push(relativePath);
-    }
+    slugMap[krName] = entry;
+  }
+  for (const krName of Object.keys(registered)) {
+    if (!slugMap[krName]) throw new Error('Unknown registered Persona: ' + krName);
   }
 
-  const expectedSet = new Set(expectedFiles.keys());
-  const existingFiles = listExistingFiles(OUTPUT_DIR)
-    .map((fullPath) => toPosix(path.relative(ROOT, fullPath)));
-  const extra = existingFiles.filter((relativePath) => !expectedSet.has(relativePath));
-
-  if (missing.length || changed.length || extra.length) {
-    console.error('Persona SEO pages are out of date.');
-    if (missing.length) {
-      console.error(`- Missing (${missing.length}):`);
-      for (const file of missing) console.error(`  - ${file}`);
-    }
-    if (changed.length) {
-      console.error(`- Changed (${changed.length}):`);
-      for (const file of changed) console.error(`  - ${file}`);
-    }
-    if (extra.length) {
-      console.error(`- Extra (${extra.length}):`);
-      for (const file of extra) console.error(`  - ${file}`);
-    }
-    process.exit(1);
-  }
-
-  console.log(`Persona SEO pages are up to date (${expectedFiles.size} files).`);
-}
-
-function runGenerate(expectedFiles) {
-  if (fs.existsSync(OUTPUT_DIR)) {
-    fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
-  }
-
-  for (const [relativePath, content] of expectedFiles.entries()) {
-    const fullPath = path.join(ROOT, relativePath);
-    fs.mkdirSync(path.dirname(fullPath), { recursive: true });
-    fs.writeFileSync(fullPath, content, 'utf8');
-  }
-
-  console.log(`Generated ${expectedFiles.size} persona SEO files in ${toPosix(path.relative(ROOT, OUTPUT_DIR))}`);
+  return slugMap;
 }
 
 function runGenerateSlugs(allPersonas, personaData) {
-  const slugMap = {};
-  const slugSeen = new Map();
-
-  for (const krName of sortByCodePoint(allPersonas)) {
-    const entry = personaData[krName];
-    const nameEn = entry?.name_en || krName;
-    let slug = slugify(nameEn);
-    if (!slug) {
-      slug = slugify(krName);
-    }
-    if (!slug) {
-      throw new Error(`Cannot generate slug for "${krName}" (name_en: "${nameEn}")`);
-    }
-
-    const existing = slugSeen.get(slug);
-    if (existing) {
-      throw new Error(`Slug collision: "${slug}" generated for both "${existing}" and "${krName}"`);
-    }
-    slugSeen.set(slug, krName);
-
-    slugMap[krName] = { slug, aliases: [] };
-  }
-
+  const existing = fs.existsSync(slugMapPath) ? readJson(slugMapPath) : {};
+  const slugMap = extendPersonaSlugs(allPersonas, personaData, existing);
   const json = JSON.stringify(slugMap, null, 2) + '\n';
   fs.mkdirSync(path.dirname(slugMapPath), { recursive: true });
   fs.writeFileSync(slugMapPath, json, 'utf8');
@@ -662,11 +526,11 @@ function main() {
   const expectedFiles = buildExpectedFiles(allPersonas, personaData, seoMeta, slugMap);
 
   if (mode.check) {
-    runCheck(expectedFiles);
+    runCheck(expectedFiles, OUTPUT_DIR, 'Persona');
     return;
   }
 
-  runGenerate(expectedFiles);
+  runGenerate(expectedFiles, OUTPUT_DIR, 'persona');
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) main();

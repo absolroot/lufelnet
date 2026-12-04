@@ -14,7 +14,6 @@ const VelvetTrialRenderer = (function () {
   };
   let recommendationIndex = null;
   const personaMetaBySlug = new Map();
-  const personaMetaLoadersBySlug = new Map();
   const personaNameBySlugCache = new Map();
   let releasedCharacterNameSet = null;
   let releasedCharacterLoadPromise = null;
@@ -480,7 +479,7 @@ const VelvetTrialRenderer = (function () {
 
   function getChapterReleaseNote(chapter) {
     const lang = VelvetTrialI18n.getLang();
-    if (!chapter.provisionalNames || (lang !== 'en' && lang !== 'jp')) return '';
+    if (!chapter.provisionalNames || (lang !== 'en' && lang !== 'jp' && lang !== 'es')) return '';
     return VelvetTrialI18n.t('release_note_tag_chapter_preview');
   }
 
@@ -634,17 +633,6 @@ const VelvetTrialRenderer = (function () {
       }
       applyPersonaRosterMeta(sub, nameRow, item, immediateMeta);
 
-      if (personaSlug) {
-        ensurePersonaMetaLoadedBySlug(personaSlug).then((meta) => {
-          if (!sub.isConnected) return;
-          const loadedLocalizedName = resolvePersonaLocalizedName(item, personaSlug);
-          if (loadedLocalizedName && name.isConnected) {
-            name.textContent = loadedLocalizedName;
-          }
-          if (!meta) return;
-          applyPersonaRosterMeta(sub, nameRow, item, meta);
-        }).catch(() => {});
-      }
     } else {
       const elementKey = canonicalizeElementKey(item.elementKey);
       const elementIconKr = resolveCharacterElementIconKr(item, elementKey);
@@ -1156,13 +1144,15 @@ const VelvetTrialRenderer = (function () {
     if (normalizedType === RECOMMEND_TYPE.CHARACTER) {
       const slug = resolveCharacterSlug(item);
       if (!slug) return '';
-      return `${VelvetTrialConfig.BASE}/${lang}/character/${encodePathParts(slug)}/`;
+      const detailLang = window.__VELVET_ES_CHARACTER_SLUGS__?.has(slug) ? 'es' : lang;
+      return `${VelvetTrialConfig.BASE}/${detailLang}/character/${encodePathParts(slug)}/`;
     }
 
     if (normalizedType === RECOMMEND_TYPE.PERSONA) {
       const slug = resolvePersonaSlug(item);
       if (!slug) return '';
-      return `${VelvetTrialConfig.BASE}/${lang}/persona/${encodePathParts(slug)}/`;
+      const detailLang = window.__VELVET_ES_PERSONA_NAMES__?.[resolvePersonaNameBySlug(slug)] ? 'es' : lang;
+      return `${VelvetTrialConfig.BASE}/${detailLang}/persona/${encodePathParts(slug)}/`;
     }
 
     return '';
@@ -1170,6 +1160,7 @@ const VelvetTrialRenderer = (function () {
 
   function getRouteLang() {
     const lang = String(VelvetTrialI18n.getLang() || 'kr').toLowerCase();
+    if (lang === 'es') return 'en';
     if (lang === 'en' || lang === 'jp' || lang === 'kr' || lang === 'cn') return lang;
     return 'kr';
   }
@@ -1227,6 +1218,7 @@ const VelvetTrialRenderer = (function () {
 
     const lang = getRouteLang();
     if (lang === 'en') {
+      if (window.__VELVET_ES_PERSONA_NAMES__?.[sourceEntry.name]) return window.__VELVET_ES_PERSONA_NAMES__[sourceEntry.name];
       return pickName(sourceEntry.name_en, sourceEntry.nameEn, sourceEntry.name, item?.name, item?.lookupName);
     }
     if (lang === 'jp') {
@@ -1239,9 +1231,7 @@ const VelvetTrialRenderer = (function () {
   }
 
   function findPersonaSourceEntry(item, personaSlug = '') {
-    const store = (typeof window !== 'undefined' && window.personaFiles && typeof window.personaFiles === 'object')
-      ? window.personaFiles
-      : null;
+    const store = window.personaIndex;
     if (!store) return null;
 
     const normalizedSlug = normalizeSlugCandidate(personaSlug || resolvePersonaSlug(item));
@@ -1296,59 +1286,6 @@ const VelvetTrialRenderer = (function () {
     const positionKr = pickName(entry.position);
     if (!grade && !elementKr && !positionKr) return null;
     return { grade, elementKr, positionKr };
-  }
-
-  function ensurePersonaMetaLoadedBySlug(slug) {
-    const normalizedSlug = normalizeSlugCandidate(slug);
-    if (!normalizedSlug) return Promise.resolve(null);
-    if (personaMetaBySlug.has(normalizedSlug)) return Promise.resolve(personaMetaBySlug.get(normalizedSlug));
-    if (personaMetaLoadersBySlug.has(normalizedSlug)) return personaMetaLoadersBySlug.get(normalizedSlug);
-
-    const loader = (async () => {
-      const immediate = resolvePersonaMeta({}, normalizedSlug);
-      if (immediate) return immediate;
-
-      const personaName = resolvePersonaNameBySlug(normalizedSlug);
-      if (!personaName) return null;
-
-      const suffix = VelvetTrialConfig.APP_VER ? `?v=${VelvetTrialConfig.APP_VER}` : '';
-      const base = VelvetTrialConfig.BASE || '';
-      const encodedName = encodePathParts(personaName);
-      const mainPath = `${base}/data/persona/${encodedName}.js${suffix}`;
-      const nonOrderPath = `${base}/data/persona/nonorder/${encodedName}.js${suffix}`;
-
-      const loadedMain = await loadExternalScript(mainPath);
-      if (!loadedMain) {
-        await loadExternalScript(nonOrderPath);
-      }
-
-      const loadedMeta = resolvePersonaMeta({}, normalizedSlug);
-      if (loadedMeta) {
-        personaMetaBySlug.set(normalizedSlug, loadedMeta);
-        return loadedMeta;
-      }
-      return null;
-    })().finally(() => {
-      personaMetaLoadersBySlug.delete(normalizedSlug);
-    });
-
-    personaMetaLoadersBySlug.set(normalizedSlug, loader);
-    return loader;
-  }
-
-  function loadExternalScript(src) {
-    return new Promise((resolve) => {
-      try {
-        const script = document.createElement('script');
-        script.src = src;
-        script.async = true;
-        script.onload = () => resolve(true);
-        script.onerror = () => resolve(false);
-        document.head.appendChild(script);
-      } catch (_) {
-        resolve(false);
-      }
-    });
   }
 
   function resolveSlugFromMap(map, keys) {
@@ -1797,13 +1734,17 @@ const VelvetTrialRenderer = (function () {
     if (typeof value === 'string') return value.trim();
     if (value && typeof value === 'object') {
       const lang = VelvetTrialI18n.getLang();
-      return pickName(value[lang], value.kr, value.ko, value.en, value.jp, value.ja);
+      return lang === 'es' ? pickName(value.es, value.en, value.kr, value.jp) : pickName(value[lang], value.kr, value.ko, value.en, value.jp, value.ja);
     }
     return '';
   }
 
   function pickLocalizedName(names, fallback = '') {
     const lang = VelvetTrialI18n.getLang();
+    if (lang === 'es') {
+      const name = pickName(names?.es, names?.en, names?.kr, fallback);
+      return window.__VELVET_ES_PERSONA_NAMES__?.[names?.kr] || window.LufelSpanishNames?.character(name) || name;
+    }
     return pickName(names?.[lang], names?.kr, names?.en, names?.jp, fallback);
   }
 
@@ -2345,7 +2286,7 @@ const VelvetTrialRenderer = (function () {
   function formatScore(value) {
     const num = Number(value);
     if (!Number.isFinite(num)) return '-';
-    return num.toLocaleString('en-US');
+    return num.toLocaleString(VelvetTrialI18n.getLang() === 'es' ? 'es' : 'en-US');
   }
 
   function applyTemplate(text, vars) {

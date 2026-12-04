@@ -30,6 +30,7 @@ window.enCharacterWeaponData["유스케"] = {
     "health": 1966.49,
     "attack": 433.75,
     "defense": 422.82,
+    "skill_name": "Enlightened Strike",
     "description": "Increase Defense by 18.0%/18.0%/23.5%/23.5%/29.0%/29.0%/34.5%. Each time a counterattack is activated, increase Ice damage by 7.4%/9.6%/9.6%/11.8%/11.8%/14.0%/14.0% for 2 turns. Stacks up to 2 times."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["유스케"] = {
     "health": 2457.7,
     "attack": 541.75,
     "defense": 528.55,
+    "skill_name": "Chilling Display",
     "description": "Increase Defense by 45.0%/45.0%/59.0%/59.0%/73.0%/73.0%/87.0%. At the start of battle, increase counterattack damage by 30.0%/39.0%/39.0%/48.0%/48.0%/57.0%/57.0%. After gaining a shield, gain 1 Blade Spirit stack. Increase counterattack damage by 2% per stack. At 6 stacks, increase counterattack damage by 30.0%/40.0%/40.0%/50.0%/50.0%/60.0%/60.0%. This effect is permanent."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["유스케"] = {
     "health": 1966.49,
     "attack": 433.75,
     "defense": 422.82,
+    "skill_name": "無心一刀",
     "description": "防御力が18.0%/18.0%/23.5%/23.5%/29.0%/29.0%/34.5%上昇する。反撃が発動するごとに、２ターンの間、氷結属性の与ダメージが7.4%/9.6%/9.6%/11.8%/11.8%/14.0%/14.0%上昇する。この効果は最大２つまで累積できる。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["유스케"] = {
     "health": 2457.7,
     "attack": 541.75,
     "defense": 528.55,
+    "skill_name": "氷刃の演武",
     "description": "防御力が45.0%/45.0%/59.0%/59.0%/73.0%/73.0%/87.0%上昇する。バトル開始時、反撃ダメージが30.0%/39.0%/39.0%/48.0%/48.0%/57.0%/57.0%上昇する。シールドが付与された時『剣気』を１つ獲得する。『剣気』は１つ毎に反撃ダメージが２%上昇し、６つになると反撃ダメージが30.0%/40.0%/40.0%/50.0%/50.0%/60.0%/60.0%まで上昇する。この効果は永続する。"
   }
 };

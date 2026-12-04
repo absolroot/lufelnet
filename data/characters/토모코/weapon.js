@@ -30,6 +30,7 @@ window.enCharacterWeaponData["토모코"] = {
     "health": 1887.18,
     "attack": 528.55,
     "defense": 341.44,
+    "skill_name": "Call to Dream",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. After spending Greenleaf, increase Attack by 19.0%/24.0%/24.0%/29.0%/29.0%/34.0%/34.0% for 2 turns."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["토모코"] = {
     "health": 2358.58,
     "attack": 660.68,
     "defense": 427.25,
+    "skill_name": "Symphonic Illusion",
     "description": "Increase Attack by 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Increase chance to inflict Sleep by 41.0%/54.0%/54.0%/67.0%/67.0%/80.0%/80.0%. When using a skill on an ally, increase target's Attack by 21.0%/27.0%/27.0%/33.0%/33.0%/39.0%/39.0% for 2 turns."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["토모코"] = {
     "health": 1887.18,
     "attack": 528.55,
     "defense": 341.44,
+    "skill_name": "夢の誘い",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。『青葉』を消費した時、２ターンの間、自身の攻撃力が19.0%/24.0%/24.0%/29.0%/29.0%/34.0%/34.0%上昇する。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["토모코"] = {
     "health": 2358.58,
     "attack": 660.68,
     "defense": 427.25,
+    "skill_name": "夢幻交響曲",
     "description": "攻撃力が30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%上昇する。睡眠の命中率が41.0%/54.0%/54.0%/67.0%/67.0%/80.0%/80.0%上昇する。味方にスキルを使用した時、２ターンの間、対象の攻撃力が21.0%/27.0%/27.0%/33.0%/33.0%/39.0%/39.0%上昇する。"
   }
 };

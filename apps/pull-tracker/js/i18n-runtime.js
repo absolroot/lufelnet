@@ -2,7 +2,7 @@
   'use strict';
 
   const PAGE_NAME = 'pull-tracker';
-  const SUPPORTED_LANGS = ['kr', 'en', 'jp', 'cn'];
+  const SUPPORTED_LANGS = window.__LUFEL_SPANISH_PAGE__ ? ['es', 'en', 'kr'] : ['kr', 'en', 'jp', 'cn'];
   const DEBUG = (() => {
     try { return new URLSearchParams(window.location.search).get('i18nDebug') === '1'; } catch (_) { return false; }
   })();
@@ -55,6 +55,7 @@
   }
 
   function getCurrentLang() {
+    if (window.__LUFEL_SPANISH_PAGE__) return 'es';
     const service = getService();
     if (service && typeof service.getCurrentLanguage === 'function') {
       return normalizeLang(service.getCurrentLanguage());

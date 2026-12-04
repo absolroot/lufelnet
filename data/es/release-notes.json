@@ -1,0 +1,1370 @@
+{
+  "v5.2.1": {
+    "source": "Velvet Trial update\\nImproved some translations",
+    "text": "Se han actualizado las Pruebas de Terciopelo y se han mejorado varias traducciones."
+  },
+  "v5.2.0": {
+    "source": "Lufelnet Redesign\\nTooltip Updates\\nLoading Improvements",
+    "text": "Se ha renovado el diseño de LufelNet, se han actualizado los textos de ayuda y se ha mejorado la carga de las páginas."
+  },
+  "v5.1.3": {
+    "source": "[EN/JP] Junpei Iori / Mindscape Core updates",
+    "text": "[EN/JP] Se han actualizado Junpei Iori y el Núcleo de Mindscape."
+  },
+  "v5.1.2": {
+    "source": "[KR] New content localization\\nPull Planner support for Targeted Arms Deals (95 pulls)\\nTooltip updates and site responsiveness improvements",
+    "text": "[KR] Se ha traducido contenido nuevo. El planificador ya admite los contratos de armas dirigidos de 95 tiradas. Se han actualizado los textos de ayuda y se ha mejorado la respuesta del sitio."
+  },
+  "v5.1.1": {
+    "source": "Maps updates\\n[KR/CN] Aran Synergy and Album\\nPersona Baal added\\nJ&C party role icons\\nVarious bug fixes",
+    "text": "Se han actualizado los mapas. [KR/CN] Se han añadido la sinergia y el álbum de Aran. También se han añadido la Persona Baal y los iconos de rol de Justine y Caroline en el equipo. Se han corregido varios errores."
+  },
+  "v5.1.0": {
+    "source": "[KR/CN] Aran Hirano·Lumina / Futaba Mindscape Core\\n[KR/CN] Hope & Disappointment Revelation / Wonder Weapon Engraving\\nRelease schedule and character page updates\\nMaterial calculator and character search improvements",
+    "text": "[KR/CN] Se han añadido Aran Hirano·Lumina, el Núcleo de Mindscape de Futaba, las revelaciones Esperanza y Decepción y un grabado de arma de Wonder. También se han actualizado el calendario de lanzamientos y las páginas de personajes, y se han mejorado la calculadora de materiales y la búsqueda de personajes."
+  },
+  "v5.0.4": {
+    "source": "[EN/JP] Tenebre Shoki & Gunslinger Shun\\n[EN/JP] Macabre / Janosik Rank IX / Wonder Weapon Engraving\\nPermanent Cooking guide and release schedule updates\\nDef. & Crit. Rate Calc. corrections\\nCharacter search / Tactic Maker / Pull Planner fixes\\nVarious character data corrections\\n[EN/JP] Map names and localization updates",
+    "text": "[EN/JP] Se han añadido Tenebre Shoki, Gunslinger Shun, Macabro, el rango IX de Jánošík y un grabado de arma de Wonder. Se han actualizado la guía de cocina permanente y el calendario. Se han corregido las calculadoras de defensa y de probabilidad de crítico, la búsqueda de personajes, el editor de tácticas, el planificador de contratos y varios datos de personajes. [EN/JP] Se han actualizado los nombres y la traducción de los mapas."
+  },
+  "v5.0.3": {
+    "source": "[EN/JP] Fuuka Yamagishi",
+    "text": "[EN/JP] Se ha añadido a Fuuka Yamagishi."
+  },
+  "v5.0.2": {
+    "source": "[EN/JP] Mitsuru Kirijo\\n[KR/CN] Cosmic Yui, Riko Tanemura, Ichigo Shikano·Summer\\n[CN] Beachflower Minami, Wavecatcher Miyu, Ichigo Shikano, Kumi Katayama\\n[KR] Mitsuru Kirijo\\nTactic Maker improvements",
+    "text": "[EN/JP] Mitsuru Kirijo. [KR/CN] Yui Cósmica, Riko Tanemura e Ichigo Shikano·Summer. [CN] Minami Flor Costera, Miyu Atrapaolas, Ichigo Shikano y Kumi Katayama. [KR] Mitsuru Kirijo. También se ha mejorado el editor de tácticas."
+  },
+  "v5.0.1": {
+    "source": "KOTONE Skill Rotation v2",
+    "text": "Se ha actualizado la rotación de habilidades de Kotone a la versión 2."
+  },
+  "v5.0.0": {
+    "source": "[ALL] KOTONE\\n- Updated character page\\n- Improved character page loading speed\\n- Added Nativity & Strife Revelation Set effects\\n- [KR/CN] Added a new paid-event skill\\n- Added Kotone-specific calculations to the Defense and Critical Rate Calculators\\nTactic Maker\\n- Various quality-of-life improvements\\nGallery\\n- Added new illustrations\\n- Fixed various bugs",
+    "text": "[Todos los servidores] Se ha actualizado la página de Kotone y se ha acelerado la carga de las páginas de personajes. Se han añadido los efectos de conjunto de Natividad y Conflicto y los cálculos específicos de Kotone en las calculadoras de defensa y de probabilidad de crítico. [KR/CN] Se ha añadido una habilidad de un evento de pago. También se ha mejorado el manejo del editor de tácticas, se han añadido ilustraciones a la galería y se han corregido varios errores."
+  },
+  "v4.11.3": {
+    "source": "[EN/JP] Cosmic Yui",
+    "text": "[EN/JP] Se ha añadido a Yui Cósmica."
+  },
+  "v4.11.2": {
+    "source": "Site loading logic update",
+    "text": "Se ha actualizado la forma en que se cargan las páginas del sitio."
+  },
+  "v4.11.1": {
+    "source": "[Gallery] All-Out Attack",
+    "text": "Se han añadido ilustraciones de ataques combinados a la galería."
+  },
+  "v4.11.0": {
+    "source": "[KR/CN] BERRY·Summer\\n[KR/CN] NOIR Mindscape Core\\n[KR/CN] Revelation Set",
+    "text": "[KR/CN] Se han añadido BERRY·Summer, el Núcleo de Mindscape de NOIR y un conjunto de revelaciones."
+  },
+  "v4.10.2": {
+    "source": "[EN/JP] BLITZ",
+    "text": "[EN/JP] Se ha añadido a BLITZ."
+  },
+  "v4.10.1": {
+    "source": "[EN/JP] BERRY\\n[EN/JP] Wonder Weapon - Cursed Ties\\n[EN/JP] Persona Sahimochi-no-Kami/Vasuki",
+    "text": "[EN/JP] Se han añadido BERRY, el arma Vínculos Malditos de Wonder y las Personas Sahimochi-no-Kami y Vasuki."
+  },
+  "v4.10.0": {
+    "source": "[KR/CN] CHORD·Summer\\n[KR/CN] Wonder weapon - Windwisper\\n[KR/CN] Revelations - Reflection/Joy",
+    "text": "[KR/CN] Se han añadido CHORD·Summer, el arma Whisperer's Sting de Wonder y las revelaciones Reflection y Joy."
+  },
+  "v4.9.9": {
+    "source": "When you click on a Tactic Maker's turn it is now highlighted\\nSchedule update - CHORD/BERRY Summer",
+    "text": "En el editor de tácticas se resalta el turno que selecciones. Se ha actualizado el calendario de las variantes de verano de CHORD y BERRY."
+  },
+  "v4.9.8": {
+    "source": "Tactic Maker memo action update",
+    "text": "Se ha actualizado la acción de añadir una nota en el editor de tácticas."
+  },
+  "v4.9.7": {
+    "source": "Mont Frostgale role selector fix\\nGallery illusts added",
+    "text": "Se ha corregido el selector de rol de Kotone Vientogélido y se han añadido ilustraciones a la galería."
+  },
+  "v4.9.6": {
+    "source": "[EN/JP] Wavecatcher Miyu",
+    "text": "[EN/JP] Se ha añadido a Miyu Atrapaolas."
+  },
+  "v4.9.5": {
+    "source": "[KR/CN] Attribute Mindscape - Recommend",
+    "text": "[KR/CN] Se han añadido recomendaciones de Mindscape de atributo."
+  },
+  "v4.9.4": {
+    "source": "[KR] New palace map",
+    "text": "[KR] Se ha añadido un mapa de Palacio."
+  },
+  "v4.9.3": {
+    "source": "[KR/CN] PANTHER·Starlight simulator cheer overstack\\n[KR] PANTHER·Starlight release update",
+    "text": "[KR/CN] Se ha ajustado la acumulación de ánimos en el simulador de PANTHER·Starlight. [KR] Se ha actualizado la información de su lanzamiento."
+  },
+  "v4.9.2": {
+    "source": "[KR/CN] PANTHER·Starlight: Simulator/Operation/Review\\n[KR/CN] Tactic Maker Attribute mindscape feature",
+    "text": "[KR/CN] Se han añadido el simulador, la rotación y el análisis de PANTHER·Starlight. El editor de tácticas ya admite Mindscape de atributo."
+  },
+  "v4.9.1": {
+    "source": "[KR/CN] Attribute Mindscape",
+    "text": "[KR/CN] Se ha añadido Mindscape de atributo."
+  },
+  "v4.9.0": {
+    "source": "[KR/CN]\\n- PANTHER·Starlight\\n- Weapon : All-in lightning stamp\\n- Persona : Gabriel\\n- Revelation : Ego\\n- Mindscape : WIND·Tempest\\n-(NOT YET)Attribute Mindscape\\n\\n[EN/JP]\\n- Marian·Summer",
+    "text": "[KR/CN] Se han añadido PANTHER·Starlight, el grabado del arma Todo incluido, la Persona Gabriel, la revelación Ego y el Mindscape de WIND-Tempest. El Mindscape de atributo seguía pendiente en esta versión. [EN/JP] MARIAN-Summer."
+  },
+  "v4.8.3": {
+    "source": "Tactic maker MIKU action item",
+    "text": "Se han actualizado las opciones de acción de Miku en el editor de tácticas."
+  },
+  "v4.8.2": {
+    "source": "Miku Weapon",
+    "text": "Se ha actualizado el arma de Miku."
+  },
+  "v4.8.1": {
+    "source": "MIKU Crit/Def calc bug fixed\\nMIKU Rotation added\\nMIKU Tactic maker bug fixed\\n[KR/CN] QUEEN rotattion",
+    "text": "Se han corregido errores de Miku en las calculadoras de probabilidad de crítico y defensa y en el editor de tácticas. Se ha añadido su rotación. [KR/CN] Se ha actualizado la rotación de QUEEN."
+  },
+  "v4.8.0": {
+    "source": "MIKU",
+    "text": "Se ha añadido a Miku."
+  },
+  "v4.7.2": {
+    "source": "[EN/JP] Sanada Akihiko\\n[KR] Morgana Starlight",
+    "text": "[EN/JP] Se ha añadido a Akihiko Sanada. [KR] Se ha añadido a Morgana·Starlight."
+  },
+  "v4.7.1": {
+    "source": "[EN/JP] Yukari",
+    "text": "[EN/JP] Se ha añadido a Yukari."
+  },
+  "v4.7.0": {
+    "source": "Character - Morgana·Starlight\\nDefense Calculator\\nRevelation",
+    "text": "Se han actualizado Morgana·Starlight, la calculadora de defensa y las revelaciones."
+  },
+  "v4.6.5": {
+    "source": "Version cache handling fix",
+    "text": "Se ha corregido la gestión de las versiones en la caché."
+  },
+  "v4.6.4": {
+    "source": "Version update handling fix",
+    "text": "Se ha corregido la forma de aplicar las nuevas versiones."
+  },
+  "v4.6.3": {
+    "source": "Character filter updates",
+    "text": "Se han actualizado los filtros de personajes."
+  },
+  "v4.6.2": {
+    "source": "[KR] Ren·Starlight\\n[EN/JP] Yuki Makoto",
+    "text": "[KR] Ren·Starlight. [EN/JP] Makoto Yuki."
+  },
+  "v4.6.1": {
+    "source": "Translation fixes\\nBug fixes",
+    "text": "Se han corregido traducciones y errores de funcionamiento."
+  },
+  "v4.6.0": {
+    "source": "[CN] Ren·Starlight\\n[CN] Cybercoop Synergy\\nPersona - Raphael\\n[KR/CN] Revelation - Flourishing / Determination\\nRevelation effect / Calculator data fixes\\nGallery update\\nBug fixes",
+    "text": "[CN] Ren·Starlight y la sinergia de Cybercoop. Se ha añadido la Persona Rafael. [KR/CN] Revelaciones Flourishing y Determination. Se han corregido efectos de revelaciones y datos de las calculadoras, se ha actualizado la galería y se han solucionado varios errores."
+  },
+  "v4.5.2": {
+    "source": "[EN/JP] LUCE / ANGE character data\\n[EN/JP] Hope / Prudence / Ruin Revelations\\n[EN/JP] Wonder weapon\\n[KR] AEGIS",
+    "text": "[EN/JP] Se han actualizado los datos de LUCE y ANGE. Se han añadido las revelaciones Esperanza, Prudencia y Ruina y un arma de Wonder. [KR] Aigis."
+  },
+  "v4.5.1": {
+    "source": "Calc - Skill Amp feature added\\nEN-exclusive codename (ex. NAVI > ORACLE)",
+    "text": "Las calculadoras ya tienen en cuenta la Amplificación de Habilidades. Se han incorporado los nombres en clave propios del cliente inglés, como ORACLE para NAVI."
+  },
+  "v4.5.0": {
+    "source": "[CN] Aigis",
+    "text": "[CN] Se ha añadido a Aigis."
+  },
+  "v4.4.10": {
+    "source": "[EN/JP] CROW",
+    "text": "[EN/JP] Se ha añadido a CROW."
+  },
+  "v4.4.9": {
+    "source": "Character share feature - Mobile Support",
+    "text": "Ya se pueden compartir fichas de personajes desde el móvil."
+  },
+  "v4.4.8": {
+    "source": "[NEW] Character Share feature",
+    "text": "Se ha añadido la opción de compartir fichas de personajes."
+  },
+  "v4.4.7": {
+    "source": "[EN/JP] Character detail data fixes\\nMaps filter icon fix\\n[CN] Guide translations / metadata update",
+    "text": "[EN/JP] Se han corregido datos de las fichas de personajes. Se ha corregido un icono del filtro de mapas. [CN] Se han actualizado las traducciones y los metadatos de las guías."
+  },
+  "v4.4.6": {
+    "source": "[CN] Velvet Trial\\nTier Position page - A/R settings\\nSynergy page update\\nMultiple unlock quest support\\nYuumi / Yusuke LV100 reviews\\nWorld Tree evolution skills",
+    "text": "[CN] Pruebas de Terciopelo. La clasificación por rol permite ajustar A y R. Se ha actualizado la página de sinergias y ya se pueden mostrar varias misiones de desbloqueo. Se han añadido análisis de Yuumi y Yusuke en el nivel 100 y las habilidades de evolución del Árbol del Mundo."
+  },
+  "v4.4.5": {
+    "source": "[KR] Closer·Radiance / ANRI Details\\nCharacter page tooltips",
+    "text": "[KR] Se han actualizado las fichas de CLOSER-Radiance y ANRI y los textos de ayuda de las páginas de personajes."
+  },
+  "v4.4.4": {
+    "source": "[CN] Beta\\nBug fixes",
+    "text": "[CN] Se ha incorporado la versión beta y se han corregido varios errores."
+  },
+  "v4.4.3": {
+    "source": "[KR] 2nd anniversary page",
+    "text": "[KR] Se ha añadido la página del segundo aniversario."
+  },
+  "v4.4.2": {
+    "source": "[EN/JP] Turb\\n[KR] Balance patch - CHERISH/NOIR/MONT·Frostgale/WIND·Tempest\\nTURBO/RUNA/MATOI/VIOLET/RIN·Firecracker/JUNPEI",
+    "text": "[EN/JP] TURBO. [KR] Se han incorporado los ajustes de equilibrio de CHERISH, NOIR, MONT-Frostgale, WIND-Tempest, TURBO, RUNA, MATOI, VIOLET, RIN-Firecracker y JUNPEI."
+  },
+  "v4.4.1": {
+    "source": "[KR] Closer·Sunglow nature fixed",
+    "text": "[KR] Se ha corregido el atributo de CLOSER-Radiance."
+  },
+  "v4.4.0": {
+    "source": "[KR] 5.0\\nCloser·Sunglow / ANRI\\nMindscape Core - FOX / CHORD\\nWonder Weapon - Chaos Hex\\nWonder Weapon Stamp - Magnetic Storm\\nRevelation Set\\nRelease Schedule\\nGallery\\nBug fixes",
+    "text": "[KR] Versión 5.0. Se han añadido CLOSER-Radiance y ANRI, los Núcleos de Mindscape de FOX y CHORD, el arma Chaos Hex y el grabado de Ciclotrón para Wonder. Se han actualizado los conjuntos de revelaciones, el calendario y la galería, y se han corregido varios errores."
+  },
+  "v4.3.8": {
+    "source": "April Fool",
+    "text": "Especial del 1 de abril."
+  },
+  "v4.3.7": {
+    "source": "Persona Tier comments",
+    "text": "Se han añadido comentarios a la clasificación de Personas."
+  },
+  "v4.3.6": {
+    "source": "[EN/JP] Violet",
+    "text": "[EN/JP] Se ha añadido a VIOLET."
+  },
+  "v4.3.5": {
+    "source": "Tactic maker A/R Icon moved\\n[EN] Key icon fix\\nTypo fix",
+    "text": "Se ha cambiado la posición del icono A/R en el editor de tácticas. [EN] Se ha corregido el icono de KEY. También se ha corregido una errata."
+  },
+  "v4.3.4": {
+    "source": "[EN/JP] Material Calc - Extra",
+    "text": "[EN/JP] Se ha actualizado el apartado de materiales adicionales de la calculadora."
+  },
+  "v4.3.3": {
+    "source": "[KR] Koromaru update",
+    "text": "[KR] Se ha actualizado la información de Koromaru."
+  },
+  "v4.3.2": {
+    "source": "[EN/JP] Firecracker Yaoling",
+    "text": "[EN/JP] Se ha añadido a Yaoling·Firecracker."
+  },
+  "v4.3.1": {
+    "source": "[NEW] Velvet Trial",
+    "text": "Se han añadido las Pruebas de Terciopelo."
+  },
+  "v4.3.0": {
+    "source": "[CN] Koromaru",
+    "text": "[CN] Se ha añadido a Koromaru."
+  },
+  "v4.2.20": {
+    "source": "New Guide - Wonder Schema\\nNew Guide - Permanent Cooking\\nCharacter Page TOC",
+    "text": "Se han publicado guías sobre el esquema de Wonder y la cocina permanente. Se ha añadido un índice a las fichas de personajes."
+  },
+  "v4.2.19": {
+    "source": "New Guide - Lufelnet\\nCarousel desgin update",
+    "text": "Se ha publicado una guía de LufelNet y se ha renovado el diseño del carrusel."
+  },
+  "v4.2.18": {
+    "source": "Sidebar menu refactoring",
+    "text": "Se ha reorganizado el código del menú lateral."
+  },
+  "v4.2.17": {
+    "source": "Revelation Share - Sub Stat Tier\\nCharacter search - Oracle add\\nTypo fixed",
+    "text": "Las fichas de revelaciones compartidas muestran la clasificación de los atributos secundarios. El buscador de personajes reconoce ORACLE. Se ha corregido una errata."
+  },
+  "v4.2.16": {
+    "source": "[NEW] Revelation Share",
+    "text": "Se ha añadido la función de compartir revelaciones."
+  },
+  "v4.2.15": {
+    "source": "Site version logic update",
+    "text": "Se ha actualizado la gestión de versiones del sitio."
+  },
+  "v4.2.14": {
+    "source": "Site logic Update (4.4.7~)",
+    "text": "Se ha actualizado el funcionamiento del sitio a partir de la versión 4.4.7."
+  },
+  "v4.2.13": {
+    "source": "i18n logic update\\n[EN/JP] Makoto(Queen) Mindscape stats fix",
+    "text": "Se ha actualizado el sistema de traducción. [EN/JP] Se han corregido los atributos de Mindscape de Makoto (QUEEN)."
+  },
+  "v4.2.12": {
+    "source": "[EN/JP] Mio(Matoi) Update",
+    "text": "[EN/JP] Se ha actualizado a Mio (MATOI)."
+  },
+  "v4.2.11": {
+    "source": "NEW Guide - Technical Precision",
+    "text": "Se ha publicado una guía sobre la Precisión Técnica."
+  },
+  "v4.2.10": {
+    "source": "[KR] Narumi(PINKY) Translation Update\\nNew Guide - Fortune Telling\\nNew Guide - Book",
+    "text": "[KR] Se ha actualizado la traducción de Narumi (PINKY). Se han publicado guías sobre la adivinación y los libros."
+  },
+  "v4.2.9": {
+    "source": "New Guide - Where to obtain Space Cards\\nNew Guide - 'Speed' and 'Turn Order'\\nNew Guide - Theurgy Mechanism",
+    "text": "Se han publicado guías sobre dónde conseguir cartas principales de revelación, cómo se relacionan la velocidad y el orden de los turnos, y cómo funciona la Teúrgia."
+  },
+  "v4.2.8": {
+    "source": "New Guide - Mindscape Core",
+    "text": "Se ha publicado una guía sobre el Núcleo de Mindscape."
+  },
+  "v4.2.7": {
+    "source": "Tactic Maker - When not in edit mode\\n character skills display tooltips",
+    "text": "El editor de tácticas muestra información sobre las habilidades de los personajes al salir del modo de edición."
+  },
+  "v4.2.6": {
+    "source": "Guide Refactoring\\nNew Guide - Thieves Den Combat Buffs\\nNew Guide - What is Eludi. Stat Buff",
+    "text": "Se ha reorganizado la sección de guías. Se han publicado guías sobre las mejoras de combate de la Guarida de los Ladrones y las mejoras de atributos del Elucidador."
+  },
+  "v4.2.5": {
+    "source": "Tempest Riko Recommend Stat Calc Added",
+    "text": "Se ha añadido una calculadora de atributos recomendados para Riko Tempestad."
+  },
+  "v4.2.4": {
+    "source": "Schedule Update\\nTactics Maker - Calculator\\n- Fixed a bug where options were not persisted\\n- Changed so that area-of-effect elements are applied to the entire character at once\\n- Options that cannot coexist are now automatically deselected when another incompatible option is selected",
+    "text": "Se ha actualizado el calendario. La calculadora del editor de tácticas ahora conserva las opciones seleccionadas, aplica los efectos de área a todos los personajes a la vez y desmarca automáticamente las opciones incompatibles."
+  },
+  "v4.2.3": {
+    "source": "i18n logic update",
+    "text": "Se ha actualizado el sistema de traducción."
+  },
+  "v4.2.2": {
+    "source": "[EN/JP] QUEEN·SOY·CHERISH Mindscape changes\\nPersona Tier Update",
+    "text": "[EN/JP] Se han actualizado los datos de Mindscape de QUEEN, SOY y CHERISH y la clasificación de Personas."
+  },
+  "v4.2.1": {
+    "source": "[EN/JP] Tempest Riko\\n[EN/JP] Main Story 3-2 Maps\\n[EN/JP] Wonder daggers, Persona, Revelation Cards\\nTactics Library bug fix",
+    "text": "[EN/JP] Se han añadido Riko Tempestad y los mapas del capítulo 3-2 de la historia principal. Se han actualizado las dagas de Wonder, las Personas y las cartas de revelación. Se ha corregido un error en la biblioteca de tácticas."
+  },
+  "v4.2.0": {
+    "source": "[KR] Narumi(PINKY)\\n[KR] Rin·Firecracker\\Joker Mindscape Core\\nTactic Maker: Lightning stamp / Bug fix\\nTier Maker: Mindscape Core option / bug fix/",
+    "text": "[KR] Narumi (PINKY), RIN-Firecracker y el Núcleo de Mindscape de JOKER. El editor de tácticas admite grabados y el editor de clasificaciones incorpora una opción para el Núcleo de Mindscape. Se han corregido errores en ambos editores."
+  },
+  "v4.1.16": {
+    "source": "[BETA] Tactic Maker 3.0",
+    "text": "Se ha publicado la beta del editor de tácticas 3.0."
+  },
+  "v4.1.15": {
+    "source": "[EN/JP] Spoiler Toggle - Tactics Library",
+    "text": "[EN/JP] Se ha añadido la opción de mostrar spoilers en la biblioteca de tácticas."
+  },
+  "v4.1.14": {
+    "source": "[NEW] Astrolabe",
+    "text": "Se ha añadido la Prueba del Astrolabio."
+  },
+  "v4.1.13": {
+    "source": "[NEW] Persona ALL\\nOther bug fixes and typo corrections",
+    "text": "Se ha ampliado la sección para incluir todas las Personas. Se han corregido errores y erratas."
+  },
+  "v4.1.12": {
+    "source": "[EN/JP] Schedule SEA server added",
+    "text": "[EN/JP] Se ha añadido el servidor del Sudeste Asiático al calendario."
+  },
+  "v4.1.11": {
+    "source": "[EN/JP] Pull Planner bug fix\\n[EN/JP] Pull Planner SEA server added",
+    "text": "[EN/JP] Se ha corregido un error en el planificador de contratos y se ha incorporado el servidor del Sudeste Asiático."
+  },
+  "v4.1.10": {
+    "source": "[EN/JP] Synergy Howler Update",
+    "text": "[EN/JP] Se ha actualizado la sinergia de HOWLER."
+  },
+  "v4.1.9": {
+    "source": "[KR] Junpei Iori Update\\n[EN/JP] Howler Update",
+    "text": "[KR] Se ha actualizado a Junpei Iori. [EN/JP] Se ha actualizado a HOWLER."
+  },
+  "v4.1.8": {
+    "source": "Pull Planner - Extra Income Added",
+    "text": "El planificador de contratos permite incluir ingresos adicionales."
+  },
+  "v4.1.7": {
+    "source": "[NEW] Pull Planner",
+    "text": "Se ha añadido el planificador de contratos."
+  },
+  "v4.1.6": {
+    "source": "Added missing chests to maps",
+    "text": "Se han añadido a los mapas varios cofres que faltaban."
+  },
+  "v4.1.5": {
+    "source": "[NEW] Maps",
+    "text": "Se ha añadido la sección de mapas."
+  },
+  "v4.1.4": {
+    "source": "[NEW] Wonder Weapon Shard",
+    "text": "Se han añadido los fragmentos de armas de Wonder."
+  },
+  "v4.1.3": {
+    "source": "Critical Calc UI Update",
+    "text": "Se ha actualizado la interfaz de la calculadora de probabilidad de crítico."
+  },
+  "v4.1.2": {
+    "source": "Material Planner - Mindscape Core Added (LV100 Asia)",
+    "text": "La calculadora de materiales ahora incluye el Núcleo de Mindscape para el nivel 100 en los servidores asiáticos."
+  },
+  "v4.1.1": {
+    "source": "Defense Calc UI Update",
+    "text": "Se ha actualizado la interfaz de la calculadora de reducción de defensa."
+  },
+  "v4.1.0": {
+    "source": "[KR] Junpei Iori Update",
+    "text": "[KR] Se ha actualizado a Junpei Iori."
+  },
+  "v4.0.15": {
+    "source": "Synergy Romantic/Friendship Dialog Update",
+    "text": "Se han actualizado los diálogos de amistad y de romance de las sinergias."
+  },
+  "v4.0.14": {
+    "source": "Wonder Weapon Refactoring",
+    "text": "Se ha reorganizado el código de la sección de armas de Wonder."
+  },
+  "v4.0.13": {
+    "source": "[New] Synergy",
+    "text": "Se ha añadido la sección de sinergias."
+  },
+  "v4.0.12": {
+    "source": "Character Page QEVEL Calc Added",
+    "text": "Se ha añadido la calculadora QEVEL a las fichas de personajes."
+  },
+  "v4.0.11": {
+    "source": "[EN/JP] Some GLB mindscape differences added",
+    "text": "[EN/JP] Se han incorporado algunas diferencias de Mindscape propias de la versión global."
+  },
+  "v4.0.10": {
+    "source": "[EN/JP] Release Schedule Update - Wonder Weapon/Revelation",
+    "text": "[EN/JP] Se ha actualizado el calendario de armas de Wonder y revelaciones."
+  },
+  "v4.0.9": {
+    "source": "[EN/JP] Release Schedule Update - Persona",
+    "text": "[EN/JP] Se ha actualizado el calendario de Personas."
+  },
+  "v4.0.8": {
+    "source": "[NEW] Release Schedule",
+    "text": "Se ha añadido el calendario de lanzamientos."
+  },
+  "v4.0.7": {
+    "source": "Frostgale Kotone form Select feature added",
+    "text": "Ya se puede elegir la forma de Kotone Vientogélido."
+  },
+  "v4.0.6": {
+    "source": "[EN/JP] Frostgale Kotone Update\\nSome characters review update",
+    "text": "[EN/JP] Se ha actualizado a Kotone Vientogélido y se han revisado los análisis de varios personajes."
+  },
+  "v4.0.5": {
+    "source": "Critical Calc Style Update\\n[KR] Pay Calc Style Update",
+    "text": "Se ha actualizado el diseño de la calculadora de probabilidad de crítico. [KR] También se ha actualizado el diseño de la calculadora de compras."
+  },
+  "v4.0.4": {
+    "source": "PWA App Update",
+    "text": "Se ha actualizado la aplicación web instalable."
+  },
+  "v4.0.3": {
+    "source": "Tier Maker Style/Q&A\\nOther typos fixed",
+    "text": "Se han actualizado el diseño y las preguntas frecuentes del editor de clasificaciones. Se han corregido varias erratas."
+  },
+  "v4.0.2": {
+    "source": "J&C page - Switch to manual music playback",
+    "text": "En la página de Justine y Caroline, la música se reproduce al activarla manualmente."
+  },
+  "v4.0.1": {
+    "source": "J&C page bug fixes",
+    "text": "Se han corregido errores en la página de Justine y Caroline."
+  },
+  "v4.0.0": {
+    "source": "Lufelnet theme full update\\nJustine & Caroline exclusive guide\\nDefense/Critical Calculator J&C exclusive feature added\\nVirtuoso job filter\\nPersona skill levels 6/7/8 now fully visible\\nOther typos fixed",
+    "text": "Se ha renovado el tema visual de LufelNet y se ha publicado una guía de Justine y Caroline. Las calculadoras de defensa y de probabilidad de crítico tienen opciones específicas para ellas. Se ha añadido un filtro para el rol Virtuoso. Ya se muestran todos los valores de los niveles 6, 7 y 8 de las habilidades de Persona. Se han corregido varias erratas."
+  },
+  "v3.1.5": {
+    "source": "HOME Popular Characters",
+    "text": "La página de inicio muestra los personajes más populares."
+  },
+  "v3.1.4": {
+    "source": "LV100 Base Stats Card Added",
+    "text": "Se ha añadido una ficha con los atributos básicos de nivel 100."
+  },
+  "v3.1.3": {
+    "source": "[KR] Shun·Pioneer 2nd\\nBUI/PHOEBE/MOKO Summer Minsdcape Core",
+    "text": "[KR] Segunda actualización de SOY-Pioneer. Se han actualizado los Núcleos de Mindscape de BUI, PHOEBE y MOKO-Seaside."
+  },
+  "v3.1.2": {
+    "source": "[KR] Pay Calc Update",
+    "text": "[KR] Se ha actualizado la calculadora de compras."
+  },
+  "v3.1.1": {
+    "source": "[KR] BUI/MOKO Summer/PHOEBE Mindscape Core Updated",
+    "text": "[KR] Se han actualizado los Núcleos de Mindscape de BUI, MOKO-Seaside y PHOEBE."
+  },
+  "v3.1.0": {
+    "source": "[KR] Shun·Pioneer 1st Update",
+    "text": "[KR] Primera actualización de SOY-Pioneer."
+  },
+  "v3.0.10": {
+    "source": "Persona Passive Skills level toggle added",
+    "text": "Ya se puede elegir el nivel de las habilidades pasivas de las Personas."
+  },
+  "v3.0.9": {
+    "source": "Revelation Cards sorted by release order",
+    "text": "Las cartas de revelación se ordenan por fecha de lanzamiento."
+  },
+  "v3.0.8": {
+    "source": "All major characters lineup updated",
+    "text": "Se han actualizado las composiciones de equipo de todos los personajes principales."
+  },
+  "v3.0.7": {
+    "source": "Character Party Lineup feature Added (NOIR/SHOKI Notte)",
+    "text": "Se han añadido composiciones de equipo a las fichas de NOIR y LUCE-Notte."
+  },
+  "v3.0.6": {
+    "source": "Tier Maker Spoiler Toggle Added\\n[JP] CHERISH Update",
+    "text": "El editor de clasificaciones permite mostrar u ocultar spoilers. [JP] Se ha actualizado a CHERISH."
+  },
+  "v3.0.5": {
+    "source": "Pull Tracker Google Drive Change function to manual save/load",
+    "text": "Ahora puedes guardar y cargar manualmente los datos del historial de contratos en Google Drive."
+  },
+  "v3.0.4": {
+    "source": "[EN/JP] Haru Okumura Update",
+    "text": "[EN/JP] Se ha actualizado a Haru Okumura."
+  },
+  "v3.0.3": {
+    "source": "WONDER weapon - Lightning Stamp Added\\n[KR] LUCE Notte 2nd Update\\n[KR] v4.7 Janosik/Macabre Update",
+    "text": "Se han añadido los grabados para las armas de Wonder. [KR] Segunda actualización de LUCE-Notte. Se han actualizado Jánošík y Macabro para la versión 4.7."
+  },
+  "v3.0.2": {
+    "source": "Added multiple character reviews and pros & cons\\nTag Filter Bug Fix",
+    "text": "Se han añadido análisis de varios personajes con sus ventajas e inconvenientes. Se ha corregido el filtro de etiquetas."
+  },
+  "v3.0.1": {
+    "source": "[KR] Balance Patch (마코토/유우미/아야카/모토하·여름/토모코·여름/후타바/키라/카타야마/사나다)\\nPatch Note: game.naver.com/lounge/P5X/board/detail/7026127",
+    "text": "[KR] Se han incorporado los ajustes de equilibrio de Makoto, Yuumi, Ayaka, Motoha Tropical, Tomoko Veraniega, Futaba, Kira, Katayama y Akihiko Sanada. Notas del parche: game.naver.com/lounge/P5X/board/detail/7026127"
+  },
+  "v3.0.0": {
+    "source": "Bug Fixes2",
+    "text": "Segunda ronda de correcciones de errores."
+  },
+  "v2.7.5": {
+    "source": "Bug Fixes",
+    "text": "Se han corregido varios errores."
+  },
+  "v2.7.4": {
+    "source": "Added multiple character reviews and pros & cons\\nUpdated site data structure",
+    "text": "Se han añadido análisis de varios personajes con sus ventajas e inconvenientes. Se ha actualizado la estructura de datos del sitio."
+  },
+  "v2.7.3": {
+    "source": "Character Skill Priority Update",
+    "text": "Se ha actualizado el orden recomendado para mejorar las habilidades de los personajes."
+  },
+  "v2.7.2": {
+    "source": "[KR]Persona-Macabre Update",
+    "text": "[KR] Se ha actualizado la Persona Macabro."
+  },
+  "v2.7.1": {
+    "source": "[KR]WONDER weapon update v4.7 (플라스마 섬멸자/천상의 별/크리스탈 트레져)\\n[EN/JP]Shoki·Notte Translation Update",
+    "text": "[KR] Se han actualizado las armas Filo de Plasma, Brújula estrellada y Luz tenue de Wonder para la versión 4.7. [EN/JP] Se ha actualizado la traducción de LUCE-Notte."
+  },
+  "v2.7.0": {
+    "source": "[KR]Shoki·Notte 1st Update",
+    "text": "[KR] Primera actualización de LUCE-Notte."
+  },
+  "v2.6.7": {
+    "source": "[EN/JP]Shiva/Vishunu/Sandalphon Update",
+    "text": "[EN/JP] Se han actualizado Shiva, Vishnu y Sandalfón."
+  },
+  "v2.6.6": {
+    "source": "[EN/JP]Masaki Ashiya Update",
+    "text": "[EN/JP] Se ha actualizado a Masaki Ashiya."
+  },
+  "v2.6.5": {
+    "source": "Delete Ads",
+    "text": "Se han retirado los anuncios."
+  },
+  "v2.6.4": {
+    "source": "Lakshmi Update\\n[EN] Bishamonten/Jikokuten typo fix",
+    "text": "Se ha actualizado a Lakshmi. [EN] Se han corregido erratas en Bishamonten y Jikokuten."
+  },
+  "v2.6.3": {
+    "source": "Fuka Yamagishi 2nd Update",
+    "text": "Segunda actualización de Fuuka Yamagishi."
+  },
+  "v2.6.2": {
+    "source": "Tier Maker Copy/Download Feature Added",
+    "text": "El editor de clasificaciones permite copiar y descargar los resultados."
+  },
+  "v2.6.1": {
+    "source": "Tactics Maker Fuka Mechanics Update\\nDefense Calc Futaba Update\\n[JP] Translation Update",
+    "text": "Se ha actualizado el funcionamiento de Fuuka en el editor de tácticas y el de Futaba en la calculadora de defensa. [JP] Se han actualizado las traducciones."
+  },
+  "v2.6.0": {
+    "source": "Fuka Yamagishi 1st Update\\n[EN/JP] Futaba Update",
+    "text": "Primera actualización de Fuuka Yamagishi. [EN/JP] Se ha actualizado a Futaba."
+  },
+  "v2.5.3": {
+    "source": "[KR] Kirijo Mitsuru 2nd Update\\n[EN/JP] Kira Update",
+    "text": "[KR] Segunda actualización de Mitsuru Kirijo. [EN/JP] Se ha actualizado a Kira."
+  },
+  "v2.5.2": {
+    "source": "Critical Calc Added - LV80 Data\\nCritical Calc Update",
+    "text": "Se ha actualizado la calculadora de probabilidad de crítico y se han incorporado los datos de nivel 80."
+  },
+  "v2.5.1": {
+    "source": "Pull Tracker Merge Engine Update\\n[EN/JP] Def Calc + Tomoko Weapon\\n[EN/JP] Character Search Bug fix",
+    "text": "Se ha actualizado la combinación de historiales de contratos. [EN/JP] Se ha añadido el arma de Tomoko a la calculadora de defensa y se ha corregido un error del buscador de personajes."
+  },
+  "v2.5.0": {
+    "source": "[KR] Kirijo Mitsuru 1st Update",
+    "text": "[KR] Primera actualización de Mitsuru Kirijo."
+  },
+  "v2.4.8": {
+    "source": "Main Page Bosses Score Rate\\n[EN/JP] Revelation - Obtain Added",
+    "text": "La página de inicio muestra el porcentaje de puntuación de los jefes. [EN/JP] Se ha añadido información sobre dónde conseguir las revelaciones."
+  },
+  "v2.4.7": {
+    "source": "Main Page Quick Grid Update",
+    "text": "Se han actualizado los accesos rápidos de la página de inicio."
+  },
+  "v2.4.6": {
+    "source": "Main Page Guild Bosses and SoS Section Update",
+    "text": "Se han actualizado las secciones de jefes de gremio y del Mar de almas en la página de inicio."
+  },
+  "v2.4.5": {
+    "source": "Main Page Gacha Carousel Update",
+    "text": "Se ha actualizado el carrusel de contratos de la página de inicio."
+  },
+  "v2.4.4": {
+    "source": "Progression Calc Custom 정렬 기능 추가",
+    "text": "La calculadora de materiales permite personalizar el orden."
+  },
+  "v2.4.3": {
+    "source": "[EN/JP] Seaside Tomoko Update",
+    "text": "[EN/JP] Se ha actualizado a Tomoko Veraniega."
+  },
+  "v2.4.2": {
+    "source": "[EN/JP] Translation Update",
+    "text": "[EN/JP] Se han actualizado las traducciones."
+  },
+  "v2.4.1": {
+    "source": "YUI 프리즘 2차 업데이트\\n계시 풍족 획득 예리 추가\\n원더 신규 무기 추가",
+    "text": "Segunda actualización de Yui Cósmica. Se han añadido las revelaciones Saciedad, Ganancia y Agudeza y un arma nueva de Wonder."
+  },
+  "v2.4.0": {
+    "source": "YUI PRISM",
+    "text": "Se ha añadido a Yui Cósmica."
+  },
+  "v2.3.14": {
+    "source": "[EN/JP] Tropical Motoha Update",
+    "text": "[EN/JP] Se ha actualizado a Motoha Tropical."
+  },
+  "v2.3.13": {
+    "source": "풀 트래커 export import\\n드래그 기능 개선",
+    "text": "El historial de contratos permite exportar e importar datos. Se ha mejorado la función de arrastrar."
+  },
+  "v2.3.12": {
+    "source": "Gallery 갤러리 신설",
+    "text": "Se ha añadido la galería de ilustraciones."
+  },
+  "v2.3.11": {
+    "source": "페르소나 세탄타 Setanta 추가",
+    "text": "Se ha añadido la Persona Setanta."
+  },
+  "v2.3.10": {
+    "source": "계약 트래커 용어 및 버그 수정",
+    "text": "Se han corregido términos y errores en el historial de contratos."
+  },
+  "v2.3.9": {
+    "source": "계약 트래커 병합 오류 수정",
+    "text": "Se ha corregido un error al combinar historiales de contratos."
+  },
+  "v2.3.8": {
+    "source": "카타야마 KR 출시. 3차 업데이트",
+    "text": "Tercera actualización de Katayama con motivo de su lanzamiento en Corea."
+  },
+  "v2.3.7": {
+    "source": "계약 트래커 iOS 추출 방법 추가\\n[EN/JP] Persona Acquisition added (KR Version)",
+    "text": "Se han añadido instrucciones para extraer el historial de contratos en iOS. [EN/JP] Se ha incorporado la información de la versión coreana sobre dónde conseguir las Personas."
+  },
+  "v2.3.6": {
+    "source": "계약 트래커 글로벌 통계 신설",
+    "text": "Se han añadido estadísticas globales al historial de contratos."
+  },
+  "v2.3.5": {
+    "source": "Pool Tracker 계약 트래커 기능 신설",
+    "text": "Se ha añadido el historial de contratos."
+  },
+  "v2.3.4": {
+    "source": "[EN/JP] Defense Reduction Calculator Added",
+    "text": "[EN/JP] Se ha añadido la calculadora de reducción de defensa."
+  },
+  "v2.3.3": {
+    "source": "방어력 계산기 레이아웃 개선",
+    "text": "Se ha mejorado el diseño de la calculadora de reducción de defensa."
+  },
+  "v2.3.2": {
+    "source": "카타야마 2차 업데이트 필요 스탯\\n크리티컬 및 방어력 계산기\\nEN/JP 번역 추가",
+    "text": "Segunda actualización de Katayama. Se han añadido sus atributos recomendados, sus datos para las calculadoras de probabilidad de crítico y defensa y las traducciones al inglés y al japonés."
+  },
+  "v2.3.1": {
+    "source": "[EN/JP] CHORD&WIND Update",
+    "text": "[EN/JP] Se han actualizado CHORD y WIND."
+  },
+  "v2.3.0": {
+    "source": "카타야마 1차 업데이트",
+    "text": "Primera actualización de Katayama."
+  },
+  "v2.2.27": {
+    "source": "모바일 내비게이션 메뉴 개선\\n각종 오타 수정",
+    "text": "Se ha mejorado el menú de navegación móvil y se han corregido varias erratas."
+  },
+  "v2.2.26": {
+    "source": "캐릭터 기초 스탯 표기",
+    "text": "Las fichas de personajes muestran sus atributos básicos."
+  },
+  "v2.2.25": {
+    "source": "택틱 메이커 원더 세팅 드롭다운 검색 기능 변경",
+    "text": "Se ha cambiado la búsqueda en los menús desplegables de configuración de Wonder del editor de tácticas."
+  },
+  "v2.2.24": {
+    "source": "육성 계산기 체크 기능 추가",
+    "text": "Se ha añadido la opción de marcar elementos en la calculadora de materiales."
+  },
+  "v2.2.23": {
+    "source": "택틱 메이커 캡처 기능 개선",
+    "text": "Se han mejorado las capturas del editor de tácticas."
+  },
+  "v2.2.22": {
+    "source": "페르소나 획득처 추가",
+    "text": "Se ha añadido información sobre dónde conseguir las Personas."
+  },
+  "v2.2.21": {
+    "source": "[JP] Translation Fix",
+    "text": "[JP] Se han corregido traducciones."
+  },
+  "v2.2.20": {
+    "source": "원더 무기에 출시 시점 추가",
+    "text": "Las armas de Wonder muestran cuándo se lanzaron."
+  },
+  "v2.2.19": {
+    "source": "한정/비한정 상세창 표기\\n[EN/JP] Translate Update\\nTooltip Mechanism",
+    "text": "Las fichas indican si el personaje es limitado o permanente. [EN/JP] Se han actualizado las traducciones y el funcionamiento de los textos de ayuda."
+  },
+  "v2.2.18": {
+    "source": "육성 계산기 필터 및 정렬\\n[EN/JP] skill ~unda icon update",
+    "text": "Se han añadido filtros y opciones de ordenación a la calculadora de materiales. [EN/JP] Se han actualizado los iconos de las habilidades terminadas en «-unda»."
+  },
+  "v2.2.17": {
+    "source": "계시 스탯 범위 추가\\n육성 계산기 버그 수정",
+    "text": "Se han añadido los intervalos de valores de los atributos de las revelaciones. Se ha corregido un error en la calculadora de materiales."
+  },
+  "v2.2.16": {
+    "source": "심상 1/2 → S1/S2 직관적으로 변경\\n페르소나 페이지 UI 개선\\n무지개 엠블럼으로 획득 가능한 페르소나 이미지 표기\\n일부 페르소나 추천 스킬 추가",
+    "text": "Los niveles 1 y 2 de Mindscape ahora se indican como S1 y S2. Se ha mejorado la página de Personas, se han identificado las que se consiguen con el emblema arcoíris y se han añadido habilidades recomendadas para algunas de ellas."
+  },
+  "v2.2.15": {
+    "source": "육성 계산기 심상 레이아웃 변경\\n[EN] Tooltip added",
+    "text": "Se ha actualizado el diseño de la sección de Mindscape de la calculadora de materiales. [EN] Se han añadido textos de ayuda."
+  },
+  "v2.2.14": {
+    "source": "페르소나 레이아웃 변경\\n페르소나 스킬 클릭 시 획득처 확인 가능",
+    "text": "Se ha actualizado el diseño de las fichas de Personas. Al seleccionar una habilidad, se muestra dónde conseguirla."
+  },
+  "v2.2.13": {
+    "source": "계시 페이지에서 관련 캐릭터 확인 가능",
+    "text": "La página de revelaciones muestra los personajes relacionados con cada carta."
+  },
+  "v2.2.12": {
+    "source": "신기능 원더 무기",
+    "text": "Se ha añadido una sección para las armas de Wonder."
+  },
+  "v2.2.11": {
+    "source": "v4.3.2 관련 밸런스 사항들 전체 수정 (ex. YUI)",
+    "text": "Se han incorporado todos los ajustes de equilibrio de la versión 4.3.2, incluidos los de YUI."
+  },
+  "v2.2.10": {
+    "source": "반응형 레이아웃 개선\\n육성 계산기 해명괴도 HL 삭제\\n이벤트 무기 별도 표기",
+    "text": "Se ha mejorado el diseño para distintos tamaños de pantalla. En la calculadora de materiales se ha retirado el HIGHLIGHT de los Elucidadores. Las armas de evento se indican por separado."
+  },
+  "v2.2.9": {
+    "source": "광고가 콘텐츠 가리던 현상 제거\\n택틱 메이커 기타 버그 개선",
+    "text": "Se ha corregido un problema por el que los anuncios tapaban el contenido y se han solucionado varios errores del editor de tácticas."
+  },
+  "v2.2.8": {
+    "source": "택틱 메이커 턴 추가·복제·삭제 가능\\n택틱 메이커 UI 개선",
+    "text": "El editor de tácticas permite añadir, duplicar y eliminar turnos. También se ha mejorado su interfaz."
+  },
+  "v2.2.7": {
+    "source": "육성 계산기 추가",
+    "text": "Se ha añadido la calculadora de materiales."
+  },
+  "v2.2.6": {
+    "source": "[JP] Translation Update",
+    "text": "[JP] Se han actualizado las traducciones."
+  },
+  "v2.2.5": {
+    "source": "[EN/JP] Tier List Source Toggle added",
+    "text": "[EN/JP] Se ha añadido un selector de fuentes a la clasificación de personajes."
+  },
+  "v2.2.4": {
+    "source": "추천 전용무기·원더 무기·페르소나 캐릭터별 테두리로 표기",
+    "text": "Las armas exclusivas, las armas de Wonder y las Personas recomendadas se identifican mediante un borde por personaje."
+  },
+  "v2.2.3": {
+    "source": "캐릭터 상세 페이지 모바일 로딩 오류 수정",
+    "text": "Se ha corregido un error de carga de las fichas de personajes en el móvil."
+  },
+  "v2.2.2": {
+    "source": "페르소나 사히모치노카미\\n원더 신규 무기 빙하의 영겁\\n캐릭터 상세 페이지에서 페르소나 이동 시 버그 해결",
+    "text": "Se han añadido la Persona Sahimochi-no-Kami y el arma Edad de Hielo de Wonder. Se ha corregido un error al abrir una Persona desde una ficha de personaje."
+  },
+  "v2.2.1": {
+    "source": "미유·여름 2차 업데이트\\n미유·여름 크리티컬 계산기 추가",
+    "text": "Segunda actualización de Miyu Atrapaolas. Se ha incorporado a la calculadora de probabilidad de crítico."
+  },
+  "v2.2.0": {
+    "source": "미유·여름 1차 업데이트",
+    "text": "Primera actualización de Miyu Atrapaolas."
+  },
+  "v2.1.8": {
+    "source": "마이너 버그 수정",
+    "text": "Se han corregido errores menores."
+  },
+  "v2.1.7": {
+    "source": "택틱 도서관 신설",
+    "text": "Se ha añadido la biblioteca de tácticas."
+  },
+  "v2.1.6": {
+    "source": "택틱 메이커 자오우곤겐 지국천 오류 수정\\n4.3.1 교환코드 추가",
+    "text": "Se han corregido errores de Zaou-Gongen y Jikokuten en el editor de tácticas y se ha añadido el código de canje de la versión 4.3.1."
+  },
+  "v2.1.5": {
+    "source": "효과명중 메커니즘 가이드 추가 및 오타 수정",
+    "text": "Se ha publicado una guía sobre la precisión de los efectos y se han corregido erratas."
+  },
+  "v2.1.4": {
+    "source": "HIGHLIGHT 충전 메커니즘 가이드 추가",
+    "text": "Se ha publicado una guía sobre cómo se carga el HIGHLIGHT."
+  },
+  "v2.1.3": {
+    "source": "오타 수정 및 폰트 조정",
+    "text": "Se han corregido erratas y se ha ajustado la tipografía."
+  },
+  "v2.1.2": {
+    "source": "(EN/JP) QUEEN VINO Upadted",
+    "text": "[EN/JP] Se han actualizado QUEEN y VINO."
+  },
+  "v2.1.1": {
+    "source": "모바일에서 캐릭터 계시 표기 안되던 오류 수정\\n(EN/JP) Character Tag added",
+    "text": "Se ha corregido un error que impedía ver las revelaciones de los personajes en el móvil. [EN/JP] Se han añadido etiquetas de personajes."
+  },
+  "v2.1.0": {
+    "source": "미나미 여름 패치\\n-세부 정보 표기\\n-크리티컬 계산기 / 방어력 계산기 추가\\n몽타뉴·백조 방어력 계산기 추가\\n기타 오류 수정",
+    "text": "Se han añadido los detalles de Minami Flor Costera y sus datos para las calculadoras de probabilidad de crítico y defensa. También se ha incorporado a Kotone Vientogélido a la calculadora de defensa y se han corregido otros errores."
+  },
+  "v2.0.20": {
+    "source": "글로벌 서버 계시 미출시 표기",
+    "text": "Se indica qué revelaciones están pendientes de lanzamiento en los servidores globales."
+  },
+  "v2.0.19": {
+    "source": "글로벌 서버 캐릭터 스포일러 기능 추가",
+    "text": "Se ha añadido la opción de mostrar u ocultar spoilers de personajes en los servidores globales."
+  },
+  "v2.0.18": {
+    "source": "계시 페이지 가시성 개선\\n캐릭터 상세 페이지 가시성 개선",
+    "text": "Se ha mejorado la legibilidad de las páginas de revelaciones y de las fichas de personajes."
+  },
+  "v2.0.17": {
+    "source": "캐릭터별 추천 원더 무기 및 툴팁 표시",
+    "text": "Las fichas de personajes muestran las armas de Wonder recomendadas con sus textos de ayuda."
+  },
+  "v2.0.16": {
+    "source": "추천 페르소나/파티 딜러 전체 적용",
+    "text": "Se han extendido las recomendaciones de Personas y de atacantes para el equipo a todos los personajes."
+  },
+  "v2.0.15": {
+    "source": "티어 리스트 기능 신설",
+    "text": "Se ha añadido la clasificación de personajes."
+  },
+  "v2.0.14": {
+    "source": "(EN/JP) Recommend Persona/Party feature added.",
+    "text": "[EN/JP] Se han añadido las recomendaciones de Personas y equipos."
+  },
+  "v2.0.13": {
+    "source": "티어 메이커 의식(Awareness) 설정 기능 추가",
+    "text": "El editor de clasificaciones permite ajustar la Conciencia de los personajes."
+  },
+  "v2.0.12": {
+    "source": "v4.3.1 밸런스 패치 반영\\nYUI·유스케·모토하 여름·토모코 여름·후타바·몽타뉴 백조·카스미·미오·안·류지·하루나",
+    "text": "Se han incorporado los ajustes de equilibrio de la versión 4.3.1 para YUI, Yusuke, Motoha Tropical, Tomoko Veraniega, Futaba, Kotone Vientogélido, Kasumi, Mio, Ann, Ryuji y Haruna."
+  },
+  "v2.0.11": {
+    "source": "페르소나 멜키세덱 업데이트",
+    "text": "Se ha actualizado la Persona Melchizedek."
+  },
+  "v2.0.10": {
+    "source": "FOX UPDATE (EN/JP)",
+    "text": "[EN/JP] Se ha actualizado a FOX."
+  },
+  "v2.0.9": {
+    "source": "티어 메이커 정식 출시",
+    "text": "Se ha publicado la versión definitiva del editor de clasificaciones."
+  },
+  "v2.0.8": {
+    "source": "페르소나 오로바스/자타유/아라하바키 업데이트",
+    "text": "Se han actualizado las Personas Orobas, Jatayu y Arahabaki."
+  },
+  "v2.0.7": {
+    "source": "페르소나 쿠시나다히메 업데이트",
+    "text": "Se ha actualizado la Persona Kushinada."
+  },
+  "v2.0.6": {
+    "source": "택틱 메이커 export 버그 수정\\n홈페이지에 언어 선택기 추가",
+    "text": "Se ha corregido la exportación de tácticas y se ha añadido un selector de idioma a la página de inicio."
+  },
+  "v2.0.5": {
+    "source": "택틱 메이커 캐릭터 클릭 시 캐릭터 상세 페이지로 이동",
+    "text": "En el editor de tácticas, selecciona un personaje para abrir su ficha."
+  },
+  "v2.0.4": {
+    "source": "택틱 메이커 운영 자동 입력 캐릭터 추가\\n(EN/JP) Tactic Maker Beta",
+    "text": "Se han incorporado más personajes a la función que rellena automáticamente sus rotaciones. [EN/JP] Se ha publicado la beta del editor de tácticas."
+  },
+  "v2.0.3": {
+    "source": "가이드 신설 - 원더 레벨별 EXP 요구량\\n가이드 신설 - 육성 재료 요구량 총정리\\n가이드 수정 - 주 계시 부옵션 수치 추가",
+    "text": "Se han publicado guías sobre la experiencia necesaria para cada nivel de Wonder y los materiales de mejora. La guía de revelaciones ya incluye los valores de los atributos secundarios de las cartas principales."
+  },
+  "v2.0.2": {
+    "source": "가이드 신설 - 계시 옵션에 대하여\\n가이드 신설 - 대미지 계산에 대하여",
+    "text": "Se han publicado guías sobre los atributos de las revelaciones y el cálculo del daño."
+  },
+  "v2.0.1": {
+    "source": "툴팁 원념·절망 추가\\n배경화면으로 인한 CPU 과부하 문제 해결",
+    "text": "Se han añadido textos de ayuda para Mal de Amor y Desesperación y se ha corregido el consumo excesivo de CPU causado por el fondo de la página."
+  },
+  "v2.0.0": {
+    "source": "이치고 크리티컬 계산기 추가\\n이치고 방어력 계산기 추가\\n이치고 약점 추가",
+    "text": "Se han incorporado las debilidades de Ichigo a su ficha y sus datos a las calculadoras de probabilidad de crítico y defensa."
+  },
+  "v1.9.7": {
+    "source": "페르소나 트럼페터·바스키 업데이트",
+    "text": "Se han actualizado las Personas Trompetista y Vasuki."
+  },
+  "v1.9.6": {
+    "source": "(EN/JP) Minami * YUI Update\\n(KR) 이치고 상세 업데이트\\n각종 오류 수정 및 일본어 영어 번역 개선",
+    "text": "[EN/JP] Se han actualizado Minami y YUI. [KR] Se ha ampliado la ficha de Ichigo. Se han corregido varios errores y mejorado las traducciones al japonés y al inglés."
+  },
+  "v1.9.5": {
+    "source": "모바일 메뉴 활용성 개선",
+    "text": "El menú es más fácil de usar en el móvil."
+  },
+  "v1.9.4": {
+    "source": "티어 메이커 영어 일본어 업데이트",
+    "text": "Se han añadido el inglés y el japonés al editor de clasificaciones."
+  },
+  "v1.9.3": {
+    "source": "택틱 메이커 행동 - 특수 스킬 추가\\n방어력 계산기 사나다 투지 반영\\n방어력 계산기 이치고 반영",
+    "text": "El editor de tácticas incorpora la acción «Habilidad especial». La calculadora de defensa ahora incluye Fortitude de Akihiko Sanada y los datos de Ichigo."
+  },
+  "v1.9.2": {
+    "source": "택틱 모바일 이동 시 턴 잠금 기본 설정",
+    "text": "Al abrir una táctica en el móvil, el orden de los turnos queda bloqueado de forma predeterminada."
+  },
+  "v1.9.1": {
+    "source": "영어 일본어 계시 페이지 업데이트",
+    "text": "Se han actualizado las versiones inglesa y japonesa de la página de revelaciones."
+  },
+  "v1.9.0": {
+    "source": "이치고 1차 업데이트",
+    "text": "Primera actualización de Ichigo Shikano."
+  },
+  "v1.8.6": {
+    "source": "영어 일본어 페르소나 페이지 업데이트",
+    "text": "Se han actualizado las versiones inglesa y japonesa de la página de Personas."
+  },
+  "v1.8.5": {
+    "source": "루페르넷 영어 일본어 BETA",
+    "text": "Se han publicado las versiones beta de LufelNet en inglés y japonés."
+  },
+  "v1.8.4": {
+    "source": "TECHNICAL 툴팁 수정사항 반영\\n다운 특수 공격 툴팁 추가\\n사나다 크리티컬 계산기 반영",
+    "text": "Se han incorporado las correcciones de la ayuda emergente de TECHNICAL y una explicación del ataque especial contra enemigos derribados. Se ha añadido a Akihiko Sanada a la calculadora de probabilidad de crítico."
+  },
+  "v1.8.3": {
+    "source": "사나다 아키히코 2차 업데이트\\n4.1.3 교환코드 추가",
+    "text": "Segunda actualización de Akihiko Sanada. Se ha añadido el código de canje de la versión 4.1.3."
+  },
+  "v1.8.2": {
+    "source": "페르소나3 캐릭터 스킬 배치 오류 수정\\n리코 의식5 테우르기아 툴팁 추가\\n아야카 테우르기아 효과 추가",
+    "text": "Se ha corregido la disposición de las habilidades de los personajes de Persona 3. Se han añadido una explicación de la Teúrgia de Riko con A5 y el efecto de la Teúrgia de Ayaka."
+  },
+  "v1.8.1": {
+    "source": "유카리 스킬1 중요도 변경 8→MAX",
+    "text": "La prioridad de la habilidad 1 de Yukari ha pasado de 8 a MAX."
+  },
+  "v1.8.0": {
+    "source": "사나다 1차 업데이트\\n신규 계시 돌파·슬픔·변화\\n과금 계산기 신규 패키지 추가",
+    "text": "Primera actualización de Akihiko Sanada. Se han añadido las revelaciones Perseverancia, Pena y Cambio, y nuevos paquetes a la calculadora de compras."
+  },
+  "v1.7.4": {
+    "source": "KR 서버 교환코드 *about 페이지",
+    "text": "Se ha añadido el código de canje del servidor coreano a la página «Acerca de»."
+  },
+  "v1.7.3": {
+    "source": "택틱 메이커 테우르기아 액션 추가\\n택틱 메이커 공유 URL 압축률 소폭 증가",
+    "text": "El editor de tácticas incorpora la acción Teúrgia. Los enlaces para compartir tácticas ahora se comprimen un poco más."
+  },
+  "v1.7.2": {
+    "source": "타케바 유카리 3차 업데이트\\n방어력 계산기 유카리 추가",
+    "text": "Tercera actualización de Yukari Takeba. Se ha añadido a Yukari a la calculadora de defensa."
+  },
+  "v1.7.1": {
+    "source": "타케바 유카리 2차 업데이트",
+    "text": "Segunda actualización de Yukari Takeba."
+  },
+  "v1.7.0": {
+    "source": "타케바 유카리 1차 업데이트\\n유키미 스킬 수치 오류 수정",
+    "text": "Primera actualización de Yukari Takeba. Se han corregido los valores de las habilidades de Yukimi."
+  },
+  "v1.6.9": {
+    "source": "업데이트 반영 : 세이지 계몽의 별 수정\\n크리티컬 확률 → 크리티컬 효과 | 크리티컬 계산기 수정",
+    "text": "Se ha actualizado el arma Amanecer de Venus de Seiji tras el cambio del juego. Ahora otorga daño crítico en lugar de probabilidad de crítico. También se ha corregido la calculadora de probabilidad de crítico."
+  },
+  "v1.6.8": {
+    "source": "about 페이지 신설",
+    "text": "Se ha creado la página «Acerca de»."
+  },
+  "v1.6.7": {
+    "source": "일부 오타 및 기타 오류 수정",
+    "text": "Se han corregido varias erratas y otros errores."
+  },
+  "v1.6.6": {
+    "source": "유키 마코토 3차 업데이트\\n페르소나 자오우곤겐 업데이트\\n과금 계산기 1주년 패키지 제거\\n크리티컬 계산기 유키 마코토 추가\\n방어력 계산기 유키 마코토 추가",
+    "text": "Tercera actualización de Makoto Yuki. Se ha actualizado la Persona Zaou-Gongen. Se han retirado los paquetes del primer aniversario de la calculadora de compras y se ha añadido a Makoto Yuki a las calculadoras de probabilidad de crítico y de defensa."
+  },
+  "v1.6.5": {
+    "source": "크리티컬 계산기 기본값 추가\\n크리티컬 계산기 심상 오류 수정",
+    "text": "Se han añadido valores predeterminados a la calculadora de probabilidad de crítico y se ha corregido un error en sus datos de Mindscape."
+  },
+  "v1.6.4": {
+    "source": "유키 마코토 2차 업데이트",
+    "text": "Segunda actualización de Makoto Yuki."
+  },
+  "v1.6.3": {
+    "source": "방어력 계산기 마나카 관통 데이터 수정\\n택틱 메이커 페르소나 51종 카드 이미지 추가",
+    "text": "Se han corregido los datos de perforación de Manaka en la calculadora de defensa. El editor de tácticas ahora muestra las imágenes de las cartas de 51 Personas."
+  },
+  "v1.6.2": {
+    "source": "과금 계산기 주간 보급 패키지\\n과금 계산기 3주 사이클에 맞춘 최대 개수 조정",
+    "text": "Se ha añadido el paquete semanal de suministros a la calculadora de compras. Se han ajustado las cantidades máximas al ciclo de tres semanas."
+  },
+  "v1.6.1": {
+    "source": "P3&P5 괴도 필터 추가\\nP3&P5 괴도 상세창 별도 테마 적용",
+    "text": "Se ha añadido un filtro para los Ladrones Fantasma de P3 y P5. Sus fichas tienen ahora un tema visual propio."
+  },
+  "v1.6.0": {
+    "source": "유키 마코토 1차 업데이트",
+    "text": "Primera actualización de Makoto Yuki."
+  },
+  "v1.5.8": {
+    "source": "반항&지배 괴도 계시 부옵션 추천 스탯에 관통 일괄 추가\\n방어력 계산기 관통 탭 - 이케나미 추가\\n방어력 계산기 오타 수정: 진정성+희망 → 직책+희망",
+    "text": "La perforación figura ahora entre los atributos secundarios de revelación recomendados para todos los Asesinos y Barrenderos. Se ha añadido a Shoki Ikenami a la pestaña de perforación de la calculadora de defensa. En la misma calculadora se ha corregido «Integridad + Esperanza» por «Trabajo + Esperanza»."
+  },
+  "v1.5.7": {
+    "source": "이케나미 세부 데이터 업데이트\\n모르가나 미라클 펀치 > 젠틀 펀치",
+    "text": "Se ha ampliado la ficha de Shoki Ikenami. La habilidad de Morgana que figuraba como «Ponche milagroso» se ha cambiado a «Golpe afortunado»."
+  },
+  "v1.5.6": {
+    "source": "마이팰리스 추가에 따른 전투 진입 시 + 수정\\n마나카 세부 데이터 업데이트\\n이케나미 세부 데이터 업데이트",
+    "text": "Tras la incorporación de la Guarida de los Ladrones, se ha corregido la bonificación «+» al entrar en combate. Se han ampliado las fichas de Manaka Nagao y Shoki Ikenami."
+  },
+  "v1.5.5": {
+    "source": "*괴도 밸런스 업데이트\\n렌·모토하 여름·토모코 여름·키라·아케치·루우나·미오·리코 매화·하루\\n*페르소나 밸런스 업데이트\\n산달폰·야마타노오로치·토르·킹프로스트·체르노보그",
+    "text": "Se ha actualizado el equilibrio de Ren, Motoha Tropical, Tomoko Veraniega, Kira, Akechi, Runa, Mio, Riko Tempestad y Haru. También se han actualizado los ajustes de equilibrio de las Personas Sandalfón, Yamata-no-Orochi, Thor, Rey Frost y Chernobog."
+  },
+  "v1.5.4": {
+    "source": "괴도 한정|통상 필터 가능\\n과금 계산기 가격 및 효율 정렬 기능 추가",
+    "text": "Se pueden filtrar los Ladrones Fantasma según sean limitados o permanentes. La calculadora de compras permite ordenar por precio y por rendimiento."
+  },
+  "v1.5.3": {
+    "source": "페르소나 육성 범례 설명 추가\\n검색 및 필터 결과 개수 표기\\n괴도 캐릭터 카드 화질 및 로딩효과 개선\\nCtrl+클릭을 통한 새창 띄우기 가능하도록 변경",
+    "text": "Se ha añadido una explicación de la leyenda de desarrollo de Personas. Las búsquedas y los filtros muestran el número de resultados. Se han mejorado la calidad de imagen y el efecto de carga de las cartas de los Ladrones Fantasma. Ctrl + clic permite abrir el enlace en otra ventana."
+  },
+  "v1.5.2": {
+    "source": "마나카 세부 데이터 1차 업데이트",
+    "text": "Primera ampliación de la ficha de Manaka Nagao."
+  },
+  "v1.5.1": {
+    "source": "NEW : 과금 계산기\\nNEW : 크리티컬 확률 계산기\\n티어 메이커 - 괴도 필터 추가\\n캐릭터·계시 탭에 검색 기능 추가\\n괴도 필터 태그 [관통] 추가",
+    "text": "Se han estrenado las calculadoras de compras y de probabilidad de crítico. El editor de clasificaciones incorpora un filtro de Ladrones Fantasma. Las pestañas de personajes y revelaciones ahora permiten buscar, y el filtro de Ladrones Fantasma incluye la etiqueta «Perforación»."
+  },
+  "v1.5.0": {
+    "source": "신규 괴도 마나카|이케나미\\n신규 계시 신중·고집·희망",
+    "text": "Se han añadido los Ladrones Fantasma Manaka Nagao y Shoki Ikenami, y las revelaciones Prudencia, Ruina y Esperanza."
+  },
+  "v1.4.5": {
+    "source": "기리메칼라|쿠 훌린 업데이트",
+    "text": "Se han actualizado Girimehkala y Cu Chulainn."
+  },
+  "v1.4.4": {
+    "source": "방어력 계산기 관통 업데이트",
+    "text": "Se ha actualizado la perforación en la calculadora de defensa."
+  },
+  "v1.4.3": {
+    "source": "마유미 데이터 3차 업데이트",
+    "text": "Tercera actualización de los datos de Mayumi Hashimoto."
+  },
+  "v1.4.2": {
+    "source": "마유미 데이터 2차 업데이트",
+    "text": "Segunda actualización de los datos de Mayumi Hashimoto."
+  },
+  "v1.4.1": {
+    "source": "택틱 대장간 업로드 오류 패치",
+    "text": "Se ha corregido un error al subir tácticas a la biblioteca."
+  },
+  "v1.4.0": {
+    "source": "마유미 데이터 1차 업데이트",
+    "text": "Primera actualización de los datos de Mayumi Hashimoto."
+  },
+  "v1.3.8": {
+    "source": "괴도 상세 페이지 사이클 추가",
+    "text": "Se han añadido las rotaciones a las fichas de los Ladrones Fantasma."
+  },
+  "v1.3.7": {
+    "source": "괴도 운영 섹션 업데이트",
+    "text": "Se ha actualizado la sección sobre cómo jugar con cada Ladrón Fantasma."
+  },
+  "v1.3.6": {
+    "source": "사이트 기본 구조 변경",
+    "text": "Se ha modificado la estructura general del sitio."
+  },
+  "v1.3.5": {
+    "source": "아케치|야타가라스 데이터 추가",
+    "text": "Se han añadido datos de Akechi y de Yatagarasu."
+  },
+  "v1.3.4": {
+    "source": "택틱 메이커 화면캡처",
+    "text": "Se ha añadido la captura de pantalla al editor de tácticas."
+  },
+  "v1.3.3": {
+    "source": "택틱 메이커 옵션 드롭다운 - 아이콘 적용",
+    "text": "Los menús desplegables del editor de tácticas ahora muestran iconos."
+  },
+  "v1.3.2": {
+    "source": "택틱 메이커 페르소나 스킬 변경 시 순서 바뀜 오류 수정",
+    "text": "Se ha corregido un error que cambiaba el orden de las habilidades de Persona al modificarlas en el editor de tácticas."
+  },
+  "v1.3.1": {
+    "source": "택틱 모바일 입력 버그 fix|택틱 대장간 UI 수정",
+    "text": "Se ha corregido un error de entrada en las tácticas desde el móvil y se ha ajustado la interfaz de la biblioteca de tácticas."
+  },
+  "v1.3.0": {
+    "source": "아케치 기본 정보 추가|키라 이름 오타 수정",
+    "text": "Se ha añadido la información básica de Akechi y se ha corregido una errata en el nombre de Kira."
+  },
+  "v1.2.13": {
+    "source": "괴도 태그 필터",
+    "text": "Se ha añadido un filtro por etiquetas para los Ladrones Fantasma."
+  },
+  "v1.2.12": {
+    "source": "괴도 요약 태그 추가",
+    "text": "Se han añadido etiquetas de resumen a los Ladrones Fantasma."
+  },
+  "v1.2.11": {
+    "source": "방어력 계산기 수치 세부사항 변경",
+    "text": "Se han modificado los detalles de los valores que muestra la calculadora de defensa."
+  },
+  "v1.2.10": {
+    "source": "누락된 핵열 속성 페르소나 스킬 추가",
+    "text": "Se han añadido las habilidades nucleares de Persona que faltaban."
+  },
+  "v1.2.9": {
+    "source": "택틱 대장간 업로드 버그 해결",
+    "text": "Se ha corregido un error al subir tácticas a la biblioteca."
+  },
+  "v1.2.8": {
+    "source": "모바일 메뉴 개선| 택틱 베스트 UI 간소화",
+    "text": "Se ha mejorado el menú para móviles y simplificado la interfaz de las tácticas destacadas."
+  },
+  "v1.2.7": {
+    "source": "페르소나-산달폰",
+    "text": "Se ha añadido la Persona Sandalfón."
+  },
+  "v1.2.6": {
+    "source": "10LV+5심상 데이터 일괄 업데이트",
+    "text": "Se han actualizado en conjunto los datos de nivel 10 con 5 niveles de Mindscape."
+  },
+  "v1.2.5": {
+    "source": "나츠카와 미오 데이터 업데이트",
+    "text": "Se han actualizado los datos de Mio Natsukawa."
+  },
+  "v1.2.4": {
+    "source": "렌(조커) 살기 → 반역의 의지 변경",
+    "text": "En la ficha de Ren (Joker), «Instinto asesino» ha pasado a llamarse «Voluntad de Rebeldía»."
+  },
+  "v1.2.3": {
+    "source": "티어 메이커 (beta) 오픈",
+    "text": "Se ha abierto la beta del editor de clasificaciones."
+  },
+  "v1.2.2": {
+    "source": "페르소나-아프사라스|택틱 공유 시 UI하이드 기본값 적용",
+    "text": "Se ha añadido la Persona Apsará. Al abrir una táctica compartida, los controles de edición se ocultan de forma predeterminada."
+  },
+  "v1.2.1": {
+    "source": "메인 페이지 가이드 링크",
+    "text": "Se ha añadido un enlace a las guías en la página de inicio."
+  },
+  "v1.2.0": {
+    "source": "메인 페이지 택틱 대장간 NEW|미오 데이터 일부 추가",
+    "text": "La página de inicio incorpora la biblioteca de tácticas. Se han añadido los primeros datos de Mio."
+  },
+  "v1.1.6": {
+    "source": "택틱 대장간 코멘트 기능 추가",
+    "text": "La biblioteca de tácticas ahora admite comentarios."
+  },
+  "v1.1.5": {
+    "source": "일부 데이터 수정 및 추가",
+    "text": "Se han corregido y ampliado algunos datos."
+  },
+  "v1.1.4": {
+    "source": "페르소나 등급 필터 추가",
+    "text": "Se ha añadido un filtro por rango de Persona."
+  },
+  "v1.1.3": {
+    "source": "캐릭터 상세페이지 계시 툴팁 기능 추가",
+    "text": "Las fichas de personajes ahora muestran la información de las revelaciones en una ayuda emergente."
+  },
+  "v1.1.2": {
+    "source": "버전 업데이트 로직 개편",
+    "text": "Se ha rediseñado el sistema que gestiona las actualizaciones de versión."
+  },
+  "v1.1.1": {
+    "source": "택틱 메인 메뉴| 서브 메뉴 구성",
+    "text": "Se han creado el menú principal de tácticas y sus submenús."
+  },
+  "v1.1.0": {
+    "source": "방어력 계산기 모바일 UI 업데이트| 토모코·여름 데이터 추가",
+    "text": "Se ha actualizado la interfaz móvil de la calculadora de defensa y se han añadido los datos de Tomoko Veraniega."
+  },
+  "v1.0.0": {
+    "source": "택틱 대장간 업데이트| 본인만의 택틱을 공유하세요",
+    "text": "Se ha actualizado la biblioteca de tácticas. ¡Comparte tus propias tácticas!"
+  },
+  "v0.0.30": {
+    "source": "lufel.net 도메인 적용 및 보안 업데이트",
+    "text": "Se ha adoptado el dominio lufel.net y se ha actualizado la seguridad del sitio."
+  },
+  "v0.0.29": {
+    "source": "계시 실망·헛수고 데이터 업데이트| 활성화 계시 UI 표시",
+    "text": "Se han actualizado los datos de las revelaciones Decepción y Futilidad. La interfaz muestra ahora qué revelaciones están activas."
+  },
+  "v0.0.28": {
+    "source": "메인 페이지 뮤직플레이어(PC Only) - Gone with the Storm|Life Will Change",
+    "text": "La página de inicio incorpora un reproductor de música para ordenador con «Gone with the Storm» y «Life Will Change»."
+  },
+  "v0.0.27": {
+    "source": "메인 페이지 업데이트",
+    "text": "Se ha actualizado la página de inicio."
+  },
+  "v0.0.26": {
+    "source": "모바일 UIUX 전체 업데이트 및 각종 버그 제거",
+    "text": "Se han renovado la interfaz y la experiencia de uso en móviles y se han corregido varios errores."
+  },
+  "v0.0.25": {
+    "source": "루페르넷 전체 데이터 용량 최적화",
+    "text": "Se ha optimizado el tamaño total de los datos de LufelNet."
+  },
+  "v0.0.24": {
+    "source": "페르소나 페이지 이미지 로딩 최적화",
+    "text": "Se ha optimizado la carga de imágenes en la página de Personas."
+  },
+  "v0.0.23": {
+    "source": "페르소나 페이지 UI 개선|코멘트 추가",
+    "text": "Se ha mejorado la interfaz de la página de Personas y se han añadido comentarios."
+  },
+  "v0.0.22": {
+    "source": "페르소나 검색 기능 추가",
+    "text": "Se ha añadido la búsqueda de Personas."
+  },
+  "v0.0.21": {
+    "source": "페르소나 데이터 업데이트",
+    "text": "Se han actualizado los datos de las Personas."
+  },
+  "v0.0.20": {
+    "source": "페르소나 페이지 구성",
+    "text": "Se ha creado la página de Personas."
+  },
+  "v0.0.19": {
+    "source": "방어력 계산기 페이지(PC) 구성 및 완료",
+    "text": "Se ha completado la página de la calculadora de defensa para ordenador."
+  },
+  "v0.0.18": {
+    "source": "택틱 메이커 가시성 업데이트|누락 데이터 추가 *음률의 침입",
+    "text": "Se ha mejorado la legibilidad del editor de tácticas y se han añadido los datos que faltaban de Interferencia Sónica."
+  },
+  "v0.0.17": {
+    "source": "필터 직관성 업데이트|모바일 메뉴 UX 개선",
+    "text": "Los filtros ahora son más intuitivos y se ha mejorado el menú para móviles."
+  },
+  "v0.0.16": {
+    "source": "계시 페이지 데이터 입력 및 완성",
+    "text": "Se ha completado la página de revelaciones con todos sus datos."
+  },
+  "v0.0.15": {
+    "source": "괴도 상세 데이터 전체 입력",
+    "text": "Se han incorporado todos los datos detallados de los Ladrones Fantasma."
+  },
+  "v0.0.14": {
+    "source": "수치 데이터 별도 스타일 적용",
+    "text": "Los valores numéricos tienen ahora un estilo visual propio."
+  },
+  "v0.0.13": {
+    "source": "무기 및 스킬 개조·레벨 별 수치 표현",
+    "text": "Se muestran los valores de armas y habilidades según su mejora y su nivel."
+  },
+  "v0.0.12": {
+    "source": "툴팁 기능 추가",
+    "text": "Se han añadido ayudas emergentes."
+  },
+  "v0.0.11": {
+    "source": "상세 페이지 디자인 개선",
+    "text": "Se ha mejorado el diseño de las fichas de detalle."
+  },
+  "v0.0.10": {
+    "source": "괴도 상세 페이지 구성: 괴도명·페르소나·약점·추천 세팅·의식·무기·스킬",
+    "text": "Se han creado las fichas de los Ladrones Fantasma con su nombre, Persona, debilidades, configuración recomendada, conciencia, armas y habilidades."
+  },
+  "v0.0.9": {
+    "source": "괴도 페이지 디자인 개선",
+    "text": "Se ha mejorado el diseño de la página de Ladrones Fantasma."
+  },
+  "v0.0.8": {
+    "source": "로고 추가|테마 변경|모바일 및 태블릿 반응형 레이아웃 적용",
+    "text": "Se ha añadido el logotipo, se ha cambiado el tema visual y se ha adaptado el diseño a móviles y tabletas."
+  },
+  "v0.0.7": {
+    "source": "택틱 메이커 임포팅",
+    "text": "Se ha incorporado el editor de tácticas."
+  },
+  "v0.0.6": {
+    "source": "계시 주↔일월성진 매칭 기능",
+    "text": "Se ha añadido una función para vincular la carta de Espacio con las cartas de Sol, Luna, Estrella y Cielo."
+  },
+  "v0.0.5": {
+    "source": "계시 데이터 입력 및 필터 구현",
+    "text": "Se han incorporado los datos de las revelaciones y se han creado sus filtros."
+  },
+  "v0.0.4": {
+    "source": "계시 페이지 구성",
+    "text": "Se ha creado la página de revelaciones."
+  },
+  "v0.0.3": {
+    "source": "캐릭터 필터 기능 구현",
+    "text": "Se ha añadido el filtro de personajes."
+  },
+  "v0.0.2": {
+    "source": "괴도 페이지 구성|캐릭터 데이터 추가",
+    "text": "Se ha creado la página de Ladrones Fantasma y se han añadido los datos de los personajes."
+  },
+  "v0.0.1": {
+    "source": "내비게이션 제작|애니메이션 구현",
+    "text": "Se han creado la navegación y las animaciones del sitio."
+  },
+  "v0.0.0": {
+    "source": "사이트 기본 기능 구현",
+    "text": "Se han incorporado las funciones básicas del sitio."
+  }
+}

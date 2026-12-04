@@ -274,7 +274,9 @@ export class AutoActionPrompt {
         let displayName = elucidator.name;
         if (window.I18nService) {
             const lang = window.I18nService.currentLang || 'kr';
-            if (lang === 'en') {
+            if (lang === 'es') {
+                displayName = window.DataLoader.getCharacterDisplayName(elucidator.name);
+            } else if (lang === 'en') {
                 const displayCodename = (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function')
                     ? window.CharacterDataUtils.getDisplayCodename(charData, 'en')
                     : (charData.codename_en || charData.codename || '');

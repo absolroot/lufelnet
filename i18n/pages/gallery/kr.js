@@ -1,4 +1,9 @@
 window.I18N_PAGE_GALLERY_KR = {
+    searchLabel: "검색",
+    categoryLabel: "분류",
+    tagLabel: "태그",
+    sortLabel: "정렬",
+    viewerLabel: "이미지 뷰어",
     pageTitle: '갤러리',
     pageDescription: '게임 내 일러스트, 컷씬 등 다양한 이미지를 감상할 수 있습니다.',
     navCurrent: '갤러리',
@@ -39,6 +44,11 @@ window.I18N_PAGE_GALLERY_KR = {
 
     // Gallery Categories
     categories: {
+        collaboration: "콜라보",
+        illust: "일러스트",
+        story: "스토리",
+        summer: "여름",
+        allout: "총공격",
         'group': '그룹'
     }
 };

@@ -1,4 +1,9 @@
 window.I18N_PAGE_GALLERY_JP = {
+    searchLabel: "検索",
+    categoryLabel: "カテゴリー",
+    tagLabel: "タグ",
+    sortLabel: "並べ替え",
+    viewerLabel: "画像ビューアー",
     pageTitle: 'ギャラリー',
     pageDescription: 'ゲーム内イラスト、カットシーンなどさまざまな画像を楽しめます。',
     navCurrent: 'ギャラリー',
@@ -39,6 +44,11 @@ window.I18N_PAGE_GALLERY_JP = {
 
     // Gallery Categories
     categories: {
+        collaboration: "コラボ",
+        illust: "イラスト",
+        story: "ストーリー",
+        summer: "夏",
+        allout: "総攻撃",
         'group': 'グループ'
     }
 };

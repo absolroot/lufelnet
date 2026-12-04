@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { normalizeNewline, parseMode, runGenerate, toPosix, yamlQuote } from './page-files.mjs';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -9,21 +10,9 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..', '..');
 
 const OUTPUT_DIR = path.join(ROOT, 'pages', '2nd-anniversary');
-const LANGS = ['kr', 'en', 'jp', 'cn'];
+const LANGS = ['kr', 'en', 'jp', 'cn', 'es'];
 const IMAGE_PATH = '/assets/img/home/SEO.png';
 const seoMetaPath = path.join(ROOT, 'i18n', 'pages', 'second-anniversary', 'seo-meta.json');
-
-function normalizeNewline(text) {
-  return String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-}
-
-function yamlQuote(value) {
-  return `"${String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-}
-
-function toPosix(relPath) {
-  return relPath.split(path.sep).join('/');
-}
 
 function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
@@ -56,11 +45,15 @@ function renderPage({ lang, title, description }) {
     `image: ${yamlQuote(IMAGE_PATH)}`,
     `language: ${lang}`,
     `permalink: /${lang}/2nd-anniversary/`,
+    'i18n_scope: second-anniversary',
+    'spanish_alternate: true',
+    'spanish_nav: true',
     'alternate_urls:',
+    '  es: /es/2nd-anniversary/',
     '  ko: /kr/2nd-anniversary/',
     '  en: /en/2nd-anniversary/',
-    '  jp: /jp/2nd-anniversary/',
-    '  cn: /cn/2nd-anniversary/',
+    '  ja: /jp/2nd-anniversary/',
+    '  zh-CN: /cn/2nd-anniversary/',
     '---',
     '{% include second-anniversary-body.html %}',
     ''
@@ -137,32 +130,6 @@ function runCheck(expectedFiles) {
   console.log(`Second anniversary SEO pages are up to date (${expectedFiles.size} files).`);
 }
 
-function runGenerate(expectedFiles) {
-  if (fs.existsSync(OUTPUT_DIR)) {
-    fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
-  }
-
-  for (const [relativePath, content] of expectedFiles.entries()) {
-    const fullPath = path.join(ROOT, relativePath);
-    fs.mkdirSync(path.dirname(fullPath), { recursive: true });
-    fs.writeFileSync(fullPath, content, 'utf8');
-  }
-
-  console.log(`Generated ${expectedFiles.size} second anniversary SEO files in ${toPosix(path.relative(ROOT, OUTPUT_DIR))}`);
-}
-
-function parseMode() {
-  const args = process.argv.slice(2);
-  const known = new Set(['--check']);
-  for (const arg of args) {
-    if (!known.has(arg)) {
-      console.error(`Unknown argument: ${arg}`);
-      process.exit(1);
-    }
-  }
-  return { check: args.includes('--check') };
-}
-
 function main() {
   const mode = parseMode();
   const seoMeta = readJson(seoMetaPath);
@@ -174,7 +141,7 @@ function main() {
     return;
   }
 
-  runGenerate(expectedFiles);
+  runGenerate(expectedFiles, OUTPUT_DIR, 'second anniversary');
 }
 
 main();

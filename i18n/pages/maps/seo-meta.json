@@ -38,5 +38,15 @@
       "title": "{path} | 路菲尔网",
       "description": "{path} 地图信息。查看 P5X 宫殿与印象空间的详细地图。"
     }
+  },
+  "es": {
+    "list": {
+      "title": "Mapas de P5X | LufelNet",
+      "description": "Explora los palacios y Mementos, consulta las afinidades de los enemigos y marca los objetos que ya has recogido."
+    },
+    "detail": {
+      "title": "{path} | Mapas de P5X | LufelNet",
+      "description": "Explora el mapa de {path} en Persona 5: The Phantom X."
+    }
   }
 }

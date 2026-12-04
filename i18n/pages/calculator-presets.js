@@ -11,6 +11,16 @@ window.calculatorPresetLabels = {
         result: '적용 수치', baseResult: '평소', skill3: '스킬 3 시전 시',
         kotoneCritical: '코토네의 무기 증폭은 방어력 계산기의 관통 스킬에 적용됩니다.'
     },
+    es: {
+        settings: 'Ajustes', mode: 'Método de entrada', preset: 'Preajuste', manual: 'Manual', cancel: 'Cancelar', apply: 'Aplicar',
+        performance: 'Nivel de deseo', amplification: 'Amplificación de habilidad', base: 'Nivel de deseo base',
+        baseHint: '25 al inicio del combate, más hasta 75 de los atributos', core: 'Núcleo mental · Sentenciador',
+        weapon: 'Arma exclusiva de 5★', forge: 'Modificación', none: 'Desactivado', jcAwareness: 'Conciencia 6 (+20 %)',
+        mikuAwareness: 'Conciencia 1 o superior (+15 %)', birthPower: 'Revelaciones Natividad + Poder (+5 %)',
+        lunarBond: 'Vínculo lunar de nivel 5 o superior', concert: 'Concierto virtual activo', concertOnly: 'Solo se aplica durante el concierto virtual',
+        concertResult: 'Durante el concierto', result: 'Resultado', baseResult: 'Estándar', skill3: 'Al usar la habilidad 3',
+        kotoneCritical: 'El arma de Kotone amplifica las habilidades de perforación en la calculadora de Defensa.'
+    },
     en: {
         settings: 'settings', mode: 'Input method', preset: 'Preset', manual: 'Manual', cancel: 'Cancel', apply: 'Apply',
         performance: 'Desire Level', amplification: 'Skill Amplification',

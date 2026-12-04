@@ -11,6 +11,7 @@
       id: 'spring',
       label: '봄',
       label_en: 'Spring',
+      label_es: 'Primavera',
       label_jp: '旋風',
       label_cn: '仲春',
       icon: '🌸',
@@ -20,6 +21,7 @@
       id: 'winter',
       label: '겨울',
       label_en: 'Winter',
+      label_es: 'Invierno',
       label_jp: '銀盤',
       label_cn: '冬夜',
       icon: '❄️',
@@ -29,6 +31,10 @@
 
   // 각 언어별 모드 구분 패턴 (skill1, skill2, skill3, highlight, passive2, ritual)
   const MODE_PATTERNS = {
+    es: {
+      spring: ['Modo Primavera:', 'Primavera:'],
+      winter: ['Modo Invierno:', 'Invierno:']
+    },
     kr: {
       spring: ['『봄 형태』:', '『봄 형태』에서는', '『봄 형태』 :'],
       winter: ['『겨울 형태』:', '『겨울밤 형태』에서는', '『겨울밤 형태』:', '『겨울밤 형태』 :']
@@ -49,6 +55,10 @@
 
   // 패시브1 전용 패턴 (문장 단위 분리)
   const PASSIVE1_PATTERNS = {
+    es: {
+      spring: ['aliado de Viento', 'daño de Viento'],
+      winter: ['aliado de Hielo', 'daño de Hielo']
+    },
     kr: {
       spring: ['질풍 속성 괴도를 편성하면', '질풍 대미지가'],
       winter: ['빙결 속성 괴도를 편성하면', '빙결 대미지가']
@@ -90,6 +100,7 @@
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const langParam = urlParams.get('lang');
+      if (langParam === 'es' || window.location.pathname.startsWith('/es/')) return 'es';
       if (langParam === 'en') return 'en';
       if (langParam === 'jp') return 'jp';
       if (langParam === 'cn') return 'cn';
@@ -189,6 +200,7 @@
   function getLocalizedModeLabel(mode) {
     const lang = getCurrentLanguage();
     if (lang === 'en' && mode.label_en) return mode.label_en;
+    if (lang === 'es') return mode.label_es;
     if (lang === 'jp' && mode.label_jp) return mode.label_jp;
     if (lang === 'cn' && mode.label_cn) return mode.label_cn;
     return mode.label;
@@ -368,7 +380,7 @@
     if (lang === 'jp') {
       sentences = baseHtml.split(/\n/);
       joinChar = '\n';
-    } else if (lang === 'en') {
+    } else if (lang === 'en' || lang === 'es') {
       sentences = baseHtml.split(/\n/);
       joinChar = '\n';
     } else if (lang === 'cn') {

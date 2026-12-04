@@ -74,7 +74,7 @@
 
     function getI18nValuesAllLanguages(key, fallback = []) {
         const values = new Set();
-        const langs = ['kr', 'en', 'jp', 'cn'];
+        const langs = ['kr', 'en', 'jp', 'cn', 'es'];
 
         langs.forEach(lang => {
             const value = getTranslationByLang(lang, key);
@@ -294,7 +294,7 @@
     }
 
     // 모달 HTML 생성
-    function createModalHTML(itemTree) {
+    function createModalHTML(itemTree, sourceNotice) {
         function renderTree(node, depth = 0) {
             if (!node) return '';
 
@@ -424,6 +424,7 @@
                         <button class="item-from-modal-close" id="itemFromModalClose">×</button>
                     </div>
                     <div class="item-from-modal-content">
+                        ${sourceNotice ? `<p class="fallback-notice">${sourceNotice}</p>` : ''}
                         ${renderTree(itemTree, 0)}
                     </div>
                 </div>
@@ -432,9 +433,9 @@
     }
 
     // 모달 표시
-    function showItemFromModal(item) {
+    function showItemFromModal(item, sourceNotice = '') {
         const itemTree = buildItemTree(item);
-        const modalHTML = createModalHTML(itemTree);
+        const modalHTML = createModalHTML(itemTree, sourceNotice);
         
         // 기존 모달 제거
         const existingModal = document.getElementById('itemFromModalOverlay');

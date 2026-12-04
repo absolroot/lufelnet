@@ -1,0 +1,95 @@
+{
+  "role": "Atacante de Psicoquinesis con acciones adicionales",
+  "skill": {
+    "skill1": {
+      "name": "Azúcar al 100 % ❤",
+      "description": "Inflige daño de Psicoquinesis equivalente al 292.8%/322.8%/310.8%/340.8% del Ataque a un enemigo. Obtiene 3 Shiny Points y entra en el modo Idol Business durante 2 turnos. Este modo aumenta la probabilidad de crítico un 14.6%/16.1%/15.5%/17.0% y el daño un 29.3%/32.3%/31.1%/34.1%, y otorga 1 punto al comienzo del turno."
+    },
+    "skill2": {
+      "name": "¡Bum de pastel!",
+      "description": "Inflige daño de Psicoquinesis equivalente al 404.0%/445.4%/428.8%/470.2% del Ataque, repartido entre todos los enemigos. Si Narumi usa la habilidad en el modo Idol Business, duplica sus Shiny Points."
+    },
+    "skill3": {
+      "name": "Concierto de amor ♪",
+      "description": "Inflige daño de Psicoquinesis equivalente al 349.8%/385.6%/371.3%/407.1% del Ataque a un enemigo. Si Naruru ♪ Naruru ♫ está activo, inflige daño adicional de Psicoquinesis equivalente al 10.1%/11.1%/10.7%/11.7% del Ataque por cada Shiny Point. Al alcanzar 10 puntos, inflige daño de Psicoquinesis adicional equivalente al 100.5%/110.8%/106.7%/117.0% del Ataque y aumenta el daño un 50% al activar la habilidad."
+    },
+    "skill_highlight": {
+      "description": "Inflige daño de Psicoquinesis equivalente al 535.9%/590.8%/568.9%/623.8% del Ataque a un enemigo. Durante 2 turnos, aumenta el Ataque de Narumi en un 20% del Ataque de Wonder, hasta 976/1076/1036/1136 de Ataque."
+    },
+    "passive1": {
+      "name": "Fervor",
+      "description": "Durante la acción adicional Spotlight Unleashed, aumenta el daño un 36,0%."
+    },
+    "passive2": {
+      "name": "Fan número uno",
+      "description": "Cuando Wonder dirige una habilidad activa a Narumi, aumenta permanentemente su Ataque un 21,0%, hasta 2 veces."
+    }
+  },
+  "weapon": {
+    "weapon5-1": {
+      "name": "Dulce bis",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Sugar Encore",
+      "skill_name": "Beso de glaseado de fresa",
+      "description": "Aumenta la probabilidad de crítico un 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%. Cuando Narumi obtiene Naruru ♪ Naruru ♫, aumenta su daño crítico un 32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8% durante 2 turnos. Durante la acción adicional Spotlight Unleashed, aumenta el Ataque un 42.5%/55.0%/55.0%/67.5%/67.5%/80.0%/80.0%."
+    },
+    "weapon4-1": {
+      "name": "Ritmo radiante",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Shining Rhythm",
+      "skill_name": "Seducción letal",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cuando Narumi obtiene Shiny Points, aumenta el daño un 8.8%/10.2%/10.2%/11.6%/11.6%/13.0%/13.0% durante 2 turnos, hasta 2 veces."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Narumi empieza el combate con 1 Shiny Point. Puede acumular hasta 10 y usarlos para mejorar sus habilidades. Mientras está en el campo, Wonder obtiene la habilidad Naruru ♪ Naruru ♫, que otorga a Narumi la acción adicional Spotlight Unleashed al terminar su acción y le devuelve 15 PE. Tras la acción adicional, pierde Naruru ♪ Naruru ♫ y todos sus puntos. La habilidad comienza en recarga y tiene 1 turno de recarga. El contador avanza tras las acciones normales de Wonder.",
+    "r1_detail": "Narumi obtiene Attend My Handshake Event ❤︎. Cuando Wonder termina su acción, le otorga una acción adicional y le devuelve 15 PE al comenzar esa acción. La recarga es de 1 turno y avanza tras las acciones normales de Narumi. Narumi obtiene las mejoras de Spotlight Unleashed en todas sus acciones. Durante Spotlight Unleashed, su daño crítico aumenta un 30%.",
+    "r2_detail": "Aumenta el máximo de Shiny Points a 16. Cuando Wonder usa una habilidad de Persona, Narumi obtiene 1 punto adicional. Con 16 puntos, Concierto de amor ♪ multiplica por 1,5 el efecto de cada punto.",
+    "r3_detail": "Aumenta en 3 los niveles de ¡Bum de pastel! y Concierto de amor ♪.",
+    "r4_detail": "HIGHLIGHT mejorado: tras usarlo, durante 2 turnos aumenta el daño crítico de Narumi en un 15% del daño crítico de Wonder, hasta un 30%.",
+    "r5_detail": "Aumenta en 3 los niveles de Azúcar al 100 % ❤ y Tácticas de Ladrón.",
+    "r6_detail": "Tras Spotlight Unleashed, conserva Naruru ♪ Naruru ♫ y todos sus Shiny Points. Obtiene inmediatamente la acción adicional Promised Meeting y recupera 15 PE. Esta acción también cuenta como Spotlight Unleashed. Al terminarla, pierde Naruru ♪ Naruru ♫ y todos los puntos.",
+    "r0": "El primer escenario",
+    "r1": "Mi invitado más querido",
+    "r2": "No dejes de mirarme",
+    "r3": "Un vínculo exclusivo",
+    "r4": "Apoyo entusiasta",
+    "r5": "El centro de todas las miradas",
+    "r6": "Una sonrisa solo para ti"
+  },
+  "review": {
+    "review": "Narumi es una atacante de Psicoquinesis de Persona 5: The Phantom X que se concentra en un objetivo. Wonder puede concederle **una acción adicional cada dos turnos**. Así, Narumi usa las habilidades 1, 2 y 3 dentro de dos turnos. La rotación acumula por sí sola los 10 Shiny Points necesarios para aprovechar la habilidad 3.\n\nYa inflige mucho daño en A0. En A1 puede conceder una acción adicional a Wonder y en A2 aumenta notablemente el daño de la habilidad 3. Las acciones adicionales también hacen avanzar la barra y la recarga de HIGHLIGHT, de modo que Narumi puede usarlo con frecuencia.\n\nEn A6 obtiene otra acción adicional. Con ANGE y un equipo completo en A6 se pueden realizar hasta nueve acciones en un turno. Fuka y Katayama también son buenas compañeras. Katayama aporta daño contra objetivos derribados, un multiplicador del que Narumi carece. A partir de A2, usa Attend My Handshake Event ❤︎ antes de la habilidad 1 para alcanzar el nuevo máximo de 16 puntos.",
+    "pros": [
+      "Las acciones adicionales permiten variar la rotación.",
+      "Inflige mucho daño incluso en A0.",
+      "Puede jugarse con equipos variados."
+    ],
+    "cons": [
+      "Carece de penetración propia."
+    ]
+  },
+  "operation": {
+    "note": [
+      "También se puede usar 1 › 2 › 3+3, aunque se pierden algunas mejoras, como los efectos del conjunto de Revelación."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Al retroceder turnos, permite volver a activar acciones adicionales una vez acumulados los puntos."
+      },
+      {
+        "comment": "Reduce mucho la Defensa e inflige daño adicional en cada acción adicional de Narumi."
+      },
+      {
+        "comment": "Otorga penetración y otras mejoras. Con Conciencia alta, puede superar a Mitsuru si esta tiene poca Conciencia."
+      },
+      {
+        "comment": "Las acciones adicionales permiten incorporar refuerzos más a menudo. Desde A1 de Narumi, Fuka puede activar la habilidad 2 dos veces o más."
+      },
+      {
+        "comment": "Derriba a los enemigos y reduce su Defensa. Aumenta el daño contra objetivos derribados, un multiplicador independiente que Narumi no posee."
+      }
+    ]
+  }
+}

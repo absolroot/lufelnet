@@ -123,11 +123,16 @@
   }
 
   function getLocalizedSourceName(source, lang, personaMap) {
+    if (window.personaSpanishNames?.[source.kr]) return window.personaSpanishNames[source.kr];
     const sourceKr = String((source && source.kr) || '').trim();
     const sourceEn = String((source && source.en) || '').trim();
     const sourceJp = String((source && source.jp) || '').trim();
     const sourceCn = String((source && source.cn) || '').trim();
     const normalizedKr = normalizeSourceDisplayName(sourceKr);
+    if (window.personaSpanishNames && /^Repression Medal\b/i.test(sourceEn)) {
+      return sourceEn.replace(/^Repression Medal/i, window.t('repressionMedal'))
+        .replace('[First Obtain Required]', '[requiere haberlo obtenido antes]');
+    }
 
     if (lang === 'en') return sourceEn || normalizedKr;
     if (lang === 'jp') return sourceJp || normalizedKr;
@@ -320,7 +325,8 @@
       const iconSrc = iconKey ? `${siteBase}/assets/img/persona/속성_${iconKey}.png` : '';
       let subtitle = '';
       if (skillInfo) {
-        if (currentLang === 'en') subtitle = skillInfo.description_en || skillInfo.description || '';
+        if (window.personaSpanishNames && skillInfo.description_es) subtitle = formatPersonaNumbers(skillInfo.description_es);
+        else if (currentLang === 'en') subtitle = skillInfo.description_en || skillInfo.description || '';
         else if (currentLang === 'jp') subtitle = skillInfo.description_jp || skillInfo.description || '';
         else if (currentLang === 'cn') subtitle = skillInfo.description_cn || skillInfo.description || '';
         else subtitle = skillInfo.description || '';

@@ -4,20 +4,20 @@
     var path = String(window.location.pathname || '/');
     var lowerPath = path.toLowerCase();
 
-    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn)(\/|$)/);
+    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     var pathLang = pathLangMatch ? pathLangMatch[1] : '';
     var queryLang = String(params.get('lang') || '').toLowerCase();
-    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn'].indexOf(queryLang) !== -1 ? queryLang : '');
+    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn', 'es'].indexOf(queryLang) !== -1 ? queryLang : '');
 
     var isLegacyRoot = /^\/material-calc\/?$/.test(lowerPath);
-    var isCanonicalPath = /^\/(kr|en|jp|cn)\/material-calc\/?$/.test(lowerPath);
+    var isCanonicalPath = /^\/(kr|en|jp|cn|es)\/material-calc\/?$/.test(lowerPath);
 
     if (isLegacyRoot && effectiveLang) {
         window.__SEO_PATH_LANG__ = effectiveLang;
         params.delete('lang');
         params.delete('v');
         var remainingLegacy = params.toString();
-        history.replaceState(null, '', '/' + effectiveLang + '/material-calc/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', '/' + effectiveLang + '/material-calc/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -28,7 +28,7 @@
         params.delete('v');
         var remainingCanonical = params.toString();
         if (before !== remainingCanonical) {
-            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -36,7 +36,7 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/material-calc/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/material-calc/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
@@ -50,7 +50,7 @@
 <script src="/apps/material-calc/material-planner.js?h={{ site.data.asset_versions.files['/apps/material-calc/material-planner.js'] }}"></script>
 <script defer src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>
 
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -59,7 +59,7 @@
 
 <div class="main-wrapper">
     <div class="navigation-path page-entrance-part">
-        <a href="{{ site.baseurl }}/"><span data-i18n="nav.home">-</span></a>
+        <a href="{{ site.baseurl }}/{% if page.language == 'es' %}es/{% endif %}"><span data-i18n="nav.home">-</span></a>
         <span class="separator">/</span>
         <span class="current-page" data-i18n="navCurrent">-</span>
     </div>
@@ -530,20 +530,20 @@
     let materialCalcSeoHookBound = false;
 
     function getMaterialCalcLang() {
-        const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)(\/|$)/i);
+        const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn|es)(\/|$)/i);
         if (pathMatch) return pathMatch[1].toLowerCase();
 
         const params = new URLSearchParams(window.location.search || '');
         const queryLang = String(params.get('lang') || '').toLowerCase();
-        if (['kr', 'en', 'jp', 'cn'].indexOf(queryLang) !== -1) return queryLang;
+        if (['kr', 'en', 'jp', 'cn', 'es'].indexOf(queryLang) !== -1) return queryLang;
 
         if (typeof window.getCurrentLang === 'function') {
             const lang = window.getCurrentLang();
-            if (['kr', 'en', 'jp', 'cn'].indexOf(lang) !== -1) return lang;
+            if (['kr', 'en', 'jp', 'cn', 'es'].indexOf(lang) !== -1) return lang;
         }
         if (typeof window.getCurrentLanguage === 'function') {
             const lang = window.getCurrentLanguage();
-            if (['kr', 'en', 'jp', 'cn'].indexOf(lang) !== -1) return lang;
+            if (['kr', 'en', 'jp', 'cn', 'es'].indexOf(lang) !== -1) return lang;
         }
         return 'kr';
     }
@@ -569,6 +569,7 @@
     }
 
     function updateMaterialCalcSEOTags(lang = null) {
+        if (window.__LUFEL_SPANISH_PAGE__) return;
         const currentLang = lang || getMaterialCalcLang();
         if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
             window.SeoEngine.setContextHint({
@@ -582,9 +583,9 @@
             window.SeoEngine.run();
             return;
         }
-        const effectiveLang = ['kr', 'en', 'jp', 'cn'].indexOf(currentLang) !== -1 ? currentLang : 'kr';
+        const effectiveLang = ['kr', 'en', 'jp', 'cn', 'es'].indexOf(currentLang) !== -1 ? currentLang : 'kr';
         const baseUrl = 'https://lufel.net';
-        const isPathLang = /^\/(kr|en|jp|cn)(\/|$)/i.test(window.location.pathname);
+        const isPathLang = /^\/(kr|en|jp|cn|es)(\/|$)/i.test(window.location.pathname);
         const currentUrl = isPathLang
             ? `${baseUrl}/${effectiveLang}/material-calc/`
             : `${baseUrl}/material-calc/`;
@@ -604,7 +605,7 @@
         upsertMetaByProperty('og:url', currentUrl);
         upsertMetaByProperty('og:locale', seoOgLocale);
         if (canonical) canonical.setAttribute('href', currentUrl);
-        document.documentElement.setAttribute('lang', effectiveLang === 'jp' ? 'ja' : effectiveLang === 'en' ? 'en' : effectiveLang === 'cn' ? 'zh' : 'ko');
+        document.documentElement.setAttribute('lang', effectiveLang === 'jp' ? 'ja' : effectiveLang === 'es' ? 'es' : effectiveLang === 'en' ? 'en' : effectiveLang === 'cn' ? 'zh' : 'ko');
     }
 </script>
 

@@ -14,6 +14,12 @@ window.LufelPageLifecycle?.hold('schedule');
     var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn)(\/|$)/);
     var pathLang = pathLangMatch ? pathLangMatch[1] : '';
     var queryLang = String(params.get('lang') || '').toLowerCase();
+    if (/^\/schedule\/?$/.test(lowerPath) && queryLang === 'es') {
+        params.delete('lang');
+        params.delete('v');
+        location.replace('/es/schedule/' + (params.size ? '?' + params : '') + location.hash);
+        return;
+    }
     var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn'].indexOf(queryLang) !== -1 ? queryLang : '');
 
     var isLegacyRoot = /^\/schedule\/?$/.test(lowerPath);
@@ -24,7 +30,7 @@ window.LufelPageLifecycle?.hold('schedule');
         params.delete('lang');
         params.delete('v');
         var remainingLegacy = params.toString();
-        history.replaceState(null, '', '/' + effectiveLang + '/schedule/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', '/' + effectiveLang + '/schedule/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -35,7 +41,7 @@ window.LufelPageLifecycle?.hold('schedule');
         params.delete('v');
         var remainingCanonical = params.toString();
         if (before !== remainingCanonical) {
-            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -43,16 +49,16 @@ window.LufelPageLifecycle?.hold('schedule');
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/schedule/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/schedule/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
-{% if page.alternate_urls %}
+{% unless page.spanish_alternate %}{% if page.alternate_urls %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] | default: page.alternate_urls.first[1] }}" />
-{% endif %}
+{% endif %}{% endunless %}
 
 <!-- Schedule Page CSS -->
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/toolbar-action.css?h={{ site.data.asset_versions.files['/assets/css/default/toolbar-action.css'] }}">
@@ -64,19 +70,20 @@ window.LufelPageLifecycle?.hold('schedule');
     <div class="header-container header-container--with-ad" id="schedule-header">
         <div class="header-title page-entrance-part">
             <div class="navigation-path">
-                <a href="../../" id="nav-home" data-i18n="nav.home">-</a>
+                <a href="{% if page.language == 'es' %}/es/{% else %}../../{% endif %}" id="nav-home" data-i18n="nav.home">-</a>
                 <span class="separator">/</span>
-                <span class="current-page" id="nav-current" data-i18n="navCurrent">-</span>
+                <span class="current-page" id="nav-current" data-i18n="navCurrent">{{ page.initial_labels.navCurrent | default: '-' | escape }}</span>
             </div>
-            <h1 id="page-title" data-i18n="pageTitle">-</h1>
+            <h1 id="page-title" data-i18n="pageTitle">{{ page.initial_labels.pageTitle | default: '-' | escape }}</h1>
         </div>
         {% include nitro-ad.html id="schedule-header-banner" format="leaderboard" class="nitro-ad-container--header" %}
     </div>
 
     <!-- Notice Banner -->
     <div class="schedule-notice page-entrance-part" id="schedule-notice">
-        <p class="schedule-prediction-notice"><strong data-i18n="futureScheduleDisclaimer">Future schedules are not confirmed.</strong></p>
+        <p class="schedule-prediction-notice"><strong data-i18n="futureScheduleDisclaimer">{{ page.initial_labels.futureScheduleDisclaimer | default: 'Future schedules are not confirmed.' | escape }}</strong></p>
         <p class="notice-text" id="notice-text" data-i18n-html="noticeHtml">
+            {% if page.initial_labels.noticeHtml %}{{ page.initial_labels.noticeHtml }}{% else %}
             Be careful with spoilers.<br>
             This schedule is for GLB/JP servers.<br>
             Until version 4.0, new characters release every 2 weeks; after 4.0, the interval changes to 3 weeks. <br>
@@ -87,6 +94,7 @@ window.LufelPageLifecycle?.hold('schedule');
             For detailed patch history, see <a
                 href="https://docs.google.com/spreadsheets/d/1KmLUs1Cpp2WuDQZYHCW1xzCVCThWCB6R2VR5pFuLixE/edit?usp=sharing"
                 target="_blank">P5X Patch History by Sages</a>.
+            {% endif %}
         </p>
     </div>
 
@@ -160,6 +168,7 @@ window.LufelPageLifecycle?.hold('schedule');
 
 <!-- Load Schedule Data & Renderer -->
 <script src="{{ site.baseurl }}/apps/schedule/data.js?h={{ site.data.asset_versions.files['/apps/schedule/data.js'] }}"></script>
+{% if page.language == 'es' %}<script src="{{ site.baseurl }}/data/es/revelations/revelations.js?h={{ site.data.asset_versions.files['/data/es/revelations/revelations.js'] }}"></script>{% endif %}
 <script src="{{ site.baseurl }}/apps/schedule/schedule.js?h={{ site.data.asset_versions.files['/apps/schedule/schedule.js'] }}"></script>
 
 <script>
@@ -194,6 +203,7 @@ window.LufelPageLifecycle?.hold('schedule');
         }
 
         function updateSEOTags(lang) {
+            if (window.__LUFEL_SPANISH_PAGE__) return;
             if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
                 window.SeoEngine.setContextHint({
                     domain: 'schedule',

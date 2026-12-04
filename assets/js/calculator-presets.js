@@ -71,9 +71,9 @@
             input.name = name;
             input.value = value;
             const title = document.createElement('span');
-            title.textContent = label;
+            title.textContent = window.LufelSpanishCalculator?.text(label) || label;
             const detail = document.createElement('small');
-            detail.textContent = bonus;
+            detail.textContent = window.LufelSpanishCalculator?.text(bonus) || bonus;
             option.append(input, title, detail);
             container.append(option);
         }
@@ -158,9 +158,9 @@
         }
 
         format(character, value) {
-            const locales = { kr: 'ko', en: 'en', jp: 'ja', cn: 'zh-CN' };
+            const locales = { kr: 'ko', en: 'en', jp: 'ja', cn: 'zh-CN', es: 'es' };
             const formatted = new Intl.NumberFormat(locales[this.getLang()], { maximumFractionDigits: 2 }).format(value);
-            return character === 'jc' ? formatted : `${formatted}%`;
+            return character === 'jc' ? formatted : formatted + (this.getLang() === 'es' ? '\u00a0%' : '%');
         }
 
         attach(header, group, context, name) {

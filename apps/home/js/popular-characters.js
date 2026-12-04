@@ -183,7 +183,10 @@
     function buildNameForLang(characterKey, lang, krCharacterData) {
         const kr = (krCharacterData && krCharacterData[characterKey]) ? krCharacterData[characterKey] : null;
         if (!kr) return characterKey;
-        if (lang === 'en') return kr.codename_en || kr.codename || characterKey;
+        if (lang === 'en') {
+            const codename = kr.codename_en || kr.codename || characterKey;
+            return window.LufelSpanishNames?.codename(codename) ?? codename;
+        }
         if (lang === 'jp') return kr.name_jp || characterKey;
         if (lang === 'cn') return kr.name_cn || kr.name || characterKey;
         return kr.name || characterKey;

@@ -38,7 +38,7 @@ window.enCharacterWeaponData["쇼키"] = {
     "health": 1823.43,
     "attack": 539.4,
     "defense": 349.01,
-    "skill_name": "Fated Enthroning",
+    "skill_name": "Rave Review",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. When Shoki grants Blessing stacks, increase his Attack by 3.3%/4.3%/4.3%/5.3%/5.3%/6.3%/6.3% and ailment accuracy by 3.3%/4.3%/4.3%/5.3%/5.3%/6.3%/6.3% for 2 turns. Stacks up to 3 times."
   },
   "weapon4-2": {
@@ -46,7 +46,7 @@ window.enCharacterWeaponData["쇼키"] = {
     "health": 2497.32,
     "attack": 594.58,
     "defense": 449.24,
-    "skill_name": "Innumerable Stages",
+    "skill_name": "Curtain Call",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nWhen using a skill on an ally, increase Shoki's ailment accuracy by 22.0%/28.0%/28.0%/34.0%/34.0%/40.0%/40.0% and grant 60% of this effect to all allies besides Shoki for 2 turns."
   },
   "weapon5-1": {
@@ -54,7 +54,7 @@ window.enCharacterWeaponData["쇼키"] = {
     "health": 2279.27,
     "attack": 673.89,
     "defense": 436.03,
-    "skill_name": "Starstruck Throne",
+    "skill_name": "Limelight",
     "description": "Increase Attack by 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%.\nWhen using a skill on an ally, if the target has Blessing stacks, increase damage by 11.0%/14.0%/14.0%/17.0%/17.0%/20.0%/20.0% for 2 turns.\nEach time Followspot or Improvise is activated with a different Improv state, permanently increase Shoki's Attack by 14.0%/18.0%/18.0%/22.0%/22.0%/26.0%/26.0%. This effect stacks up to 3 times. Also, allies besides Shoki gain 50% of this effect."
   }
 };
@@ -66,7 +66,7 @@ window.jpCharacterWeaponData["쇼키"] = {
     "health": 1823.43,
     "attack": 539.4,
     "defense": 349.01,
-    "skill_name": "神託の棺",
+    "skill_name": "レイヴレビュー",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。自身が祝印を付与した時、２ターンの間、自身の攻撃力が3.3%/4.3%/4.3%/5.3%/5.3%/6.3%/6.3%上昇し、状態異常命中が3.3%/4.3%/4.3%/5.3%/5.3%/6.3%/6.3%上昇する。最大３つまで累積できる。"
   },
   "weapon4-2": {
@@ -74,7 +74,7 @@ window.jpCharacterWeaponData["쇼키"] = {
     "health": 2497.32,
     "attack": 594.58,
     "defense": 449.24,
-    "skill_name": "幕中の幕",
+    "skill_name": "カーテンコール",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n自身が味方にスキルを使用した時、２ターンの間、自身の状態異常命中が22.0%/28.0%/28.0%/34.0%/34.0%/40.0%/40.0%上昇し、自身以外の味方全体はこの効果の６０%を得る。"
   },
   "weapon5-1": {
@@ -82,7 +82,7 @@ window.jpCharacterWeaponData["쇼키"] = {
     "health": 2279.27,
     "attack": 673.89,
     "defense": 436.03,
-    "skill_name": "星の落宮",
+    "skill_name": "ライムライト",
     "description": "攻撃力が30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%上昇する。\n味方にスキルを使用する時、対象が祝印を獲得していると、２ターンの間、与ダメージが11.0%/14.0%/14.0%/17.0%/17.0%/20.0%/20.0%上昇する。\n異なる『即興劇』状態で『ピンスポットライト』または『インプロヴァイズ』を発動するごとに、自身の攻撃力が永続的に14.0%/18.0%/18.0%/22.0%/22.0%/26.0%/26.0%上昇する。この効果は最大３つまで累積できる。また、自身以外の味方もこの効果の５０%を得る。"
   }
 };

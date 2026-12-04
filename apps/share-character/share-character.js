@@ -24,6 +24,7 @@
         spoilerEnabled: false,
         filters: {
             search: '',
+            searchKey: null,
             element: [],
             position: [],
             rarity: [],
@@ -136,6 +137,7 @@
     }
 
     function detectCurrentLang() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'en';
         if (window.__SEO_PATH_LANG__) return normalizeLang(window.__SEO_PATH_LANG__);
         try {
             if (window.I18nService && typeof window.I18nService.getCurrentLanguage === 'function') {
@@ -215,14 +217,6 @@
         return `${state.baseUrl}/assets/img/character-cards/card_skeleton.webp`;
     }
 
-    function getElementIconSrc(element) {
-        return buildImagePath('character-cards', `속성_${element}.png`);
-    }
-
-    function getPositionIconSrc(position) {
-        return buildImagePath('character-cards', `직업_${position}.png`);
-    }
-
     function getAwarenessIconSrc(level) {
         return `${state.baseUrl}/assets/img/ritual/a${level}.png`;
     }
@@ -287,12 +281,13 @@
     }
 
     function applyNavigationTabs() {
+        const displayLang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : state.lang;
         const shareHub = window.ShareHub;
         const characterPath = shareHub && typeof shareHub.buildShareUrl === 'function'
-            ? shareHub.buildShareUrl(state.lang, 'character')
+            ? shareHub.buildShareUrl(displayLang, 'character')
             : `/${state.lang}/share/character/`;
         const revelationPath = shareHub && typeof shareHub.buildShareUrl === 'function'
-            ? shareHub.buildShareUrl(state.lang, 'revelation')
+            ? shareHub.buildShareUrl(displayLang, 'revelation')
             : `/${state.lang}/share/revelation/`;
         const revelationAvailable = !(shareHub && typeof shareHub.isShareTabAvailable === 'function')
             || shareHub.isShareTabAvailable(state.lang, 'revelation');
@@ -390,17 +385,16 @@
 
     function getDisplayCodename(meta, lang) {
         if (!meta) return '';
-        if (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function') {
-            return window.CharacterDataUtils.getDisplayCodename(meta, lang);
-        }
-        if (lang === 'en' && meta.codename_en) return String(meta.codename_en || '');
-        return String(meta.codename || '');
+        const name = window.CharacterDataUtils?.getDisplayCodename
+            ? window.CharacterDataUtils.getDisplayCodename(meta, lang)
+            : String((lang === 'en' && meta.codename_en) || meta.codename || '');
+        return window.LufelSpanishNames?.codename(name) ?? name;
     }
 
     function getLocalizedCharacterName(characterKey, meta, lang) {
         if (!meta || typeof meta !== 'object') return String(characterKey || '');
         const normalized = normalizeLang(lang);
-        if (normalized === 'en' && meta.name_en) return String(meta.name_en || '');
+        if (normalized === 'en' && meta.name_en) return window.LufelSpanishNames?.character(meta.name_en) ?? meta.name_en;
         if (normalized === 'jp' && meta.name_jp) return String(meta.name_jp || '');
         if (normalized === 'cn' && meta.name_cn) return String(meta.name_cn || '');
         return String(meta.name || characterKey || '');
@@ -411,13 +405,14 @@
         return {
             key: characterKey,
             name: getLocalizedCharacterName(characterKey, meta, state.lang),
+            name_en: String(meta.name_en || ''),
             codename: String(meta.codename || ''),
             codename_en: String(meta.codename_en || ''),
             rarity: Number(meta.rarity || 0),
             rawElement: String(meta.element || ''),
             rawPosition: String(meta.position || ''),
-            element: String(meta.element_display || translateTerm(meta.element) || meta.element || ''),
-            position: String(meta.position_display || translateTerm(meta.position) || meta.position || ''),
+            element: String((window.__LUFEL_SPANISH_PAGE__ && translateTerm(meta.element)) || meta.element_display || translateTerm(meta.element) || meta.element || ''),
+            position: String((window.__LUFEL_SPANISH_PAGE__ && translateTerm(meta.position)) || meta.position_display || translateTerm(meta.position) || meta.position || ''),
             persona3: !!meta.persona3,
             persona4: !!meta.persona4,
             persona5: !!meta.persona5,
@@ -429,6 +424,9 @@
     async function refreshCharacterData() {
         const loadToken = ++state.loadToken;
         const prepared = await window.CharacterDataUtils.prepareCharacterData({
+            krRoster: window.characterData && window.characterList
+                ? { characterData: window.characterData, characterList: window.characterList }
+                : null,
             lang: state.lang,
             spoilerEnabled: state.spoilerEnabled
         });
@@ -602,9 +600,10 @@
             if (state.filters.element && state.filters.element.length > 0 && !state.filters.element.includes(character.rawElement)) return false;
             if (state.filters.position && state.filters.position.length > 0 && !state.filters.position.includes(character.rawPosition)) return false;
             if (state.filters.rarity && state.filters.rarity.length > 0 && !state.filters.rarity.includes(String(character.rarity))) return false;
+            if (state.filters.searchKey) return character.key === state.filters.searchKey;
             if (!query) return true;
-            const haystack = [character.name, character.key, character.codename, character.codename_en].join(' ').toLowerCase();
-            return haystack.includes(query);
+            const haystack = [character.name, character.name_en, character.key, character.codename, character.codename_en, getCardDisplayName(character)].join(' ').toLowerCase();
+            return haystack.includes(query) || window.LufelSpanishNames?.matches?.(character, query);
         });
     }
 
@@ -658,12 +657,13 @@
         const matches = state.characters.filter((character) => {
             const indexed = [
                 character.name,
+                character.name_en,
                 character.key,
                 character.codename,
                 character.codename_en,
                 getCardDisplayName(character)
             ].join(' ').toLowerCase();
-            return queries.some((query) => indexed.includes(query));
+            return queries.some((query) => indexed.includes(query) || window.LufelSpanishNames?.matches?.(character, query));
         });
 
         if (!matches.length) {
@@ -680,7 +680,8 @@
             item.addEventListener('click', () => {
                 if (dom.searchInput) dom.searchInput.value = getCardDisplayName(character);
                 state.filters.search = getCardDisplayName(character);
-                renderGrid();
+                state.filters.searchKey = character.key;
+                applyGridFilters();
                 hideSearchDropdown();
             });
             dom.searchDropdown.appendChild(item);
@@ -717,25 +718,11 @@
         const owned = !!entry;
         const selected = !!opts.selected;
         const classes = ['card', 'character-tile', 'character-tile--portrait', 'sc-share-card', owned ? 'is-owned' : 'is-unowned', selected ? 'is-selected' : '', opts.capture ? 'is-capture' : ''].filter(Boolean).join(' ');
-        const displayName = getCardDisplayName(character);
-        const imageLoading = opts.capture ? 'eager' : 'lazy';
-        const imageAttributes = (src, sizes) => opts.capture
-            ? `src="${escapeHtml(src)}"`
-            : ResponsiveImages.attributes(src, sizes);
-        return `
-            <button type="button" class="${classes}" data-character-key="${escapeHtml(character.key)}" aria-pressed="${selected ? 'true' : 'false'}">
-                <div class="position-container">
-                    <img ${imageAttributes(getPositionIconSrc(character.rawPosition), '(max-width: 720px) 18.4px, (max-width: 1200px) 20.6px, 22.5px')} alt="${escapeHtml(character.position)}" class="position-icon" loading="${imageLoading}">
-                </div>
-                <img src="${escapeHtml(getCardImageSrc(character.key))}" alt="${escapeHtml(character.name)}" class="character-img loaded" loading="${imageLoading}" onerror="this.onerror=null;this.src='${escapeHtml(getCardFallbackSrc())}'">
-                <img ${imageAttributes(getElementIconSrc(character.rawElement), '(max-width: 720px) 10.8px, (max-width: 1200px) 12.1px, 13.2px')} alt="${escapeHtml(character.element)}" class="element-icon" loading="${imageLoading}">
-                ${renderCardStatus(entry)}
-                <span class="name-text"
-                    data-persona3="${character.persona3 ? 'true' : 'false'}"
-                    data-persona4="${character.persona4 ? 'true' : 'false'}"
-                    data-persona5="${character.persona5 ? 'true' : 'false'}">${escapeHtml(displayName)}</span>
-            </button>
-        `;
+        const face = RosterCard.face(character, {
+            baseUrl: state.baseUrl, displayName: getCardDisplayName(character),
+            capture: opts.capture, status: renderCardStatus(entry)
+        });
+        return `<button type="button" class="${classes}" data-character-key="${escapeHtml(character.key)}" aria-pressed="${selected}">${face}</button>`;
     }
 
     function bindGridCardEvents() {
@@ -939,11 +926,20 @@
     }
 
     function renderGrid() {
-        const filteredCharacters = getFilteredCharacters();
-        dom.cardGrid.innerHTML = filteredCharacters.map((character) => renderCardMarkup(character, {
+        dom.cardGrid.innerHTML = state.characters.map((character) => renderCardMarkup(character, {
             selected: character.key === state.selectedCharacter
         })).join('');
         bindGridCardEvents();
+        applyGridFilters();
+    }
+
+    function applyGridFilters() {
+        const filteredCharacters = getFilteredCharacters();
+        const visibleKeys = new Set(filteredCharacters.map(character => character.key));
+        for (const card of dom.cardGrid.children) {
+            const hidden = !visibleKeys.has(card.dataset.characterKey);
+            if (card.hidden !== hidden) card.hidden = hidden;
+        }
         updateSearchCount(filteredCharacters.length);
         const empty = filteredCharacters.length === 0;
         dom.cardGrid.hidden = empty;
@@ -973,14 +969,11 @@
 
     function refreshCharacterViews(characterKey, options) {
         const opts = options || {};
-        if (opts.rerenderGrid) {
-            renderGrid();
-        } else {
-            patchCharacterCard(dom.cardGrid, characterKey, {
-                selected: characterKey === state.selectedCharacter
-            });
-            syncSelectedCardState();
-        }
+        patchCharacterCard(dom.cardGrid, characterKey, {
+            selected: characterKey === state.selectedCharacter
+        });
+        if (opts.rerenderGrid) applyGridFilters();
+        syncSelectedCardState();
 
         renderEditorPanel();
     }
@@ -1018,13 +1011,14 @@
                 if (dom.searchInput) dom.searchInput.value = '';
                 state.filters = {
                     search: '',
+                    searchKey: null,
                     element: [],
                     position: [],
                     rarity: [],
                     ownership: 'all'
                 };
                 hideSearchDropdown();
-                renderGrid();
+                applyGridFilters();
             });
         }
 
@@ -1032,8 +1026,9 @@
             dom.searchInput.addEventListener('input', (event) => {
                 const value = String(event.target.value || '');
                 state.filters.search = value;
+                state.filters.searchKey = null;
                 renderSearchDropdown(value);
-                renderGrid();
+                applyGridFilters();
             });
             dom.searchInput.addEventListener('blur', () => {
                 window.setTimeout(() => hideSearchDropdown(), 200);
@@ -1049,7 +1044,7 @@
 
                 const ownership = document.querySelector('input[name="ownership"]:checked');
                 state.filters.ownership = ownership ? ownership.value : 'all';
-                renderGrid();
+                applyGridFilters();
             });
         });
     }
@@ -1221,13 +1216,16 @@
 
     async function init() {
         cacheDom();
-        window.addEventListener('resize', syncModalViewportMetrics);
-        window.addEventListener('scroll', syncModalViewportMetrics, { passive: true });
+        const syncOpenModal = () => {
+            if (state.selectedCharacter) syncModalViewportMetrics();
+        };
+        window.addEventListener('resize', syncOpenModal);
+        window.addEventListener('scroll', syncOpenModal, { passive: true });
         ensureNavigationLoaded();
         state.lang = detectCurrentLang();
         try {
             if (window.I18nService && typeof window.I18nService.init === 'function') {
-                await window.I18nService.init('share-character', state.lang);
+                await window.I18nService.init('share-character', window.__LUFEL_SPANISH_PAGE__ ? 'es' : state.lang);
             }
         } catch (_) { }
         state.lang = detectCurrentLang();

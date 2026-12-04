@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["사악한 프로스트"] = {
+  "es_detail_ready": true,
   "id": "126",
   "key": "사악한 프로스트",
   "name": "사악한 프로스트",
   "name_en": "Black Frost",
+  "name_es": "Frost Oscuro",
   "name_jp": "ジャアクフロスト",
   "grade": "7",
   "star": "5",
@@ -15,6 +17,7 @@ window.personaFiles["사악한 프로스트"] = {
   "tier": "B",
   "tier_desc": "적의 다운이 필요한 기믹의 경우 활용 가능하다.",
   "tier_desc_en": "Can be used in gimmicks that require knocking enemies down.",
+  "tier_desc_es": "Es útil en los combates que exigen derribar a los enemigos.",
   "tier_desc_jp": "敵をダウンさせるギミックが必要な場合に活用できる。",
   "tier_desc_cn": "在需要击倒敌人的机制中可以使用。",
   "comment": "",
@@ -30,9 +33,11 @@ window.personaFiles["사악한 프로스트"] = {
     {
       "name": "이루리라",
       "name_en": "Nice Try",
+      "name_es": "Buen intento",
       "name_jp": "ナイストライ",
       "desc": "공격력이 29.1% 증가한다. 자신이 페르소나 스킬을 사용해 적에게 대미지를 줄 때, 75%의 기본 확률로 메인 목표의 다운 수치를 1중첩 약화시킨다. 스킬을 사용해 적을 다운 상태에 빠뜨리면 「눈보라」 1중첩 획득: 2턴 동안 공격력이 15% 증가하고 빙결 대미지가 15% 증가한다(최대 2회 중첩 가능).",
       "desc_en": "Increase Attack by 29.1%. When dealing skill damage to a foe, 75% chance to remove 1 Down Point. After using a skill to knock down a foe, gain 1 Blizzard. Blizzard: Increase Attack by 15% and increase Ice damage by 15% for 2 turns. Stacks up to 2 times.",
+      "desc_es": "Aumenta el Ataque un 29.1%. Al infligir daño de habilidad a un enemigo, tiene un 75% de probabilidad de quitarle un punto de derribo. Si derriba a un enemigo con una habilidad, obtiene una carga de Ventisca. Cada carga aumenta el Ataque un 15% y el daño de Hielo un 15% durante 2 turnos. Se acumula hasta 2 veces.",
       "desc_jp": "攻撃力が２９.１%上昇する。自身が敵にスキルダメージを与えた時、７５%の確率でダウン値を１減少させる。スキルを使用して敵をダウン状態にした時、『暴風雪』を１つ獲得する：２ターンの間、攻撃力が１５%上昇し、氷結属性の与ダメージが１５%上昇する。最大２つまで累積できる。",
       "name_cn": "得逞了吼",
       "desc_cn": "攻击力提升29.1%。自身对敌方使用人格面具技能造成伤害后，有75%的基础概率削弱主目标1层倒地值。自身使用技能使敌人陷入倒地状态后，获得1层「暴风雪」：攻击力提升15%、冰冻伤害提升15%，上限2层，持续时间2回合。"
@@ -40,9 +45,11 @@ window.personaFiles["사악한 프로스트"] = {
     {
       "name": "이루리라Ⅰ",
       "name_en": "Nice Try I",
+      "name_es": "Buen intento I",
       "name_jp": "ナイストライⅠ",
       "desc": "공격력이 29.1% 증가한다. 자신이 페르소나 스킬을 사용해 적에게 대미지를 줄 때, 75%의 기본 확률로 메인 목표의 다운 수치를 1중첩 약화시킨다. 스킬을 사용해 적을 다운 상태에 빠뜨리면 「눈보라」 1중첩 획득: 2턴 동안 공격력이 25% 증가하고 빙결 대미지가 15% 증가한다(최대 2회 중첩 가능).",
       "desc_en": "Increase Attack by 29.1%. When dealing skill damage to a foe, 75% chance to remove 1 Down Point. After using a skill to knock down a foe, gain 1 Blizzard. Blizzard: Increase Attack by 15% and increase Ice damage by 15% for 2 turns. Stacks up to 2 times.",
+      "desc_es": "Aumenta el Ataque un 29.1%. Al infligir daño de habilidad a un enemigo, tiene un 75% de probabilidad de quitarle un punto de derribo. Si derriba a un enemigo con una habilidad, obtiene una carga de Ventisca. Cada carga aumenta el Ataque un 15% y el daño de Hielo un 15% durante 2 turnos. Se acumula hasta 2 veces.",
       "desc_jp": "攻撃力が２９.１%上昇する。自身が敵にスキルダメージを与えた時、７５%の確率でダウン値を１減少させる。スキルを使用して敵をダウン状態にした時、『暴風雪』を１つ獲得する：２ターンの間、攻撃力が２５%上昇し、氷結属性の与ダメージが１５%上昇する。最大２つまで累積できる。",
       "name_cn": "得逞了吼Ⅰ",
       "desc_cn": "攻击力提升29.1%。自身对敌方使用人格面具技能造成伤害后，有75%的基础概率削弱主目标1层倒地值。自身使用技能使敌人陷入倒地状态后，获得1层「暴风雪」：攻击力提升25%、冰冻伤害提升15%，上限2层，持续时间2回合。"
@@ -50,9 +57,11 @@ window.personaFiles["사악한 프로스트"] = {
     {
       "name": "이루리라Ⅱ",
       "name_en": "Nice Try II",
+      "name_es": "Buen Intento II",
       "name_jp": "ナイストライⅡ",
       "desc": "공격력이 29.1% 증가한다. 자신이 페르소나 스킬을 사용해 적에게 대미지를 줄 때, 75%의 기본 확률로 메인 목표의 다운 수치를 1중첩 약화시킨다. 스킬을 사용해 적을 다운 상태에 빠뜨리면 「눈보라」 1중첩 획득: 2턴 동안 공격력이 25% 증가하고 빙결 대미지가 25% 증가한다(최대 2회 중첩 가능).",
       "desc_en": "Increase Attack by 29.1%. When dealing skill damage to a foe, 75% chance to remove 1 Down Point. After using a skill to knock down a foe, gain 1 Blizzard. Blizzard: Increase Attack by 25% and increase Ice damage by 25% for 2 turns. Stacks up to 2 times.",
+      "desc_es": "Aumenta el Ataque un 29.1%. Al infligir daño de habilidad a un enemigo, tiene un 75% de probabilidad de quitarle un punto de derribo. Si derriba a un enemigo con una habilidad, obtiene una carga de Ventisca. Cada carga aumenta el Ataque un 25% y el daño de Hielo un 25% durante 2 turnos. Se acumula hasta 2 veces.",
       "desc_jp": "攻撃力が２９.１%上昇する。自身が敵にスキルダメージを与えた時、７５%の確率でダウン値を１減少させる。スキルを使用して敵をダウン状態にした時、『暴風雪』を１つ獲得する：２ターンの間、攻撃力が２５%上昇し、氷結属性の与ダメージが２５%上昇する。最大２つまで累積できる。",
       "name_cn": "得逞了吼Ⅱ",
       "desc_cn": "攻击力提升29.1%。自身对敌方使用人格面具技能造成伤害后，有75%的基础概率削弱主目标1层倒地值。自身使用技能使敌人陷入倒地状态后，获得1层「暴风雪」：攻击力提升25%、冰冻伤害提升25%，上限2层，持续时间2回合。"
@@ -60,9 +69,11 @@ window.personaFiles["사악한 프로스트"] = {
     {
       "name": "이루리라Ⅲ",
       "name_en": "Nice Try III",
+      "name_es": "Buen intento III",
       "name_jp": "ナイストライⅢ",
       "desc": "공격력이 29.1% 증가한다. 자신이 페르소나 스킬을 사용해 적에게 대미지를 줄 시 75%의 기본 확률로 메인 목표의 다운 수치를 1회 약화시킨다. 스킬을 사용해 적을 다운 상태에 빠뜨리면 「눈보라」 1회 획득: 3턴 동안 공격력이 25% 증가하고 빙결 대미지가 25% 증가한다(3회 중첩 가능).",
       "desc_en": "Increase Attack by 29.1%. When dealing skill damage to a foe, 75% chance to remove 1 Down Point. After using a skill to knock down a foe, gain 1 Blizzard. Blizzard: Increase Attack by 25% and increase Ice damage by 25% for 3 turns. Stacks up to 2 times.",
+      "desc_es": "Aumenta el Ataque un 29.1%. Al infligir daño de habilidad a un enemigo, tiene un 75% de probabilidad de quitarle un punto de derribo. Si derriba a un enemigo con una habilidad, obtiene una carga de Ventisca. Cada carga aumenta el Ataque un 25% y el daño de Hielo un 25% durante 3 turnos. Se acumula hasta 2 veces.",
       "desc_jp": "攻撃力が２９.１%上昇する。自身が敵にスキルダメージを与えた時、７５%の確率でダウン値を１減少させる。スキルを使用して敵をダウン状態にした時、『暴風雪』を１つ獲得する：３ターンの間、攻撃力が２５%上昇し、氷結属性の与ダメージが２５%上昇する。最大２つまで累積できる。",
       "name_cn": "得逞了吼Ⅲ",
       "desc_cn": "攻击力提升29.1%。自身对敌方使用人格面具技能造成伤害后，有75%的基础概率削弱主目标1层倒地值。自身使用技能使敌人陷入倒地状态后，获得1层「暴风雪」：攻击力提升25%、冰冻伤害提升25%，上限2层，持续时间3回合。"
@@ -72,9 +83,11 @@ window.personaFiles["사악한 프로스트"] = {
     {
       "name": "마하부흐다인",
       "name_en": "Mabufudyne",
+      "name_es": "Mabufudyne",
       "name_jp": "マハブフダイン",
       "desc": "모든 적에게 공격력 60.8/63.8/66.9%의 빙결 속성 대미지를 주고, 33.8/35.5/37.2%의 기본 확률로 적을 2턴 동안 동결 상태에 빠뜨린다.",
       "desc_en": "Deal Ice damage to all foes equal to 60.8/63.8/66.9% of Attack. 33.8/35.5/37.2% chance to inflict Freeze for 2 turns.",
+      "desc_es": "Inflige a todos los enemigos daño de Hielo equivalente al 60.8/63.8/66.9% del Ataque. Tiene un 33.8/35.5/37.2% de probabilidad de aplicar Congelación durante 2 turnos.",
       "desc_jp": "敵全体に攻撃力60.8/63.8/66.9%の氷結属性ダメージを与える。33.8/35.5/37.2%の確率で敵を２ターンの間、凍結状態にする。",
       "cost": "SP 21",
       "level": "6/7/8",
@@ -85,9 +98,11 @@ window.personaFiles["사악한 프로스트"] = {
     {
       "name": "원 샷 킬",
       "name_en": "One-shot Kill",
+      "name_es": "Disparo letal",
       "name_jp": "ワンショットキル",
       "desc": "1명의 적에게 공격 포인트 107.5/112.9/118.3%의 총격 속성 대미지를 주고, 크리티컬 확률이 20% 증가한다.",
       "desc_en": "Increase this skill's critical rate by 20%, and deal Gun damage to 1 foe equal to 107.5/112.9/118.3% of Attack.",
+      "desc_es": "Aumenta la probabilidad de crítico de esta habilidad un 20% e inflige a un enemigo daño de arma de fuego equivalente al 107.5/112.9/118.3% del Ataque.",
       "desc_jp": "このスキルのクリティカル率を２０%上昇させ、敵単体に攻撃力107.5/112.9/118.3%の銃撃属性ダメージを与える。",
       "cost": "체력 8.0%",
       "level": "6/7/8",
@@ -98,9 +113,11 @@ window.personaFiles["사악한 프로스트"] = {
     {
       "name": "미라클 펀치",
       "name_en": "Miracle Punch",
+      "name_es": "Ponche milagroso",
       "name_jp": "ミラクルパンチ",
       "desc": "1명의 적에게 공격력 127.9/134.3/140.7%의 물리 속성 대미지를 주고, 크리티컬 확률이 30% 증가하며 명중률은 20% 감소한다.",
       "desc_en": "Deal Physical damage to 1 foe equal to 127.9/134.3/140.7%  of Attack. Increase critical rate by 30%, and decrease accuracy by 20%.",
+      "desc_es": "Inflige a un enemigo daño físico equivalente al 127.9/134.3/140.7% del Ataque. Aumenta la probabilidad de crítico un 30% y reduce la precisión un 20%.",
       "desc_jp": "敵単体に攻撃力127.9/134.3/140.7%の物理属性ダメージを与える。クリティカル率が３０%上昇し、命中率が２０%低下する。",
       "cost": "체력 8.0%",
       "level": "6/7/8",
@@ -111,9 +128,11 @@ window.personaFiles["사악한 프로스트"] = {
     {
       "name": "어드바이스Ⅳ",
       "name_en": "Apt Pupil IV",
+      "name_es": "Alumno hábil IV",
       "name_jp": "アドバイスⅣ",
       "desc": "크리티컬 확률이 8.1% 증가한다.",
       "desc_en": "Increase critical rate by 8.1%.",
+      "desc_es": "Aumenta la probabilidad de crítico un 8.1%.",
       "desc_jp": "クリティカル率が８.１%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -125,9 +144,11 @@ window.personaFiles["사악한 프로스트"] = {
   "uniqueSkill": {
     "name": "눈사태",
     "name_en": "Avalanche",
+    "name_es": "Avalancha",
     "name_jp": "雪崩",
     "desc": "1명의 적에게 공격력 187.5%/196.9%/206.3%의 빙결 속성 대미지를 주고, 25%의 고정 확률로 약점과 다운 수치를 무시하여 목표를 다운 상태에 빠뜨린다. 해당 스킬로 적을 다운 상태에 빠뜨리면 공격력 42.5%/44.6%/46.8%의 빙결 속성 대미지를 추가로 1회 준다.",
     "desc_en": "Deal Ice damage to 1 foe equal to 187.5%/196.9%/206.3% of Attack. 25% chance to knock down target. If knocked down with this skill, deal bonus Ice damage equal to 42.5%/44.6%/46.8% of Attack.",
+    "desc_es": "Inflige a un enemigo daño de Hielo equivalente al 187.5%/196.9%/206.3% del Ataque. Tiene un 25% de probabilidad de derribarlo. Si esta habilidad lo derriba, inflige daño de Hielo adicional equivalente al 42.5%/44.6%/46.8% del Ataque.",
     "desc_jp": "敵単体に攻撃力の187.5%/196.9%/206.3%の氷結属性ダメージを与え、２５%の確率で対象をダウン状態にする。このスキルで敵をダウン状態にした場合、追加で攻撃力の42.5%/44.6%/46.8%の氷結属性ダメージを与える。",
     "priority": 0,
     "icon": "빙결",
@@ -138,9 +159,11 @@ window.personaFiles["사악한 프로스트"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "1명의 적에게 공격력 360.0%/385.2%/410.4%의 빙결 속성 대미지를 준다.",
     "desc_en": "Deal Ice damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
+    "desc_es": "Inflige a un enemigo daño de Hielo equivalente al 360.0%/385.2%/410.4% del Ataque.",
     "desc_jp": "敵単体に攻撃力360.0%/385.2%/410.4%の氷結属性ダメージを与える。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

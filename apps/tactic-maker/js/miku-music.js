@@ -51,6 +51,7 @@ const MUSIC_NAME_MAP = {
 };
 
 const UI_LABELS = {
+    es: { music: 'Canción', notSelected: 'Sin seleccionar' },
     kr: {
         music: '음악',
         notSelected: '선택 안함'
@@ -87,7 +88,7 @@ export function getMikuMusicUILabel(key, fallback = '') {
 }
 
 export function getMikuMusicName(musicKey, lang = getCurrentLang()) {
-    const names = MUSIC_NAME_MAP[lang] || MUSIC_NAME_MAP.kr;
+    const names = MUSIC_NAME_MAP[lang === 'es' ? 'en' : lang] || MUSIC_NAME_MAP.kr;
     return names[musicKey] || (MUSIC_NAME_MAP.kr && MUSIC_NAME_MAP.kr[musicKey]) || musicKey;
 }
 

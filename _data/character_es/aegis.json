@@ -1,0 +1,93 @@
+{
+  "role": "Atacante de Disparo en área",
+  "review": {
+    "review": "Aigis, de la colaboración con Persona 3 Reload, inflige daño de Disparo en área. Aunque sus habilidades tienen varias condiciones, **basta con activar la tercera para entrar en Modo Desenfreno: desde entonces actúa automáticamente hasta el final de su siguiente turno**.\n\nUsa la tercera habilidad en el turno 1. En el turno 2, al terminar las acciones de sus compañeros, Aigis alterna sus dos primeras habilidades para reunir acumulaciones. Finalmente las consume para lanzar la tercera habilidad potenciada. Las dos primeras cumplen prácticamente la misma función.\n\n**Todas las habilidades que activa automáticamente en Modo Desenfreno cuentan como Teúrgias**. Aprovecha tanto el aumento de daño de Teúrgia como su amplificación. En KR/CN, las armas exclusivas empezaron a recibir efectos de amplificación de daño a partir de la versión 5.0.\n\nLa rotación ya funciona en A0. En A1 añade otra activación automática de la primera habilidad. En A2, la energía adicional aumenta el multiplicador de la tercera habilidad al salir de Modo Desenfreno. En A6, en un combate de 6 turnos, tras usar la tercera habilidad puede seguir atacando automáticamente hasta el final sin salir de ese estado.",
+    "pros": [
+      "Su rotación es muy sencilla.",
+      "Las mejoras de Teúrgia potencian todos sus ataques en Modo Desenfreno.",
+      "Ignora los escudos enemigos y también les inflige daño adicional."
+    ],
+    "cons": [
+      "Durante Modo Desenfreno no se puede controlar a Aigis ni activar manualmente HIGHLIGHT o Teúrgia en su turno.",
+      "Sus dos primeras habilidades consumen PS y carece de curación propia."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Ráfaga salvaje",
+      "description": "Inflige daño de Disparo a todos los enemigos equivalente al 80.2%/88.4%/85.2%/93.4% del Ataque. Aumenta un 10% el daño del siguiente uso de Golpe relámpago. Aigis obtiene 1 acumulación de Powerful Rounds durante 2 turnos. Se acumula hasta 3 veces."
+    },
+    "skill2": {
+      "name": "Golpe relámpago",
+      "description": "Inflige daño de Disparo a todos los enemigos equivalente al 80.2%/88.4%/85.2%/93.4% del Ataque. Aumenta un 10% el daño del siguiente uso de Ráfaga salvaje. Aigis obtiene 1 acumulación de Powerful Rounds durante 2 turnos. Se acumula hasta 3 veces."
+    },
+    "skill3": {
+      "name": "Refuerzo mecánico",
+      "description": "Obtiene 35 puntos de Teúrgia y activa Modo Desenfreno de inmediato sin consumir energía. Obtiene 1 acumulación de Explosive Rounds y esta habilidad se convierte en Suppressive Onslaught. El Ataque de Aigis aumenta un 39.0%/43.0%/41.4%/45.4% y su perforación un 14.6%/16.1%/15.5%/17.0% durante 2 turnos.\nSuppressive Onslaught requiere Modo Desenfreno. Inflige daño de Disparo a todos los enemigos equivalente al 232.1%/255.9%/246.4%/270.1% del Ataque. Consume toda la energía de Teúrgia, incluida la almacenada. Cada 10 puntos consumidos aumentan el multiplicador de la habilidad un 12.2%/13.4%/13.0%/14.2%. Consume todas las acumulaciones de ambos tipos de munición. Cada Powerful Rounds aumenta el daño de habilidad un 10% y cada Explosive Rounds aumenta el daño crítico de Aigis un 29.3%/32.3%/31.1%/34.1%."
+    },
+    "skill_highlight": {
+      "name": "Activar el Modo Desenfreno",
+      "description": "Requiere 70 puntos de Teúrgia. Inflige daño de Disparo a todos los enemigos equivalente al 248.4%/273.8%/263.7%/289.1% del Ataque. El ataque puede asestar críticos. Aigis entra en Modo Desenfreno.\nDurante este estado, deja de estar bajo tu control. Por cada 2 acciones aliadas, sin contar acciones adicionales, alterna Ráfaga salvaje y Golpe relámpago. Todas sus habilidades cuentan como Teúrgias y pueden asestar críticos. Al inicio de su turno usa automáticamente Suppressive Onslaught si está disponible, o Ráfaga salvaje en caso contrario. Después termina su turno, sale de Modo Desenfreno y Suppressive Onslaught vuelve a ser Refuerzo mecánico. Durante Modo Desenfreno es inmune al derribo y a las dolencias mentales."
+    },
+    "skill_support": {
+      "name": "Asistencia",
+      "description": "Inflige daño de Disparo a todos los enemigos equivalente al 30% del Ataque. Aumenta permanentemente el Ataque de todos los miembros de S.E.E.S. un 10%."
+    },
+    "passive1": {
+      "name": "Eón",
+      "description": "Después de que otro aliado use una Teúrgia o un HIGHLIGHT, el Ataque de Aigis aumenta un 42.0% durante 2 turnos."
+    },
+    "passive2": {
+      "name": "Prueba",
+      "description": "Después de usar una habilidad de Teúrgia, el daño de Aigis aumenta un 12.0% durante 2 turnos. Se acumula hasta 3 veces."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Fusil de núcleo",
+      "nameSource": "Persona 3 Reload",
+      "nameOriginal": "Nucleus Rifle",
+      "skill_name": "Matriz de impacto",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Tras usar Ráfaga salvaje o Golpe relámpago, el daño aumenta un 8.8%/11.6%/11.6%/14.4%/14.4%/17.2%/17.2% durante 2 turnos. Se acumula hasta 2 veces."
+    },
+    "weapon5-1": {
+      "name": "Pandemónium",
+      "nameSource": "Persona 3 Reload",
+      "nameOriginal": "Pandemonium",
+      "skill_name": "Orden de destrucción",
+      "description": "Aumenta la amplificación del daño de Teúrgia un 12.0%/12.0%/15.6%/15.6%/19.2%/19.2%/22.8%. Tras infligir daño de Teúrgia, el daño crítico aumenta un 8.2%/10.7%/10.7%/13.2%/13.2%/15.7%/15.7% durante 2 turnos. Se acumula hasta 4 veces. En Modo Desenfreno, la probabilidad de crítico aumenta un 18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3%."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Aigis puede almacenar hasta 140 puntos de Teúrgia. Su Teúrgia activa Modo Desenfreno, un estado que la potencia y le permite usar habilidades automáticamente. Al atacar a un enemigo protegido por un escudo, ignora el escudo y le inflige a este daño adicional equivalente al 20% del daño causado.",
+    "r1_detail": "En Modo Desenfreno, Aigis alterna Ráfaga salvaje y Golpe relámpago después de cada acción de los demás aliados, sin contar acciones adicionales. Tras usar Refuerzo mecánico, su probabilidad de crítico aumenta permanentemente un 15%.",
+    "r2_detail": "El máximo de energía de Teúrgia aumenta a 210. Tras usar Ráfaga salvaje o Golpe relámpago, obtiene 35 puntos de Teúrgia. En Modo Desenfreno, su daño crítico aumenta un 30%.",
+    "r3_detail": "Aumenta en 3 los niveles de Ráfaga salvaje y Refuerzo mecánico.",
+    "r4_detail": "Cuando usa una habilidad de Teúrgia, su daño aumenta un 10% durante 2 turnos. Se acumula hasta 3 veces.",
+    "r5_detail": "Aumenta en 3 los niveles de Golpe relámpago y Tácticas de Ladrón.",
+    "r6_detail": "Las mejoras de Refuerzo mecánico duran 5 turnos. Mientras está activa, Aigis permanece en Modo Desenfreno después de usar Suppressive Onslaught y obtiene 70 puntos de Teúrgia y 1 acumulación de Explosive Rounds.",
+    "r0": "Arma antisombras de séptima generación",
+    "r1": "Su mayor tesoro",
+    "r2": "¡A plena potencia!",
+    "r3": "Chica robótica",
+    "r4": "Deber asignado",
+    "r5": "Lazos con los demás",
+    "r6": "Corazón de mariposa"
+  },
+  "operation": {
+    "note": [
+      "· ↺ indica uso automático. W representa la habilidad de asistencia.",
+      "· Solo es necesario activar manualmente la habilidad de asistencia y la tercera habilidad."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Los objetos de Minami pueden amplificar el daño de Teúrgia."
+      },
+      {
+        "comment": "J&C pueden aumentar su daño mediante la amplificación de habilidad."
+      }
+    ]
+  }
+}

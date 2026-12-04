@@ -290,7 +290,8 @@
 }
 
 .nav-section-item.active {
-    background-color: #800000;
+    transition-property: color;
+    background-color: var(--nav-active-color, #800000);
     color: #ffffff;
     font-weight: 600;
     clip-path: polygon(3% 2%, 96% 11%, 92% 95%, 7% 94%);
@@ -305,18 +306,18 @@
     font-weight: 700;
 }
 
-.nav-section-item.active::after {
-    content: '';
-    position: absolute;
-    align-items: center;
-    margin-bottom: 4px;
-    right: 16px;
+/* Both the flying and landed sword use the same artwork and dimensions. */
+.nav-active-sword {
     width: 28px;
     height: 28px;
-    background-image: url('/assets/img/nav/select.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
+    background: url('/assets/img/nav/select.png') center / contain no-repeat;
+    pointer-events: none;
+}
+
+.nav-section-item .nav-active-sword {
+    position: absolute;
+    margin-bottom: 4px;
+    right: 16px;
 }
 
 /* 활성 아이템 상시 애니메이션 */
@@ -385,7 +386,7 @@
     }
 
     /* 호버 시 확장 */
-    .main-nav:hover {
+    .main-nav:is(:hover, .nav-arriving) {
         width: var(--nav-expanded-width);
     }
 
@@ -400,7 +401,7 @@
         transition: opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
-    .main-nav:hover::after {
+    .main-nav:is(:hover, .nav-arriving)::after {
         opacity: 0.5;
         transition-delay: 0.1s;
     }
@@ -433,7 +434,7 @@
         transition: opacity 0.2s ease, max-width 0.3s ease, visibility 0.2s ease;
     }
 
-    .main-nav:hover .logo-container img[src*="lufelnet.png"] {
+    .main-nav:is(:hover, .nav-arriving) .logo-container img[src*="lufelnet.png"] {
         opacity: 0.9;
         max-width: 110px;
         visibility: visible;
@@ -464,13 +465,13 @@
         transition: opacity 0.2s ease;
     }
 
-    .main-nav:hover .nav-section-header {
+    .main-nav:is(:hover, .nav-arriving) .nav-section-header {
         padding: 6px 24px;
         justify-content: flex-start;
         gap: 8px;
     }
 
-    .main-nav:hover .nav-section-label {
+    .main-nav:is(:hover, .nav-arriving) .nav-section-label {
         opacity: 1;
         visibility: visible;
         max-width: 200px;
@@ -478,12 +479,12 @@
         transition-delay: 0.15s;
     }
 
-    .main-nav:hover .nav-section-chevron {
+    .main-nav:is(:hover, .nav-arriving) .nav-section-chevron {
         opacity: 1;
         transition-delay: 0.15s;
     }
 
-    .main-nav:hover .nav-section-chevron-spacer {
+    .main-nav:is(:hover, .nav-arriving) .nav-section-chevron-spacer {
         opacity: 1;
         visibility: visible;
         max-width: 14px;
@@ -503,7 +504,7 @@
         margin-right: 10px;
     }
 
-    .main-nav:hover .nav-section-item {
+    .main-nav:is(:hover, .nav-arriving) .nav-section-item {
         padding: 9px 24px 9px 29px !important;
     }
 
@@ -516,7 +517,7 @@
         transition: opacity 0.15s ease, visibility 0.15s ease, max-width 0.3s ease;
     }
 
-    .main-nav:hover .nav-section-item span {
+    .main-nav:is(:hover, .nav-arriving) .nav-section-item span {
         opacity: 1;
         visibility: visible;
         max-width: 200px;
@@ -528,29 +529,30 @@
         max-height: 0 !important;
     }
 
-    .main-nav:hover .nav-section.collapsed .nav-section-items {
+    .main-nav:is(:hover, .nav-arriving) .nav-section.collapsed .nav-section-items {
         max-height: 0 !important;
     }
 
     /* 활성 아이템 - 축소 상태에서 사각형 배경 */
     .nav-section-item.active {
         clip-path: none;
-        background-color: #a00000;
+        --nav-active-color: #a00000;
+        background-color: var(--nav-active-color);
     }
 
     /* 확장 상태: 폴리곤 배경 복원 */
-    .main-nav:hover .nav-section-item.active {
+    .main-nav:is(:hover, .nav-arriving) .nav-section-item.active {
         clip-path: polygon(3% 2%, 96% 11%, 92% 95%, 7% 94%);
         padding: 9px 24px 9px 29px !important;
     }
 
     /* 활성 아이템의 칼 아이콘 - 축소 시 숨김 */
-    .nav-section-item.active::after {
+    .nav-section-item.active .nav-active-sword {
         opacity: 0;
         transition: opacity 0.2s ease;
     }
 
-    .main-nav:hover .nav-section-item.active::after {
+    .main-nav:is(:hover, .nav-arriving) .nav-section-item.active .nav-active-sword {
         opacity: 1;
         transition-delay: 0.2s;
     }
@@ -560,7 +562,7 @@
         border-top-color: rgba(255, 255, 255, 0.03);
     }
 
-    .main-nav:hover .nav-section + .nav-section {
+    .main-nav:is(:hover, .nav-arriving) .nav-section + .nav-section {
         border-top-color: rgba(255, 255, 255, 0.05);
     }
 
@@ -578,7 +580,7 @@
         z-index: 2;
     }
 
-    .main-nav:hover .language-selector-container,
+    .main-nav:is(:hover, .nav-arriving) .language-selector-container,
     .main-nav.nav-pinned .language-selector-container {
         flex-direction: row;
         align-items: center;
@@ -595,7 +597,7 @@
         justify-content: flex-start;
     }
 
-    .main-nav:hover .selected-option,
+    .main-nav:is(:hover, .nav-arriving) .selected-option,
     .main-nav.nav-pinned .selected-option {
         padding: 8px 10px 8px 14px;
     }
@@ -609,7 +611,7 @@
         transition: opacity 0.15s ease, visibility 0.15s ease, max-width 0.3s ease;
     }
 
-    .main-nav:hover .selected-option span,
+    .main-nav:is(:hover, .nav-arriving) .selected-option span,
     .main-nav.nav-pinned .selected-option span {
         opacity: 1;
         visibility: visible;
@@ -641,7 +643,7 @@
         transition: opacity 0.15s ease, visibility 0.15s ease, max-width 0.3s ease;
     }
 
-    .main-nav:hover .option span,
+    .main-nav:is(:hover, .nav-arriving) .option span,
     .main-nav.nav-pinned .option span {
         opacity: 1;
         visibility: visible;
@@ -680,12 +682,12 @@
         visibility: hidden;
     }
 
-    .main-nav:hover .nav-toggle-separator,
+    .main-nav:is(:hover, .nav-arriving) .nav-toggle-separator,
     .main-nav.nav-pinned .nav-toggle-separator {
         display: block;
     }
 
-    .main-nav:hover .nav-toggle-btn,
+    .main-nav:is(:hover, .nav-arriving) .nav-toggle-btn,
     .main-nav.nav-pinned .nav-toggle-btn {
         display: flex;
         opacity: 1;
@@ -785,7 +787,7 @@
         padding: 9px 24px 9px 29px !important;
     }
 
-    .main-nav.nav-pinned .nav-section-item.active::after {
+    .main-nav.nav-pinned .nav-section-item.active .nav-active-sword {
         opacity: 1;
     }
 
@@ -857,13 +859,13 @@
         transition: background 0.15s ease;
     }
 
-    .main-nav:hover .nav-scroll-thumb,
+    .main-nav:is(:hover, .nav-arriving) .nav-scroll-thumb,
     .main-nav.is-scroll-dragging .nav-scroll-thumb {
         opacity: 1;
         pointer-events: auto;
     }
 
-    .main-nav:hover .nav-scroll-thumb {
+    .main-nav:is(:hover, .nav-arriving) .nav-scroll-thumb {
         transition-delay: 0.4s;
     }
 
@@ -917,41 +919,69 @@
     }
 }
 
-/* sword animation */
-@media screen and (min-width: 769px) {
-    .sword-animation {
-        position: fixed;
-        width: 32px;
-        height: 32px;
-        align-items: center;
-        margin-bottom: 4px;
-        background-image: url('/assets/img/nav/select.png');
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
-        pointer-events: none;
-        z-index: 1000;
-        animation: swordThrow 0.2s cubic-bezier(0.05, 0, 0.2, 1) forwards;
-    }
-
-    @keyframes swordThrow {
-        0% {
-            transform: translate(500px, var(--start-y, -500px)) rotate(-45deg);
-            opacity: 1;
-        }
-
-        70% {
-            transform: translate(0, 0) rotate(0deg) scale(1.2);
-            opacity: 1;
-        }
-
-        100% {
-            transform: translate(0, 0) rotate(0deg) scale(1);
-            opacity: 1;
-        }
-    }
+.main-nav .nav-section-item.active.nav-filling {
+    background-color: transparent;
+    transition: none;
 }
 
+.nav-selection-fill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--nav-active-color, #800000);
+    transform: scaleX(0);
+    transform-origin: center;
+    pointer-events: none;
+}
+
+.nav-departing .nav-active-sword { visibility: hidden; }
+.main-nav.nav-landed .nav-section-item.active { background-color: transparent; transition: none; }
+.nav-landed .nav-selection-fill { visibility: hidden; }
+
+/* Render the selected menu icon above the clipped row during its flight. */
+.nav-sword-flight {
+    position: fixed;
+    z-index: 1000;
+}
+
+.nav-loading-spinner {
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    top: 45%;
+    width: 32px;
+    height: 32px;
+    margin: -16px;
+    box-sizing: border-box;
+    border: 3px solid rgb(255 255 255 / 24%);
+    border-top-color: #e12b32;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .nav-loading-spinner { animation: nav-loading-spin 700ms linear infinite; }
+    @keyframes nav-loading-spin { to { transform: rotate(360deg); } }
+}
+
+/* Keep the outgoing screen visible until the destination can paint. */
+@media (min-width: 1441px) and (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+
+    ::view-transition { pointer-events: none; }
+    ::view-transition-group(root) { animation: none; }
+    ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    ::view-transition-old(root) {
+        z-index: 1;
+        mix-blend-mode: normal;
+        animation: navSnapshotFade 1ms step-end both;
+    }
+    html.nav-transition-waiting::view-transition-old(root) { animation-play-state: paused; }
+    @keyframes navSnapshotFade {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
+}
 
 /* mobile */
 @media screen and (max-width: 768px) {
@@ -1034,6 +1064,8 @@
 }
 
 .selected-option {
+    width: 100%;
+    font-family: inherit;
     display: flex;
     align-items: center;
     padding: 8px 10px;

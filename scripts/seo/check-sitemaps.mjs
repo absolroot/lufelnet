@@ -8,7 +8,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..', '..');
-const SITE_ROOT = path.join(ROOT, '_site');
+const SITE_ROOT = path.resolve(ROOT, process.env.LUFEL_SITEMAP_BUILD_DIR || '_site');
 
 const INDEX_PATH = path.join(SITE_ROOT, 'sitemap.xml');
 const SITEMAP_DEFS = [
@@ -16,6 +16,7 @@ const SITEMAP_DEFS = [
   { key: 'ko', path: path.join(SITE_ROOT, 'sitemaps', 'sitemap-ko.xml'), expectedPath: '/sitemaps/sitemap-ko.xml', prefix: '/kr/' },
   { key: 'en', path: path.join(SITE_ROOT, 'sitemaps', 'sitemap-en.xml'), expectedPath: '/sitemaps/sitemap-en.xml', prefix: '/en/' },
   { key: 'ja', path: path.join(SITE_ROOT, 'sitemaps', 'sitemap-ja.xml'), expectedPath: '/sitemaps/sitemap-ja.xml', prefix: '/jp/' },
+  { key: 'es', path: path.join(SITE_ROOT, 'sitemaps', 'sitemap-es.xml'), expectedPath: '/sitemaps/sitemap-es.xml', prefix: '/es/' },
   { key: 'zh', path: path.join(SITE_ROOT, 'sitemaps', 'sitemap-zh.xml'), expectedPath: '/sitemaps/sitemap-zh.xml', prefix: '/cn/' }
 ];
 
@@ -28,11 +29,12 @@ const SOURCE_FILES_WITHOUT_BOM = [
   'sitemaps/sitemap-en.xml',
   'sitemaps/sitemap-ja.xml',
   'sitemaps/sitemap-zh.xml',
+  'sitemaps/sitemap-es.xml',
   'scripts/seo/run-all.mjs',
   'scripts/seo/check-sitemaps.mjs'
 ];
 
-const ALLOWED_HREFLANG = new Set(['ko', 'en', 'ja', 'zh-CN', 'zh-TW', 'x-default']);
+const ALLOWED_HREFLANG = new Set(['ko', 'en', 'ja', 'zh-CN', 'zh-TW', 'es', 'x-default']);
 const FORBIDDEN_HREFLANG = new Set(['kr', 'jp', 'cn', 'tw']);
 
 function hasUtf8Bom(buffer) {
@@ -141,7 +143,7 @@ function collectSitemapFalsePermalinks(errors) {
   for (const file of files) {
     const content = fs.readFileSync(file, 'utf8');
     const frontMatter = parseFrontMatter(content);
-    if (!frontMatter) continue;
+    if (!frontMatter || /^published:\s*false\s*$/m.test(frontMatter)) continue;
     if (!/^sitemap:\s*false\s*$/m.test(frontMatter)) continue;
 
     const permalinkMatch = frontMatter.match(/^permalink:\s*(.+)\s*$/m);
@@ -250,7 +252,7 @@ function main() {
         if (!pathname.startsWith(def.prefix)) {
           errors.push(`Wrong language prefix in ${def.key} sitemap: ${pathname}`);
         }
-      } else if (/^\/(kr|en|jp|cn)\//.test(pathname)) {
+      } else if (/^\/(kr|en|jp|cn|es)\//.test(pathname)) {
         errors.push(`Language-prefixed URL should not be in core sitemap: ${pathname}`);
       }
     }

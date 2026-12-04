@@ -1,0 +1,104 @@
+{
+  "battleEntryStats": "· Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 260 / Guarida de los Ladrones Nv. 70: 560 (o superior) / Calificación de la Guarida de los Ladrones / Pasiva de Minami: 1500 / Habilidad 3 de Minami / Pasiva de Tomoko de verano: 1800",
+  "role": "Atacante de Bendición en área",
+  "review": {
+    "review": "Motoha Tropical fue la primera **atacante de Bendición en área**, incorporada en el evento de verano. Consume sus propios PS al usar habilidades. Al recibir curaciones acumula el efecto que permite volver a usar **su tercera habilidad** sin esperar a la recarga. Por eso encaja bien con **Minami Miyashita** y con **Tomoko Noge de verano**.\n\nSus pasivas y cartas de revelación convierten los **PS máximos** en **Ataque y bonificaciones de daño**. Una vez alcanzados **16 000 PS** con las mejoras del equipo, conviene invertir el resto en atributos ofensivos.",
+    "pros": [
+      "Tiene buena supervivencia.",
+      "Su rotación es sencilla."
+    ],
+    "cons": [
+      "Su daño es constante, pero le cuesta destacar por un gran pico de daño."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Amanecer Azul",
+      "description": "Inflige daño de Bendición a todos los enemigos equivalente al 87.8%/96.8%/93.2%/102.2% del Ataque. Si Fiebre de Verano está activa, consume un 10% de sus PS máximos para infligir daño de Bendición adicional a todos los enemigos equivalente al 29.3%/32.3%/31.1%/34.1% del Ataque."
+    },
+    "skill2": {
+      "name": "Explosión Veraniega",
+      "description": "Inflige daño de Bendición a un enemigo equivalente al 136.6%/150.6%/145.0%/159.0% del Ataque y recupera un 20% de sus propios PS máximos. Si Fiebre de Verano está activa, inflige daño de Bendición adicional a un enemigo equivalente al 34.2%/37.7%/36.3%/39.8% del Ataque."
+    },
+    "skill3": {
+      "name": "Surf y Brillo",
+      "description": "Entra de inmediato en Fiebre de Verano hasta el final de su siguiente turno. Consume un 15% de sus PS máximos para infligir daño de Bendición a todos los enemigos equivalente al 159.7%/176.0%/169.5%/185.8% del Ataque. Fiebre de Verano aumenta su probabilidad de crítico un 9.8%/9.8%/10.4%/10.4% y su daño un 29.3%/29.3%/31.1%/31.1%."
+    },
+    "skill_highlight": {
+      "description": "Inflige daño de Bendición a todos los enemigos equivalente al 195.2%/215.2%/207.2%/227.2% del Ataque y recupera un 20% de sus PS máximos. Si tiene más del 50% de sus PS, el daño de este HIGHLIGHT aumenta un 25%."
+    },
+    "passive1": {
+      "name": "Sobrecarga de energía",
+      "description": "Cuando Motoha recibe curación, su daño aumenta un 30.0% durante 2 turnos."
+    },
+    "passive2": {
+      "name": "Brille más que el sol",
+      "description": "Durante el combate, cada 100 PS máximos por encima de 8000 aumentan el Ataque de Motoha en 24, hasta un máximo de 1920."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Estrella Soplo de Burbujas",
+      "skill_name": "Tomar el sol",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al recibir curación mientras Fiebre de Verano esté activa, aumenta su daño un 7.6%/9.9%/9.9%/12.2%/12.2%/14.5%/14.5% adicional durante 2 turnos. Se acumula hasta 2 veces."
+    },
+    "weapon5-1": {
+      "name": "Costa Colorida",
+      "skill_name": "Verano abrasador",
+      "description": "Aumenta el daño de Bendición un 24.2%/24.2%/31.5%/31.5%/38.8%/38.8%/46.1%. Mientras Fiebre de Verano está activa, aumenta el daño crítico un 26.0%/34.0%/34.0%/42.0%/42.0%/50.0%/50.0%. Si usa Surf y Brillo en ese estado, el daño de la habilidad aumenta un 34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0% y obtiene 1 acumulación de Luz del sol. Al usar una habilidad o un HIGHLIGHT, consume 1 acumulación para aumentar el daño en la misma cantidad. Los aumentos de Fiebre de Verano y Luz del sol no se acumulan aunque se activen al mismo tiempo."
+    }
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de todos los aliados de Bendición."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el multiplicador de daño de Bendición de los aliados de ese elemento."
+        },
+        {
+          "desc": "Reduce el daño de Bendición que reciben los aliados de ese elemento."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Marea creciente",
+        "desc": "Tras usar Surf y Brillo, aumenta permanentemente su Ataque un 20.0%/30.0%/40.0% y su daño crítico un 22.5%/33.8%/45.0%. Se acumula hasta 2 veces."
+      },
+      {
+        "name": "Sol abrasador",
+        "desc": "Cuando Motoha usa una habilidad de Persona que consume PS, su daño de habilidad aumenta un 25.0%/37.5%/50.0% más un 6% por nivel de Conciencia. Mientras Fiebre de Verano está activa, su multiplicador de daño final aumenta un 10.0%/15.0%/20.0% más un 2.5% por nivel de Conciencia, y su daño aumenta un 22.5%/33.8%/45.0% más un 5% por nivel de Conciencia."
+      }
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Sus curaciones y acumulaciones de Bendición ayudan a que la tercera habilidad de Motoha vuelva a estar disponible."
+      },
+      {
+        "comment": "Las curaciones repetidas de Bendición y de los fuegos artificiales ayudan a que Motoha evite la recarga de su tercera habilidad."
+      }
+    ]
+  },
+  "ritual": {
+    "r0_detail": "Al recibir curación, el daño aumenta en un 25% durante 2 turnos. Tras recibir curación un total de 5 veces, obtiene Corazón Tropical (la curación recibida de Bendición  cuenta una vez por turno).\nAl usar Surf y Brillo mientras Corazón Tropical está activo, consume Corazón Tropical para eliminar el tiempo de enfriamiento de Surf y Brillo. Después, hay un tiempo de enfriamiento de 1 turno antes de poder obtener Corazón Tropical de nuevo.\nCuando Motoha Tropical consume PS para usar una habilidad, no será derrotada.",
+    "r1_detail": "Cuando Fiebre de Verano está activa, aumenta la probabilidad crítica en un 10% y el daño crítico en un 25%. En el turno de acción de Motoha Tropical, aumenta el contador de curación de Corazón Tropical en 1 y obtiene 1 Bendición.",
+    "r2_detail": "Cuando Motoha Tropical recibe una curación, aumenta el daño crítico en un 20% durante 2 turnos. Se acumula hasta 2 veces. Durante la batalla, aumenta su PS máximo en 1200.",
+    "r3_detail": "Aumenta los niveles de habilidad de Explosión Veraniega y Surf y Brillo en 3.",
+    "r4_detail": "Mejora el HIGHLIGHT. Después de usar un HIGHLIGHT, aumenta el daño del próximo Surf y Brillo en un 80%.",
+    "r5_detail": "Aumenta los niveles de habilidad de Amanecer Azul y Tácticas de Ladrón en 3.",
+    "r6_detail": "Corazón Tropical no se consumirá tras usar Surf y Brillo.\nFiebre de Verano se mejora a Gran Fiesta de Verano. Cuando Gran Fiesta de Verano está activo, el daño adicional de Amanecer Azul se activa 3 veces. Explosión Veraniega recupera un 20% más de los PS máximos de Motoha Tropical. Aumenta el multiplicador de habilidad de Surf y Brillo en un 50%.",
+    "r0": "¡El Verano Comienza Aquí!",
+    "r1": "¡Verano emocionante!",
+    "r2": "¡Mantente Fresco!",
+    "r3": "¡Atrapa la Ola!",
+    "r4": "¡La Diversión Nunca Termina!",
+    "r5": "¡Otro día perfecto!",
+    "r6": "¡Verano Eterno!"
+  }
+}

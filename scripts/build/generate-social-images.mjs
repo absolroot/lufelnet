@@ -155,12 +155,15 @@ export async function generateSocialImages() {
     wordmark,
     JSON.stringify(sharp.versions)
   );
-  const logo = await renderLogo(mark, wordmark);
-  const design = {
-    background: backdrop(),
-    brand: centeredLayer(sharp(logo), 570, 190, HEIGHT / 2),
-    signature: centeredLayer(sharp(logo), 172, 54, 558)
-  };
+  async function makeDesign() {
+    const logo = await renderLogo(mark, wordmark);
+    return {
+      background: backdrop(),
+      brand: centeredLayer(sharp(logo), 570, 190, HEIGHT / 2),
+      signature: centeredLayer(sharp(logo), 172, 54, 558)
+    };
+  }
+  let design;
   const outputPath = path.join(ROOT, OUTPUT_DIR);
   fs.mkdirSync(outputPath, { recursive: true });
   const files = {};
@@ -175,12 +178,16 @@ export async function generateSocialImages() {
     const input = fs.readFileSync(inputPath);
     const fingerprint = hash(recipeHash, source, input);
     const cached = previous[source];
-    if (cached?.fingerprint === fingerprint && fs.existsSync(path.join(ROOT, cached.url))) return cached;
+    if (cached?.fingerprint === fingerprint && /^\/social-preview\/[0-9a-f]{16}\.jpg$/.test(cached.url)) {
+      const filename = path.join(ROOT, cached.url);
+      if (fs.existsSync(filename) && cached.url === `${OUTPUT_DIR}/${hash(fs.readFileSync(filename))}.jpg`) return cached;
+    }
 
-    const image = await renderCard(source, input, design);
+    design ??= makeDesign();
+    const image = await renderCard(source, input, await design);
     const url = `${OUTPUT_DIR}/${hash(image)}.jpg`;
     const filename = path.join(ROOT, url);
-    if (!fs.existsSync(filename)) writeAtomically(filename, image);
+    writeAtomically(filename, image);
     rendered++;
     return { url, width: WIDTH, height: HEIGHT, fingerprint };
   }

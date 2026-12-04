@@ -3,9 +3,9 @@
     var params = new URLSearchParams(window.location.search || '');
     var path = String(window.location.pathname || '/');
     var lowerPath = path.toLowerCase();
-    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn)(\/|$)/);
+    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     var pathLang = pathLangMatch ? pathLangMatch[1] : '';
-    var isCanonicalPath = /^\/(kr|en|jp|cn)\/share\/revelation\/?$/.test(lowerPath);
+    var isCanonicalPath = /^\/(kr|en|jp|cn|es)\/share\/revelation\/?$/.test(lowerPath);
 
     if (isCanonicalPath) {
         window.__SEO_PATH_LANG__ = pathLang;
@@ -15,16 +15,13 @@
         var remainingCanonical = params.toString();
         var canonicalPath = '/' + pathLang + '/share/revelation/';
         if (path !== canonicalPath || before !== remainingCanonical) {
-            history.replaceState(null, '', canonicalPath + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', canonicalPath + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
     }
 })();
 </script>
-{% if page.alternate_urls %}
-{% for alt in page.alternate_urls %}
-<link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
-{% endfor %}
-<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] | default: page.alternate_urls.first[1] }}" />
+{% if page.language == 'es' %}
+<script src="{{ site.baseurl }}/data/es/revelations/revelations.js?h={{ site.data.asset_versions.files['/data/es/revelations/revelations.js'] }}"></script>
 {% endif %}
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/character.css?h={{ site.data.asset_versions.files['/assets/css/character.css'] }}">
 <link rel="stylesheet" href="{{ site.baseurl }}/apps/revelation-setting/revelation-setting.css?h={{ site.data.asset_versions.files['/apps/revelation-setting/revelation-setting.css'] }}">
@@ -33,7 +30,7 @@
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <div class="main-wrapper revelation-setting-page">
     <div class="navigation-path page-entrance-part">
-        <a href="{{ site.baseurl }}/" data-i18n="nav_home">-</a>
+        <a href="{{ site.baseurl }}/{% if page.language == 'es' %}es/{% endif %}" data-i18n="nav_home">-</a>
         <span class="separator">/</span>
         <span class="current-page" data-i18n="nav_current">Share</span>
     </div>
@@ -158,7 +155,6 @@
 </div>
 
 <script defer src="{{ site.baseurl }}/assets/js/capture-library.js?h={{ site.data.asset_versions.files['/assets/js/capture-library.js'] }}"></script>
-<script src="{{ site.baseurl }}/assets/js/share/share-hub.js?h={{ site.data.asset_versions.files['/assets/js/share/share-hub.js'] }}"></script>
 <script src="{{ site.baseurl }}/apps/revelation-setting/js/revelation-setting-modified-store.js?h={{ site.data.asset_versions.files['/apps/revelation-setting/js/revelation-setting-modified-store.js'] }}"></script>
 <script src="{{ site.baseurl }}/apps/revelation-setting/js/revelation-setting-storage-utils.js?h={{ site.data.asset_versions.files['/apps/revelation-setting/js/revelation-setting-storage-utils.js'] }}"></script>
 <script src="{{ site.baseurl }}/apps/revelation-setting/js/revelation-setting-global-presets.js?h={{ site.data.asset_versions.files['/apps/revelation-setting/js/revelation-setting-global-presets.js'] }}"></script>

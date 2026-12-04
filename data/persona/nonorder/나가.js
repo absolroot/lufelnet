@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["나가"] = {
+  "es_detail_ready": true,
   "id": "199",
   "key": "나가",
   "name": "나가",
   "name_en": "Naga",
+  "name_es": "Naga",
   "name_jp": "ナーガ",
   "grade": "3",
   "star": "3",
@@ -24,9 +26,11 @@ window.personaFiles["나가"] = {
     {
       "name": "천뢰의 징계",
       "name_en": "Thunder's Judgment",
+      "name_es": "Juicio del trueno",
       "name_jp": "天雷の裁き",
       "desc": "크리티컬 확률이 5.2% 증가한다. 전격 속성 대미지를 줄 때 크리티컬 효과가 37.5% 증가한다.",
       "desc_en": "Increase critical rate by 5.2%. When dealing Electric damage, increase critical damage by 37.5%.",
+      "desc_es": "Aumenta la probabilidad de crítico un 5.2%. Al infligir daño eléctrico, aumenta el daño crítico un 37.5%.",
       "desc_jp": "クリティカル率が５.２%上昇する。電撃属性ダメージを与えた時、クリティカルダメージが３７.５%上昇する。",
       "name_cn": "天雷的惩戒",
       "desc_cn": "暴击率提升5.2%。造成电击属性伤害时，暴击效果提升37.5%。"
@@ -34,9 +38,11 @@ window.personaFiles["나가"] = {
     {
       "name": "천뢰의 징계Ⅰ",
       "name_en": "Thunder's Judgment I",
+      "name_es": "Juicio del trueno I",
       "name_jp": "天雷の裁きⅠ",
       "desc": "크리티컬 확률이 5.2% 증가한다. 전격 속성 대미지를 줄 때 크리티컬 효과가 43% 증가한다.",
       "desc_en": "Increase critical rate by 5.2%. When dealing Electric damage, increase critical damage by 43%.",
+      "desc_es": "Aumenta la probabilidad de crítico un 5.2%. Al infligir daño eléctrico, aumenta el daño crítico un 43%.",
       "desc_jp": "クリティカル率が５.２%上昇する。電撃属性ダメージを与えた時、クリティカルダメージが４３%上昇する。",
       "name_cn": "天雷的惩戒Ⅰ",
       "desc_cn": "暴击率提升5.2%。造成电击属性伤害时，暴击效果提升43%。"
@@ -46,9 +52,11 @@ window.personaFiles["나가"] = {
     {
       "name": "지온가",
       "name_en": "Zionga",
+      "name_es": "Zionga",
       "name_jp": "ジオンガ",
       "desc": "1명의 적에게 공격력 114.0/119.7/125.4%의 전격 속성 대미지를 주고, 63.3/66.5/69.6%의 기본 확률로 적을 2턴 동안 감전 상태에 빠뜨린다.",
       "desc_en": "Deal Electric damage to 1 foe equal to 114.0/119.7/125.4% of Attack. 63.3/66.5/69.6% chance to inflict Shock for 2 turns.",
+      "desc_es": "Inflige a un enemigo daño eléctrico equivalente al 114.0/119.7/125.4% del Ataque. Tiene un 63.3/66.5/69.6% de probabilidad de aplicar Electrocución durante 2 turnos.",
       "desc_jp": "敵単体に攻撃力114.0/119.7/125.4%の電撃属性ダメージを与える。63.3/66.5/69.6%の確率で敵を２ターンの間、感電状態にする。",
       "cost": "SP 20",
       "level": "6/7/8",
@@ -59,9 +67,11 @@ window.personaFiles["나가"] = {
     {
       "name": "전격 강화Ⅱ",
       "name_en": "Elec Boost II",
+      "name_es": "Aumento Eléctrico II",
       "name_jp": "電撃ブースタⅡ",
       "desc": "전격 속성 대미지가 6.7% 증가한다.",
       "desc_en": "Increase Electric damage by 6.7%.",
+      "desc_es": "Aumenta el daño eléctrico un 6.7%.",
       "desc_jp": "電撃属性の与ダメージが６.７%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -72,9 +82,11 @@ window.personaFiles["나가"] = {
     {
       "name": "이연아",
       "name_en": "Double Fangs",
+      "name_es": "Colmillos dobles",
       "name_jp": "二連牙",
       "desc": "1명의 적에게 공격력 58.2/61.1/64.0%의 물리 속성 대미지를 2회 준다.",
       "desc_en": "Deal Physical damage to 1 foe equal to 58.2/61.1/64.0% of Attack (2 hits).",
+      "desc_es": "Inflige a un enemigo daño físico equivalente al 58.2/61.1/64.0% del Ataque en 2 golpes.",
       "desc_jp": "敵単体に攻撃力58.2/61.1/64.0%の物理属性ダメージを２回与える。",
       "cost": "체력 6.0%",
       "level": "6/7/8",
@@ -85,9 +97,11 @@ window.personaFiles["나가"] = {
     {
       "name": "마하라쿠카 오토Ⅱ",
       "name_en": "Auto-Maraku II",
+      "name_es": "Auto-Maraku II",
       "name_jp": "マハラクカオートⅡ",
       "desc": "전투 시작 시 전원의 방어력이 9.1% 증가하며, 이 효과는 2턴 동안 또는 페르소나를 전환할 때까지 지속된다.",
       "desc_en": "At the start of battle, increase party's Defense by 9.1% for 2 turns or until user changes Personas.",
+      "desc_es": "Al comenzar el combate, aumenta la Defensa de todo el equipo un 9.1% durante 2 turnos o hasta que el usuario cambie de Persona.",
       "desc_jp": "戦闘開始時、２ターンもしくはペルソナを切り替えるまでの間、味方全体の防御力が９.１%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -99,9 +113,11 @@ window.personaFiles["나가"] = {
   "uniqueSkill": {
     "name": "마하지온가",
     "name_en": "Mazionga",
+    "name_es": "Mazionga",
     "name_jp": "マハジオンガ",
     "desc": "모든 적에게 공격력 57.0/59.8/62.7%의 전격 속성 대미지를 주고, 31.7/33.3/34.9%의 기본 확률로 적을 2턴 동안 감전 상태에 빠뜨린다.",
     "desc_en": "Deal Electric damage to all foes equal to 57.0/59.8/62.7% of Attack. 31.7/33.3/34.9% chance to inflict Shock for 2 turns.",
+    "desc_es": "Inflige a todos los enemigos daño eléctrico equivalente al 57.0/59.8/62.7% del Ataque. Tiene un 31.7/33.3/34.9% de probabilidad de aplicar Electrocución durante 2 turnos.",
     "desc_jp": "敵全体に攻撃力57.0/59.8/62.7%の電撃属性ダメージを与える。31.7/33.3/34.9%の確率で敵を２ターンの間、感電状態にする。",
     "priority": 0,
     "icon": "Default",
@@ -112,9 +128,11 @@ window.personaFiles["나가"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "모든 적에게 공격력 180.0%/192.6%/205.2%의 전격 속성 대미지를 준다.",
     "desc_en": "Deal Electric damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
+    "desc_es": "Inflige a todos los enemigos daño eléctrico equivalente al 180.0%/192.6%/205.2% del Ataque.",
     "desc_jp": "敵全体に攻撃力180.0%/192.6%/205.2%の電撃属性ダメージを与える。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

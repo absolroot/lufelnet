@@ -5,6 +5,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -16,6 +17,10 @@
         "en": {
           "description": "Lufelnet is an unofficial information site for Persona 5: The Phantom X players. Check site introduction and contact information.",
           "title": "About| Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Conoce LufelNet, una web de guías de Persona 5: The Phantom X, consulta los créditos y ponte en contacto con el proyecto.",
+          "title": "Acerca de LufelNet | Persona 5: The Phantom X"
         },
         "jp": {
           "description": "Lufelnetはペルソナ5 ザ・ファントム Xプレイヤーのための非公式情報サイトです。サイト紹介とお問い合わせ情報をご確認ください。",
@@ -43,6 +48,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -54,6 +60,10 @@
         "en": {
           "description": "Persona 5: The Phantom X - Trial of the Astrolabe Information",
           "title": "Trial of the Astrolabe | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Explora el mapa del Astrolabio y consulta los enemigos, los efectos y las recompensas de cada nodo.",
+          "title": "Prueba del Astrolabio | LufelNet Persona 5: The Phantom X"
         },
         "jp": {
           "description": "ペルソナ5・ザ・ファントムX - アストロラーベの試練 情報",
@@ -81,6 +91,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -96,6 +107,12 @@
           "list_description": "Character development guide for Persona 5: The Phantom X. Check recommended setup, skills, awareness, and exclusive weapon info.",
           "list_title": "Character Build Guide | Lufelnet Persona 5: The Phantom X",
           "title": "{name} Build Guide | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Consulta las habilidades, el arma exclusiva, las cartas de revelación y las rotaciones recomendadas para {name} en Persona 5: The Phantom X.",
+          "list_description": "Busca personajes de Persona 5: The Phantom X por elemento, rol o rareza y consulta sus habilidades, equipos recomendados y rotaciones.",
+          "list_title": "Guías de personajes | LufelNet · Persona 5: The Phantom X",
+          "title": "{name} · Guía de personaje | LufelNet · Persona 5: The Phantom X"
         },
         "jp": {
           "description": "P5X {name}の育成ガイド。推奨セッティング、スキル、啓示、専用武器情報。",
@@ -128,6 +145,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -139,6 +157,10 @@
         "en": {
           "description": "Persona 5: The Phantom X Critical Rate Calculator",
           "title": "Critical Rate Calc. | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Combina los efectos que aumentan la probabilidad de crítico de un personaje y calcula cuánto le falta para alcanzar su objetivo.",
+          "title": "Calculadora de probabilidad de crítico | Lufelnet Persona 5: The Phantom X"
         },
         "jp": {
           "description": "ペルソナ5 ザ・ファントム X クリ率計算機",
@@ -166,6 +188,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -177,6 +200,10 @@
         "en": {
           "description": "Persona 5: The Phantom X Defense Reduction Calculator",
           "title": "Defense Reduction Calc. | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Calcula el coeficiente final de Defensa y el daño resultante a partir de la Defensa del jefe, la perforación y la reducción de Defensa.",
+          "title": "Calculadora de reducción de Defensa | Lufelnet Persona 5: The Phantom X"
         },
         "jp": {
           "description": "ペルソナ5 ザ・ファントム X 防御力減少計算機",
@@ -204,6 +231,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -215,6 +243,10 @@
         "en": {
           "description": "P5X Gallery. Click a thumbnail to view original image in a modal.",
           "title": "Gallery | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Explora las ilustraciones y los ataques combinados de Persona 5: The Phantom X. Selecciona un personaje para ver sus imágenes.",
+          "title": "Galería de P5X | LufelNet"
         },
         "jp": {
           "description": "P5X ギャラリー。サムネイルをクリックして原寸画像を表示します。",
@@ -242,6 +274,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -253,6 +286,10 @@
         "en": {
           "description": "Persona 5: The Phantom X Strategy Guides",
           "title": "Articles | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Guías de estrategia de Persona 5: The Phantom X",
+          "title": "Artículos | LufelNet · Persona 5: The Phantom X"
         },
         "jp": {
           "description": "ペルソナ5 ザ・ファントムX 攻略ガイド",
@@ -281,6 +318,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -292,6 +330,10 @@
         "en": {
           "description": "Comprehensive guide for P5X. Wiki, Characters, Personas, skills, and strategy guides all in one place.",
           "title": "Lufelnet |  Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Consulta guías de personajes, Personas y revelaciones de P5X. Prepara tu equipo, planifica contratos y descubre las tácticas de la comunidad.",
+          "title": "LufelNet | Guías de Persona 5: The Phantom X"
         },
         "jp": {
           "description": "P5Xの総合攻略サイト。怪盗、ペルソナ、スキル、戦略ガイドを一箇所で確認できます。",
@@ -319,6 +361,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -330,6 +373,10 @@
         "en": {
           "description": "Compare top party scores by release version in Persona 5: The Phantom X.",
           "title": "Score Inflation | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Compara las mejores puntuaciones de equipo registradas al estrenarse cada personaje.",
+          "title": "Evolución de las puntuaciones por versión | LufelNet Persona 5: The Phantom X"
         },
         "jp": {
           "description": "Persona 5: The Phantom X のキャラクター実装時点における最高パーティスコアをバージョン別に比較します。",
@@ -395,6 +442,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -417,6 +465,16 @@
           "list": {
             "description": "Explore all P5X Palaces and Mementos.",
             "title": "P5X Maps | Lufelnet Persona 5: The Phantom X"
+          }
+        },
+        "es": {
+          "detail": {
+            "description": "Explora el mapa de {path} en Persona 5: The Phantom X.",
+            "title": "{path} | Mapas de P5X | LufelNet"
+          },
+          "list": {
+            "description": "Explora los palacios y Mementos, consulta las afinidades de los enemigos y marca los objetos que ya has recogido.",
+            "title": "Mapas de P5X | LufelNet"
           }
         },
         "jp": {
@@ -462,6 +520,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -473,6 +532,10 @@
         "en": {
           "description": "Persona 5: The Phantom X character progression material calculator (level/weapon/skill/mindscape)",
           "title": "Progression Calculator | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Calcula los materiales necesarios para mejorar a tus personajes, sus armas, habilidades y Mindscape.",
+          "title": "Calculadora de materiales de mejora | LufelNet Persona 5: The Phantom X"
         },
         "jp": {
           "description": "ペルソナ5 ザ・ファントムX キャラクター育成素材計算機（レベル／武器／スキル／イメジャリー）",
@@ -500,6 +563,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -511,6 +575,10 @@
         "en": {
           "description": "The page you requested may have moved or no longer exists.",
           "title": "404 | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Es posible que la dirección haya cambiado o que la página ya no exista.",
+          "title": "404 · Página no encontrada | LufelNet"
         },
         "jp": {
           "description": "お探しのページは移動または削除された可能性があります。",
@@ -571,6 +639,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -586,6 +655,12 @@
           "list_description": "Persona Tiers, Skills, and Talent for Persona 5: The Phantom X.",
           "list_title": "Personas Build & Guide | Lufelnet Persona 5: The Phantom X",
           "title": "Persona {name} | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Consulta las habilidades de {name}, sus efectos y cómo obtener esta Persona en Persona 5: The Phantom X.",
+          "list_description": "Busca las Personas de Wonder por nombre, elemento, rol, rareza o rango y consulta sus habilidades.",
+          "list_title": "Compendio de Personas | LufelNet · Persona 5: The Phantom X",
+          "title": "{name} · Habilidades y fusión | LufelNet · Persona 5: The Phantom X"
         },
         "jp": {
           "description": "{name} 情報とスキル | ペルソナ5 ザ・ファントム X",
@@ -619,6 +694,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -630,6 +706,10 @@
         "en": {
           "description": "Pull planning simulator for Persona 5 The Phantom X. Calculate required resources and plan your pulls for upcoming character releases.",
           "title": "Pull Planner | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Calcula las Meta Gemas, boletos y milimonedas que necesitas para los próximos personajes y armas de P5X. Compara las fechas previstas, las garantías y los recursos que te quedarán.",
+          "title": "Planificador de contratos | Lufelnet Persona 5: The Phantom X"
         },
         "jp": {
           "description": "ペルソナ5 ザ・ファントム Xのガチャ計画シミュレーター。今後のキャラクターリリースに合わせて必要な資源を計算し、ガチャ計画を立てることができます。",
@@ -657,6 +737,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -687,6 +768,20 @@
           "individual": {
             "description": "P5X Gacha Pull Tracker",
             "title": "Pull Tracker | Lufelnet Persona 5: The Phantom X"
+          }
+        },
+        "es": {
+          "global": {
+            "description": "Consulta las estadísticas de contratos que comparten los jugadores de P5X y su evolución diaria.",
+            "title": "Estadísticas globales de contratos | Persona 5: The Phantom X"
+          },
+          "guide": {
+            "description": "Consulta las opciones para añadir tu historial de contratos y conservar una copia.",
+            "title": "Cómo importar tu historial de contratos"
+          },
+          "individual": {
+            "description": "Analiza tus tiradas y revisa el progreso de las garantías en P5X.",
+            "title": "Registro de contratos | Persona 5: The Phantom X"
           }
         },
         "jp": {
@@ -739,6 +834,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -750,6 +846,10 @@
         "en": {
           "description": "Revelation information for Persona 5: The Phantom X. Check set effects and additional effects.",
           "title": "Revelations Card Guide | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Consulta los efectos de los conjuntos de cartas de revelación, sus atributos y los personajes que los utilizan en Persona 5: The Phantom X.",
+          "title": "Cartas de revelación | LufelNet · Persona 5: The Phantom X"
         },
         "jp": {
           "description": "ペルソナ5 ザ・ファントム Xの啓示情報。セット効果と追加効果をご確認ください。",
@@ -777,6 +877,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -788,6 +889,10 @@
         "en": {
           "description": "Set your character revelation build and generate a share image.",
           "title": "Revelation Share | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Configura las cartas de revelación de un personaje de Persona 5: The Phantom X, consulta sus atributos y comparte el resultado como imagen o enlace.",
+          "title": "Compartir revelaciones | LufelNet · Persona 5: The Phantom X"
         },
         "jp": {
           "description": "キャラクター別の啓示設定を入力し、共有画像を生成できます。",
@@ -815,6 +920,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -826,6 +932,10 @@
         "en": {
           "description": "Release schedule for Persona 5 The Phantom X characters. Track upcoming character releases, current banners, and patch history.",
           "title": "Release Schedule | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Consulta los lanzamientos de personajes, los contratos actuales y las fechas previstas de Persona 5: The Phantom X en EN/JP y el Sudeste Asiático.",
+          "title": "Calendario de lanzamientos de P5X | LufelNet"
         },
         "jp": {
           "description": "ペルソナ5 ザ・ファントム Xキャラクターリリーススケジュール。今後のキャラクターリリース、現在のバナー、パッチ履歴を追跡できます。",
@@ -853,6 +963,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -864,6 +975,10 @@
         "en": {
           "description": "Plan your anniversary reroll target and selector ticket priorities for new accounts in one place.",
           "title": "2nd Anniversary Starter Picker Guide - Persona 5: The Phantom X Lufelnet"
+        },
+        "es": {
+          "description": "Consulta qué personajes elegir con cada boleto, a quién priorizar en los primeros contratos y qué opciones tienes si acabas de empezar.",
+          "title": "Guía de selección del segundo aniversario | LufelNet"
         },
         "jp": {
           "description": "2周年から始めるプレイヤー向けに、リセマラ目標と交換券の優先順位を1ページで整理したガイド。",
@@ -891,6 +1006,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -902,6 +1018,10 @@
         "en": {
           "description": "Jump between Character Share and Revelation Share from one hub.",
           "title": "Share | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Comparte tu colección de personajes y tus cartas de revelación de Persona 5: The Phantom X.",
+          "title": "Compartir personajes y revelaciones | LufelNet"
         },
         "jp": {
           "description": "キャラ共有と啓示共有へすばやく移動できます。",
@@ -929,6 +1049,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -940,6 +1061,10 @@
         "en": {
           "description": "Share your character ownership, awareness, level, and exclusive weapon progress in one board.",
           "title": "Roster Share | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Crea una imagen de tu colección de personajes de Persona 5: The Phantom X con sus niveles, grados de conciencia y armas exclusivas, o compártela mediante un enlace.",
+          "title": "Comparte tu plantilla de P5X | LufelNet"
         },
         "jp": {
           "description": "キャラの所持状況、意識、専用武器段階を1枚のボードでまとめて共有します。",
@@ -967,6 +1092,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -982,6 +1108,12 @@
           "list_description": "P5X synergy guide | Affinity, Choices, Gifts",
           "list_title": "P5X Synergy | Lufelnet Persona 5: The Phantom X",
           "title": "{name} Synergy guide | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Consulta los regalos, las respuestas y las recompensas de la sinergia de {name} en Persona 5: The Phantom X.",
+          "list_description": "Descubre las respuestas, los regalos preferidos y los requisitos de cada rango de sinergia en Persona 5: The Phantom X.",
+          "list_title": "Sinergias | LufelNet P5X",
+          "title": "Sinergia de {name} | LufelNet P5X"
         },
         "jp": {
           "description": "P5X {name} シナジーガイド | 好感度、選択肢、贈り物",
@@ -1014,6 +1146,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -1052,6 +1185,24 @@
           "upload": {
             "description": "Upload your tactics for Persona 5: The Phantom X.",
             "title": "Upload Tactic | Lufelnet Persona 5: The Phantom X"
+          }
+        },
+        "es": {
+          "maker": {
+            "description": "Organiza tu equipo y planifica sus acciones turno a turno.",
+            "title": "Editor de tácticas | LufelNet"
+          },
+          "share": {
+            "description": "Consulta las tácticas que ha compartido la comunidad.",
+            "title": "Tácticas compartidas | LufelNet"
+          },
+          "tactics": {
+            "description": "Busca tácticas compartidas por la comunidad y filtra por personaje, servidor o tipo de combate.",
+            "title": "Biblioteca de tácticas | LufelNet"
+          },
+          "upload": {
+            "description": "Comparte tu táctica con la comunidad a partir de un archivo exportado desde el editor.",
+            "title": "Publicar una táctica | LufelNet"
           }
         },
         "jp": {
@@ -1113,6 +1264,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -1124,6 +1276,10 @@
         "en": {
           "description": "Persona 5: The Phantom X Tactic Maker. Set up your party and skill order to share.",
           "title": "Tactic Maker | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Elige tu equipo, configura a Wonder y planifica las acciones de cada turno en Persona 5: The Phantom X.",
+          "title": "Editor de tácticas | LufelNet"
         },
         "jp": {
           "description": "ペルソナ5 ザ・ファントム X タクティクスメーカー。パーティとスキルの順序を設定して共有しましょう。",
@@ -1190,6 +1346,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -1201,6 +1358,10 @@
         "en": {
           "description": "Upload your tactics for Persona 5: The Phantom X.",
           "title": "Upload Tactic | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Comparte tu táctica con la comunidad a partir de un archivo exportado desde el editor.",
+          "title": "Publicar una táctica | LufelNet"
         },
         "jp": {
           "description": "ペルソナ5 ザ・ファントム X のタクティックをアップロードしてください。",
@@ -1228,6 +1389,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -1239,6 +1401,10 @@
         "en": {
           "description": "Browse tactics for Persona 5: The Phantom X.",
           "title": "Tactic Library | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Busca tácticas compartidas por la comunidad y filtra por personaje, servidor o tipo de combate.",
+          "title": "Biblioteca de tácticas | LufelNet"
         },
         "jp": {
           "description": "ペルソナ5 ザ・ファントム X のタクティックを確認できます。",
@@ -1267,6 +1433,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -1282,6 +1449,12 @@
           "maker_description": "Create your own P5X character tier list by position.",
           "maker_title": "Tier Maker | Lufelnet Persona 5: The Phantom X",
           "title": "Tier List | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Consulta la clasificación de personajes de P5X por rol y los criterios de cada nivel.",
+          "maker_description": "Crea y comparte tu propia clasificación de personajes de Persona 5: The Phantom X.",
+          "maker_title": "Creador de clasificaciones | LufelNet P5X",
+          "title": "Clasificación de personajes | LufelNet P5X"
         },
         "jp": {
           "description": "P5X怪盗のポジション別ティアリストを確認してください。",
@@ -1317,6 +1490,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -1328,6 +1502,10 @@
         "en": {
           "description": "Plan your 2.5th-anniversary reroll target and selector ticket priorities for new accounts in one place.",
           "title": "2.5th Anniversary Starter Picker Guide - Persona 5: The Phantom X Lufelnet"
+        },
+        "es": {
+          "description": "Consulta qué personajes elegir con cada boleto, a quién priorizar en los primeros contratos y qué opciones tienes si acabas de empezar.",
+          "title": "Guía de selección del aniversario de los dos años y medio | LufelNet"
         },
         "jp": {
           "description": "2.5周年から始めるプレイヤー向けに、リセマラ目標と交換券の優先順位を1ページで整理したガイド。",
@@ -1355,6 +1533,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -1370,6 +1549,12 @@
           "list_description": "Persona 5: The Phantom X Velvet Trial stage conditions and boss information",
           "list_title": "Velvet Trial | Lufelnet Persona 5: The Phantom X",
           "title": "{name} | Velvet Trial | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Consulta los enemigos, las debilidades, las condiciones de combate y las puntuaciones de {name} en Persona 5: The Phantom X.",
+          "list_description": "Explora las fases de las Pruebas de Terciopelo de P5X, sus objetivos de puntuación y las recomendaciones para formar tu equipo.",
+          "list_title": "Pruebas de Terciopelo | LufelNet · Persona 5: The Phantom X",
+          "title": "{name} | Pruebas de Terciopelo · LufelNet"
         },
         "jp": {
           "description": "{name} | ペルソナ5 The Phantom X ベルベット試練のステージ条件とボス情報",
@@ -1405,6 +1590,7 @@
       "langs": [
         "cn",
         "en",
+        "es",
         "jp",
         "kr"
       ],
@@ -1420,6 +1606,12 @@
           "list_description": "Wonder weapon information for Persona 5: The Phantom X. See source, effect, and characters.",
           "list_title": "Wonder Daggers | Lufelnet Persona 5: The Phantom X",
           "title": "{name} Wonder Daggers | Lufelnet Persona 5: The Phantom X"
+        },
+        "es": {
+          "description": "Consulta los efectos, los fragmentos y los niveles de mejora de {name} en Persona 5: The Phantom X.",
+          "list_description": "Consulta los efectos, los materiales y las mejoras de las armas exclusivas de Wonder.",
+          "list_title": "Dagas de Wonder | LufelNet Persona 5: The Phantom X",
+          "title": "{name} · Dagas de Wonder | LufelNet"
         },
         "jp": {
           "description": "P5Xのワンダー武器「{name}」情報。入手方法・効果・使用キャラを確認。",
@@ -1449,10 +1641,11 @@
       "type": "template"
     }
   },
-  "generatedAt": "2026-11-19T04:09:19.647Z",
+  "generatedAt": "2026-12-04T05:08:23.596Z",
   "localeMap": {
     "cn": "zh_CN",
     "en": "en_US",
+    "es": "es_ES",
     "jp": "ja_JP",
     "kr": "ko_KR"
   },

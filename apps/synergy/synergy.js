@@ -15,6 +15,15 @@
     // 필터 변수는 synergy_search.js로 이동
     let hasKrFallback = false; // 한국어 폴백 사용 여부
 
+    function escapeHtml(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     function isKrLikeLanguage(lang) {
         try {
             if (typeof window.isKrLikeLanguage === 'function') {
@@ -29,14 +38,16 @@
 
     // 현재 언어 감지 (전역으로 노출 - synergy_search.js에서 사용)
     function getCurrentLanguage() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'es';
         if (typeof LanguageRouter !== 'undefined' && LanguageRouter && typeof LanguageRouter.getCurrentLanguage === 'function') {
             const routedLang = LanguageRouter.getCurrentLanguage();
-            if (['kr', 'en', 'jp', 'cn'].includes(routedLang)) {
+            if (['kr', 'en', 'jp', 'cn', 'es'].includes(routedLang)) {
                 return routedLang;
             }
         }
 
         const pathname = String(window.location.pathname || '').toLowerCase();
+        if (pathname.startsWith('/es/')) return 'es';
         if (pathname.startsWith('/en/')) return 'en';
         if (pathname.startsWith('/jp/')) return 'jp';
         if (pathname.startsWith('/cn/')) return 'cn';
@@ -45,12 +56,12 @@
 
         const urlParams = new URLSearchParams(window.location.search);
         const urlLang = urlParams.get('lang');
-        if (urlLang && ['kr', 'en', 'jp', 'cn'].includes(urlLang)) {
+        if (urlLang && ['kr', 'en', 'jp', 'cn', 'es'].includes(urlLang)) {
             return urlLang;
         }
         try {
             const savedLang = localStorage.getItem('preferredLanguage');
-            if (savedLang && ['kr', 'en', 'jp', 'cn'].includes(savedLang)) {
+            if (savedLang && ['kr', 'en', 'jp', 'cn', 'es'].includes(savedLang)) {
                 return savedLang;
             }
         } catch (e) { }
@@ -70,11 +81,9 @@
     }
 
     function getCharacterCodeName(characterName) {
-        if (characterName === '메로페') return 'merope';
-
         const characterInfo = window.characterData && window.characterData[characterName];
         const synergyInfo = characterList[characterName];
-        return slugifyCharacterCode(characterInfo?.codename || synergyInfo?.name_en);
+        return slugifyCharacterCode(synergyInfo?.slug || characterInfo?.codename || synergyInfo?.name_en);
     }
 
     /* === CONSTANTS === */
@@ -178,7 +187,7 @@
 
     function getI18nValuesAllLanguages(key, fallback = []) {
         const values = new Set();
-        const langs = ['kr', 'en', 'jp', 'cn'];
+        const langs = ['kr', 'en', 'jp', 'cn', 'es'];
 
         langs.forEach(lang => {
             const value = getTranslationByLang(lang, key);
@@ -239,6 +248,7 @@
     }
 
     function getTimeLabel(timeValue) {
+        if (currentLanguage === 'es' && timeValue === 'None') return getI18nText('labelNone');
         const normalized = normalizeTimeValue(timeValue);
         const key = TIME_FILTER_KEY_BY_CANONICAL[normalized];
         if (!key) return timeValue;
@@ -280,14 +290,20 @@
     // function translateUI() { ... } - Removed
 
 
+    function synergyFileUrl(file) {
+        const hash = window.synergyAssetHashes?.[file];
+        return BASE_URL + '/apps/synergy/friends/' + file.split('/').map(encodeURIComponent).join('/') +
+            (hash ? '?h=' + hash : '');
+    }
+
     // friend_num.json 로드
     async function loadCharacterList() {
         try {
-            const response = await fetch(`${BASE_URL}/apps/synergy/friends/friend_num.json?v=${APP_VERSION}`);
+            const response = await fetch(synergyFileUrl('friend_num.json'));
             if (!response.ok) throw new Error('Failed to load character list');
             characterList = await response.json();
             try {
-                const cyberResponse = await fetch(`${BASE_URL}/apps/synergy/friends/cyber_freind_num.json?v=${APP_VERSION}`);
+                const cyberResponse = await fetch(synergyFileUrl('cyber_freind_num.json'));
                 if (cyberResponse.ok) {
                     const cyberCharacterList = await cyberResponse.json();
                     Object.entries(cyberCharacterList).forEach(([name, value]) => {
@@ -312,7 +328,7 @@
     // map_name.json 로드
     async function loadMapNameTranslations() {
         try {
-            const response = await fetch(`${BASE_URL}/apps/synergy/friends/map_name.json?v=${APP_VERSION}`);
+            const response = await fetch(synergyFileUrl('map_name.json'));
             if (!response.ok) throw new Error('Failed to load map name translations');
             mapNameTranslations = await response.json();
             return true;
@@ -403,7 +419,11 @@
     const filesByLocale = new Map();
     function readSynergyFile(name, locale, priority = 'auto') {
         if (!window.synergyTabLocales[locale]?.[name]) return Promise.resolve(null);
-        const path = BASE_URL + '/apps/synergy/friends/' + locale + '/' + encodeURIComponent(name) + '.json?v=' + APP_VERSION;
+        return readSynergyAsset(locale + '/' + name + '.json', priority);
+    }
+
+    function readSynergyAsset(file, priority) {
+        const path = synergyFileUrl(file);
         if (!filesByLocale.has(path)) {
             const request = fetch(path, { priority }).then(async response => {
                 if (response.status === 404) {
@@ -426,12 +446,20 @@
     async function readCharacterDetail(name, lang, priority) {
         const fallback = characterList[name]?.cybercoop ? 'cn' : 'kr';
         const local = await readSynergyFile(name, lang, priority);
-        const secondary = lang !== fallback ? await readSynergyFile(name, fallback, priority) : null;
-        const data = local || secondary;
+        const secondary = lang !== fallback && (lang !== 'es' || !local) ? await readSynergyFile(name, fallback, priority) : null;
+        let data = local || secondary;
+        if (lang === 'es' && local?.krCnGiftIds?.length) {
+            const gifts = await readSynergyAsset('gifts-es.json', priority);
+            const regionalGifts = local.krCnGiftIds.map(id => {
+                if (!gifts?.[id]) throw new Error('Unknown KR/CN gift: ' + id);
+                return { ...gifts[id], region: 'kr-cn' };
+            });
+            data = { ...local, item: [...local.item, ...regionalGifts] };
+        }
         if (!data) throw new Error('Missing synergy detail: ' + name);
         if (local && secondary) {
-            if (!hasMapName(local)) mergeMapNames(local, secondary);
-            mergeKrFallbackDialogs(local, secondary, lang);
+            mergeMapNames(local, secondary, lang);
+            if (lang !== 'es') mergeKrFallbackDialogs(local, secondary);
         }
         normalizeCybercoopData(data);
         return { data, usedFallback: !local };
@@ -445,7 +473,6 @@
         }
     }
 
-    // item에 mapName이 있는지 확인
     function normalizeCybercoopData(data) {
         if (!data || !Array.isArray(data.special_award)) return;
 
@@ -463,25 +490,32 @@
         }).filter((award) => award && (award.name || award.description || award.icon));
     }
 
-    function hasMapName(data) {
-        if (!data || !data.item) return false;
-        return data.item.some(item => item.shop && item.shop.mapName);
+    function shopsOf(item) {
+        if (!item.shop) return [];
+        return Array.isArray(item.shop) ? item.shop : [item.shop];
     }
 
-    // kr 데이터의 mapName을 현재 데이터에 병합
-    function mergeMapNames(data, krData) {
-        if (!data.item || !krData.item) return;
-        data.item.forEach((item, index) => {
-            if (item.shop && krData.item[index] && krData.item[index].shop && krData.item[index].shop.mapName) {
-                if (!item.shop.mapName) {
-                    item.shop.mapName = krData.item[index].shop.mapName;
-                }
+    function mergeMapNames(data, source, lang) {
+        if (!data.item || !source.item) return;
+        const byGift = new Map(source.item.filter(item => item.image).map(item => [item.image, item]));
+        for (const gift of data.item) {
+            const original = byGift.get(gift.image);
+            if (!original) continue;
+            for (const shop of shopsOf(gift)) {
+                if (shop.mapName || shop.isHidden) continue;
+                const locations = new Set(shopsOf(original)
+                    .filter(other => !other.isHidden && other.price === shop.price && other.maxBuy === shop.maxBuy)
+                    .map(other => other.mapName));
+                if (locations.size !== 1) continue;
+                const [location] = locations;
+                const label = mapNameTranslations[location]?.[lang];
+                if (label) shop.mapName = label;
             }
-        });
+        }
     }
 
     // kr 데이터의 dialog를 en/jp 데이터에 병합하고 "(패치 예정)" 추가
-    function mergeKrFallbackDialogs(data, krData, lang) {
+    function mergeKrFallbackDialogs(data, krData) {
         if (!data || !krData) return;
 
         const patchPendingText = getI18nText('patchPendingSuffix');
@@ -696,12 +730,12 @@
             const detail = window.characterData?.[characterName] || {};
             const nameEn = char.name_en || detail.name_en || '';
             const nameJp = char.name_jp || detail.name_jp || '';
-            const preferred = currentLanguage === 'en' ? nameEn : currentLanguage === 'jp' ? nameJp : '';
+            const preferred = currentLanguage === 'es' ? (local?.name || window.LufelSpanishNames?.identity(characterName)?.name) : currentLanguage === 'en' ? nameEn : currentLanguage === 'jp' ? nameJp : '';
             let displayName = preferred || local?.name || characterName;
             const characterTime = (local || window.synergyTabLocales.kr[characterName])?.time;
 
             // 영어일 경우 띄어쓰기 기준 앞 단어만 표시
-            if (currentLanguage === 'en' && displayName.includes(' ')) {
+            if ((currentLanguage === 'en' || currentLanguage === 'es') && displayName.includes(' ')) {
                 displayName = displayName.split(' ')[0];
             }
             // 한국어일 경우 띄어쓰기 기준 뒤 단어만 표시
@@ -724,7 +758,7 @@
             tab.dataset.displayName = displayName;
 
             // 언어 파일 존재 여부 저장 (나중에 사용)
-            tab.dataset.hasLanguageFile = String(isKrLikeLanguage(currentLanguage) || !!local);
+            tab.dataset.hasLanguageFile = String(window.synergySearch.hasLanguageFile(characterName, currentLanguage));
 
             if (index === 0 && wasFirstLoad) {
                 tab.classList.add('active');
@@ -747,7 +781,7 @@
 
             tab.innerHTML = `
                 <div class="character-tab-image-wrapper">
-                    <img src="${imgSrc}" alt="${characterName}" class="character-tab-image" onerror="this.onerror=null; this.style.display='none';">
+                    <img src="${imgSrc}" alt="${escapeHtml(currentLanguage === 'es' ? preferred || local?.name || characterName : characterName)}" class="character-tab-image" onerror="this.onerror=null; this.style.display='none';">
                     ${char.recommend ? `<span class="character-tab-recommend character-tab-recommend-mobile" title="${recommendTitle}">${recommendIconSvg}</span>` : ''}
                 </div>
                 <div class="character-tab-info">
@@ -784,7 +818,8 @@
         const visibleTabs = Array.from(document.querySelectorAll('.character-tab:not([style*="display: none"])'));
         if (visibleTabs.length) {
             const initial = visibleTabs.find(tab => tab.dataset.character === previousSelected) || visibleTabs[0];
-            await selectCharacter(initial.dataset.character, true);
+            const listView = /\/synergy\/?$/.test(location.pathname) && !new URLSearchParams(location.search).has('character');
+            await selectCharacter(initial.dataset.character, true, listView);
         }
     }
 
@@ -821,7 +856,8 @@
                 if (!nameKr.includes(searchQuery) &&
                     !nameEn.includes(searchQuery) &&
                     !nameJp.includes(searchQuery) &&
-                    !displayName.includes(searchQuery)) {
+                    !displayName.includes(searchQuery) &&
+                    !window.LufelSpanishNames?.matches?.(tab.dataset.character, searchQuery)) {
                     shouldShow = false;
                 }
             }
@@ -936,7 +972,10 @@
 
     // 캐릭터 선택 (전역으로 노출)
     async function selectCharacter(characterName, forceLoad = false, skipUrlUpdate = false) {
-        if (!forceLoad && selectedCharacter === characterName) return;
+        if (!forceLoad && selectedCharacter === characterName) {
+            await updateURLAndTitle(characterName, skipUrlUpdate);
+            return;
+        }
 
         selectedCharacter = characterName;
         hasKrFallback = false; // 초기화
@@ -993,6 +1032,7 @@
 
     // URL 파라미터 및 타이틀 업데이트
     async function updateURLAndTitle(characterName, skipUrlUpdate = false) {
+        if (skipUrlUpdate && /\/synergy\/?$/.test(location.pathname)) return;
         // SEO 페이지 생성기와 같은 규칙으로 코드네임/영문 이름 슬러그 사용
         const charCodeName = getCharacterCodeName(characterName);
 
@@ -1009,7 +1049,15 @@
         // 경로 기반 URL 업데이트 (코드네임 사용)
         const langPrefix = currentLanguage === 'kr' ? '/kr' : `/${currentLanguage}`;
         const newPath = `${langPrefix}/synergy/${charCodeName}/`;
-        if (!skipUrlUpdate) window.history.pushState({ character: characterName }, '', newPath);
+        Navigation.syncDetailLanguages('synergy', charCodeName, !!window.synergyTabLocales.es?.[characterName]);
+        if (!skipUrlUpdate) {
+            const url = new URL(window.location.href);
+            url.pathname = newPath;
+            url.searchParams.delete('character');
+            url.searchParams.delete('lang');
+            url.searchParams.delete('v');
+            if (url.href !== window.location.href) window.history.pushState({ character: characterName }, '', url);
+        }
 
         if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
             window.SeoEngine.setContextHint({
@@ -1095,6 +1143,10 @@
     }
 
     // 상세 정보 렌더링
+    function dialogChoiceText(choice) {
+        return choice['content_' + currentLanguage] || choice.content;
+    }
+
     function renderCharacterDetail(characterName, data) {
         const detailContainer = document.getElementById('characterDetail');
         if (!detailContainer) return;
@@ -1128,8 +1180,9 @@
         }
 
         // CN/KR fallback notice
-        const fallbackNoticeText = getI18nText('msgKrFallbackNotice', '');
-        const fallbackNotice = (currentLanguage !== 'kr' && hasKrFallback && fallbackNoticeText) ? `
+        const isSpanishPreview = currentLanguage === 'es' && data.spanishSource === 'kr-cn';
+        const fallbackNoticeText = getI18nText(isSpanishPreview ? 'communityPreviewNotice' : 'msgKrFallbackNotice', '');
+        const fallbackNotice = (currentLanguage !== 'kr' && (hasKrFallback || isSpanishPreview) && fallbackNoticeText) ? `
             <div class="fallback-notice" style="padding: 12px; background: #1e1b1b; border-left: 3px solid #730000; margin-bottom: 20px; user-select: text;">
                 ${fallbackNoticeText}
             </div>
@@ -1140,7 +1193,7 @@
         if (char) {
             // 현재 언어에 맞는 팁 키
             const tipKey = currentLanguage === 'kr' ? 'tip_kr' :
-                currentLanguage === 'en' ? 'tip_en' : 'tip_jp';
+                currentLanguage === 'es' ? 'tip_es' : currentLanguage === 'en' ? 'tip_en' : 'tip_jp';
             const tip = char[tipKey];
             if (tip) {
                 // \n과 줄 맨 앞 -를 리스트로 변환
@@ -1175,12 +1228,15 @@
             }
         }
 
+        const knownName = window.characterData?.[characterName]?.['name_' + currentLanguage];
+        const detailName = (hasKrFallback && knownName) || data.name || characterName;
+        const heading = currentLanguage === 'es' ? window.LufelSpanishNames?.character(detailName) || detailName : detailName;
         let html = `
             ${fallbackNotice}
             <div class="detail-header">
-                <img src="${imgSrc}" alt="${characterName}" class="detail-header-image" onerror="this.onerror=null; this.style.display='none';">
+                <img src="${imgSrc}" alt="${escapeHtml(heading)}" class="detail-header-image" onerror="this.onerror=null; this.style.display='none';">
                 <div class="detail-header-info">
-                    <h2>${data.name || characterName}</h2>
+                    <h2>${escapeHtml(heading)}</h2>
                     <div class="detail-time-wrapper">
                         <div class="detail-time">${timeLabel}</div>
                         ${romanceIcons}
@@ -1191,15 +1247,6 @@
 
         // 번역 함수
         const t = (key) => window.t ? window.t(key) : key;
-
-        function escapeHtml(value) {
-            return String(value == null ? '' : value)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
 
         if (data.translation_pending) {
             html += `<p class="synergy-album-notice">${escapeHtml(t('aranTranslationPending'))}</p>`;
@@ -1363,12 +1410,14 @@
 
         // 0. 사전 퀘스트 (Unlock Quest) - 협력 보상 위에 표시
         const unlockQuestList = normalizeUnlockQuestList(data.unlock_quest);
-        if (unlockQuestList.length > 0) {
+        if (unlockQuestList.length > 0 || data.unlock_notes?.length) {
             // localStorage에서 스포일러 해제 여부 확인
             const spoilerKey = `unlockQuestSpoiler_${characterName}`;
             const isSpoilerRevealed = localStorage.getItem(spoilerKey) === '1';
             const spoilerClass = isSpoilerRevealed ? '' : 'spoiler';
             const unlockQuestItemsHtml = unlockQuestList.map((quest, index) => {
+                const translated = currentLanguage === 'es' && hasKrFallback && window.I18N_PAGE_SYNERGY_ES?.communityQuests?.[quest.name];
+                const displayQuest = translated || quest;
                 const dividerStyle = index > 0
                     ? 'border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 10px;'
                     : '';
@@ -1376,8 +1425,9 @@
                 return `
                             <div class="unlock-quest-entry" style="display: flex; flex-direction: column; gap: 6px; ${dividerStyle}">
                                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                                    <div class="unlock-quest-name" style="font-weight: 600; color: rgb(255 245 181 / 95%); font-size:14px;">${formatUnlockQuestText(quest.name || '')}</div>
-                                    <div class="unlock-quest-details" style="color: rgba(255, 255, 255, 0.8); font-size: 13px; line-height: 1.6;">${formatUnlockQuestDetailsText(quest.details || '')}</div>
+                                    <div class="unlock-quest-name" style="font-weight: 600; color: rgb(255 245 181 / 95%); font-size:14px;">${formatUnlockQuestText(displayQuest.name || '')}</div>
+                                    <div class="unlock-quest-details" style="color: rgba(255, 255, 255, 0.8); font-size: 13px; line-height: 1.6;">${formatUnlockQuestDetailsText(displayQuest.details || '')}</div>
+                                    ${translated ? '<small>' + escapeHtml(t('communityQuestSource')) + '</small>' : ''}
                                 </div>
                             </div>
                         `;
@@ -1409,10 +1459,11 @@
                 const nameClass = isRecommended ? 'award-name-recommended' : '';
 
                 // 아이콘 이미지 추가
-                let nameHtml = award.name;
+                const awardLabel = award.name_en ? `${escapeHtml(award.name)} <small lang="en">(EN: ${escapeHtml(award.name_en)})</small>` : escapeHtml(award.name || '');
+                let nameHtml = awardLabel;
                 if (award.icon) {
                     const iconSrc = `${BASE_URL}/assets/img/synergy/reward/${award.icon}`;
-                    nameHtml = `<img ${SynergyImages.attributes(iconSrc, '32px')} alt="${award.name}" class="award-icon" onerror="this.onerror=null; this.style.display='none';">${award.name}`;
+                    nameHtml = `<img ${SynergyImages.attributes(iconSrc, '32px')} alt="${award.name}" class="award-icon" onerror="this.onerror=null; this.style.display='none';">${awardLabel}`;
                 }
 
                 return `
@@ -1475,16 +1526,19 @@
                 const rankFrom = dialog.rank_up?.from || 0;
                 const rankTo = dialog.rank_up?.to || 0;
                 const chevronSvg = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" class="rank-chevron"><path d="M4 2L8 6L4 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-                const rankText = rankFrom > 0 && rankTo > 0 ? `<span class="rank-label">Rank ${rankFrom}</span>${chevronSvg}<span class="rank-target">${rankTo}</span>` : '';
+                const rankText = rankFrom > 0 && rankTo > 0 ? `<span class="rank-label">${t('labelRank')} ${rankFrom}</span>${chevronSvg}<span class="rank-target">${rankTo}</span>` : '';
                 const unlockCond = dialog.unlock_cond ? `<div class="dialog-unlock">${t('labelUnlock')} ${processUnlockCond(dialog.unlock_cond)}</div>` : '';
+                const regional = dialog.krCnRank;
+                const regionalRank = regional ? `<div class="dialog-unlock">KR/CN: ${regional.from} → ${regional.to}${regional.unlock_cond ? ' · ' + processUnlockCond(regional.unlock_cond) : ''}</div>` : '';
                 const choiceGroups = getRenderableChoiceGroups(dialog.good_answers);
                 const hasChoices = choiceGroups.length > 0;
                 const noChoicesClass = !hasChoices ? 'no-choices' : '';
                 html += `
                     <div class="dialog-event">
                         <div class="dialog-rank-header ${noChoicesClass}">
-                            ${rankText ? `<div class="dialog-rank">${rankText}</div>` : ''}
+                            ${rankText ? `<div class="dialog-rank">${regional ? 'Global: ' : ''}${rankText}</div>` : ''}
                             ${unlockCond}
+                            ${regionalRank}
                         </div>
                         <div class="dialog-choices">
                 `;
@@ -1510,7 +1564,7 @@
                             html += `
                                 <div class="${choiceClass}">
                                     <div class="dialog-choice-number ${isMaxReward ? 'max-reward' : ''}">${choiceNumber}.</div>
-                                    <div class="dialog-choice-content ${isMaxReward ? 'max-reward' : ''}">${choice.content.replace(/\n/g, '<br>')}</div>
+                                    <div class="dialog-choice-content ${isMaxReward ? 'max-reward' : ''}">${dialogChoiceText(choice).replace(/\n/g, '<br>')}</div>
                                     <div class="dialog-choice-reward ${isMaxReward ? 'max-reward' : ''}">${reward}</div>
                                 </div>
                             `;
@@ -1590,7 +1644,7 @@
                             html += `
                                 <div class="${choiceClass}">
                                     <div class="dialog-choice-number ${isMaxReward ? 'max-reward' : ''}">${choiceNumber}.</div>
-                                    <div class="dialog-choice-content ${isMaxReward ? 'max-reward' : ''}">${choice.content.replace(/\n/g, '<br>')}</div>
+                                    <div class="dialog-choice-content ${isMaxReward ? 'max-reward' : ''}">${dialogChoiceText(choice).replace(/\n/g, '<br>')}</div>
                                     <div class="dialog-choice-reward ${isMaxReward ? 'max-reward' : ''}">${reward}</div>
                                 </div>
                             `;
@@ -1647,7 +1701,7 @@
                             html += `
                                 <div class="${choiceClass}">
                                     <div class="dialog-choice-number ${isMaxReward ? 'max-reward' : ''}">${choiceNumber}.</div>
-                                    <div class="dialog-choice-content ${isMaxReward ? 'max-reward' : ''}">${choice.content.replace(/\n/g, '<br>')}</div>
+                                    <div class="dialog-choice-content ${isMaxReward ? 'max-reward' : ''}">${dialogChoiceText(choice).replace(/\n/g, '<br>')}</div>
                                     <div class="dialog-choice-reward ${isMaxReward ? 'max-reward' : ''}">${reward}</div>
                                 </div>
                             `;
@@ -1951,8 +2005,8 @@
                     if (shop.reducePriceCond) {
                         // "도겐자카 루우나 LV.1" 같은 형식에서 LV 부분만 추출
                         const lvMatch = shop.reducePriceCond.match(/LV\.?\s*\d+/i);
-                        const lvText = lvMatch ? lvMatch[0] : shop.reducePriceCond;
-                        discountTooltipHtml = `<span class="item-condition-wrapper"><img ${SynergyImages.attributes(`${BASE_URL}/assets/img/synergy/item-500218.png`)} alt="할인 조건" class="item-condition-icon" onerror="this.onerror=null; this.style.display='none';">${lvText}</span>`;
+                        const lvText = lvMatch ? (currentLanguage === 'es' ? lvMatch[0].replace(/LV\.?\s*/i, 'Nv. ') : lvMatch[0]) : shop.reducePriceCond;
+                        discountTooltipHtml = `<span class="item-condition-wrapper"><img ${SynergyImages.attributes(`${BASE_URL}/assets/img/synergy/item-500218.png`)} alt="${currentLanguage === 'es' ? 'Requisito del descuento' : '할인 조건'}" class="item-condition-icon" onerror="this.onerror=null; this.style.display='none';">${lvText}</span>`;
                     }
                 }
 
@@ -2042,9 +2096,11 @@
                 const itemImage = item.image ? `<img ${SynergyImages.attributes(`${BASE_URL}/assets/img/synergy/item/${item.image}`, '(max-width: 768px) 30px, 40px')} alt="${item.name}" class="item-image" onerror="this.onerror=null; this.style.display='none';">` : '';
 
                 // 모바일용 이름 셀 (이름 + 가격 · 획득처)
+                const itemName = item.name_en ? `${escapeHtml(item.name)} <small lang="en">(EN: ${escapeHtml(item.name_en)})</small>` : escapeHtml(item.name || '');
+                const itemLabel = item.region === 'kr-cn' ? `${itemName} <small>(KR/CN)</small>` : itemName;
                 const itemNameMobileHtml = `
                     <div class="item-name-cell">
-                        <div class="item-name-row">${itemImage}${item.name}</div>
+                        <div class="item-name-row">${itemImage}${itemLabel}</div>
                         <div class="item-meta-row">
                             <span class="item-price-meta">${priceText}</span>
                             <span class="item-meta-separator">·</span>
@@ -2056,7 +2112,7 @@
                 html += `
                     <tr data-original-index="${item._originalIndex}" data-shop-index="${item._shopIndex || 0}">
                         <td>
-                            <div class="item-name-desktop">${itemImage}${item.name}</div>
+                            <div class="item-name-desktop">${itemImage}${itemLabel}</div>
                             ${itemNameMobileHtml}
                         </td>
                         <td style="color: ${synergyColor};">${totalSynergy}</td>
@@ -2158,7 +2214,7 @@
                 const item = JSON.parse(decodedStr);
 
                 if (window.showItemFromModal) {
-                    window.showItemFromModal(item);
+                    window.showItemFromModal(item, currentLanguage === 'es' && hasKrFallback ? getI18nText('msgKrFallbackNotice', '') : '');
                 }
             } catch (error) {
                 console.error('획득처 모달 표시 중 오류:', error);
@@ -2509,10 +2565,7 @@
             const path = window.location.pathname.match(/\/synergy\/([^/?#]+)/);
             const slug = new URLSearchParams(window.location.search).get('character') || (path && path[1]);
             if (!slug) {
-                selectedCharacter = null;
-                setSynergyType('standard', false);
-                const first = document.querySelector('.character-tab:not([style*="display: none"])');
-                if (first) selectCharacter(first.dataset.character, true, true);
+                location.reload();
                 return;
             }
             const name = Object.keys(characterList).find(key => getCharacterCodeName(key) === slug.toLowerCase());

@@ -54,5 +54,19 @@
       "title": "契约记录 URL 指南 | 女神异闻录5: 夜幕魅影 路菲尔网",
       "description": "获取抽卡记录 URL 的方法说明。"
     }
+  },
+  "es": {
+    "individual": {
+      "title": "Registro de contratos | Persona 5: The Phantom X",
+      "description": "Analiza tus tiradas y revisa el progreso de las garantías en P5X."
+    },
+    "global": {
+      "title": "Estadísticas globales de contratos | Persona 5: The Phantom X",
+      "description": "Consulta las estadísticas de contratos que comparten los jugadores de P5X y su evolución diaria."
+    },
+    "guide": {
+      "title": "Cómo importar tu historial de contratos",
+      "description": "Consulta las opciones para añadir tu historial de contratos y conservar una copia."
+    }
   }
 }

@@ -8,7 +8,7 @@
     var path = String(window.location.pathname || '/');
     var lowerPath = path.toLowerCase();
 
-    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn)(\/|$)/);
+    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     var pathLang = pathLangMatch ? pathLangMatch[1] : '';
     var queryLang = String(params.get('lang') || '').toLowerCase();
     var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn'].indexOf(queryLang) !== -1 ? queryLang : '');
@@ -16,7 +16,7 @@
     var canonicalGuideId = sanitizeGuideId({{ page.guide_id | jsonify }});
     var isLegacyView = /^\/article\/view\/?$/.test(lowerPath);
     var legacyDetailMatch = path.match(/^\/article\/([^\/?#]+)\/?$/i);
-    var canonicalDetailMatch = path.match(/^\/(kr|en|jp|cn)\/article\/([^\/?#]+)\/?$/i);
+    var canonicalDetailMatch = path.match(/^\/(kr|en|jp|cn|es)\/article\/([^\/?#]+)\/?$/i);
 
     if (isLegacyView && effectiveLang) {
         var queryGuideId = sanitizeGuideId(params.get('id'));
@@ -26,7 +26,7 @@
             params.delete('lang');
             params.delete('v');
             var viewQuery = params.toString();
-            history.replaceState(null, '', '/' + effectiveLang + '/article/' + queryGuideId + '/' + (viewQuery ? '?' + viewQuery : ''));
+            history.replaceState(null, '', '/' + effectiveLang + '/article/' + queryGuideId + '/' + (viewQuery ? '?' + viewQuery : '') + location.hash);
             return;
         }
     }
@@ -38,7 +38,7 @@
             params.delete('lang');
             params.delete('v');
             var legacyQuery = params.toString();
-            history.replaceState(null, '', '/' + effectiveLang + '/article/' + legacyGuideId + '/' + (legacyQuery ? '?' + legacyQuery : ''));
+            history.replaceState(null, '', '/' + effectiveLang + '/article/' + legacyGuideId + '/' + (legacyQuery ? '?' + legacyQuery : '') + location.hash);
             return;
         }
     }
@@ -61,12 +61,12 @@
         var nextUrl = canonicalPath + (canonicalQuery ? '?' + canonicalQuery : '');
         var currentUrl = path + (window.location.search || '');
         if (nextUrl !== currentUrl) {
-            history.replaceState(null, '', nextUrl);
+            history.replaceState(null, '', nextUrl + location.hash);
         }
     }
 })();
 </script>
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -95,7 +95,7 @@ window.guideAssetHashes = {
 <script defer src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>
 <script>
     function detectGuideArticleLang() {
-        const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)(\/|$)/i);
+        const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn|es)(\/|$)/i);
         if (pathMatch) {
             return pathMatch[1].toLowerCase();
         }

@@ -1,9 +1,10 @@
 // Astrolabe Internationalization (i18n page-pack only)
 const AstrolabeI18n = (function () {
-  const SUPPORTED_LANGS = ['kr', 'en', 'jp', 'cn', 'tw', 'sea'];
+  const SUPPORTED_LANGS = ['kr', 'en', 'jp', 'cn', 'tw', 'sea', 'es'];
   const PAGE_PACK_VAR = {
     kr: 'I18N_PAGE_ASTROLABE_KR',
     en: 'I18N_PAGE_ASTROLABE_EN',
+    es: 'I18N_PAGE_ASTROLABE_ES',
     jp: 'I18N_PAGE_ASTROLABE_JP',
     cn: 'I18N_PAGE_ASTROLABE_CN',
     tw: 'I18N_PAGE_ASTROLABE_TW',
@@ -103,6 +104,7 @@ const AstrolabeI18n = (function () {
   }
 
   function detectLang() {
+    if (window.__LUFEL_SPANISH_PAGE__) return 'es';
     try {
       const params = new URLSearchParams(window.location.search);
 

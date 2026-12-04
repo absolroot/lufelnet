@@ -667,15 +667,6 @@
               "name": "제어 중심",
               "name_en": "Control Center",
               "name_jp": "コントロールセンター",
-              "file": [
-                "palace/아카시 팰리스/3장 컨트롤 센터 ____0_data.json"
-              ],
-              "file_en": [
-                "palace/Akashi's Palace/Control Center ____0_data.json"
-              ],
-              "file_jp": [
-                "palace/アカシ・パレス/コントロールセンター____0_data.json"
-              ],
               "description": "",
               "description_en": "",
               "description_jp": "",
@@ -968,7 +959,7 @@
                     "palace/아카시 팰리스/댐·전기 에너지탑 최상층_0_data.json"
                   ],
                   "file_en": [
-                    "palace/Akashi's Palace/Electrical Energy Water Tower_Upper Blockade Area_0_data.json"
+                    "palace/Akashi's Palace/Upper Blockade Area_0_data.json"
                   ],
                   "file_jp": [
                     "palace/アカシ・パレス/封鎖エリア上層_0_data.json"
@@ -986,7 +977,7 @@
                     "palace/아카시 팰리스/댐·전기 에너지탑 하층_0_data.json"
                   ],
                   "file_en": [
-                    "palace/Akashi's Palace/Electrical Energy Water Tower_Lower Blockade Area_0_data.json"
+                    "palace/Akashi's Palace/Lower Blockade Area_0_data.json"
                   ],
                   "file_jp": [
                     "palace/アカシ・パレス/封鎖エリア下層_0_data.json"
@@ -1004,7 +995,7 @@
                     "palace/아카시 팰리스/댐·급수탑 전기탑 1_0_data.json"
                   ],
                   "file_en": [
-                    "palace/Akashi's Palace/Upper Blockade Tower_0_data.json"
+                    "palace/Akashi's Palace/Electrical Energy Water Tower_Upper Blockade Tower_0_data.json"
                   ],
                   "file_jp": [
                     "palace/アカシ・パレス/封鎖エリア上_0_data.json"
@@ -1022,7 +1013,7 @@
                     "palace/아카시 팰리스/댐·급수탑 전기탑 2_0_data.json"
                   ],
                   "file_en": [
-                    "palace/Akashi's Palace/Lower Blockade Tower_0_data.json"
+                    "palace/Akashi's Palace/Electrical Energy Water Tower_Lower Blockade Tower_0_data.json"
                   ],
                   "file_jp": [
                     "palace/アカシ・パレス/封鎖エリア下_0_data.json"

@@ -1,0 +1,56 @@
+{
+  "data": {
+    "advance_dialog": [],
+    "can_romance": false,
+    "friend_lover_dialog": [],
+    "item": [],
+    "name": "Lufel",
+    "romance_dialog": [],
+    "special_award": [
+      {
+        "description": "El “Plan de Negocios” de Lufel se actualizará de vez en cuando.",
+        "icon": "xielizhe-icon-lufeier-06.png",
+        "name": "Es un trato",
+        "rank": 1
+      },
+      {
+        "description": "Puedes fabricar herramientas de infiltración.",
+        "icon": "xielizhe-icon-lufeier-01.png",
+        "name": "Preparativos de infiltración",
+        "rank": 2
+      },
+      {
+        "description": "Puedes eliminar instantáneamente Sombras de bajo nivel en Palacios o Mementos.",
+        "icon": "xielizhe-icon-lufeier-07.png",
+        "name": "Conocimientos sobre infiltración",
+        "rank": 3
+      },
+      {
+        "description": "Puedes fabricar más detectores de tesoros, herramientas de infiltración y regalos.",
+        "icon": "xielizhe-icon-lufeier-02.png",
+        "name": "Artesanía intermedia",
+        "rank": 4
+      },
+      {
+        "description": "Algunos materiales pueden devolverse después de elaborar los regalos.",
+        "icon": "xielizhe-icon-lufeier-04.png",
+        "name": "Preparación eficaz",
+        "rank": 5
+      },
+      {
+        "description": "Puedes producir un objeto extra al crear regalos.",
+        "icon": "xielizhe-icon-lufeier-04.png",
+        "name": "Técnica de elaboración",
+        "rank": 7
+      }
+    ],
+    "time": null,
+    "unlock_quest": {
+      "details": "Es tarde. Hora de dormir.",
+      "name": "Despertar del deseo"
+    },
+    "visit_dialog": []
+  },
+  "msg": "OK",
+  "status": 0
+}

@@ -1,0 +1,98 @@
+{
+  "battleEntryStats": "· Arma exclusiva: Precisión de dolencias / Guarida de los Ladrones 2,3 % (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Apoyo que potencia el daño elemental y de Resonancia",
+  "review": {
+    "review": "Runa aumenta el daño de Fuego, Hielo, Electricidad y Viento que reciben los enemigos, así como el daño de Resonancia. Para desbloquear la tercera habilidad, usa primero la primera o la segunda. La primera favorece los ataques elementales en área y la segunda los ataques de Resonancia contra un solo objetivo.\n\nPara aprovechar al máximo su **reducción de Defensa**, conviene alcanzar el valor recomendado de **precisión de dolencias**.",
+    "pros": [
+      "Aplica una reducción de Defensa potente.",
+      "Puede reducir la curación que recibe el enemigo."
+    ],
+    "cons": [
+      "Las bonificaciones especializadas se limitan a Fuego, Hielo, Electricidad, Viento y Resonancia."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Abrazo de Bienvenida",
+      "description": "Inflige daño de Fuego a todos los enemigos equivalente al 73.2%/80.7%/77.7%/85.2% del Ataque. Durante 2 turnos, reduce la Defensa del objetivo en un 15.4% de la precisión de dolencias de Runa (hasta un 26.4%/29.1%/28.0%/30.7%). Cuando el objetivo recibe daño de una habilidad de Fuego, Hielo, Electricidad o Viento, su Defensa se reduce un 26.4%/26.4%/28.0%/28.0% adicional. Esta reducción no se acumula con la de Ladrido Feroz. Además, tiene un 50% de probabilidad de causar Quemadura y Runa obtiene Gran Bienvenida durante 2 turnos."
+    },
+    "skill2": {
+      "name": "Ladrido Feroz",
+      "description": "Inflige daño de Fuego a un enemigo equivalente al 170.8%/188.3%/181.3%/198.8% del Ataque. Durante 2 turnos, reduce su Defensa un 14.6%/14.6%/15.5%/15.5% más un 31.4% de la precisión de dolencias de Runa (hasta un 53.7%/59.2%/57.0%/62.5%). Esta reducción no se acumula con la de Abrazo de Bienvenida. Runa obtiene Seguimiento Furroz durante 2 turnos."
+    },
+    "skill3": {
+      "name": "Llamarada Guau Guau",
+      "description": "Requiere Gran Bienvenida o Seguimiento Furroz. Si ambos están activos, tiene prioridad Gran Bienvenida. Tras la activación se eliminan los dos estados.\nGran Bienvenida: inflige daño de Fuego a todos los enemigos equivalente al 109.8%/109.8%/116.6%/116.6% del Ataque. Cuenta como Resonancia. Durante 2 turnos, aumenta el daño recibido en un 24% de la precisión de dolencias de Runa (hasta un 41.0%/45.2%/43.5%/47.7%) y el daño recibido de Fuego, Hielo, Electricidad y Viento un 20.5%/22.6%/21.8%/23.9%.\nSeguimiento Furroz: inflige daño de Fuego a un enemigo equivalente al 219.6%/219.6%/233.1%/233.1% del Ataque. Cuenta como Resonancia. Durante 2 turnos, aumenta el daño recibido en un 34.3% de la precisión de dolencias de Runa (hasta un 58.6%/64.6%/62.2%/68.2%) y el daño de Resonancia recibido un 39.0%/43.0%/41.4%/45.4%."
+    },
+    "skill_highlight": {
+      "description": "Inflige daño de Fuego a todos los enemigos equivalente al 214.7%/236.7%/227.9%/249.9% del Ataque. Aplica 2 acumulaciones de Mecha Entusiasta, hasta un máximo de 2. Duran hasta el cambio de oleada.\nCuando un enemigo recibe daño de una habilidad de Fuego, Hielo, Electricidad o Viento, o daño de Resonancia, consume 1 acumulación y el daño aumenta en un 31.4% de la precisión de dolencias de Runa (hasta un 53.7%/59.2%/57.0%/62.5%). Si una habilidad o Resonancia de Runa activa el efecto, no se consume la acumulación."
+    },
+    "passive1": {
+      "name": "Perro Guardián Animado",
+      "description": "Durante el combate, el Ataque de Runa aumenta en un 60.0% de su precisión de dolencias."
+    },
+    "passive2": {
+      "name": "Perro Fiel",
+      "description": "Cuando una habilidad de Runa aplica un efecto negativo a un enemigo, su Ataque aumenta un 33.0% durante 1 turno. Los aliados que inflijan daño de Fuego, Hielo, Electricidad, Viento o Resonancia reciben el mismo aumento de Ataque."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Garras de Sabueso de Caza",
+      "skill_name": "Ferozmente Bestial",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Con Gran Bienvenida o Seguimiento Furroz activo, la precisión de dolencias de Runa aumenta un 22.0%/28.5%/28.5%/35.0%/35.0%/41.5%/41.5%."
+    },
+    "weapon5-1": {
+      "name": "Garras de Cerbero",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Cerberus Claws",
+      "skill_name": "Condenado Salvaje",
+      "description": "Aumenta la precisión de dolencias un 36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%. Cuando un aliado usa una habilidad de Fuego, Hielo, Electricidad o Viento, o activa una Resonancia, la precisión de dolencias de Runa aumenta un 23.0%/28.0%/28.0%/33.0%/33.0%/38.0%/38.0% durante 2 turnos. Este efecto no se acumula. Si Llamarada Guau Guau activa Gran Bienvenida, reduce la Defensa del objetivo un 16.6%/21.6%/21.6%/26.6%/26.6%/31.6%/31.6% adicional durante 3 turnos. Si activa Seguimiento Furroz, la reduce un 33.3%/43.3%/43.3%/53.3%/53.3%/63.3%/63.3% adicional durante 3 turnos. Estas dos reducciones no se acumulan."
+    }
+  },
+  "ritual": {
+    "r6_detail": "Al inicio del combate, obtiene Gran Bienvenida y Seguimiento Furroz durante 2 turnos. Los efectos negativos de Abrazo de Bienvenida, Ladrido Feroz y Llamarada Guau Guau duran 1 turno más. Si ambos estados están activos, Llamarada Guau Guau activa los dos. Su efecto sobre el daño recibido de Fuego, Hielo, Electricidad y Viento aumenta un 30% contra todos los enemigos, y su efecto sobre el daño de Resonancia recibido aumenta un 60% contra el objetivo principal. Los aumentos generales de daño recibido no se acumulan: se aplica el mayor.",
+    "r0_detail": "Cuando Gran Bienvenida o Seguimiento Furroz están activos, Runa puede usar Llamarada guau guau.\nAl usar Llamarada Guau Guau, hay un 60% de probabilidad de disminuir la curación recibida del objetivo en un 30%/40%/50%, y la Defensa en un 6%/12%/18% (el efecto cambia al Nv. 1/50/70, respectivamente) durante 2 turnos.",
+    "r1_detail": "Después de usar Llamarada Guau Guau y activar los efectos de Gran Bienvenida, aumenta el daño de Fuego, Hielo, Eléctrico y Viento que recibe el objetivo en un 36% durante 2 turnos. Al activar los efectos de Seguimiento furroz, aumenta el daño de Resonancia que recibe el objetivo en un 50% durante 2 turnos.",
+    "r2_detail": "Cuando un enemigo tiene un perjuicio infligido por Runa, aumenta el daño crítico que recibe el objetivo en un 36% y disminuye la curación recibida en un 20%.",
+    "r3_detail": "Aumenta los niveles de habilidad de Llamarada Guau Guau y Tácticas de Ladrón en 3.",
+    "r4_detail": "Mejora el HIGHLIGHT. Aumenta el número de acumulaciones de Mecha Entusiasta infligidas a los enemigos a 4, y aumenta el número máximo de acumulaciones a 4.",
+    "r5_detail": "Aumenta los niveles de habilidad de Abrazo de Bienvenida y Ladrido Feroz en 3.",
+    "r0": "Mascota de la Plaza de la Estación",
+    "r1": "Devoción Legendaria",
+    "r2": "Atrapado en Shibuya",
+    "r3": "¡Yo Amo Shichi-kun ♥!",
+    "r4": "¡Bienvenidos a Shibuya!",
+    "r5": "¡Amo Shibuya ♥!",
+    "r6": "Superestrella de la Plaza de la Estación"
+  },
+  "operation": {
+    "basic": [
+      {
+        "label": "A0 (un objetivo)"
+      },
+      {
+        "label": "A0 (varios objetivos)"
+      },
+      {
+        "label": "A6 (un objetivo)"
+      },
+      {
+        "label": "A6 (varios objetivos)"
+      }
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Aprovecha tanto el aumento del daño de Resonancia como la reducción de Defensa contra un solo objetivo."
+      },
+      {
+        "comment": "Aprovecha tanto el aumento del daño de Resonancia como la reducción de Defensa contra un solo objetivo."
+      },
+      {
+        "comment": "Runa reduce la Defensa de todos los enemigos, causa Quemadura y aumenta el daño de Fuego que reciben."
+      }
+    ]
+  }
+}

@@ -30,7 +30,7 @@ window.enCharacterWeaponData["모토하·여름"] = {
     "health": 2093.13,
     "attack": 565.81,
     "defense": 288.61,
-    "skill_name": "",
+    "skill_name": "Sunbathing",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nWhen receiving healing while Summer Hype is active, increase damage by 7.6%/9.9%/9.9%/12.2%/12.2%/14.5%/14.5% more for 2 turns. Stacks up to 2 times."
   },
   "weapon5-1": {
@@ -38,7 +38,7 @@ window.enCharacterWeaponData["모토하·여름"] = {
     "health": 2616.25,
     "attack": 706.91,
     "defense": 361.15,
-    "skill_name": "",
+    "skill_name": "Scorching Summer",
     "description": "Increase Bless damage by 24.2%/24.2%/31.5%/31.5%/38.8%/38.8%/46.1%.\nWhen Summer Hype is active, increase critical damage by 26.0%/34.0%/34.0%/42.0%/42.0%/50.0%/50.0%.\nWhen using Surf 'n' Shine when Summer Hype is active, increase that skill's damage by 34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0% and gain 1 Sunlight stack.\nWhen using a skill or Highlight, spend 1 Sunlight stack to increase the skill's damage by the same amount.\nDamage increases from Summer Hype and Sunlight will not stack, even if activated at the same time."
   }
 };
@@ -50,7 +50,7 @@ window.jpCharacterWeaponData["모토하·여름"] = {
     "health": 2093.13,
     "attack": 565.81,
     "defense": 288.61,
-    "skill_name": "",
+    "skill_name": "日光浴",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n『真夏のテンション』状態中に回復を受けた時、追加で２ターンの間、与ダメージが7.6%/9.9%/9.9%/12.2%/12.2%/14.5%/14.5%上昇する。この効果は２つまで累積できる。"
   },
   "weapon5-1": {
@@ -58,7 +58,7 @@ window.jpCharacterWeaponData["모토하·여름"] = {
     "health": 2616.25,
     "attack": 706.91,
     "defense": 361.15,
-    "skill_name": "",
+    "skill_name": "灼熱の夏",
     "description": "祝福属性ダメージが24.2%/24.2%/31.5%/31.5%/38.8%/38.8%/46.1%上昇する。\n『真夏のテンション』状態の時、クリティカルダメージが26.0%/34.0%/34.0%/42.0%/42.0%/50.0%/50.0%上昇する。\n『サーフ＆シャイン』を使用して『真夏のテンション』状態になった時、そのダメージが34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0%上昇し、『日差し』を１つ獲得する。\nその後、スキルまたはハイライトを使用する時、『日差し』を１つ消費して、同じダメージ上昇効果を与える。\nこの２つのダメージ上昇は、同時に発動しても効果は重複しない。"
   }
 };

@@ -71,7 +71,7 @@ const VelvetTrialAdaptSprite = (function () {
 
     const sprite = document.createElement('img');
     sprite.className = 'elements-sprite';
-    sprite.alt = 'elements';
+    sprite.alt = VelvetTrialI18n.getLang() === 'es' ? 'Afinidades elementales' : 'elements';
     sprite.src = `${VelvetTrialConfig.BASE}/assets/img/character-detail/elements.png`;
     wrap.appendChild(sprite);
 
@@ -84,7 +84,13 @@ const VelvetTrialAdaptSprite = (function () {
         const mark = document.createElement('span');
         mark.className = `el-mark ${label.cls}`.trim();
         mark.textContent = label.text;
-        mark.title = `${adaptKey}: ${elementName}`;
+        if (VelvetTrialI18n.getLang() === 'es') {
+          const key = {Phys:'physical',Physical:'physical',Gun:'gun',Psychokinesis:'psy'}[elementName] || elementName.toLowerCase();
+          const element = window.I18N_COMMON_ES?.elements?.[key] || elementName;
+          mark.title = `${VelvetTrialI18n.getPack().affinities[adaptKey]}: ${element}`;
+        } else {
+          mark.title = `${adaptKey}: ${elementName}`;
+        }
         mark.style.left = `${x}px`;
         if (label.text.length <= 3) mark.classList.add('short');
         wrap.appendChild(mark);

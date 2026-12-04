@@ -1,3 +1,6 @@
+{% if page.language == 'es' %}
+<script src="{{ site.baseurl }}/i18n/pages/calculator-rows-es.js?h={{ site.data.asset_versions.files['/i18n/pages/calculator-rows-es.js'] }}"></script>
+{% endif %}
 <script>
 (function () {
     var params = new URLSearchParams(window.location.search || '');
@@ -17,7 +20,7 @@
         params.delete('lang');
         params.delete('v');
         var remainingLegacy = params.toString();
-        history.replaceState(null, '', '/' + effectiveLang + '/critical-calc/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', '/' + effectiveLang + '/critical-calc/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -28,7 +31,7 @@
         params.delete('v');
         var remainingCanonical = params.toString();
         if (before !== remainingCanonical) {
-            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -36,7 +39,7 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/critical-calc/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/critical-calc/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
@@ -54,7 +57,7 @@
   document.addEventListener('DOMContentLoaded', () => window.ensurePersonaFilesLoaded?.(), { once: true });
 </script>
 
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -67,7 +70,7 @@
     <div class="header-container header-container--with-ad">
         <div class="header-title page-entrance-part">
             <div class="navigation-path">
-                <a href="../../" id="nav-home">-</a>
+                <a href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}../../{% endif %}" id="nav-home">-</a>
                 <span class="separator">/</span>
                 <span class="current-page" id="navCurrent">-</span>
             </div>
@@ -93,7 +96,7 @@
             <div class="critical-input-container">
                 <div class="critical-input-group">
                     <label id="revelationSumLabel">
-                        <img {% include responsive-image-attributes.html path='/assets/img/nav/qishi.png' sizes='(max-width: 1200px) 16px, 18px' %} alt="계시" class="input-label-icon">
+                        <img {% include responsive-image-attributes.html path='/assets/img/nav/qishi.png' sizes='(max-width: 1200px) 16px, 18px' %} alt="{% if page.language == 'es' %}Revelación{% else %}계시{% endif %}" class="input-label-icon">
                         계시 합계
                     </label>
                     <input type="number" id="revelationCritical" min="0" step="0.1" value="0">
@@ -101,7 +104,7 @@
                 </div>
                 <div class="critical-input-group">
                     <label id="explanationPowerLabel">
-                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/직업_해명.png' sizes='(max-width: 720px) 16px, 18px' %} alt="해명" class="input-label-icon">
+                        <img {% include responsive-image-attributes.html path='/assets/img/character-cards/직업_해명.png' sizes='(max-width: 720px) 16px, 18px' %} alt="{% if page.language == 'es' %}Elucidador{% else %}해명{% endif %}" class="input-label-icon">
                         해명의 힘
                     </label>
                     <input type="number" id="explanationPower" min="0" step="0.1" value="0">
@@ -126,7 +129,7 @@
             <div class="critical-sum-stats">
                 <div class="critical-sum-total">
                     <div class="critical-sum-total-label">
-                        <img {% include responsive-image-attributes.html path='/assets/img/stat-icon/크리티컬 확률.png' sizes='(max-width: 720px) 16px, 20px' %} alt="크리티컬" class="critical-sum-icon">
+                        <img {% include responsive-image-attributes.html path='/assets/img/stat-icon/크리티컬 확률.png' sizes='(max-width: 720px) 16px, 20px' %} alt="{% if page.language == 'es' %}Probabilidad de crítico{% else %}크리티컬{% endif %}" class="critical-sum-icon">
                         <span class="critical-sum-total-text" id="totalLabel">크리티컬 확률 합계</span>
                     </div>
                     <span class="total-value" id="totalValue">0%</span>
@@ -217,6 +220,7 @@
 <script src="{{ site.baseurl }}/i18n/pages/critical-calc/cn.js?h={{ site.data.asset_versions.files['/i18n/pages/critical-calc/cn.js'] }}"></script>
 <script>
     function detectCriticalCalcLang() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'es';
         const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)(\/|$)/i);
         if (pathMatch) {
             return pathMatch[1].toLowerCase();
@@ -239,6 +243,7 @@
     }
 
     function updateSEOContent(lang) {
+        if (window.__LUFEL_SPANISH_PAGE__) return;
         const currentLang = String(lang || detectCriticalCalcLang()).toLowerCase();
         if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
             window.SeoEngine.setContextHint({

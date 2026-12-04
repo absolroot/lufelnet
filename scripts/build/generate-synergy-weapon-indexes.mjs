@@ -6,13 +6,15 @@ const read = file => fs.readFileSync(file, 'utf8');
 const json = file => JSON.parse(read(file).replace(/^\uFEFF/, ''));
 const root = 'apps/synergy/friends';
 const locales = {};
-for (const lang of ['kr', 'en', 'jp', 'cn']) {
+for (const lang of ['kr', 'en', 'jp', 'cn', 'es']) {
   const entries = {};
   for (const file of fs.readdirSync(path.join(root, lang)).sort()) {
     if (!file.endsWith('.json')) continue;
     const record = json(path.join(root, lang, file));
     const data = record.data || record;
-    entries[path.basename(file, '.json')] = { name: data.name || '', time: data.time || '' };
+    const tab = { name: data.name || '', time: data.time || '' };
+    if (data.spanishSource === 'kr-cn' || data.releaseRegion === 'kr-cn') tab.releaseRegion = 'kr-cn';
+    entries[path.basename(file, '.json')] = tab;
   }
   locales[lang] = entries;
 }

@@ -1,0 +1,92 @@
+{
+  "battleEntryStats": "<b>PS</b>/ Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 260 / Guarida de los Ladrones Nv. 70: 560 (o superior) / Calificación de la Guarida de los Ladrones <b>Multiplicador crítico</b>/ Mejora de atributos del Elucidador / Guarida de los Ladrones 2 %",
+  "role": "Apoyo especializado en objetos",
+  "review": {
+    "review": "Minami Flor Costera puede acompañar a **cualquier atacante principal** gracias a la variedad y la potencia de sus mejoras de daño.\n\nLos tres medicamentos básicos tienen usos ilimitados. Los demás **se compran y cada uno aporta un multiplicador independiente**. Por eso merece la pena aumentar la eficacia de sus medicamentos.\n\nDespués de usar la tercera habilidad, Minami puede consumir la mejora que obtiene para usar un medicamento en su turno sin gastar la acción. Así también prolonga su efecto 1 turno.\n\n**Medicamentos**\nCada uno de estos efectos se aplica a un aliado durante 1 turno.\n- Aumenta el Ataque un 30% (usos ilimitados).\n- Aumenta la Defensa un 45% (usos ilimitados).\n- Aumenta el daño infligido un 25% (usos ilimitados).\n- Aumenta el daño continuo un 10%.\n- Aumenta el daño de Resonancia un 10%.\n- Aumenta el daño de ONE MORE y del ataque combinado un 10%.\n- Aumenta el daño de HIGHLIGHT y Teúrgia un 10%.\n- Aumenta la precisión técnica en 600.",
+    "pros": [
+      "Los medicamentos proporcionan multiplicadores de daño independientes.",
+      "Puede apoyar a cualquier atacante principal.",
+      "Puede reducir la Defensa del enemigo y otorgar Bendición."
+    ],
+    "cons": [
+      "-"
+    ]
+  },
+  "operation": {
+    "note": [
+      "· ⓘA/B/C representan objetos.",
+      "· El orden de las habilidades 1 y 2 depende del equipo y del combate.",
+      "· En A0 se usa 1 objeto después de la habilidad 3. Entre A1 y A5 se usan 2.",
+      "· En A6 puedes acumular 3 mejoras de objetos aprovechando los 2 turnos previos al segundo uso de la habilidad 3."
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Además de las mejoras y la Bendición, Minami puede restaurar PS con objetos."
+      },
+      {
+        "comment": "Sus objetos aumentan el daño del ataque combinado mediante un multiplicador independiente."
+      },
+      {
+        "comment": "Sus objetos aumentan el daño de Resonancia mediante un multiplicador independiente."
+      },
+      {
+        "comment": "Sus objetos aumentan el daño continuo mediante un multiplicador independiente."
+      }
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Canasta Playera",
+      "description": "Inflige daño de Bendición a todos los enemigos equivalente al 64.4%/71.0%/68.4%/75.0% de los PS máximos de Minami Flor Costera, y aplica Flores Cautivadoras durante 3 turnos.\nFlores Cautivadoras: Al recibir un ataque, aumenta el Ataque con el que se calcula ese daño en un 9.8%/10.8%/10.4%/11.4% + un 4% más por cada 1200 PS máximos de Minami Flor Costera (hasta 11712/12912/12432/13632 PS máximos)."
+    },
+    "skill2": {
+      "name": "Jardín Veraniego",
+      "description": "Aumenta el daño del grupo en un 7.8%/8.6%/8.3%/9.1% + un 3.2% más por cada 1200 PS máximos de Minami Flor Costera (hasta 11712/12912/12432/13632 de los PS máximos) durante 3 turnos. Además, otorga a todos los aliados 1 acumulación de Bendición y elimina 1 efecto negativo."
+    },
+    "skill3": {
+      "name": "Brisa Marina Suave",
+      "description": "Aumenta la probabilidad de crítico de otro aliado un 15.6%/17.2%/16.6%/18.2%, y aumenta el daño crítico en un 33.33% de la porción del multiplicador crítico de Minami Flor Costera que supere el 100% (hasta un 213.4%/229.9%/229.9%/246.4% del multiplicador crítico). Dura 3 turnos.\nPasiva: Al usar medicina en un aliado, aumenta el daño crítico del objetivo principal durante 1 turno. Este aumento es equivalente al 16.66% de la porción del multiplicador crítico de Minami Flor Costera que supere el 100% (hasta un 213.4%/229.9%/229.9%/246.4% del multiplicador crítico)."
+    },
+    "skill_highlight": {
+      "description": "Aumenta el daño de otro aliado un 24.4%/26.9%/25.9%/28.4%, y aumenta el daño crítico en un 16.66% de la porción del multiplicador crítico de Minami Flor Costera que supere el 100% (hasta un 213.4%/229.9%/229.9%/246.4% del multiplicador crítico). Dura 2 turnos. Además, cuando Minami Flor Costera usa medicina, aumenta los efectos de la medicina en un 9.8%/10.8%/10.4%/11.4%."
+    },
+    "passive1": {
+      "name": "Luz Solar Relajante",
+      "description": "Cada vez que se usa una habilidad en aliados, otorga 1 acumulación de Bendición a los objetivos.\nCuando Minami Flor Costera está presente, por cada acumulación de Bendición en los aliados, aumenta su daño en un 6.0% (hasta un 36.0%)."
+    },
+    "passive2": {
+      "name": "Florecer Costero",
+      "description": "Cuando Minami Flor Costera está presente, aumenta el Ataque de los aliados en un 12.0%, y por cada tipo de mejora otorgada por Medicina Potente, aumenta el Ataque en un 15.0%."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Minami Flor Costera tiene 3 tipos de Medicina Diaria.\nAl usar medicina en aliados, restaura PS al objetivo principal equivalentes al 8% de los PS máximos de Minami Flor Costera.\nAl usar Brisa Marina Suave, otorga 1 acumulación de Receta de Pleno Verano (se acumula hasta 1 vez). Al comienzo del turno de Minami Flor Costera, puede consumir 1 acumulación de Receta de Pleno Verano para obtener Farmacia de la Canasta de Flores.\nFarmacia de la Canasta de Flores: Usa medicina sin consumir un turno, y extiende la duración de la Medicina Potente usada en 1 turno. Después de usar medicina 1 vez, pierde este efecto.",
+    "r1_detail": "Al usar Brisa Marina Suave, obtiene 1 acumulación más de Receta de Pleno Verano. Ahora Receta de Pleno Verano se acumula hasta 2 veces (solo se puede usar 1 acumulación de Receta de Pleno Verano por turno).\nAumenta los efectos de la medicina usada por Minami Flor Costera en un 20%.",
+    "r2_detail": "Al usar Canasta Playera, inflige Pétalos Desconcertantes al objetivo.\nPétalos Desconcertantes: Reduce la Defensa del objetivo en un 30% y aumenta el daño crítico recibido en un 30% durante 3 turnos.",
+    "r3_detail": "Aumenta los niveles de habilidad de Canasta Playera y Brisa Marina Suave en 3.",
+    "r4_detail": "Mejora el HIGHLIGHT. Extiende la duración de todas las mejoras otorgadas por HIGHLIGHT a 3 turnos. Además, al usar medicina, aumenta los efectos de la medicina en un 5%.",
+    "r5_detail": "Aumenta los niveles de habilidad de Jardín Veraniego y Tácticas de Ladrón en 3.",
+    "r6_detail": "Al usar cualquier medicina, los objetos no se consumen con el uso.\nExtiende la duración de los efectos de Medicina Potente en 1 turno. Además, al usar medicina en aliados con Farmacia de la Canasta de Flores, también otorga Refresco de Verano al objetivo principal.\nRefresco de Verano: Aumenta la amplificación de daño final en un 15% durante 1 turno.",
+    "r0": "Primeros Auxilios Costeros",
+    "r1": "Cura Veraniega Total",
+    "r2": "Aromas Veraniegos Cautivadores",
+    "r3": "Brisa Relajante",
+    "r4": "Ecos de un Verano Eterno",
+    "r5": "Danza de Flores Blancas",
+    "r6": "Ángel en Blanco"
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Delicia De La Hora Del Té",
+      "skill_name": "Canasta de Flores Encantadora",
+      "description": "Aumenta los PS máximos en un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al usar una habilidad sobre un aliado, aumenta el multiplicador crítico de Minami Flor Costera en un 17.4%/22.6%/22.6%/27.8%/27.8%/33.0%/33.0%."
+    },
+    "weapon5-1": {
+      "name": "Jardín Eterno",
+      "skill_name": "Canasta de Flores Radiante",
+      "description": "Aumenta los efectos de la medicina en un 20.0%/20.0%/26.0%/26.0%/32.0%/32.0%/38.0%. Además, al usar medicina sobre un aliado, aumenta también el daño crítico del objetivo principal en un 15.3%/19.9%/19.9%/24.5%/24.5%/29.1%/29.1% durante 3 turnos.\nAl usar una habilidad sobre un aliado, aumenta el Ataque del objetivo principal en un 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0% durante 2 turnos."
+    }
+  }
+}

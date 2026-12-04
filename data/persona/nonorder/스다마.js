@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["스다마"] = {
+  "es_detail_ready": true,
   "id": "154",
   "key": "스다마",
   "name": "스다마",
   "name_en": "Sudama",
+  "name_es": "Sudama",
   "name_jp": "スダマ",
   "grade": "2",
   "star": "2",
@@ -24,9 +26,11 @@ window.personaFiles["스다마"] = {
     {
       "name": "풍려의 혈통",
       "name_en": "Wind Bloodline",
+      "name_es": "Línea de sangre del viento",
       "name_jp": "風来の血統",
       "desc": "공격력이 5.8% 증가한다. 질풍 속성 스킬 사용 시 SP 소모가 22% 감소한다.",
       "desc_en": "Increase Attack by 5.8%. Decrease SP cost of Wind skills by 22%.",
+      "desc_es": "Aumenta el Ataque un 5.8% y reduce el coste en PE de las habilidades de Viento un 22%.",
       "desc_jp": "攻撃力が５.８%上昇する。疾風属性スキルのＳＰ消費量を２２%低下させる。",
       "name_cn": "流浪的血统",
       "desc_cn": "攻击力提升5.8%。使用疾风属性技能时，精力值消耗降低22%。"
@@ -34,9 +38,11 @@ window.personaFiles["스다마"] = {
     {
       "name": "풍려의 혈통Ⅰ",
       "name_en": "Wind Bloodline I",
+      "name_es": "Línea de sangre del viento I",
       "name_jp": "風来の血統Ⅰ",
       "desc": "공격력이 5.8% 증가한다. 질풍 속성 스킬 사용 시 SP 소모가 26% 감소한다.",
       "desc_en": "Increase Attack by 5.8%. Decrease SP cost of Wind skills by 26%.",
+      "desc_es": "Aumenta el Ataque un 5.8% y reduce el coste en PE de las habilidades de Viento un 26%.",
       "desc_jp": "攻撃力が５.８%上昇する。疾風属性スキルのＳＰ消費量を２６%低下させる。",
       "name_cn": "流浪的血统Ⅰ",
       "desc_cn": "攻击力提升5.8%。使用疾风属性技能时，精力值消耗降低26%。"
@@ -46,9 +52,11 @@ window.personaFiles["스다마"] = {
     {
       "name": "럭키 펀치",
       "name_en": "Lucky Punch",
+      "name_es": "Golpe afortunado",
       "name_jp": "ラッキーパンチ",
       "desc": "1명의 적에게 공격력 108.3/113.7/119.1%의 물리 속성 대미지를 주고, 크리티컬 확률이 20% 증가하며 명중률은 20% 감소한다.",
       "desc_en": "Deal Physical damage to 1 foe equal to 108.3/113.7/119.1%  of Attack. Increase critical rate by 20%, and decrease accuracy by 20%.",
+      "desc_es": "Inflige a un enemigo daño físico equivalente al 108.3/113.7/119.1% del Ataque. Aumenta la probabilidad de crítico un 20% y reduce la precisión un 20%.",
       "desc_jp": "敵単体に攻撃力108.3/113.7/119.1%の物理属性ダメージを与える。クリティカル率が２０%上昇し、命中率が２０%低下する。",
       "cost": "체력 6.0%",
       "level": "6/7/8",
@@ -59,9 +67,11 @@ window.personaFiles["스다마"] = {
     {
       "name": "기공Ⅰ",
       "name_en": "Nurture I",
+      "name_es": "Nutrición espiritual I",
       "name_jp": "養心Ⅰ",
       "desc": "SP 회복 효율이 3.1% 증가한다.",
       "desc_en": "Increase SP recovery rate by 3.1%.",
+      "desc_es": "Aumenta la recuperación de PE un 3.1%.",
       "desc_jp": "ＳＰ回復率が３.１%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -72,9 +82,11 @@ window.personaFiles["스다마"] = {
     {
       "name": "우중충한 하늘Ⅰ",
       "name_en": "Ambient Aid I",
+      "name_es": "Ayuda ambiental I",
       "name_jp": "浮かない空Ⅰ",
       "desc": "비가 내릴 때 이상 효과 부여 시 효과 명중이 9.1% 증가한다.",
       "desc_en": "Increase ailment accuracy by 9.1% when it rains.",
+      "desc_es": "Aumenta la precisión de dolencias un 9.1% cuando llueve.",
       "desc_jp": "雨の時、状態異常命中が９.１%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -86,9 +98,11 @@ window.personaFiles["스다마"] = {
   "uniqueSkill": {
     "name": "마하갈",
     "name_en": "Magaru",
+    "name_es": "Magaru",
     "name_jp": "マハガル",
     "desc": "모든 적에게 공격력 53.1/55.8/58.4%의 질풍 속성 대미지를 주고, 29.5/31.0/32.4%의 기본 확률로 적을 풍습 상태에 빠뜨린다. 2턴 동안 지속된다.",
     "desc_en": "Deal Wind damage to all foes equal to 53.1/55.8/58.4% of Attack. 29.5/31.0/32.4% chance to inflict Windswept for 2 turns.",
+    "desc_es": "Inflige a todos los enemigos daño de Viento equivalente al 53.1/55.8/58.4% del Ataque. Tiene un 29.5/31.0/32.4% de probabilidad de aplicar Azotado por el Viento durante 2 turnos.",
     "desc_jp": "敵全体に攻撃力53.1/55.8/58.4%の疾風属性ダメージを与える。29.5/31.0/32.4%の確率で敵を２ターンの間、風襲状態にする。",
     "priority": 0,
     "icon": "질풍광역",
@@ -99,9 +113,11 @@ window.personaFiles["스다마"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "모든 적에게 공격력 180.0%/192.6%/205.2%의 질풍 속성 대미지를 준다.",
     "desc_en": "Deal Wind damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
+    "desc_es": "Inflige a todos los enemigos daño de Viento equivalente al 180.0%/192.6%/205.2% del Ataque.",
     "desc_jp": "敵全体に攻撃力180.0%/192.6%/205.2%の疾風属性ダメージを与える。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

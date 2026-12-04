@@ -498,9 +498,9 @@
                     return String(Math.round(numeric * 10) / 10);
                 }
 
-                const mainDisplay = formatValue(mainInfo);
-                const subDisplay = formatValue(subInfo);
-                const sumDisplay = formatValue(sumInfo);
+                const mainDisplay = (opts.displayStatValue || String)(formatValue(mainInfo));
+                const subDisplay = (opts.displayStatValue || String)(formatValue(subInfo));
+                const sumDisplay = (opts.displayStatValue || String)(formatValue(sumInfo));
                 const mainIsZero = Math.abs(Number(mainInfo && mainInfo.value || 0)) < 0.000001;
                 const subIsZero = Math.abs(Number(subInfo && subInfo.value || 0)) < 0.000001;
                 const sumIsZero = Math.abs(Number(sumInfo && sumInfo.value || 0)) < 0.000001;

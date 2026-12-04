@@ -40,8 +40,9 @@
     class _I18nService {
         constructor() {
             // URL에서 언어 감지
-            this.currentLang = this._detectLanguageFromURL();
+            this.currentLang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : this._detectLanguageFromURL();
             this.supportedLanguages = ['kr', 'en', 'jp', 'cn'];
+            if (window.__LUFEL_SPANISH_PAGE__) this.supportedLanguages.push('es');
             this.fallbackLanguage = 'kr';
 
             // 캐시: { lang: { common: {...}, pages: { pageName: {...} } } }
@@ -128,7 +129,7 @@
         async init(pageName = null, customLang = null) {
             try {
                 // 현재 언어 감지
-                this.currentLang = customLang || this._detectLanguage();
+                this.currentLang = customLang || (window.__LUFEL_SPANISH_PAGE__ ? 'es' : this._detectLanguage());
 
                 // 역조회용 KR과 현재 언어 리소스는 서로 독립적이므로 병렬 로드
                 const initializationTasks = [
@@ -197,6 +198,16 @@
             return this.fallbackLanguage;
         }
 
+        async _loadSpanishDictionary(variable, src) {
+            if (window[variable]) return window[variable];
+            try {
+                await this._loadScript(src);
+            } catch (error) {
+                console.warn('[I18nService] Spanish dictionary unavailable:', src, error);
+            }
+            return window[variable];
+        }
+
         /**
          * 공통 번역 파일 로드
          * @param {string} lang - 언어 코드
@@ -208,6 +219,13 @@
             // 캐시 확인
             if (this.cache[targetLang]?.common) {
                 return this.cache[targetLang].common;
+            }
+
+            if (targetLang === 'es' && window.__LUFEL_SPANISH_PAGE__) {
+                this.cache.es ||= {};
+                const bundle = await this._loadSpanishDictionary('I18N_COMMON_ES', this.basePath + '/common/es.js');
+                if (bundle) this.cache.es.common = bundle;
+                return bundle || {};
             }
 
             // 전역 변수 이름 (예: I18N_COMMON_KR, I18N_COMMON_EN, I18N_COMMON_JP)
@@ -295,6 +313,15 @@
             // 전역 변수 이름 (예: I18N_PAGE_REVELATION_EN)
             const pageVarName = pageName.toUpperCase().replace(/-/g, '_');
             const globalVarName = `I18N_PAGE_${pageVarName}_${targetLang.toUpperCase()}`;
+            if (targetLang === 'es' && window.__LUFEL_SPANISH_PAGE__) {
+                const bundle = await this._loadSpanishDictionary(globalVarName, this.basePath + '/pages/' + pageName + '/es.js');
+                if (bundle) {
+                    this.cache.es ||= {};
+                    this.cache.es.pages ||= {};
+                    this.cache.es.pages[pageName] = bundle;
+                }
+                return bundle || {};
+            }
 
             // 이미 로드되어 있는지 확인
             if (window[globalVarName]) {
@@ -396,7 +423,7 @@
             }
 
             // 3. 폴백 언어에서 찾기
-            if (lang !== this.fallbackLanguage) {
+            if (lang !== 'es' && lang !== this.fallbackLanguage) {
                 const fallbackPageTranslation = this.currentPage
                     ? this._getNestedValue(
                         this.cache[this.fallbackLanguage]?.pages?.[this.currentPage],

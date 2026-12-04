@@ -10,6 +10,8 @@
  *   node scripts/seo/generate-wonder-weapon-pages.mjs --check
  */
 
+import { renderDetailRedirectStub } from './detail-redirect.mjs';
+import { normalizeNewline, parseMode, readJson, runCheck, runGenerate, toPosix, yamlQuote } from './page-files.mjs';
 import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
@@ -22,25 +24,13 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const OUTPUT_DIR = path.join(ROOT, 'pages', 'wonder-weapon');
 const ROOT_STUB_DIR = path.join(OUTPUT_DIR, 'roots');
 
-const DETAIL_LANGS = ['kr', 'en', 'jp', 'cn'];
-const LIST_PAGE_LANGS = ['kr', 'en', 'jp', 'cn'];
+const DETAIL_LANGS = ['kr', 'en', 'jp', 'cn', 'es'];
+const LIST_PAGE_LANGS = ['kr', 'en', 'jp', 'cn', 'es'];
 const ROOT_REDIRECT_LANGS = [];
 
 const wonderPath = path.join(ROOT, 'data', 'kr', 'wonder', 'weapons.js');
 const seoMetaPath = path.join(ROOT, 'i18n', 'pages', 'wonder-weapon', 'seo-meta.json');
 const slugMapPath = path.join(ROOT, '_data', 'wonder_weapon_slugs.json');
-
-function normalizeNewline(text) {
-  return String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-}
-
-function yamlQuote(value) {
-  return `"${String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-}
-
-function toPosix(relPath) {
-  return relPath.split(path.sep).join('/');
-}
 
 function sortByCodePoint(values) {
   return [...values].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
@@ -61,11 +51,6 @@ function slugify(value) {
     .replace(/['".]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-}
-
-function readJson(filePath) {
-  const raw = fs.readFileSync(filePath, 'utf8');
-  return JSON.parse(raw);
 }
 
 function ensureSeoMetaShape(meta) {
@@ -168,7 +153,10 @@ function loadWonderData() {
   };
 }
 
+const spanishWeapons = readJson(path.join(ROOT, '_data', 'wonder_weapon_es.json'));
+
 function getDisplayName(krName, lang, weaponEntry) {
+  if (lang === 'es') return spanishWeapons[krName].name;
   if (lang === 'kr') return krName;
   if (lang === 'en') {
     return normalizeName(weaponEntry?.name_en) || krName;
@@ -197,19 +185,21 @@ function renderWeaponPage({ lang, slug, weaponKrName, title, description, imageP
   return [
     '---',
     'layout: default',
-    'custom_css: [wonder-weapon]',
-    'custom_js: []',
     `title: ${yamlQuote(title)}`,
     `description: ${yamlQuote(description)}`,
     `image: ${yamlQuote(imagePath)}`,
     `language: ${lang}`,
+    'i18n_scope: wonder-weapon',
+    'spanish_alternate: true',
+    ...(lang === 'es' ? ['spanish_nav: true'] : []),
     `permalink: ${permalink}`,
     `wonder_weapon_key: ${yamlQuote(weaponKrName)}`,
     `wonder_weapon_slug: ${slug}`,
     'alternate_urls:',
     `  ko: ${altKo}`,
     `  en: ${altEn}`,
-    `  jp: ${altJp}`,
+    `  ja: ${altJp}`,
+    `  es: /es/wonder-weapon/${slug}/`,
     `  'zh-CN': ${altCn}`,
     '---',
     '{% include wonder-weapon-body.html %}',
@@ -222,17 +212,19 @@ function renderWeaponListPage({ lang, title, description }) {
   return [
     '---',
     'layout: default',
-    'custom_css: [wonder-weapon]',
-    'custom_js: []',
     `title: ${yamlQuote(title)}`,
     `description: ${yamlQuote(description)}`,
     'image: "/assets/img/home/SEO.png"',
     `language: ${lang}`,
+    'i18n_scope: wonder-weapon',
+    'spanish_alternate: true',
+    ...(lang === 'es' ? ['spanish_nav: true'] : []),
     `permalink: ${permalink}`,
     'alternate_urls:',
     '  ko: /kr/wonder-weapon/',
     '  en: /en/wonder-weapon/',
-    '  jp: /jp/wonder-weapon/',
+    '  ja: /jp/wonder-weapon/',
+    '  es: /es/wonder-weapon/',
     "  'zh-CN': /cn/wonder-weapon/",
     '---',
     '{% include wonder-weapon-body.html %}',
@@ -257,89 +249,9 @@ function buildDetailLangTargets(domain, slug) {
     kr: `/kr/${domain}/${slug}/`,
     en: `/en/${domain}/${slug}/`,
     jp: `/jp/${domain}/${slug}/`,
+    es: `/es/${domain}/${slug}/`,
     cn: `/cn/${domain}/${slug}/`
   };
-}
-
-function renderDetailRedirectStub({ fromPath, toPath, languageTargets = null }) {
-  const fallbackPath = (languageTargets && (
-    languageTargets.en ||
-    languageTargets.kr ||
-    languageTargets.jp
-  )) || toPath;
-  return [
-    '---',
-    'layout: null',
-    `permalink: ${fromPath}`,
-    'sitemap: false',
-    '---',
-    '<!doctype html>',
-    '<html lang="en">',
-    '<head>',
-    '  <meta charset="utf-8">',
-    '  <meta name="robots" content="noindex,nofollow">',
-    '  <title>Redirecting...</title>',
-    '</head>',
-    '<body>',
-    '  <script>',
-    '    (function () {',
-    '      var params = new URLSearchParams(window.location.search || "");',
-    '      var requestedLang = params.get("lang");',
-    '      params.delete("lang");',
-    '      params.delete("weapon");',
-    `      var languageTargets = ${JSON.stringify(languageTargets)};`,
-    `      var defaultPath = ${JSON.stringify(fallbackPath)};`,
-    '      function normalizeLang(raw) {',
-    '        var value = String(raw || "").toLowerCase();',
-    '        if (value === "kr" || value === "en" || value === "jp" || value === "cn") return value;',
-    '        if (value === "tw" || value === "sea") return "en";',
-    '        return "";',
-    '      }',
-    '      function detectReferrerLang() {',
-    '        try {',
-    '          var ref = document.referrer || "";',
-    '          if (!ref) return "";',
-    '          var refUrl = new URL(ref, window.location.origin);',
-    '          if (refUrl.origin !== window.location.origin) return "";',
-    '          var match = refUrl.pathname.match(/^\\/(kr|en|jp|cn|tw|sea)(?:\\/|$)/i);',
-    '          return match ? normalizeLang(match[1]) : "";',
-    '        } catch (_) {',
-    '          return "";',
-    '        }',
-    '      }',
-    '      function resolveLang() {',
-    '        var queryLang = normalizeLang(requestedLang);',
-    '        if (queryLang) return queryLang;',
-    '        try {',
-    '          var savedLang = normalizeLang(window.localStorage.getItem("preferredLanguage"));',
-    '          if (savedLang) return savedLang;',
-    '        } catch (_) {}',
-    '        return detectReferrerLang();',
-    '      }',
-    '      var nextPath = defaultPath;',
-    '      if (languageTargets && typeof languageTargets === "object") {',
-    '        var effectiveLang = resolveLang();',
-    '        if (effectiveLang && languageTargets[effectiveLang]) {',
-    '          nextPath = languageTargets[effectiveLang];',
-    '        } else if (languageTargets.en) {',
-    '          nextPath = languageTargets.en;',
-    '        } else if (languageTargets.kr) {',
-    '          nextPath = languageTargets.kr;',
-    '        } else if (languageTargets.jp) {',
-    '          nextPath = languageTargets.jp;',
-    '        }',
-    '      }',
-    '      var query = params.toString();',
-    '      var next = nextPath + (query ? ("?" + query) : "");',
-    '      window.location.replace(next);',
-    '    })();',
-    '  </script>',
-    `  <noscript><meta http-equiv="refresh" content="0; url=${fallbackPath}"></noscript>`,
-    `  <a href="${fallbackPath}">Continue</a>`,
-    '</body>',
-    '</html>',
-    ''
-  ].join('\n');
 }
 
 function renderRootRedirectPage(lang, permalinkPath = `/${lang}/wonder-weapon/`) {
@@ -408,7 +320,8 @@ function buildExpectedFiles(wonderData, seoMeta, slugMap) {
       renderDetailRedirectStub({
         fromPath: from,
         toPath: to,
-        languageTargets: normalizedTargets
+        languageTargets: normalizedTargets,
+        obsoleteParams: ['weapon']
       })
     );
     expected.set(fileRel, content);
@@ -498,92 +411,6 @@ function buildExpectedFiles(wonderData, seoMeta, slugMap) {
   return expected;
 }
 
-function listExistingFiles(rootDir) {
-  const files = [];
-  if (!fs.existsSync(rootDir)) return files;
-
-  const walk = (currentDir) => {
-    for (const entry of fs.readdirSync(currentDir, { withFileTypes: true })) {
-      const fullPath = path.join(currentDir, entry.name);
-      if (entry.isDirectory()) {
-        walk(fullPath);
-      } else {
-        files.push(fullPath);
-      }
-    }
-  };
-
-  walk(rootDir);
-  return files;
-}
-
-function runCheck(expectedFiles) {
-  const missing = [];
-  const changed = [];
-
-  for (const [relativePath, expectedContent] of expectedFiles.entries()) {
-    const fullPath = path.join(ROOT, relativePath);
-    if (!fs.existsSync(fullPath)) {
-      missing.push(relativePath);
-      continue;
-    }
-    const actualContent = normalizeNewline(fs.readFileSync(fullPath, 'utf8'));
-    if (actualContent !== expectedContent) {
-      changed.push(relativePath);
-    }
-  }
-
-  const expectedSet = new Set(expectedFiles.keys());
-  const existingFiles = listExistingFiles(OUTPUT_DIR)
-    .map((fullPath) => toPosix(path.relative(ROOT, fullPath)));
-  const extra = existingFiles.filter((relativePath) => !expectedSet.has(relativePath));
-
-  if (missing.length || changed.length || extra.length) {
-    console.error('Wonder Weapon SEO pages are out of date.');
-    if (missing.length) {
-      console.error(`- Missing (${missing.length}):`);
-      for (const file of missing) console.error(`  - ${file}`);
-    }
-    if (changed.length) {
-      console.error(`- Changed (${changed.length}):`);
-      for (const file of changed) console.error(`  - ${file}`);
-    }
-    if (extra.length) {
-      console.error(`- Extra (${extra.length}):`);
-      for (const file of extra) console.error(`  - ${file}`);
-    }
-    process.exit(1);
-  }
-
-  console.log(`Wonder Weapon SEO pages are up to date (${expectedFiles.size} files).`);
-}
-
-function runGenerate(expectedFiles) {
-  if (fs.existsSync(OUTPUT_DIR)) {
-    fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
-  }
-
-  for (const [relativePath, content] of expectedFiles.entries()) {
-    const fullPath = path.join(ROOT, relativePath);
-    fs.mkdirSync(path.dirname(fullPath), { recursive: true });
-    fs.writeFileSync(fullPath, content, 'utf8');
-  }
-
-  console.log(`Generated ${expectedFiles.size} wonder-weapon SEO files in ${toPosix(path.relative(ROOT, OUTPUT_DIR))}`);
-}
-
-function parseMode() {
-  const args = process.argv.slice(2);
-  const known = new Set(['--check']);
-  for (const arg of args) {
-    if (!known.has(arg)) {
-      console.error(`Unknown argument: ${arg}`);
-      process.exit(1);
-    }
-  }
-  return { check: args.includes('--check') };
-}
-
 function main() {
   const mode = parseMode();
 
@@ -594,11 +421,11 @@ function main() {
   const expectedFiles = buildExpectedFiles(wonderData, seoMeta, slugMap);
 
   if (mode.check) {
-    runCheck(expectedFiles);
+    runCheck(expectedFiles, OUTPUT_DIR, 'Wonder Weapon');
     return;
   }
 
-  runGenerate(expectedFiles);
+  runGenerate(expectedFiles, OUTPUT_DIR, 'wonder-weapon');
 }
 
 main();

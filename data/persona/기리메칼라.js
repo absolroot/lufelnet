@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["기리메칼라"] = {
+  "es_detail_ready": true,
   "id": "208",
   "key": "기리메칼라",
   "name": "기리메칼라",
   "name_en": "Girimehkala",
+  "name_es": "Girimehkala",
   "name_jp": "ギリメカラ",
   "grade": "5",
   "star": "3",
@@ -15,6 +17,7 @@ window.personaFiles["기리메칼라"] = {
   "tier": "C",
   "tier_desc": "받는 대미지 감소 효과가 필요할 때 채용한다. 전투를 수행하면 대부분 상대에게 어떤 형태로든 디버프가 들어가기 때문에 사실상 본능 효과는 상시 발동한다.",
   "tier_desc_en": "Used when damage reduction is needed. Since most battles end up inflicting some kind of debuff on enemies, its talent is effectively active at all times.",
+  "tier_desc_es": "Resulta útil cuando el grupo necesita reducir el daño recibido. En la mayoría de los combates los enemigos acaban sufriendo algún efecto negativo, por lo que su talento suele permanecer activo.",
   "tier_desc_jp": "被ダメージ減少効果が必要な時に採用する。実戦では大半の場合、敵に何らかのデバフが入るため、本能効果は実質常時発動に近い。",
   "tier_desc_cn": "需要减伤效果时会选用。实战中敌人通常都会挂上某种减益，因此它的本能效果基本可以视为常驻生效。",
   "comment": "",
@@ -30,9 +33,11 @@ window.personaFiles["기리메칼라"] = {
     {
       "name": "코끼리의 응시",
       "name_en": "Demonic Eyes",
+      "name_es": "Ojos demoníacos",
       "name_jp": "魔象の邪眼",
       "desc": "효과 저항이 17.4% 증가한다. 모든 동료가 디버프 효과를 가진 적에게 받는 대미지가 16% 감소한다.",
       "desc_en": "Increase ailment resistance by 17.4%. Decrease party's damage taken from foes with debuffs by 16%.",
+      "desc_es": "Aumenta la resistencia a dolencias un 17.4%. El grupo recibe un 16% menos de daño de los enemigos que tengan efectos negativos.",
       "desc_jp": "状態異常抵抗が１７.４%上昇する。味方全体の、弱体状態の敵から受けるダメージが１６%低下する。",
       "name_cn": "巨象的凝视",
       "desc_cn": "效果抵抗提升17.4%。所有同伴受到身上有任意减益效果的敌人的伤害降低16%。"
@@ -40,9 +45,11 @@ window.personaFiles["기리메칼라"] = {
     {
       "name": "코끼리의 응시Ⅰ",
       "name_en": "Demonic Eyes I",
+      "name_es": "Ojos demoníacos I",
       "name_jp": "魔象の邪眼Ⅰ",
       "desc": "효과 저항이 17.4% 증가한다. 모든 동료가 디버프 효과를 가진 적에게 받는 대미지가 18% 감소한다.",
       "desc_en": "Increase ailment resistance by 17.4%. Decrease party's damage taken from foes with debuffs by 18%.",
+      "desc_es": "Aumenta la resistencia a dolencias un 17.4%. El grupo recibe un 18% menos de daño de los enemigos que tengan efectos negativos.",
       "desc_jp": "状態異常抵抗が１７.４%上昇する。味方全体の、弱体状態の敵から受けるダメージが１８%低下する。",
       "name_cn": "巨象的凝视Ⅰ",
       "desc_cn": "效果抵抗提升17.4%。所有同伴受到身上有任意减益效果的敌人的伤害降低18%。"
@@ -50,9 +57,11 @@ window.personaFiles["기리메칼라"] = {
     {
       "name": "코끼리의 응시Ⅱ",
       "name_en": "Demonic Eyes II",
+      "name_es": "Ojos demoníacos II",
       "name_jp": "魔象の邪眼Ⅱ",
       "desc": "효과 저항이 17.4% 증가한다. 모든 동료가 디버프 효과를 가진 적에게 받는 대미지가 20% 감소한다.",
       "desc_en": "Increase ailment resistance by 17.4%. Decrease party's damage taken from foes with debuffs by 20%.",
+      "desc_es": "Aumenta la resistencia a dolencias un 17.4%. El grupo recibe un 20% menos de daño de los enemigos que tengan efectos negativos.",
       "desc_jp": "状態異常抵抗が１７.４%上昇する。味方全体の、弱体状態の敵から受けるダメージが２０%低下する。",
       "name_cn": "巨象的凝视Ⅱ",
       "desc_cn": "效果抵抗提升17.4%。所有同伴受到身上有任意减益效果的敌人的伤害降低20%。"
@@ -61,9 +70,11 @@ window.personaFiles["기리메칼라"] = {
   "uniqueSkill": {
     "name": "마하타룬다",
     "name_en": "Matarunda",
+    "name_es": "Matarunda",
     "name_jp": "マハタルンダ",
     "desc": "3턴 동안 모든 적의 공격력이 18.1%/19.0%/19.9% 감소한다.",
     "desc_en": "Decrease all foes' Attack by 18.1%/19.0%/19.9% for 3 turns.",
+    "desc_es": "Reduce el Ataque de todos los enemigos un 18.1%/19.0%/19.9% durante 3 turnos.",
     "desc_jp": "３ターンの間、敵全体の攻撃力を18.1%/19.0%/19.9%低下させる。",
     "priority": 0,
     "icon": "디버프광역",
@@ -74,9 +85,11 @@ window.personaFiles["기리메칼라"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "모든 동료가 공격력 48.6%/52.0%/55.4%+1471/1854/2275의 실드를 획득하며 2턴 동안 지속된다.",
     "desc_en": "Grant a shield to party equal to 48.6%/52.0%/55.4% Attack + 1471/1854/2275 for 2 turns.",
+    "desc_es": "Otorga a todo el equipo un escudo equivalente al 48.6%/52.0%/55.4% del Ataque + 1471/1854/2275 durante 2 turnos.",
     "desc_jp": "２ターンの間、味方全体に攻撃力48.6%/52.0%/55.4%＋1471/1854/2275のシールドを付与する。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",
@@ -86,9 +99,11 @@ window.personaFiles["기리메칼라"] = {
     {
       "name": "물리 간파Ⅲ",
       "name_en": "Physical Reduction III",
+      "name_es": "Reducción de daño Físico III",
       "name_jp": "物理レデュースⅢ",
       "desc": "받는 물리 속성 대미지가 8.7% 감소한다.",
       "desc_en": "Decrease Physical damage taken by 8.7%.",
+      "desc_es": "Reduce el daño físico recibido un 8.7%.",
       "desc_jp": "物理属性の被ダメージを８.７%低下させる。",
       "cost": "",
       "level": "6/7/8",
@@ -99,9 +114,11 @@ window.personaFiles["기리메칼라"] = {
     {
       "name": "총격 간파Ⅲ",
       "name_en": "Gun Reduction III",
+      "name_es": "Reducción de daño de Arma a Distancia III",
       "name_jp": "銃撃レデュースⅢ",
       "desc": "받는 총격 속성 대미지가 8.7% 감소한다.",
       "desc_en": "Decrease Gun damage taken by 8.7%.",
+      "desc_es": "Reduce el daño de arma a distancia recibido un 8.7%.",
       "desc_jp": "銃撃属性の被ダメージを８.７%低下させる。",
       "cost": "",
       "level": "6/7/8",
@@ -112,9 +129,11 @@ window.personaFiles["기리메칼라"] = {
     {
       "name": "화염 간파Ⅲ",
       "name_en": "Fire Reduction III",
+      "name_es": "Reducción de daño de Fuego III",
       "name_jp": "火炎レデュースⅢ",
       "desc": "받는 화염 속성 대미지가 8.7% 감소한다.",
       "desc_en": "Decrease Fire damage taken by 8.7%.",
+      "desc_es": "Reduce el daño de Fuego recibido un 8.7%.",
       "desc_jp": "火炎属性の被ダメージを８.７%低下させる。",
       "cost": "",
       "level": "6/7/8",
@@ -125,9 +144,11 @@ window.personaFiles["기리메칼라"] = {
     {
       "name": "주원 간파Ⅲ",
       "name_en": "Curse Reduction III",
+      "name_es": "Reducción de daño de Maldición III",
       "name_jp": "呪怨レデュースⅢ",
       "desc": "받는 주원 속성 대미지가 8.7% 감소한다.",
       "desc_en": "Decrease Curse damage taken by 8.7%.",
+      "desc_es": "Reduce el daño de Maldición recibido un 8.7%.",
       "desc_jp": "呪怨属性の被ダメージを８.７%低下させる。",
       "cost": "",
       "level": "6/7/8",

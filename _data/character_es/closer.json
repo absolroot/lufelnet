@@ -1,0 +1,36 @@
+{
+  "role": "Atacante eléctrica en área",
+  "review": {
+    "review": "Motoha causa Electrocución e inflige daño eléctrico a varios enemigos. Su primera habilidad garantiza la Electrocución del objetivo principal, lo que aumenta un 10% la probabilidad de que reciba un golpe crítico.\n\nComo atacante de 4★, sus atributos limitan tanto su daño como su resistencia. Su principal aportación es aplicar Electrocución de forma fiable en los combates que la requieren.",
+    "pros": ["Puede causar Electrocución de forma garantizada."],
+    "cons": ["Su daño es bajo.", "Tiene poca resistencia."]
+  },
+  "skill": {
+    "skill1": {"name": "Trueno Iracundo", "description": "Asesta 4 golpes eléctricos equivalentes al 76.7%/84.6%/79.9%/87.7% del Ataque. A partir del segundo golpe da prioridad a objetivos nuevos. Los impactos repetidos en un mismo enemigo infligen solo el 10% del daño.\nEl impacto en el objetivo principal está garantizado y le causa Electrocución durante 2 turnos."},
+    "skill2": {"name": "Mina Relámpago", "description": "Inflige daño eléctrico a un enemigo equivalente al 157.1%/173.2%/163.6%/179.7% del Ataque. El daño eléctrico de todo el equipo aumenta un 11.7%/11.7%/12.2%/12.2% durante 2 turnos."},
+    "skill3": {"name": "Electroshark", "description": "Inflige daño eléctrico a todos los enemigos equivalente al 79.3%/87.4%/82.5%/90.6% del Ataque. Si un enemigo tiene Electrocución, activa daño técnico y le inflige daño eléctrico adicional equivalente al 42.7%/47.1%/44.5%/48.9% del Ataque."},
+    "skill_highlight": {"description": "Inflige daño eléctrico a todos los enemigos equivalente al 162.4%/179.0%/169.1%/185.7% del Ataque. Causa Electrocución al objetivo principal y aumenta el daño eléctrico que recibe un 10% durante 2 turnos."},
+    "passive1": {"name": "Entrada extra", "description": "Al causar Electrocución, tiene un 66.0% de probabilidad de prolongar el efecto 1 turno."},
+    "passive2": {"name": "Línea directa al lanzador", "description": "El objetivo principal de una habilidad de Motoha recibe un 20.0% más de daño eléctrico durante 2 turnos. Se acumula hasta 2 veces."}
+  },
+  "weapon": {
+    "weapon4-1": {"name": "Crimen y castigo", "skill_name": "Descarga de expiación", "description": "Aumenta el Ataque un 12.0/12.0/16.0/16.0/20.0/20.0/24.0%. Si algún enemigo tiene Electrocución, aumenta el Ataque un 20/26/26/32/32/38/38%."},
+    "weapon5-1": {"name": "Quásar", "skill_name": "Tormenta eléctrica", "description": "Aumenta el daño eléctrico un 24.2%/24.2%/31.5%/31.5%/38.8%/38.8%/46.1%. Al usar una habilidad, obtiene 1 acumulación de Nube de truenos, que aumenta su Ataque un 11.0%/16.0%/16.0%/21.0%/21.0%/26.0%/26.0%. Si algún enemigo tiene Electrocución, obtiene 1 acumulación adicional. El efecto dura 2 turnos y se acumula hasta 3 veces. Al alcanzar el máximo de acumulaciones, el daño eléctrico de todo el equipo aumenta un 10.0%/14.6%/14.6%/19.2%/19.2%/23.8%/23.8%."}
+  },
+  "ritual": {
+    "r0": "Zona de Strike",
+    "r0_detail": "Cuando Motoha inflige daño eléctrico, tiene un 15% de probabilidad de causar Electrocución al objetivo. Al infligir daño a enemigos con Electrocución, su Ataque aumenta un 30%.",
+    "r1": "Doble Eliminación Electrizante",
+    "r1_detail": "Trueno Iracundo asesta 1 golpe adicional. Los impactos repetidos en el mismo enemigo pasan a infligir el 15% del daño.",
+    "r2": "Cambio de Inning",
+    "r2_detail": "Motoha recibe un 20% menos de daño de enemigos con Electrocución.",
+    "r3": "Alegre y Consideración",
+    "r3_detail": "Aumenta en 2 los niveles de Trueno Iracundo y Mina Relámpago.",
+    "r4": "Carrera Extra",
+    "r4_detail": "Mejora el HIGHLIGHT. Todos los enemigos reciben un 20% más de daño eléctrico durante 2 turnos.",
+    "r5": "Sueños Pasados",
+    "r5_detail": "Aumenta en 2 los niveles de Electroshark y Tácticas de Ladrón.",
+    "r6": "La Clave de la Victoria",
+    "r6_detail": "Los enemigos con Electrocución reciben un 20% más de daño eléctrico y un 20% más de daño crítico eléctrico."
+  }
+}

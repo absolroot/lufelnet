@@ -1,0 +1,79 @@
+{
+  "battleEntryStats": "· Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Apoyo de Ataque y precisión de dolencias",
+  "review": {
+    "review": "Kayo es una navegante ofensiva que puede causar dolencias elementales. Aumenta el Ataque y la precisión de dolencias de sus aliados, aunque la presencia de otras opciones más potentes limita su uso.",
+    "pros": [
+      "Puede causar una dolencia elemental aleatoria.",
+      "Aumenta tanto la precisión de dolencias como la Defensa, una combinación poco habitual."
+    ],
+    "cons": [
+      "Depende de que sus aliados causen dolencias elementales.",
+      "Sus mejoras no incluyen la probabilidad de crítico ni el daño crítico."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Club Okyann",
+      "description": "Durante 1 turno, aumenta el Ataque de todo el equipo en una cantidad equivalente al 12% del Ataque de Kayo (hasta 4500/4950/5400/5850 de Ataque) y la precisión de dolencias un 35.0%/38.5%/37.8%/41.3%. Kayo obtiene 1 acumulación de Ritmo.\nRecarga: 4 acciones aliadas."
+    },
+    "skill2": {
+      "name": "Intermedio",
+      "description": "Restaura 22/27/26/31 SP a todo el equipo. Kayo obtiene 3 acumulaciones de Ritmo.\nRecarga: 8 acciones aliadas."
+    },
+    "skill3": {
+      "name": "Número de Baile Retro",
+      "description": "Aumenta el daño de todo el equipo un 10.0%/11.0%/10.8%/11.8% durante 3 turnos. Por cada 225 puntos de Ataque de Kayo, el daño aumenta un 1% adicional. Se tienen en cuenta hasta 4500/4950/5400/5850 puntos de Ataque. Contra enemigos con una dolencia elemental, la bonificación de daño se multiplica por 1.5. Kayo obtiene 2 acumulaciones de Ritmo.\nRecarga: 8 acciones aliadas."
+    },
+    "skill_highlight": {
+      "name": "Mejora de atributos",
+      "description": "Aumenta los atributos de todos los aliados en una cantidad equivalente al 15% del atributo correspondiente de Kayo."
+    },
+    "passive1": {
+      "name": "Golpeteo rítmico",
+      "description": "Por cada 4 acumulaciones de Ritmo obtenidas, causa una dolencia elemental aleatoria al enemigo con más PS restantes."
+    },
+    "passive2": {
+      "name": "Jerga anticuada",
+      "description": "Cuando un aliado causa una dolencia elemental a un enemigo, aumenta un 15% el daño de ese aliado durante 2 turnos. Además, Kayo tiene un 21% de probabilidad de obtener 1 acumulación de Ritmo."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Encantador esmeralda",
+      "skill_name": "Tono de llamada de 16 acordes",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Tras usar una habilidad de apoyo, tiene un 43.0%/56.0%/56.0%/69.0%/69.0%/82.0%/82.0% de probabilidad de obtener 1 acumulación de Ritmo."
+    },
+    "weapon5-1": {
+      "name": "Estilo disco retro",
+      "skill_name": "En Tendencia",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Tras otorgar Ritmo Pulsante, tiene un 41.0%/54.0%/54.0%/67.0%/67.0%/80.0%/80.0% de probabilidad de obtener 1 acumulación de Ritmo. Las mejoras de Ritmo Pulsante aumentan un 26.0%/34.0%/34.0%/42.0%/42.0%/50.0%/50.0% adicional."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Kayo obtiene acumulaciones de Ritmo al usar habilidades. Cuando reúne al menos 4, activa una Resonancia y consume 4 para otorgar 1 acumulación de Ritmo Pulsante a todos los aliados. Cada acumulación aumenta el Ataque un 10%/15%/20%, la Defensa un 10%/15%/20% y la precisión de dolencias un 5%/7.5%/10%, según el nivel de Kayo (1/50/70). Ritmo Pulsante dura 2 turnos y se acumula hasta 3 veces.",
+    "r1_detail": "Al inicio del combate, Kayo obtiene 2 acumulaciones de Ritmo y aumenta la precisión de dolencias de todo el equipo un 35% durante 1 turno.",
+    "r2_detail": "Tras otorgar Ritmo Pulsante, tiene un 20% de probabilidad de obtener 1 acumulación de Ritmo.",
+    "r3_detail": "Aumenta en 2 los niveles de Club Okyann e Intermedio.",
+    "r4_detail": "Cuando un aliado usa un HIGHLIGHT o una Teúrgia, Kayo tiene un 67% de probabilidad de obtener 1 acumulación de Ritmo.",
+    "r5_detail": "Aumenta en 2 el nivel de Número de Baile Retro.",
+    "r6_detail": "Tras activar Ritmo Pulsante, tiene un 25% de probabilidad de activar Encore, que otorga 1 acumulación adicional de Ritmo Pulsante. Encore no puede activarse dos veces seguidas.",
+    "r0": "Tiempo de Fiebre",
+    "r1": "Termina con una Sonrisa",
+    "r2": "Bola de Discoteca",
+    "r3": "¡Pop y Demuéstralo!",
+    "r4": "Reina del Escenario",
+    "r5": "Dar al Máximo",
+    "r6": "¡Oye, DJ!"
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Cuando el arma exclusiva de Ann causa Quemadura, Ann puede recibir la mejora de Jerga anticuada."
+      },
+      {
+        "comment": "La precisión de dolencias que otorga Kayo aumenta la probabilidad de que Toshiya cause Maldición."
+      }
+    ]
+  }
+}

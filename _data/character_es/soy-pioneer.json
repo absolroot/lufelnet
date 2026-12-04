@@ -1,0 +1,98 @@
+{
+  "battleEntryStats": "Mejora de atributos del Elucidador / Trabajo 8 % / Guarida de los Ladrones Nv. 50: 260 / Guarida de los Ladrones Nv. 70: 560 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Guardián de Disparo que protege a un aliado",
+  "skill": {
+    "skill1": {
+      "name": "Justicia del pistolero",
+      "description": "Asesta 6 golpes de Disparo a enemigos aleatorios. Cada golpe inflige daño equivalente al 41.5%/45.7%/44.0%/48.3% de los PS máximos de Shun y siempre es crítico. Desde el segundo golpe prioriza objetivos nuevos. Los impactos repetidos contra el mismo enemigo infligen el 20% de su daño. Cada golpe aumenta durante 2 turnos el daño recibido por el objetivo en función de los PS máximos de Shun: con 19520/21520/20720/22720 PS máximos, hasta un 6.1%/6.7%/6.5%/7.1%. Se acumula hasta 6 veces."
+    },
+    "skill2": {
+      "name": "Bandera de batalla",
+      "description": "Durante 2 turnos, aumenta el daño del grupo según los PS máximos de Shun: con 19520/21520/20720/22720 PS máximos, hasta un 24.4%/26.9%/25.9%/28.4%. Contra dos enemigos o más, aplica otra mejora de daño durante 2 turnos: con 19520/21520/20720/22720 PS máximos, hasta un 24.4%/26.9%/25.9%/28.4% adicional."
+    },
+    "skill3": {
+      "name": "Disparo en la oscuridad",
+      "description": "Otorga la insignia Deputy's Badge a otro aliado durante 2 turnos. Solo puede llevarla un aliado a la vez. Durante 2 turnos, aumenta el Ataque del grupo según los PS máximos de Shun: con 19520/21520/20720/22720 PS máximos, hasta un 36.6%/40.4%/38.8%/42.6%. Concede un escudo equivalente al 24.8%/24.8%/26.3%/26.3% de los PS máximos de Shun + 705/858/867/1020. Shun también recibe un escudo equivalente al 24.8%/24.8%/26.3%/26.3% de sus PS máximos + 705/858/867/1020 durante 2 turnos."
+    },
+    "skill_highlight": {
+      "description": "Inflige daño de Disparo equivalente al 73.2%/80.7%/77.7%/85.2% de los PS máximos de Shun a todos los enemigos. Durante 4 turnos, aumenta el daño del grupo según sus PS máximos: con 19520/21520/20720/22720 PS máximos, hasta un 34.2%/37.7%/36.3%/39.8%."
+    },
+    "passive1": {
+      "name": "Perseverancia indomable",
+      "description": "Aumenta sus escudos un 9,0%. Cuando termina el escudo de Shun, recupera PS equivalentes al 500% del escudo restante."
+    },
+    "passive2": {
+      "name": "Temerario",
+      "description": "Al infligir daño con un ataque a distancia, aumenta el daño recibido por el objetivo un 24,0% y el daño que recibe de ataques a distancia otro 12,0% durante 2 turnos."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Palillo del forajido",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Desperado's Toothpick",
+      "skill_name": "Hacha de combate",
+      "description": "Aumenta los escudos un 8.8%/8.8%/11.4%/11.4%/14.0%/14.0%/16.6%. Al concederse un escudo, Shun aumenta sus PS máximos un 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0% durante 2 turnos."
+    },
+    "weapon5-1": {
+      "name": "Justicia de la frontera",
+      "nameSource": "LufelNet",
+      "nameOriginal": "Frontier Justice",
+      "skill_name": "Hacha del defensor",
+      "description": "Aumenta los PS máximos un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Cuando Shun se concede un escudo, aumenta el daño crítico del grupo un 18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3% durante 2 turnos. Al infligir daño de Disparo, reduce la Defensa del objetivo un 15.8%/20.6%/20.6%/25.4%/25.4%/30.2%/30.2% durante 2 turnos."
+    }
+  },
+  "ritual": {
+    "r0_detail": "El aliado con Deputy's Badge es inmune a Derribo. Si recibe daño letal o usa una habilidad cuyo coste en PS supera sus PS actuales, Shun puede asumir hasta el 80% de los PS máximos de ese aliado. Si los PS de Shun o el límite del efecto no cubren la cantidad necesaria, no se activa. El ataque a distancia de Shun siempre es crítico e inflige daño de Disparo equivalente al 27,4% de sus PS máximos a todos los enemigos. Quita 1 punto de Derribo independientemente de la afinidad. Reduce la Defensa un 8% más una cantidad que depende de hasta 20 000 PS máximos de Shun, con un máximo de un 40% de Defensa. Dura 2 turnos y se acumula hasta 2 veces. Después del ataque a distancia, puede usar otra habilidad en el mismo turno. Al usar la habilidad elegida, recarga la munición.",
+    "r1_detail": "Mientras un aliado tenga la insignia, aumenta el daño crítico del grupo un 45%. Duplica la cantidad de PS perdidos o gastados que puede asumir la insignia.",
+    "r2_detail": "Al comienzo de la acción de Shun, si un aliado tiene la insignia, activa Bandera de batalla automáticamente. Recarga: 1 turno. Justicia del pistolero aplica 5 acumulaciones más de aumento del daño recibido. La mejora adicional de Bandera de batalla funciona con cualquier número de enemigos. Además, aumenta el Ataque del grupo un 60% durante 2 turnos.",
+    "r3_detail": "Aumenta en 3 los niveles de Bandera de batalla y Disparo en la oscuridad.",
+    "r4_detail": "HIGHLIGHT mejorado: tras activarlo, aumenta permanentemente el Ataque del grupo un 25%. No se acumula.",
+    "r5_detail": "Aumenta en 3 los niveles de Justicia del pistolero y Tácticas de Ladrón.",
+    "r6_detail": "Cada bala normal consumida otorga 1 bala de reserva. Con 2 o más, Shun puede entrar en Suppressor y convertir hasta 3 balas de reserva en perdigones durante ese mismo turno. Al disparar un perdigón, durante 1 turno aumenta el daño recibido por enemigos derribados un 10%, el daño recibido un 25% y el daño crítico recibido un 20%. Cada efecto se acumula hasta 3 veces. En Suppressor, el tercer perdigón inflige daño fijo especial sin elemento equivalente al 3333% de los PS máximos de Shun.",
+    "r0": "Resultado del Orgullo",
+    "r1": "A prueba de todo",
+    "r2": "Refuerzos",
+    "r3": "Un aliado en quien confiar",
+    "r4": "Disparo de señal",
+    "r5": "Fuego decidido",
+    "r6": "Juntos con honor"
+  },
+  "review": {
+    "review": "Shun protege al grupo con escudos y designa a un aliado para **asumir parte del daño letal y los costes en PS que ese aliado no podría pagar**. Sus mejoras ofensivas son elevadas para un Guardián. Con al menos 20 000 PS, el disparo que recarga tras cada habilidad puede reducir un 40% la Defensa. Su arma exclusiva también reduce la Defensa enemiga.\n\nCombina especialmente bien con Shoki Notte. Puede cubrir el coste en PS de la habilidad 2 de Shoki y así potenciar la habilidad 3. Sus ataques tienen críticos garantizados y el daño depende de sus PS, por lo que puede dedicar los atributos a otros fines en vez de invertir en Ataque o probabilidad de crítico.\n\nSu HIGHLIGHT dura 4 turnos y funciona como el de Mayumi. Si lo activa justo antes de que actúe un aliado, esa acción no reduce la duración restante. La comunidad a veces lo llama «4,1 turnos». Usarlo justo antes del atacante principal permite aprovechar una acción adicional con la mejora.",
+    "pros": [
+      "Protege al grupo con escudos.",
+      "Sus disparos quitan puntos de Derribo.",
+      "Combina mejoras aliadas y penalizaciones enemigas."
+    ],
+    "cons": [
+      "Sus mejoras y penalizaciones individuales son menores que las de un Estratega o Saboteador especializado."
+    ]
+  },
+  "operation": {
+    "note": [
+      "· ↺ indica uso automático."
+    ],
+    "basic": [
+      {
+        "label": "A0",
+        "value": "Disparo+3 › Disparo+2 › Disparo+3 › Disparo+2 › Disparo+3 › Disparo+2"
+      },
+      {
+        "label": "A2",
+        "value": "Disparo+3 › 2↺+Disparo+1 › Disparo+3 › 2↺+Disparo+1 › Disparo+3 › 2↺+Disparo+1"
+      },
+      {
+        "label": "A6",
+        "value": "Disparo+3 › 2↺+Disparo+1 › Disparo+3 › 2↺+Especial+Disparo+1 › Disparo+3 › 2↺+Disparo+Especial+1"
+      }
+    ]
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Shun puede asumir el coste en PS de la habilidad 2 de Shoki y aumentar así las acumulaciones que potencian la habilidad 3."
+      }
+    ]
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "70201": {
+    "name": "Aumento de Ataque",
+    "desc": "Aumenta el Ataque un 10.0%/20.0%."
+  },
+  "70202": {
+    "name": "Aumento de daño",
+    "desc": "Aumenta el daño un 8.0%/16.0%."
+  },
+  "70203": {
+    "name": "Aumento de PS",
+    "desc": "Aumenta los PS un 10.0%/20.0%."
+  },
+  "70204": {
+    "name": "Aumento de probabilidad de crítico",
+    "desc": "Aumenta la probabilidad de crítico un 6.0%/12.0%."
+  },
+  "70205": {
+    "name": "Vulnerabilidad grave",
+    "desc": "Al reducir los puntos de Derribo de un enemigo, aplica a todos los enemigos 1 acumulación de «Vulnerabilidad». Dura 2 turnos y se acumula hasta 4 veces. Cada acumulación aumenta el daño recibido un 2.0%/4.0%."
+  },
+  "70206": {
+    "name": "Contraataque desesperado",
+    "desc": "Al atacar a un enemigo con 4 acumulaciones de «Vulnerabilidad», aumenta la bonificación de daño contra enemigos derribados del atacante un 2.5%/5.0%."
+  },
+  "70207": {
+    "name": "Detección de puntos vitales",
+    "desc": "Al aplicar «Vulnerabilidad» a un enemigo, aumenta la amplificación del daño total de Disparo que recibe un 2.0%/4.0% durante 1 turno. Este efecto no se acumula."
+  },
+  "70208": {
+    "name": "Disparo al punto débil",
+    "desc": "Después de usar un HIGHLIGHT o una Teúrgia contra un enemigo, ignora las afinidades y reduce en 1/2 los puntos de Derribo de todos los enemigos."
+  },
+  "71101": {
+    "name": "Aumento de Ataque",
+    "desc": "Aumenta el Ataque un 10.0%/20.0%."
+  },
+  "71102": {
+    "name": "Aumento de daño",
+    "desc": "Aumenta el daño un 8.0%/16.0%."
+  },
+  "71103": {
+    "name": "Aumento de PS",
+    "desc": "Aumenta los PS un 10.0%/20.0%."
+  },
+  "71104": {
+    "name": "Aumento de Defensa",
+    "desc": "Aumenta la Defensa un 15.0%/30.0%."
+  },
+  "71105": {
+    "name": "Aumento de daño Todopoderoso",
+    "desc": "Aumenta el daño Todopoderoso un 10.0%/20.0%."
+  },
+  "71106": {
+    "name": "Vínculo elemental",
+    "desc": "Al comenzar el combate, por cada Ladrón Fantasma aliado de un elemento distinto, aumenta el Ataque del portador un 7.5%/15.0%."
+  },
+  "71107": {
+    "name": "Poder de la armonía",
+    "desc": "Cada vez que los aliados infligen daño de un elemento distinto, el portador obtiene 1 acumulación de «Armonía». Al alcanzar 6 acumulaciones, aumenta su amplificación del daño final un 2.5%/5.0%."
+  },
+  "71108": {
+    "name": "Quebrantamuros",
+    "desc": "Si un enemigo tiene al menos 5 afinidades de resistencia, anulación, repulsión o absorción, aumenta la amplificación del daño final que recibe un 2.0%/4.0%. Este efecto no se acumula."
+  },
+  "71201": {
+    "name": "Aumento de Ataque",
+    "desc": "Aumenta el Ataque un 10.0%/20.0%."
+  },
+  "71202": {
+    "name": "Aumento de daño",
+    "desc": "Aumenta el daño un 8.0%/16.0%."
+  },
+  "71203": {
+    "name": "Aumento de PS",
+    "desc": "Aumenta los PS un 10.0%/20.0%."
+  },
+  "71204": {
+    "name": "Aumento de Defensa",
+    "desc": "Aumenta la Defensa un 15.0%/30.0%."
+  },
+  "71205": {
+    "name": "Instinto ofensivo",
+    "desc": "Al comenzar el combate, aumenta permanentemente el Ataque de todos los aliados un 7.5%/15.0%."
+  },
+  "71206": {
+    "name": "Especialización en daño",
+    "desc": "Al comenzar el combate, aumenta permanentemente el daño de todos los aliados un 6.0%/12.0%."
+  },
+  "71207": {
+    "name": "Aumento de daño crítico",
+    "desc": "Al comenzar el combate, aumenta permanentemente el daño crítico de todos los aliados un 7.5%/15.0%."
+  },
+  "71208": {
+    "name": "Aumento de perforación",
+    "desc": "Al comenzar el combate, aumenta permanentemente la penetración de todos los aliados un 2.0%/4.0%."
+  },
+  "70701": {
+    "name": "Aumento de Ataque",
+    "desc": "Aumenta el Ataque un 10.0%/20.0%."
+  },
+  "70702": {
+    "name": "Aumento de daño",
+    "desc": "Aumenta el daño un 8.0%/16.0%."
+  },
+  "70703": {
+    "name": "Aumento de PS",
+    "desc": "Aumenta los PS un 10.0%/20.0%."
+  },
+  "70704": {
+    "name": "Aumento de precisión de dolencias",
+    "desc": "Aumenta la precisión de dolencias un 12.0%/24.0%."
+  },
+  "70705": {
+    "name": "Robo de conciencia",
+    "desc": "Después de usar una Persona contra un enemigo, aplica 1 acumulación de «Robo de pensamientos» al objetivo de la habilidad. Dura 2 turnos y se acumula hasta 3 veces. «Robo de pensamientos» aumenta el daño recibido un 1.5%/3.0%."
+  },
+  "70706": {
+    "name": "Amplificación de pensamientos",
+    "desc": "Al atacar a un enemigo que tenga una dolencia mental o «Robo de pensamientos», la amplificación del daño final aumenta un 2.5%/5.0%."
+  },
+  "70707": {
+    "name": "Cazador de mentes",
+    "desc": "Los enemigos con «Robo de pensamientos» reciben un 2.0%/4.0% más de daño por debilidad a Psicoquinesis. Este efecto no se acumula."
+  },
+  "70708": {
+    "name": "Saqueo mental",
+    "desc": "Según las acumulaciones de «Robo de pensamientos» del enemigo, reduce sus bonificaciones de atributos y aumenta los atributos del usuario en la misma cantidad. Solo se aplica una vez aunque haya varios enemigos.\n1 acumulación: roba un 10.0%/20.0% de la Defensa adicional del enemigo.\n2 acumulaciones: roba un 6.2%/12.5% de su Ataque adicional.\n3 acumulaciones: roba un 5.0%/10.0% de su bonificación de daño. Este efecto no se acumula."
+  },
+  "70901": {
+    "name": "Aumento de Ataque",
+    "desc": "Aumenta el Ataque un 10.0%/20.0%."
+  },
+  "70902": {
+    "name": "Aumento de daño",
+    "desc": "Aumenta el daño un 8.0%/16.0%."
+  },
+  "70903": {
+    "name": "Aumento de PS",
+    "desc": "Aumenta los PS un 10.0%/20.0%."
+  },
+  "70904": {
+    "name": "Mejora de curación",
+    "desc": "Aumenta la curación un 7.5%/15.0%."
+  },
+  "70905": {
+    "name": "Gracia desbordante",
+    "desc": "Después de usar una habilidad de Persona, otorga 1 acumulación de Bendición a los aliados. Si un objetivo tiene 5 acumulaciones o más, le otorga «Bendición poderosa» durante 2 turnos. Este efecto restaura el 1.5%/3.0% de sus PS máximos cada turno y no se acumula."
+  },
+  "70906": {
+    "name": "Justicia Divina",
+    "desc": "Los aliados con «Bendición poderosa» infligen un 2.0%/4.0% más de daño al explotar una debilidad a Bendición. Este efecto no se acumula."
+  },
+  "70907": {
+    "name": "Juicio de la bendición",
+    "desc": "Si el usuario tiene «Bendición poderosa», la amplificación de su daño total aumenta un 2.5%/5.0%."
+  },
+  "70908": {
+    "name": "Descenso de la luz sagrada",
+    "desc": "Después de usar un HIGHLIGHT o una Teúrgia en un aliado, aumenta los PS máximos de todos los aliados un 10.0%/20.0% durante 2 turnos."
+  },
+  "70401": {
+    "name": "Aumento de Ataque",
+    "desc": "Aumenta el Ataque un 10.0%/20.0%."
+  },
+  "70402": {
+    "name": "Aumento de daño",
+    "desc": "Aumenta el daño un 8.0%/16.0%."
+  },
+  "70403": {
+    "name": "Mejora de escudo",
+    "desc": "Aumenta la eficacia de los escudos un 7.5%/15.0%."
+  },
+  "70404": {
+    "name": "Aumento de Defensa",
+    "desc": "Aumenta la Defensa un 15.0%/30.0%."
+  },
+  "70405": {
+    "name": "Guardia de hielo",
+    "desc": "Al empezar el turno del usuario, otorga a todos los aliados un escudo de 500/1000 puntos durante 2 turnos."
+  },
+  "70406": {
+    "name": "Resonancia del escudo de escarcha",
+    "desc": "Por cada 1000 puntos de escudo del usuario, la amplificación de su daño total aumenta un 1%, hasta un máximo del 2.5%/5.0%."
+  },
+  "70407": {
+    "name": "Anillo de escarcha",
+    "desc": "Los aliados con escudo infligen un 2.0%/4.0% más de daño al explotar una debilidad a Hielo. Este efecto no se acumula."
+  },
+  "70408": {
+    "name": "Llegada del invierno",
+    "desc": "Después de usar un HIGHLIGHT o una Teúrgia contra un enemigo, tiene una probabilidad base del 50.0%/100.0% de causar Congelación al objetivo principal durante 1 turno."
+  },
+  "70801": {
+    "name": "Aumento de Ataque",
+    "desc": "Aumenta el Ataque un 10.0%/20.0%."
+  },
+  "70802": {
+    "name": "Aumento de daño",
+    "desc": "Aumenta el daño un 8.0%/16.0%."
+  },
+  "70803": {
+    "name": "Aumento de PS",
+    "desc": "Aumenta los PS un 10.0%/20.0%."
+  },
+  "70804": {
+    "name": "Aumento de precisión técnica",
+    "desc": "Aumenta la precisión técnica en 320/640."
+  },
+  "70805": {
+    "name": "Reacción caótica",
+    "desc": "Después de usar una habilidad de Persona contra un enemigo, tiene una probabilidad fija del 50.0%/100.0% de aplicar 1 dolencia elemental al azar y 1 acumulación de Radiación a todos los enemigos."
+  },
+  "70806": {
+    "name": "Fisión caótica",
+    "desc": "Por cada tipo de dolencia elemental que tenga el enemigo al atacarlo, la amplificación de daño total del usuario aumenta un 0.5%/1.0%, hasta un máximo del 2.5%/5.0%."
+  },
+  "70807": {
+    "name": "Catalizador elemental",
+    "desc": "Potencia los efectos de todas las dolencias elementales de los enemigos.\nQuemadura: reduce la curación recibida un 10.0%/20.0%.\nElectrocución: aumenta el daño crítico nuclear recibido un 7.5%/15.0%.\nAzotado por el Viento: reduce la Defensa nuclear un 9.0%/18.0%.\nCongelación: reduce el Ataque un 15.0%/30.0%.\nRadiación: aumenta el daño nuclear recibido un 6.0%/12.0%.\nEste efecto no se acumula."
+  },
+  "70808": {
+    "name": "Explosión nuclear resonante",
+    "desc": "Cuando un enemigo tiene Quemadura, Electrocución, Azotado por el Viento, Congelación y Radiación a la vez, recibe un 2.5%/5.0% más de daño por debilidad al elemento Nuclear. Este efecto no se acumula."
+  },
+  "70301": {
+    "name": "Aumento de Ataque",
+    "desc": "Aumenta el Ataque un 10.0%/20.0%."
+  },
+  "70302": {
+    "name": "Aumento de daño",
+    "desc": "Aumenta el daño un 8.0%/16.0%."
+  },
+  "70303": {
+    "name": "Aumento del daño continuo",
+    "desc": "Aumenta la eficacia del daño continuo un 2.0%/4.0%."
+  },
+  "70304": {
+    "name": "Aumento de precisión técnica",
+    "desc": "Aumenta la precisión técnica en 320/640."
+  },
+  "70305": {
+    "name": "Inmolación de chispas",
+    "desc": "Después de usar una habilidad de Persona, causa Quemadura a los enemigos. Si el enemigo ya está quemado, le aplica «Quemadura abrasadora» durante 2 turnos. Se acumula hasta 3 veces. Al final de cada turno, «Quemadura abrasadora» inflige daño equivalente al 15.0%/30.0% del Ataque de quien aplicó el efecto."
+  },
+  "70306": {
+    "name": "Detonación ígnea",
+    "desc": "«Quemadura abrasadora» puede asestar golpes críticos. Al final del turno del usuario, activa 1/2 veces los efectos de «Quemadura abrasadora» de todos los enemigos."
+  },
+  "70307": {
+    "name": "Combustión total",
+    "desc": "Cuando un aliado de Fuego ataca a un enemigo con «Quemadura abrasadora», la amplificación del daño total aumenta un 2.5%/5.0%. Este efecto no se acumula."
+  },
+  "70308": {
+    "name": "Marca de ceniza",
+    "desc": "Después de usar un HIGHLIGHT o una Teúrgia contra un enemigo, reduce la curación que este recibe un 25.0%/50.0% durante 2 turnos."
+  },
+  "70601": {
+    "name": "Aumento de Ataque",
+    "desc": "Aumenta el Ataque un 10.0%/20.0%."
+  },
+  "70602": {
+    "name": "Aumento de daño",
+    "desc": "Aumenta el daño un 8.0%/16.0%."
+  },
+  "70603": {
+    "name": "Aumento de PS",
+    "desc": "Aumenta los PS un 10.0%/20.0%."
+  },
+  "70604": {
+    "name": "Aumento de la tasa de perforación",
+    "desc": "Aumenta la tasa de perforación un 3.8%/7.5%."
+  },
+  "70605": {
+    "name": "Asalto del vendaval",
+    "desc": "Cuando un aliado de Viento ataca a un enemigo con Azotado por el Viento, la tasa de perforación aumenta un 5.0%/10.0%. Este efecto no se acumula."
+  },
+  "70606": {
+    "name": "Ojo de la tormenta",
+    "desc": "Cuando la Defensa de un enemigo es inferior a 1 punto, recibe un 2.0%/4.0% más de daño por debilidad a Viento. Este efecto no se acumula."
+  },
+  "70607": {
+    "name": "Perforación del vendaval",
+    "desc": "Por cada 8% de tasa de perforación del usuario, la amplificación de su daño total aumenta un 0.5%/1.0%, hasta un máximo del 2.5%/5.0%."
+  },
+  "70608": {
+    "name": "Viento purificador",
+    "desc": "Después de usar un HIGHLIGHT o una Teúrgia contra un enemigo, elimina 1/2 efectos positivos del objetivo."
+  },
+  "70101": {
+    "name": "Aumento de Ataque",
+    "desc": "Aumenta el Ataque un 10.0%/20.0%."
+  },
+  "70102": {
+    "name": "Aumento de daño",
+    "desc": "Aumenta el daño un 8.0%/16.0%."
+  },
+  "70103": {
+    "name": "Aumento de PS",
+    "desc": "Aumenta los PS un 10.0%/20.0%."
+  },
+  "70104": {
+    "name": "Aumento del daño crítico",
+    "desc": "Aumenta el daño crítico un 12.0%/24.0%."
+  },
+  "70105": {
+    "name": "Vulnerabilidad grave",
+    "desc": "Al reducir los puntos de derribo de un enemigo, aplica 1 acumulación de «Vulnerabilidad» a todos los enemigos. Dura 2 turnos y se acumula hasta 4 veces. Cada acumulación aumenta el daño recibido un 2.0%/4.0%."
+  },
+  "70106": {
+    "name": "Persecución del punto débil",
+    "desc": "Cuando un aliado de elemento físico ataca a un enemigo con «Vulnerabilidad», la amplificación del daño total aumenta un 2.5%/5.0%. Este efecto no se acumula."
+  },
+  "70107": {
+    "name": "Estallido de laceración",
+    "desc": "Cuando un enemigo con 4 acumulaciones de «Vulnerabilidad» recibe daño físico, el daño que recibe estando derribado aumenta un 2.0%/4.0%. Este efecto no se acumula."
+  },
+  "70108": {
+    "name": "Golpe desestabilizador",
+    "desc": "Después de usar un HIGHLIGHT o una Teúrgia contra un enemigo, ignora las afinidades y reduce en 1/2 los puntos de derribo de todos los enemigos."
+  },
+  "70501": {
+    "name": "Aumento de Ataque",
+    "desc": "Aumenta el Ataque un 10.0%/20.0%."
+  },
+  "70502": {
+    "name": "Aumento de daño",
+    "desc": "Aumenta el daño un 8.0%/16.0%."
+  },
+  "70503": {
+    "name": "Aumento de la probabilidad de crítico",
+    "desc": "Aumenta la probabilidad de crítico un 6.0%/12.0%."
+  },
+  "70504": {
+    "name": "Aumento del daño crítico",
+    "desc": "Aumenta el daño crítico un 12.0%/24.0%."
+  },
+  "70505": {
+    "name": "Efecto de electrocución",
+    "desc": "Después de usar una habilidad de Persona, causa Electrocución a todos los enemigos. Si un enemigo ya tiene Electrocución, le aplica «Descarga de alta tensión» durante 2 turnos. Se acumula hasta 3 veces.\n«Descarga de alta tensión» aumenta un 1.5%/3.0% la probabilidad de recibir un golpe crítico de un ataque eléctrico."
+  },
+  "70506": {
+    "name": "Crítico acelerado",
+    "desc": "Si la probabilidad de crítico del usuario supera el 100%, cada 1% de exceso se convierte en un 2.0%/4.0% de daño crítico. Se cuentan hasta 20 puntos porcentuales de exceso."
+  },
+  "70507": {
+    "name": "Ruptura magnética",
+    "desc": "Los enemigos con 3 acumulaciones de «Descarga de alta tensión» reciben un 2.0%/4.0% más de daño por debilidad al elemento eléctrico. Este efecto no se acumula."
+  },
+  "70508": {
+    "name": "Sobretensión",
+    "desc": "Después de usar un HIGHLIGHT o una Teúrgia en un aliado, aumenta un 5.0%/10.0% la probabilidad de crítico de todos los aliados de elemento eléctrico."
+  },
+  "71001": {
+    "name": "Aumento de Ataque",
+    "desc": "Aumenta el Ataque un 10.0%/20.0%."
+  },
+  "71002": {
+    "name": "Aumento de daño",
+    "desc": "Aumenta el daño un 8.0%/16.0%."
+  },
+  "71003": {
+    "name": "Aumento de PS",
+    "desc": "Aumenta los PS un 10.0%/20.0%."
+  },
+  "71004": {
+    "name": "Aumento del daño continuo",
+    "desc": "Aumenta la eficacia del daño continuo un 2.0%/4.0%."
+  },
+  "71005": {
+    "name": "Atadura maldita",
+    "desc": "Después de usar una habilidad de Persona, aplica 1 acumulación de Maldición a todos los enemigos. Si un objetivo tiene 5 acumulaciones o más, le aplica «Maldición abisal» durante 2 turnos.\n«Maldición abisal» inflige cada turno un daño equivalente al 2.5%/5.0% de los PS máximos del objetivo, con un límite del 100.0%/200.0% del Ataque de quien aplicó el efecto. Este efecto no se acumula."
+  },
+  "71006": {
+    "name": "Corrosión sombría",
+    "desc": "Los enemigos con «Maldición abisal» reciben un 2.0%/4.0% más de daño por debilidad a Maldición. Este efecto no se acumula."
+  },
+  "71007": {
+    "name": "Sello maldito de vulnerabilidad",
+    "desc": "Al atacar a un enemigo con «Maldición abisal», la amplificación del daño total aumenta un 2.5%/5.0%."
+  },
+  "71008": {
+    "name": "Susurro abisal",
+    "desc": "Después de usar un HIGHLIGHT o una Teúrgia contra un enemigo, el daño continuo que recibe aumenta un 3.0%/6.0% durante 2 turnos. Este efecto no se acumula."
+  }
+}

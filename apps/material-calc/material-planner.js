@@ -100,6 +100,7 @@
     const MIND_MATERIAL_ORDER = ['md_mercury', 'md_stat2', 'md_stat1', 'md_skill2', 'md_skill1', 'md_bell'];
 
     function getPlannerLanguage() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'es';
         if (typeof window.getCurrentLang === 'function') {
             const lang = window.getCurrentLang();
             if (lang) return lang;
@@ -206,7 +207,7 @@
     async function loadCharacterData() {
         const lang = STATE.lang;
         const useKrFull = isKrLikeLang(lang) || STATE.spoiler;
-        const primaryLang = useKrFull ? 'kr' : lang;
+        const primaryLang = useKrFull ? 'kr' : (lang === 'es' ? 'en' : lang);
         const primaryUrl = (primaryLang === 'kr')
             ? `${BASE_URL}/data/character_info.js?v=${APP_VERSION}`
             : ((primaryLang === 'en' || primaryLang === 'jp')
@@ -287,6 +288,7 @@
     function displayNameByLang(krKey) {
         const meta = STATE.characterData?.[krKey] || {};
         // name_en/name_jp는 KR 데이터에만 존재하므로, EN/JP에서도 KR 메타를 참조하도록 병합을 이미 수행함
+        if (STATE.lang === 'es' && meta.name_en) return window.LufelSpanishNames?.character(meta.name_en) || meta.name_en;
         if (STATE.lang === 'en' && meta.name_en) return meta.name_en;
         if (STATE.lang === 'jp' && meta.name_jp) return meta.name_jp;
         if (STATE.lang === 'cn' && meta.name_cn) return meta.name_cn;
@@ -318,7 +320,7 @@
                 const jp = (meta.name_jp || '').toLowerCase();
                 const code = (meta.codename || '').toLowerCase();
                 const codeEn = (meta.codename_en || '').toLowerCase();
-                return n.toLowerCase().includes(q) || en.includes(q) || jp.includes(q) || code.includes(q) || codeEn.includes(q);
+                return window.LufelSpanishNames?.matches?.(meta, q) || n.toLowerCase().includes(q) || en.includes(q) || jp.includes(q) || code.includes(q) || codeEn.includes(q);
             });
         }
         const seen = new Set();
@@ -329,10 +331,11 @@
             const wrap = document.createElement('div'); wrap.style.display = 'flex'; wrap.style.flexDirection = 'column'; wrap.style.alignItems = 'center'; wrap.style.cursor = 'pointer';
             const img = document.createElement('img');
             TierImages.set(img, `${BASE_URL}/assets/img/tier/${name}.webp`, 'auto, 80px');
-            img.alt = name; img.title = name;
+            const displayName = displayNameByLang(name);
+            img.alt = displayName; img.title = displayName;
             const label = document.createElement('div');
             label.style.marginTop = '4px'; label.style.fontSize = '11px'; label.style.opacity = '0.9'; label.style.textAlign = 'center';
-            label.textContent = displayNameByLang(name);
+            label.textContent = displayName;
             wrap.appendChild(img); wrap.appendChild(label);
             wrap.addEventListener('click', () => { closeModal('characterSelectModal'); startSetupFor(name); });
             frag.appendChild(wrap);
@@ -343,7 +346,7 @@
 
         // 모달 내 spoiler 토글 배치 (EN/JP에서만 표시)
         const filterWrap = document.querySelector('.character-filter');
-        if (filterWrap && (STATE.lang === 'en' || STATE.lang === 'jp')) {
+        if (filterWrap && (['en', 'jp', 'es'].includes(STATE.lang))) {
             let holder = document.getElementById('modalSpoilerToggle');
             if (!holder) {
                 holder = document.createElement('label');
@@ -384,11 +387,7 @@
         modalHeader.insertBefore(avatar, modalHeader.firstChild);
         //console.log(avatar);
 
-        let displayName = name;
-        const cd = STATE.characterData?.[name];
-        if (STATE.lang === 'en' && cd?.name_en) displayName = cd.name_en;
-        else if (STATE.lang === 'jp' && cd?.name_jp) displayName = cd.name_jp;
-        else if (STATE.lang === 'cn' && cd?.name_cn) displayName = cd.name_cn;
+        const displayName = displayNameByLang(name);
 
         title.textContent = `${displayName}`;
         // 초기화 값 유지(기본 채움)
@@ -904,6 +903,18 @@
         }
     }
 
+    function labelMaterialChip(chip, image, key, quantity) {
+        const itemKeys = { mindscape_core: 'mindscapeCoreItem', emblem_5star: 'emblem5StarItem', innate_seed: 'innateSeedItem' };
+        const label = materialInfoFor(key, itemKeys[key] ? t(itemKeys[key]) : key).name;
+        chip.title = label + ' · ' + quantity;
+        image.alt = label;
+        if (!MATERIAL_INFO_DATA) {
+            ensureMaterialInfo().then(() => {
+                if (MATERIAL_INFO_DATA && chip.isConnected) labelMaterialChip(chip, image, key, quantity);
+            });
+        }
+    }
+
     function materialInfoFor(key, fallbackLabel) {
         const info = MATERIAL_INFO_DATA?.[key];
         if (!info) return { name: fallbackLabel || key, desc: '' };
@@ -995,7 +1006,7 @@
         // SKILLS (각 스킬별)
         const resolvedKey = resolveCharacterKey(characterName || (inputs && inputs.name) || '');
         const charMeta = (STATE.characterData?.[resolvedKey]) || {};
-        const isGlobalServer = ['en', 'jp', 'sea'].includes(STATE.lang);
+        const isGlobalServer = ['en', 'jp', 'es', 'sea'].includes(STATE.lang);
         const skillItem = isGlobalServer ? (charMeta.skill_item_gl ?? charMeta.skill_item) : charMeta.skill_item;
         const skillItemIndex = Math.max(1, Math.min(8, Number(skillItem || 1)));
         ['s1', 's2', 's3', 's4'].forEach((sk) => {
@@ -1199,7 +1210,7 @@
             const sep = document.createTextNode('/');
             const needSpan = document.createElement('span'); needSpan.className = 'need'; needSpan.textContent = (key === 'konpaku_gem') ? formatK(cnt | 0) : String(cnt | 0);
             p.appendChild(ownSpan); p.appendChild(sep); p.appendChild(needSpan);
-            div.title = `${actualOwned | 0} / ${cnt | 0}`;
+            labelMaterialChip(div, img, key, `${actualOwned | 0} / ${cnt | 0}`);
             if (key === 'lv_limit3' && limitSummary.badge3 > 0) {
                 const badge = document.createElement('div'); badge.className = 'craft-badge';
                 const icon = document.createElement('img'); icon.src = `${BASE_URL}/apps/material-calc/img/exchange.png`; icon.style.width = '12px'; icon.style.height = '12px';
@@ -1260,7 +1271,7 @@
                     const ownSpan = document.createElement('span'); ownSpan.className = 'own';
                     ownSpan.textContent = (key === 'konpaku_gem') ? formatK(owned | 0) : String(owned | 0);
                     p.appendChild(ownSpan);
-                    div.title = String(owned | 0);
+                    labelMaterialChip(div, img, key, String(owned | 0));
                     div.addEventListener('click', () => { handleMaterialChipClick(key); });
                     div.appendChild(img); div.appendChild(p); extraFrag.appendChild(div);
                 });
@@ -1292,12 +1303,7 @@
 
         // 정렬 적용
         const toName = (anyName) => {
-            const krKey = resolveCharacterKey(anyName);
-            const meta = STATE.characterData?.[krKey] || {};
-            if (STATE.lang === 'en' && meta.name_en) return meta.name_en;
-            if (STATE.lang === 'jp' && meta.name_jp) return meta.name_jp;
-            if (STATE.lang === 'cn' && meta.name_cn) return meta.name_cn;
-            return krKey;
+            return displayNameByLang(resolveCharacterKey(anyName));
         };
         const getRelease = (anyName) => {
             const krKey = resolveCharacterKey(anyName);
@@ -1355,11 +1361,8 @@
             const starImg = (p.rarity >= 5) ? `${BASE_URL}/assets/img/character-detail/star5.png` : `${BASE_URL}/assets/img/character-detail/star4.png`;
             const starCount = Math.max(1, Math.min(5, p.rarity || 5));
             // 다국어 캐릭터명
-            let displayName = p.name;
             const cd = STATE.characterData?.[p.name];
-            if (STATE.lang === 'en' && cd?.name_en) displayName = cd.name_en;
-            else if (STATE.lang === 'jp' && cd?.name_jp) displayName = cd.name_jp;
-            else if (STATE.lang === 'cn' && cd?.name_cn) displayName = cd.name_cn;
+            const displayName = displayNameByLang(p.name);
 
             // 좌측 아바타
             const avatar = document.createElement('img');
@@ -1376,8 +1379,8 @@
             nameRow.appendChild(includeWrap);
             const metaRow = document.createElement('div'); metaRow.className = 'meta-row';
             // 속성, 직업 아이콘
-            try { if (cd?.element) { const elI = document.createElement('img'); ResponsiveImages.set(elI, `${BASE_URL}/assets/img/character-cards/속성_${cd.element}.png`, '16px'); elI.alt = cd.element; elI.className = 'meta-icon'; metaRow.appendChild(elI); } } catch (_) { }
-            try { if (cd?.position) { const poI = document.createElement('img'); ResponsiveImages.set(poI, `${BASE_URL}/assets/img/character-cards/직업_${cd.position}.png`, '16px'); poI.alt = cd.position; poI.className = 'meta-icon'; metaRow.appendChild(poI); } } catch (_) { }
+            try { if (cd?.element) { const elI = document.createElement('img'); ResponsiveImages.set(elI, `${BASE_URL}/assets/img/character-cards/속성_${cd.element}.png`, '16px'); elI.alt = translateTerm(cd.element); elI.className = 'meta-icon'; metaRow.appendChild(elI); } } catch (_) { }
+            try { if (cd?.position) { const poI = document.createElement('img'); ResponsiveImages.set(poI, `${BASE_URL}/assets/img/character-cards/직업_${cd.position}.png`, '16px'); poI.alt = translateTerm(cd.position); poI.className = 'meta-icon'; metaRow.appendChild(poI); } } catch (_) { }
             // 별 아이콘
             const starWrap = document.createElement('span'); starWrap.className = 'star-wrap';
             for (let i = 0; i < starCount; i++) { const s = document.createElement('img'); ResponsiveImages.set(s, starImg, '14px'); s.alt = 'star'; s.style.width = '14px'; s.style.height = '14px'; s.style.objectFit = 'contain'; starWrap.appendChild(s); }
@@ -1506,7 +1509,7 @@
                     const span = document.createElement('span'); span.textContent = String(skillSummary.badge2);
                     badge.appendChild(icon); badge.appendChild(span); div.appendChild(badge);
                 }
-                div.title = `${visual | 0} / ${c | 0}`;
+                labelMaterialChip(div, img, k, `${visual | 0} / ${c | 0}`);
                 div.addEventListener('click', () => { handleMaterialChipClick(k); });
                 div.appendChild(img); div.appendChild(txt); matGrid.appendChild(div);
             });
@@ -1581,7 +1584,7 @@
 
         // spoiler 토글 (EN/JP만 표시)
         const spoilerWrap = document.getElementById('spoilerContainer');
-        if (spoilerWrap) spoilerWrap.style.display = (STATE.lang === 'en' || STATE.lang === 'jp') ? 'flex' : 'none';
+        if (spoilerWrap) spoilerWrap.style.display = (['en', 'jp', 'es'].includes(STATE.lang)) ? 'flex' : 'none';
         const spoilerToggle = document.getElementById('spoilerToggle');
         if (window.SpoilerState && typeof window.SpoilerState.subscribe === 'function' && !window.__materialCalcSpoilerSubscribed) {
             window.__materialCalcSpoilerSubscribed = true;
@@ -1595,7 +1598,7 @@
                     checkbox: spoilerToggle,
                     container: spoilerWrap,
                     displayStyle: 'flex',
-                    lang: STATE.lang,
+                    lang: STATE.lang === 'es' ? 'en' : STATE.lang,
                     source: 'material-calc-header'
                 });
             } else {
@@ -1609,7 +1612,7 @@
         if (window.I18nService && typeof window.I18nService.onLanguageChange === 'function' && !window.__materialCalcPlannerLangHookBound) {
             window.__materialCalcPlannerLangHookBound = true;
             window.I18nService.onLanguageChange(async (_, newLang) => {
-                STATE.lang = newLang || getPlannerLanguage();
+                STATE.lang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : newLang || getPlannerLanguage();
                 applyStaticUiLocalization();
                 updateHelpText();
                 await loadCharacterData();
@@ -1800,7 +1803,8 @@
             try {
                 if (!full || typeof full !== 'object') return false;
                 // 언어
-                if (typeof full.lang === 'string') STATE.lang = full.lang;
+                if (window.__LUFEL_SPANISH_PAGE__ || full.lang === 'es') STATE.lang = getPlannerLanguage();
+                else if (typeof full.lang === 'string') STATE.lang = full.lang;
                 // 정렬/스포일러
                 if (typeof full.sortKey === 'string') STATE.sortKey = full.sortKey;
                 if (typeof full.spoiler === 'boolean') STATE.spoiler = full.spoiler;
@@ -2312,10 +2316,7 @@
             const num = document.createElement('div'); num.className = 'order-num'; num.textContent = String(idx + 1);
             const img = document.createElement('img'); TierImages.set(img, plan.image, '30px'); img.alt = plan.name; img.className = 'order-avatar';
             const label = document.createElement('div'); label.className = 'order-label';
-            label.textContent = (STATE.lang === 'en' && STATE.characterData?.[plan.name]?.name_en) ? STATE.characterData[plan.name].name_en
-                : (STATE.lang === 'jp' && STATE.characterData?.[plan.name]?.name_jp) ? STATE.characterData[plan.name].name_jp
-                    : (STATE.lang === 'cn' && STATE.characterData?.[plan.name]?.name_cn) ? STATE.characterData[plan.name].name_cn
-                        : plan.name;
+            label.textContent = displayNameByLang(plan.name);
             el.appendChild(num); el.appendChild(img); el.appendChild(label);
             return el;
         }

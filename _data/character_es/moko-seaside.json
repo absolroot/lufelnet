@@ -1,0 +1,93 @@
+{
+  "role": "Sanadora en área que debilita a los enemigos",
+  "review": {
+    "review": "Tomoko Veraniega aumenta la **precisión de dolencias** y el Ataque de sus compañeros, a la vez que incrementa el daño que reciben los enemigos. Puede atacar, curar y potenciar al equipo. Su rotación consiste principalmente en alternar las habilidades 2 y 3. Combina bien con atacantes cuyas habilidades mejoran con la **precisión de dolencias**.\n\nLos múltiples golpes de **Recuerdos del verano** facilitan activar el conjunto de revelación **Armonía y Victoria**. La guía recomienda usarlo hasta que esté disponible **Creación y Reconciliación**. Como no necesita alcanzar un umbral obligatorio de atributos, resulta relativamente sencillo equiparla.",
+    "pros": [
+      "Es uno de los pocos personajes que potencian la precisión de dolencias.",
+      "Su Resonancia proporciona curación periódica."
+    ],
+    "cons": [
+      "Reparte su potencia entre varias funciones y no sobresale en una sola."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Tómate una bebida fría",
+      "description": "Inflige 4 golpes de Psicokinesis a los enemigos, cada uno equivalente al 77.6%/85.5%/82.4%/90.3% del Ataque. A partir del segundo, da prioridad a objetivos nuevos. Cada golpe aplica 1 acumulación de Chispas. Si repite un objetivo, ese golpe inflige el 30% de su daño.\nPasiva: aumenta el multiplicador de daño de habilidad y la curación de Recuerdos del verano un 51.7%/51.7%/60.0%/60.0%."
+    },
+    "skill2": {
+      "name": "Días de Verano en Hale",
+      "description": "Restaura a un aliado PS equivalentes al 22.4%/22.4%/23.8%/23.8% del Ataque de Tomoko + 1437/1748/1767/2078. Durante 2 turnos, aumenta el Ataque del objetivo un 14.6%/14.6%/15.5%/15.5%, su precisión de dolencias un 58.6%/58.6%/62.2%/62.2% y su daño un 30%. Otorga además un aumento de Ataque equivalente al 25% de la precisión de dolencias del objetivo (hasta un 90% de precisión, para un aumento máximo del 22.5%). Cada vez que el aliado inflige daño con una habilidad, aplica 1 acumulación de Chispas al enemigo, hasta 5 por este efecto."
+    },
+    "skill3": {
+      "name": "Recuerdos Chispeantes",
+      "description": "Inflige daño de Psicokinesis a todos los enemigos equivalente al 61.0%/67.2%/64.8%/71.0% del Ataque. Durante 2 turnos, aumenta el daño que reciben un 19.5%/19.5%/20.7%/20.7% y les aplica 1 acumulación de Chispas cuando reciben daño de habilidad. Al inicio del turno de Tomoko, la duración del efecto se reduce en 1. Se pueden aplicar hasta 5 acumulaciones. El daño de esta habilidad no aplica Chispas."
+    },
+    "skill_highlight": {
+      "description": "Inflige 3 golpes de Psicokinesis a enemigos aleatorios, cada uno equivalente al 82.4%/90.8%/87.4%/95.9% del Ataque. Da prioridad a quienes aún no haya golpeado y aplica 1 acumulación de Chispas por cada golpe. Si repite un objetivo, ese golpe inflige el 30% de su daño."
+    },
+    "passive1": {
+      "name": "El poder de los recuerdos",
+      "description": "Durante el combate, aumenta el daño de Psicokinesis y los PS máximos de Tomoko según su bonificación de curación. Con un 42.0% de bonificación alcanza el máximo: un 70.0% de daño de Psicokinesis y 2100 PS máximos."
+    },
+    "passive2": {
+      "name": "Ondas relajantes",
+      "description": "Al usar Días de Verano en Hale, aumenta los PS máximos del objetivo principal en 1800 durante 2 turnos. También cura al aliado con menos PS en un 60% de la curación de la habilidad."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Noticias del Océano",
+      "skill_name": "Flores centelleantes",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Al activar Recuerdos del verano, la curación de Tomoko aumenta un 13.0%/16.9%/16.9%/20.9%/20.9%/24.8%/24.8% durante 2 turnos."
+    },
+    "weapon5-1": {
+      "name": "Bebés burbuja",
+      "skill_name": "Milagro del cielo nocturno",
+      "description": "Aumenta la curación un 22.0%/22.0%/28.5%/28.5%/35.0%/35.0%/41.5%. El multiplicador de daño de habilidad y la curación de Recuerdos del verano aumentan un 18.5%/24.0%/24.0%/29.5%/29.5%/35.0%/35.0%. Al activar Recuerdos del verano, el objetivo recibe un 8.5%/11.0%/11.0%/13.5%/13.5%/16.0%/16.0% más de daño durante 3 turnos. Se acumula hasta 2 veces. Además, reduce la Defensa y la resistencia a dolencias del objetivo un 12% durante 3 turnos."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Tomoko puede aplicar Chispas a los enemigos. Después de la acción de un aliado, si los enemigos reúnen al menos 3 acumulaciones, se activa la Resonancia de Tomoko. Por cada 3 acumulaciones entre todos los enemigos, inflige daño de Psicokinesis a todos equivalente al 19% del Ataque, reduce el daño que infligen un 30% durante 1 turno y restaura al equipo PS equivalentes al 9% del Ataque de Tomoko + 300/600/900 (según su nivel: 1/50/70 o superior). Cada Resonancia puede activar hasta 5 veces los efectos de daño y curación según las acumulaciones consumidas. Su daño no aplica más Chispas. Con 1, 2 o al menos 3 enemigos, el daño equivale al 150%/120%/100% del original para 1/2/3 o más enemigos, respectivamente. Esta Resonancia no reduce puntos de derribo. Cuando un enemigo es derrotado, sus acumulaciones de Chispas se transfieren a otros enemigos al azar.",
+    "r1_detail": "Cada vez que un enemigo recibe un efecto de Recuerdos del Verano, reduce la Defensa del enemigo en un 15% durante 3 turnos. Se acumula hasta 3 veces.\nLos efectos de curación de Días de Verano en Hale se aplican a todos los aliados.",
+    "r2_detail": "Cada 2 veces que se activa un efecto de Recuerdos del Verano, inflige 1 acumulación de Chispas  a 1 enemigo al azar. Cada vez que se inflige Chispas a un enemigo, aumenta permanentemente el Ataque del equipo en un 2%. Se acumula hasta 15 veces.",
+    "r3_detail": "Aumenta los niveles de habilidad de Tómate una bebida fría y Días de Verano en Hale en 3.",
+    "r4_detail": "Mejora el HIGHLIGHT. Inflige daño adicional (2 golpes) e inflige 1 acumulación de Chispas por cada golpe.",
+    "r5_detail": "Aumenta los niveles de habilidad de Recuerdos Chispeantes y Tácticas de Ladrón en 3.",
+    "r6_detail": "Recuerdos del Verano obtiene los siguientes efectos.\nAl infligir daño con Recuerdos del Verano, aumenta la probabilidad de crítico en un 35%. Cada vez que un enemigo recibe un efecto de Recuerdos del Verano, aumenta permanentemente el daño recibido en un 5%. Este efecto se acumula hasta 3 veces. Con el máximo de acumulaciones, aumenta el daño crítico recibido en un 20% adicional.",
+    "r0": "Recuerdos del verano",
+    "r1": "Destello de Verano",
+    "r2": "Rayos de sol Suaves",
+    "r3": "Brisa Marina Sentimental",
+    "r4": "Noche de Verano Brillante",
+    "r5": "Resplandor Persistente",
+    "r6": "Días Sinceros"
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de los aliados de Psicokinesis."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el multiplicador de daño de Psicokinesis de los aliados de ese elemento."
+        },
+        {
+          "desc": "Reduce el daño de Psicokinesis que reciben los aliados de ese elemento."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Crepúsculo estival",
+        "desc": "Recuerdos Chispeantes también aumenta un 10.0%/15.0%/20.0% el daño crítico recibido por los enemigos durante 2 turnos. Días de Verano en Hale aumenta el Ataque de todos los aliados un 7.5%/11.2%/15.0% durante 2 turnos. Mientras Tomoko esté presente, el Ataque de cada aliado aumenta en un 50% de su propia precisión de dolencias, hasta un 10.0%/15.0%/20.0%."
+      },
+      {
+        "name": "Días de verano de ensueño",
+        "desc": "Recuerdos del verano aumenta el daño recibido por los enemigos un 2.5%/3.8%/5.0% más un 2.5% por nivel de Conciencia de Tomoko durante 2 turnos. Su daño de habilidad también aumenta un 2.5%/3.8%/5.0% más un 2.5% por nivel de Conciencia."
+      }
+    ]
+  }
+}

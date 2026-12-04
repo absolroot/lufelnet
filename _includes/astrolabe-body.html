@@ -4,21 +4,21 @@
     var path = String(window.location.pathname || '/');
     var lowerPath = path.toLowerCase();
 
-    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn)(\/|$)/);
+    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     var pathLang = pathLangMatch ? pathLangMatch[1] : '';
     var queryLang = String(params.get('lang') || '').toLowerCase();
-    var supportedLangs = ['kr', 'en', 'jp', 'cn'];
+    var supportedLangs = ['kr', 'en', 'jp', 'cn', 'es'];
     var effectiveLang = pathLang || (supportedLangs.indexOf(queryLang) !== -1 ? queryLang : '');
 
     var isLegacyRoot = /^\/astrolabe\/?$/.test(lowerPath);
-    var isCanonicalPath = /^\/(kr|en|jp|cn)\/astrolabe\/?$/.test(lowerPath);
+    var isCanonicalPath = /^\/(kr|en|jp|cn|es)\/astrolabe\/?$/.test(lowerPath);
 
     if (isLegacyRoot && effectiveLang) {
         window.__SEO_PATH_LANG__ = effectiveLang;
         params.delete('lang');
         params.delete('v');
         var remainingLegacy = params.toString();
-        history.replaceState(null, '', '/' + effectiveLang + '/astrolabe/' + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', '/' + effectiveLang + '/astrolabe/' + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -29,7 +29,7 @@
         params.delete('v');
         var remainingCanonical = params.toString();
         if (before !== remainingCanonical) {
-            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', path + (remainingCanonical ? '?' + remainingCanonical : '') + location.hash);
         }
         return;
     }
@@ -37,11 +37,11 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/astrolabe/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/astrolabe/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
@@ -86,7 +86,7 @@
     <div class="astrolabe-ui-container page-entrance-part">
         <!-- Navigation path -->
         <div class="astrolabe-nav-path">
-            <a href="../../" id="nav-home">홈</a>
+            <a href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}../../{% endif %}" id="nav-home">홈</a>
             <span class="separator">/</span>
             <span class="current-page" id="astrolabe-title-nav">성좌의 시련</span>
         </div>
@@ -94,14 +94,14 @@
         <!-- Header -->
         <div class="astrolabe-header">
             <div class="astrolabe-header-left">
-                <h1 class="astrolabe-title" id="astrolabe-title">성좌의 시련</h1>
+                <h1 class="astrolabe-title" id="astrolabe-title">{% if page.language == 'es' %}Prueba del Astrolabio{% else %}성좌의 시련{% endif %}</h1>
             </div>
             <div class="astrolabe-header-right">
                 <div class="countdown-display">
                     <span id="time-label">남은 시간:</span>
                     <span id="countdown-value">--:--:--</span>
                 </div>
-                <select class="region-selector" id="region-selector">
+                <select class="region-selector" id="region-selector"{% if page.language == 'es' %} aria-label="Servidor"{% endif %}>
                     <option value="kr">KR</option>
                     <option value="en">EN</option>
                     <option value="jp">JP</option>
@@ -127,6 +127,7 @@
             {% include walking-loader.html %}
         </div>
 
+        {% if page.language == 'es' %}<p id="astrolabe-region-status" class="astrolabe-region-status" role="status" hidden></p>{% endif %}
         <!-- Error Message -->
         <div class="error-message" id="astrolabe-error"></div>
 

@@ -21,7 +21,14 @@ function runFile(file, sandbox) {
 function buildIndex() {
   const skillSandbox = { window: {} };
   runFile(path.join(ROOT, 'data', 'kr', 'wonder', 'skills.js'), skillSandbox);
-  const recommendedSkills = vm.runInNewContext('personaSkillList', skillSandbox);
+  const recommendedSkills = skillSandbox.window.personaSkillList;
+  // The shared index keeps its existing search terms. Spanish clients expand the
+  // stable skill keys through their locale overlay without shipping it to other locales.
+  const spanishSkillSandbox = { window: { personaSkillList: Object.fromEntries(
+    Object.entries(recommendedSkills).map(([key, { description_es }]) => [key, { description_es }])
+  ) } };
+  runFile(path.join(ROOT, 'data', 'es', 'wonder', 'skills.js'), spanishSkillSandbox);
+  const spanishSkills = spanishSkillSandbox.window.personaSkillList;
   const index = {};
   const strings = new Map();
   const skillsByPersona = {};
@@ -37,14 +44,17 @@ function buildIndex() {
       const persona = personaSandbox.window.personaFiles[name];
       if (!persona || typeof persona !== 'object') throw new Error(`Invalid persona data: ${file}`);
       const skillFields = ['uniqueSkill', 'highlight', 'innate_skill', 'passive_skill'];
-      const searchableFields = ['name', 'name_en', 'name_jp', 'name_cn', 'desc', 'desc_en', 'desc_jp', 'desc_cn'];
+      const searchableFields = ['name', 'name_en', 'name_es', 'name_jp', 'name_cn', 'desc', 'desc_en', 'desc_es', 'desc_jp', 'desc_cn'];
       const skills = skillFields.flatMap(field => {
         const value = persona[field];
         return Array.isArray(value) ? value : (value && typeof value === 'object' ? [value] : []);
       });
       const recommendations = (persona.recommendSkill || []).flatMap(skill => {
         const info = recommendedSkills[skill.name] || {};
-        return [skill.name, ...['name_en', 'name_jp', 'name_cn', 'description', 'description_en', 'description_jp', 'description_cn'].map(field => info[field])];
+        if (persona.name_es && skill.name && !spanishSkills[skill.name]?.description_es) {
+          throw new Error(`Missing Spanish recommended skill ${skill.name} for ${name}`);
+        }
+        return [skill.name, ...['name_en', 'name_es', 'name_jp', 'name_cn', 'description', 'description_en', 'description_es', 'description_jp', 'description_cn'].map(field => info[field])];
       });
       skillsByPersona[name] = [...skills.flatMap(skill => searchableFields.map(field => skill[field])), ...recommendations]
         .filter(value => typeof value === 'string' && value.trim())

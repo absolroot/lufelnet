@@ -20,6 +20,7 @@ window.CalculatorItemValues = {
 
     formatDisplayValue(value) {
         const safeValue = isFinite(Number(value)) ? Number(value) : 0;
+        if (window.LufelSpanishCalculator) return safeValue.toLocaleString('es-ES', { maximumFractionDigits: 2 }) + '\u00a0%';
         return `${safeValue.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1')}%`;
     }
 };

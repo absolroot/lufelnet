@@ -30,6 +30,7 @@ window.enCharacterWeaponData["안"] = {
     "health": 1712.28,
     "attack": 639.7,
     "defense": 328.02,
+    "skill_name": "Dance of Flames",
     "description": "Increase Attack by 12.0%/16.0%/16.0%/20.0%/20.0%/24.0%/24.0%. When attacking a Burning foe, increase Attack by 23.7%/23.7%/30.8%/30.8%/37.9%/37.9%/45.0%."
   },
   "weapon5-1": {
@@ -37,6 +38,7 @@ window.enCharacterWeaponData["안"] = {
     "health": 2140.53,
     "attack": 799.42,
     "defense": 409.62,
+    "skill_name": "Pyre of Love",
     "description": "Increase Fire damage by 24.2%/24.2%/31.5%/31.5%/38.8%/38.8%/46.1%. When entering La Vie En Rose state, inflict Burn on 1 random foe. Increase Fire damage 25.5%/33.5%/33.5%/41.5%/41.5%/49.5%/49.5% for each Burning foe. Maximum of 76%/100%/100%/124%/124%/148%/148%."
   }
 };
@@ -48,6 +50,7 @@ window.jpCharacterWeaponData["안"] = {
     "health": 1712.28,
     "attack": 639.7,
     "defense": 328.02,
+    "skill_name": "炎の舞",
     "description": "攻撃力が12.0%/16.0%/16.0%/20.0%/20.0%/24.0%/24.0%上昇する。自身が炎上状態の敵を攻撃した時、攻撃力が23.7%/23.7%/30.8%/30.8%/37.9%/37.9%/45.0%上昇する。"
   },
   "weapon5-1": {
@@ -55,6 +58,7 @@ window.jpCharacterWeaponData["안"] = {
     "health": 2140.53,
     "attack": 799.42,
     "defense": 409.62,
+    "skill_name": "愛の炎",
     "description": "火炎属性の与ダメージが24.2%/24.2%/31.5%/31.5%/38.8%/38.8%/46.1%上昇する。『ラビアンローズ』状態になった時、ランダムな敵１体を炎上状態にし、さらに炎上状態の敵の数に応じて、火炎属性の与ダメージが（対象×25.5%/33.5%/33.5%/41.5%/41.5%/49.5%/49.5%）上昇する。最大76%/100%/100%/124%/124%/148%/148%上昇する。"
   }
 };

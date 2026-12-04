@@ -285,7 +285,8 @@ function buildRegistry() {
       kr: 'ko_KR',
       en: 'en_US',
       jp: 'ja_JP',
-      cn: 'zh_CN'
+      cn: 'zh_CN',
+      es: 'es_ES'
     },
     domains: sortObjectKeys(domains)
   };

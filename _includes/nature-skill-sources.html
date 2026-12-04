@@ -1,0 +1,4 @@
+<script src="{{ site.baseurl }}/assets/js/character/nature-skill-data.js?h={{ site.data.asset_versions.files['/assets/js/character/nature-skill-data.js'] }}"
+  {% assign nature_locales = 'kr,en,jp,cn' | split: ',' %}
+  {% for locale in nature_locales %}{% assign nature_path = '/data/skills/nature_skill_' | append: locale | append: '.json' %} data-{{ locale }}="{{ site.baseurl }}{{ nature_path }}?h={{ site.data.asset_versions.files[nature_path] }}"{% endfor %}
+  {% if page.language == 'es' %}data-es="{{ site.baseurl }}/data/es/nature-skills.json?h={{ site.data.asset_versions.files['/data/es/nature-skills.json'] }}"{% endif %}></script>

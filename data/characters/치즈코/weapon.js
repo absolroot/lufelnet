@@ -31,7 +31,7 @@ window.enCharacterWeaponData["치즈코"] = {
     "health": 1744.19,
     "attack": 554.96,
     "defense": 355.72,
-    "skill_name": "Quantum Radiation",
+    "skill_name": "Atomic Decay",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. When a foe with an elemental ailment is present, decrease that foe's Defense by 9.6%/12.4%/12.4%/15.2%/15.2%/18.0%/18.0%. Also, when inflicted with Radiation, decrease Defense by 9.6%/12.4%/12.4%/15.2%/15.2%/18.0%/18.0% more."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["치즈코"] = {
     "health": 2180.22,
     "attack": 693.7,
     "defense": 444.88,
-    "skill_name": "Shakedown",
+    "skill_name": "Devastating Impact",
     "description": "Increase ailment accuracy by 36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%. After inflicting an elemental ailment on a foe, decrease the target's Defense by 33.0%/43.0%/43.0%/53.0%/53.0%/63.0%/63.0% for 2 turns. This effect does not stack. Every 2 turns, at the start of Chizuko's action, 80.0%/95.0%/95.0%/110.0%/110.0%/125.0%/125.0% base chance to inflict 1 foe with a random elemental ailment that it does not have."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["치즈코"] = {
     "health": 1744.19,
     "attack": 554.96,
     "defense": 355.72,
-    "skill_name": "量子放射",
+    "skill_name": "原子崩壊",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。属性異常の敵がいる時、その敵の防御力を9.6%/12.4%/12.4%/15.2%/15.2%/18.0%/18.0%低下させる。さらに『極熱』状態の時、追加で防御力を9.6%/12.4%/12.4%/15.2%/15.2%/18.0%/18.0%低下させる。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["치즈코"] = {
     "health": 2180.22,
     "attack": 693.7,
     "defense": 444.88,
-    "skill_name": "揺さぶり",
+    "skill_name": "壊滅の衝撃",
     "description": "状態異常命中が36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%上昇する。敵を属性異常にした時、２ターンの間、対象の防御力を33.0%/43.0%/43.0%/53.0%/53.0%/63.0%/63.0%低下させる。この効果は累積しない。２ターン毎に自身のターン開始時、基礎確率80.0%/95.0%/95.0%/110.0%/110.0%/125.0%/125.0%でランダムな敵１体に、付与されていない属性異常をランダムで付与する。"
   }
 };

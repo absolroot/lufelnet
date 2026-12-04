@@ -24,13 +24,13 @@ window.WeaponData["미츠루"] = {
 };
 
 window.enCharacterWeaponData["미츠루"] = {
-  "name": "키리조 미츠루",
+  "name": "Mitsuru Kirijo",
   "weapon4-1": {
     "name": "Rose Flamberge",
     "health": 1823.43,
     "attack": 581.37,
     "defense": 323.88,
-    "skill_name": "Elegant Presence",
+    "skill_name": "Ice-Cold Lunge",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. When Frostbound is inflicted on foes, increase Mitsuru's damage by 17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4% for 1 turn."
   },
   "weapon5-1": {
@@ -38,7 +38,7 @@ window.enCharacterWeaponData["미츠루"] = {
     "health": 2279.27,
     "attack": 726.72,
     "defense": 405.19,
-    "skill_name": "Piercing Fate",
+    "skill_name": "Glacial Break",
     "description": "Increase critical rate by 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%.\nWhen Frostbound is inflicted on foes, increase party's Attack by 18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3% for 2 turns.\nAfter activating Mitsuru's Theurgy, increase party's critical damage by 18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3% and Mitsuru's critical damage by 14.7%/19.3%/19.3%/23.9%/23.9%/28.5%/28.5% for 2 turns."
   }
 };
@@ -50,6 +50,7 @@ window.jpCharacterWeaponData["미츠루"] = {
     "health": 1823.43,
     "attack": 581.37,
     "defense": 323.88,
+    "skill_name": "冷徹の刺突",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。敵に『細氷』を付与した時、１ターンの間、自身の与ダメージが17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4%上昇する。"
   },
   "weapon5-1": {
@@ -57,6 +58,7 @@ window.jpCharacterWeaponData["미츠루"] = {
     "health": 2279.27,
     "attack": 726.72,
     "defense": 405.19,
+    "skill_name": "蒼氷の刺突",
     "description": "クリティカル率が18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%上昇する。\n『細氷』を付与した時、２ターンの間、味方全体の攻撃力が18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3%上昇する。\n自身がテウルギアを発動した後、２ターンの間、味方全体のクリティカルダメージが18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3%上昇し、さらに自身のクリティカルダメージが14.7%/19.3%/19.3%/23.9%/23.9%/28.5%/28.5%上昇する。"
   }
 };

@@ -114,7 +114,7 @@ window.jpCharacterSkillsData["아란"] = {
   "passive1": {
     "name": "逆刃",
     "element": "패시브",
-    "description": "平野亜蘭が戦場にいる時、味方全体が『罪』状態の敵に与えるダメージ가 24.0%上昇する。"
+    "description": "平野亜蘭が戦場にいる時、味方全体が『罪』状態の敵に与えるダメージが 24.0%上昇する。"
   },
   "passive2": {
     "name": "祭炎",

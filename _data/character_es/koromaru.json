@@ -1,0 +1,95 @@
+{
+  "battleEntryStats": "· Arma exclusiva: Precisión de dolencias / Guarida de los Ladrones 2,3 % (o superior) / Calificación de la Guarida de los Ladrones / Revelación 20 %",
+  "role": "Especialista en debilidades de Fuego, Electricidad y Hielo",
+  "review": {
+    "review": "Koromaru, de Persona 3, **potencia las debilidades de Fuego, Electricidad y Hielo**. Como Futaba, cambia la afinidad enemiga: resistente (×0,5) pasa a normal (×1,0), normal pasa a débil (×1,2) y las debilidades existentes se potencian (×1,45).\n\nMientras siga en el campo el mismo enemigo, puede mantener la debilidad potenciada durante casi toda la rotación. Quita 2 puntos de derribo en el primer turno y 4 en el segundo, por lo que puede forzar un derribo cada 2 turnos.\n\nElige un compañero al inicio del combate y **actúa en el turno de ese compañero**, sin turno propio. Sus tres habilidades tienen la misma estructura, pero una potencia Fuego, otra Electricidad y otra Hielo. Normalmente basta con repetir la que corresponda al elemento del atacante.\n\nUna pasiva aumenta el Ataque de los aliados según la precisión de dolencias de Koromaru. Como no tiene límite, **conviene aumentar ese atributo todo lo posible**. Si entra como relevo de Fuuka, esa pasiva y los efectos de revelación que requieren estar presente durante el combate no se activan. Conviene preparar una segunda configuración. Derrota y Libertad, o Salida y Prosperidad, ayudan a alcanzar la precisión de dolencias necesaria. Elige según el equipo.",
+    "pros": [
+      "Potencia el daño por debilidad de Fuego, Electricidad y Hielo.",
+      "Reduce la Defensa de todos los enemigos."
+    ],
+    "cons": [
+      "Pierde eficacia en equipos que no se centran en esos tres elementos."
+    ]
+  },
+  "skill": {
+    "skill_highlight": {
+      "name": "Sabueso del Hades",
+      "description": "Requiere 70 puntos de Teúrgia. Inflige daño de Maldición a todos los enemigos equivalente al 206.9%/228.1%/219.6%/240.8% del Ataque y les aplica Caza de almas. Durante 2 turnos, reduce su Defensa un 15.6%/17.2%/16.6%/18.2%. Por cada 100% de precisión de dolencias de Koromaru, la reducción aumenta un 36.5% adicional (se tiene en cuenta hasta un 170.8%/188.3%/181.3%/198.8% de precisión)."
+    },
+    "skill_support": {
+      "name": "Asistencia",
+      "description": "Reduce permanentemente la Defensa de todos los enemigos un 30% y recupera 70 puntos de Teúrgia. La carga puede superar el límite normal."
+    },
+    "passive1": {
+      "name": "Listo y ágil",
+      "description": "Cuando causa Quemadura, Electrocución o Congelación, aumenta un 36.0% el daño que recibe el objetivo del elemento correspondiente (Fuego, Electricidad o Hielo) durante 2 turnos."
+    },
+    "passive2": {
+      "name": "Perro leal",
+      "description": "Mientras Koromaru esté en el campo, su Ataque aumenta en un 36.0% de su precisión de dolencias. El Ataque de los demás aliados aumenta en un 18.0% de la precisión de dolencias de Koromaru."
+    },
+    "skill1": {
+      "name": "Infierno negro",
+      "description": "Inflige daño de Maldición a todos los enemigos equivalente al 115.1%/126.9%/122.1%/133.9% del Ataque. Durante 2 turnos, aumenta el daño que reciben un 3.9%/4.3%/4.1%/4.5%, más un 9.14% por cada 100% de precisión de dolencias de Koromaru (se tiene en cuenta hasta un 170.8%/188.3%/181.3%/198.8% de precisión). Este aumento general no se acumula con el de sus otras habilidades de Persona. Aumenta también el daño de Fuego recibido un 3.9%/4.3%/4.1%/4.5%, más un 9.14% por cada 100% de precisión de dolencias (hasta un 170.8%/188.3%/181.3%/198.8% de precisión). Después, tiene una probabilidad base del 97.6%/97.6%/103.6%/103.6% de causar Quemadura. Si el objetivo tiene una afinidad reducida, pierde 2 puntos de derribo independientemente de sus afinidades. Si tiene reducida la afinidad a Fuego, el daño de la habilidad aumenta un 100% y pierde 2 puntos de derribo adicionales."
+    },
+    "skill2": {
+      "name": "Destello escarlata",
+      "description": "Inflige daño de Maldición a todos los enemigos equivalente al 115.1%/126.9%/122.1%/133.9% del Ataque. Durante 2 turnos, aumenta el daño que reciben un 3.9%/4.3%/4.1%/4.5%, más un 9.14% por cada 100% de precisión de dolencias de Koromaru (se tiene en cuenta hasta un 170.8%/188.3%/181.3%/198.8% de precisión). Este aumento general no se acumula con el de sus otras habilidades de Persona. Aumenta también el daño de Electricidad recibido un 3.9%/4.3%/4.1%/4.5%, más un 9.14% por cada 100% de precisión de dolencias (hasta un 170.8%/188.3%/181.3%/198.8% de precisión). Después, tiene una probabilidad base del 97.6%/97.6%/103.6%/103.6% de causar Electrocución. Si el objetivo tiene una afinidad reducida, pierde 2 puntos de derribo independientemente de sus afinidades. Si tiene reducida la afinidad a Electricidad, el daño de la habilidad aumenta un 100% y pierde 2 puntos de derribo adicionales."
+    },
+    "skill3": {
+      "name": "Escarcha plateada",
+      "description": "Inflige daño de Maldición a todos los enemigos equivalente al 115.1%/126.9%/122.1%/133.9% del Ataque. Durante 2 turnos, aumenta el daño que reciben un 3.9%/4.3%/4.1%/4.5%, más un 9.14% por cada 100% de precisión de dolencias de Koromaru (se tiene en cuenta hasta un 170.8%/188.3%/181.3%/198.8% de precisión). Este aumento general no se acumula con el de sus otras habilidades de Persona. Aumenta también el daño de Hielo recibido un 3.9%/4.3%/4.1%/4.5%, más un 9.14% por cada 100% de precisión de dolencias (hasta un 170.8%/188.3%/181.3%/198.8% de precisión). Después, tiene una probabilidad base del 97.6%/97.6%/103.6%/103.6% de causar Congelación. Si el objetivo tiene una afinidad reducida, pierde 2 puntos de derribo independientemente de sus afinidades. Si tiene reducida la afinidad a Hielo, el daño de la habilidad aumenta un 100% y pierde 2 puntos de derribo adicionales."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Daga de protección",
+      "nameSource": "Persona 3 Reload",
+      "nameOriginal": "Dagger of Protection",
+      "skill_name": "Asalto del perro guardián",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cuando ataca a un enemigo con una dolencia elemental, su daño aumenta un 17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4%."
+    },
+    "weapon5-1": {
+      "name": "Aullido",
+      "nameSource": "Persona 3 Reload",
+      "nameOriginal": "Howl",
+      "skill_name": "Mordisco sin cuartel",
+      "description": "Aumenta la precisión de dolencias un 36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%. Tras activar Caza del sabueso o usar manualmente una habilidad de Persona de Koromaru, el Ataque de todos los aliados aumenta permanentemente un 11.3%/14.7%/14.7%/18.1%/18.1%/21.5%/21.5%. Se acumula hasta 2 veces. Cuando reduce una afinidad enemiga, aumenta el daño crítico del equipo un 18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3% durante 2 turnos."
+    }
+  },
+  "ritual": {
+    "r0_detail": "Al inicio del combate, elige a un aliado como compañero (Owner) y activa automáticamente su habilidad de asistencia. A partir de entonces, Koromaru actúa mediante Caza del sabueso. Su Teúrgia aplica Caza de almas. Al usar sobre un enemigo marcado la habilidad de Persona correspondiente, reduce su afinidad a Fuego, Electricidad o Hielo y otorga Aullido leal a todo el equipo: aumenta el Ataque un 15%, el daño un 15% y la amplificación de daño de Teúrgia un 20% durante 2 turnos.\nReglas especiales del compañero: si pertenece a S.E.E.S., puede ordenar a Koromaru usar sus habilidades de Persona desde el menú de asistencia. Las demás habilidades de asistencia se pueden usar normalmente. Con otro compañero, Koromaru usa automáticamente una habilidad según el elemento de ese aliado al inicio de su turno. Koromaru deja de tener turno propio, pero sus efectos de inicio y fin de turno se activan con los del compañero.\nLa reducción de afinidad convierte anular, repeler o absorber en resistir. Resistir pasa a normal y normal pasa a debilidad. Si ya había debilidad, el daño por debilidad aumenta un 25%.",
+    "r1_detail": "Tras Caza del sabueso o el uso manual de una habilidad de Persona de Koromaru, el daño crítico del equipo aumenta permanentemente un 25%. Se acumula hasta 2 veces. La primera vez por combate que el compañero elegido reciba daño letal, sobrevive con 1 PS y recupera el 50% de sus PS máximos.",
+    "r2_detail": "Al reducir una afinidad enemiga, causa Quemadura, Electrocución, Congelación y Maldición a los objetivos. Aullido leal aumenta el Ataque un 60% adicional y la Defensa un 30%.",
+    "r3_detail": "Aumenta en 3 los niveles de la primera y la tercera habilidad.",
+    "r4_detail": "La Teúrgia ignora la resistencia enemiga a Maldición al infligir daño de ese elemento. Aumenta permanentemente el daño que reciben los objetivos un 20%.",
+    "r5_detail": "Aumenta en 3 los niveles de la segunda habilidad y de Tácticas de Ladrón.",
+    "r6_detail": "Al inicio de su turno, Koromaru activa automáticamente Judgment of Hades. Reduce las afinidades a Fuego, Electricidad y Hielo de todos los enemigos y aumenta el daño por debilidad de esos elementos que reciben un 20%, además de aumentar el daño recibido de esos tres elementos un 20%. El máximo de acumulaciones de Aullido leal aumenta a 2.",
+    "r0": "El líder de la manada",
+    "r1": "¡Guau!",
+    "r2": "La larga espera",
+    "r3": "Acechador nocturno",
+    "r4": "Aullido a la luz de la luna",
+    "r5": "Almas en sintonía",
+    "r6": "Guerrero valiente"
+  },
+  "party": {
+    "friends": [
+      {
+        "comment": "Como relevo de Fuuka, Koromaru puede usar todos sus efectos salvo una pasiva. Es una de las mejores opciones para ese puesto."
+      },
+      {
+        "comment": "Potencia la debilidad a Hielo de todos los enemigos y aumenta el daño del equipo."
+      },
+      {
+        "comment": "Potencia la debilidad a Fuego de todos los enemigos, causa Quemadura y aumenta el daño del equipo."
+      },
+      {
+        "comment": "Potencia la debilidad a Fuego de todos los enemigos y aumenta el daño del equipo."
+      },
+      {
+        "comment": "Potencia la debilidad a Electricidad de todos los enemigos, causa Electrocución y aumenta el daño del equipo."
+      }
+    ]
+  }
+}

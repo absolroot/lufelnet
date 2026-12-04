@@ -111,9 +111,14 @@
                 if (!weapons) continue;
                 for (const [wKey, wInfo] of Object.entries(weapons)) {
                     if (!wKey.startsWith('weapon')) continue;
-                    if (wInfo && wInfo.name === name) {
-                        if (l === 'en' && enData[ownerKey] && enData[ownerKey][wKey]) {
-                            return enData[ownerKey][wKey].name || name;
+                    const spanish = l === 'es' && window.LufelSpanishWeaponSlots?.[ownerKey]?.[wKey];
+                    const forms = [wInfo?.name, enData[ownerKey]?.[wKey]?.name, jpData[ownerKey]?.[wKey]?.name,
+                        cnData[ownerKey]?.[wKey]?.name, spanish?.name, spanish?.patchName];
+                    if (name && forms.includes(name)) {
+                        if (spanish) return spanish.name;
+                        if ((l === 'en' || l === 'es') && enData[ownerKey] && enData[ownerKey][wKey]) {
+                            const globalName = enData[ownerKey][wKey].name || name;
+                            return l === 'es' ? (window.LufelSpanishWeaponNames?.[globalName] || globalName) : globalName;
                         } else if (l === 'jp' && jpData[ownerKey] && jpData[ownerKey][wKey]) {
                             return jpData[ownerKey][wKey].name || name;
                         } else if (l === 'cn' && cnData[ownerKey] && cnData[ownerKey][wKey]) {
@@ -128,7 +133,8 @@
             const data = getCharData();
             for (const [key, info] of Object.entries(data)) {
                 if (!info) continue;
-                if (info.name === name) {
+                if ([key, info.name, info.name_en, info.name_jp, info.name_cn].includes(name)) {
+                    if (l === 'es') return window.LufelSpanishNames?.identity(key)?.name || info.name_en || name;
                     if (l === 'en') return info.name_en || info.codename_en || info.codename || name;
                     if (l === 'jp') return info.name_jp || name;
                     if (l === 'cn') return info.name_cn || name;
@@ -148,13 +154,16 @@
             if (grade === 5 && rarity !== 5) continue;
             if (grade === 4 && rarity !== 4) continue;
             const l = lang();
-            const displayName = (l === 'en') ? (info.name_en || info.codename_en || info.codename || info.name || key)
+            const displayName = l === 'es' ? (window.LufelSpanishNames?.identity(key)?.name || info.name_en || key)
+                : (l === 'en') ? (info.name_en || info.codename_en || info.codename || info.name || key)
                 : (l === 'jp') ? (info.name_jp || info.name || key)
                     : (l === 'cn') ? (info.name_cn || info.name || key)
                     : (info.name || key);
             list.push({
                 key,
                 name: displayName,
+                recordName: l === 'es' ? (info.name_en || info.name || key) : displayName,
+                aliases: l === 'es' ? [key, info.name, info.name_en, info.name_jp, info.name_cn, info.codename, info.codename_en] : [],
                 id: info.id || null,
                 rarity
             });
@@ -177,6 +186,7 @@
             if (!ownerKey) return '';
             const charInfo = charData[ownerKey];
             if (!charInfo) return ownerKey; // 캐릭터 데이터가 없으면 키 그대로
+            if (l === 'es') return window.LufelSpanishNames?.identity(ownerKey)?.name || charInfo.name_en || ownerKey;
             if (l === 'en') return charInfo.name_en || charInfo.codename_en || charInfo.codename || charInfo.name || ownerKey;
             if (l === 'jp') return charInfo.name_jp || charInfo.name || ownerKey;
             if (l === 'cn') return charInfo.name_cn || charInfo.name || ownerKey;
@@ -197,8 +207,12 @@
                 
                 // 언어별 무기 이름
                 let weaponName = wInfo.name || '';
-                if (l === 'en' && enWeaponData[ownerKey] && enWeaponData[ownerKey][wKey]) {
+                const spanish = l === 'es' && window.LufelSpanishWeaponSlots?.[ownerKey]?.[wKey];
+                if (spanish) {
+                    weaponName = spanish.name;
+                } else if ((l === 'en' || l === 'es') && enWeaponData[ownerKey] && enWeaponData[ownerKey][wKey]) {
                     weaponName = enWeaponData[ownerKey][wKey].name || weaponName;
+                    if (l === 'es') weaponName = window.LufelSpanishWeaponNames?.[weaponName] || weaponName;
                 } else if (l === 'jp' && jpWeaponData[ownerKey] && jpWeaponData[ownerKey][wKey]) {
                     weaponName = jpWeaponData[ownerKey][wKey].name || weaponName;
                 } else if (l === 'cn' && cnWeaponData[ownerKey] && cnWeaponData[ownerKey][wKey]) {
@@ -218,6 +232,8 @@
                     ownerKey,
                     weaponKey: wKey,
                     name: displayName,
+                    recordName: l === 'es' ? (enWeaponData[ownerKey]?.[wKey]?.name || wInfo.name) : displayName,
+                    aliases: l === 'es' ? [wInfo.name, enWeaponData[ownerKey]?.[wKey]?.name, jpWeaponData[ownerKey]?.[wKey]?.name, cnWeaponData[ownerKey]?.[wKey]?.name, spanish?.patchName] : [],
                     weaponName: weaponName, // 무기 이름만 (검색용)
                     charName: charName, // 캐릭터 이름 (검색용)
                     krName: wInfo.name || wKey, // 원본 한국어 이름 (데이터 저장용)
@@ -584,8 +600,10 @@
                 const filtered = items.filter(it => {
                     // 무기 이름으로 검색
                     if (it.name && it.name.toLowerCase().includes(filterLower)) return true;
+                    if (window.LufelSpanishNames?.matches?.(getCharData()[isWeapon ? it.ownerKey : it.key], filter)) return true;
                     // 무기 이름만으로 검색 (무기인 경우)
                     if (it.weaponName && it.weaponName.toLowerCase().includes(filterLower)) return true;
+                    if (it.aliases?.some(name => name && name.toLowerCase().includes(filterLower))) return true;
                     // 캐릭터 이름으로 검색 (무기인 경우)
                     if (it.charName && it.charName.toLowerCase().includes(filterLower)) return true;
                     // ownerKey로도 검색 (무기인 경우)
@@ -810,7 +828,7 @@
                 gachaType: getGachaTypeForPanel(panelKey),
                 grade: grade,
                 id: selectedItem.id || 0,
-                name: selectedItem.name,
+                name: selectedItem.recordName || selectedItem.name,
                 timestamp: timestamp,
                 tsOrder: 0,
                 ts_order: 0,
@@ -903,7 +921,8 @@
         }
         const maxPity = MAX_PITY[panelKey] || 80;
 
-        let selectedItem = items.find(it => it.name === record.name) || { name: record.name };
+        const originalItem = items.find(it => it.name === record.name || it.aliases?.includes(record.name));
+        let selectedItem = originalItem || { name: record.name };
         let selectedDateTime = timestampToInputValue(record.timestamp);
         let selectedPity = record.manualPity || 1;
 
@@ -942,7 +961,7 @@
         if (isManual) {
             const selector = createSelector({
                 items,
-                selected: record.name,
+                selected: selectedItem.key || record.name,
                 placeholder: isWeapon ? t('selectWeapon') : t('selectCharacter'),
                 onSelect: (item) => { selectedItem = item; },
                 isWeapon
@@ -951,7 +970,7 @@
         } else {
             const display = document.createElement('div');
             display.className = 'me-grade-display';
-            display.textContent = translateRecordName(record.name, isWeapon);
+            display.textContent = originalItem?.name || translateRecordName(record.name, isWeapon);
             selectorField.appendChild(display);
         }
         body.appendChild(selectorField);
@@ -1048,7 +1067,7 @@
             saveBtn.onclick = () => {
                 const updated = {
                     ...record,
-                    name: selectedItem.name,
+                    name: selectedItem === originalItem ? record.name : (selectedItem.recordName || selectedItem.name),
                     id: selectedItem.id || record.id,
                     timestamp: inputValueToTimestamp(selectedDateTime),
                     manualPity: selectedPity

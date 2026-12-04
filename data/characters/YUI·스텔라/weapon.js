@@ -30,7 +30,7 @@ window.enCharacterWeaponData["YUI·스텔라"] = {
     "health": 1823.43,
     "attack": 618.71,
     "defense": 306.25,
-    "skill_name": "",
+    "skill_name": "Deep Light",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. After activating a Resonance, increase Attack when using Veg-Out Attack by 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0% for 2 turns."
   },
   "weapon5-1": {
@@ -38,7 +38,7 @@ window.enCharacterWeaponData["YUI·스텔라"] = {
     "health": 2279.27,
     "attack": 773.01,
     "defense": 383.2,
-    "skill_name": "",
+    "skill_name": "Vegeta-Bright",
     "description": "Increase critical rate by 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%. When Veggie Knights are summoned, increase Cosmic Yui's Attack by 10.7%/13.8%/13.8%/16.9%/16.9%/20.0%/20.0%. This effect is permanent and stacks up to 4 times.\nWhen using Veg-Out Attack, increase critical damage by 32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8%."
   }
 };
@@ -50,7 +50,7 @@ window.jpCharacterWeaponData["YUI·스텔라"] = {
     "health": 1823.43,
     "attack": 618.71,
     "defense": 306.25,
-    "skill_name": "",
+    "skill_name": "ディープライト",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。意識奏功を発動した後、２ターンの間、『ベジナイツアタック！』を使用する時の攻撃力が22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%上昇する。"
   },
   "weapon5-1": {
@@ -58,7 +58,7 @@ window.jpCharacterWeaponData["YUI·스텔라"] = {
     "health": 2279.27,
     "attack": 773.01,
     "defense": 383.2,
-    "skill_name": "",
+    "skill_name": "ベジタブライト",
     "description": "クリティカル率が18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%上昇する。『ベジナイツ』を召喚した時、自身の攻撃力が10.7%/13.8%/13.8%/16.9%/16.9%/20.0%/20.0%上昇する。この効果は永続し、最大４つまで累積できる。\n『ベジナイツアタック！』を使用する時、クリティカルダメージが32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8%上昇する。"
   }
 };

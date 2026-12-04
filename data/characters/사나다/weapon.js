@@ -31,7 +31,7 @@ window.enCharacterWeaponData["사나다"] = {
     "health": 1823.43,
     "attack": 618.71,
     "defense": 313.75,
-    "skill_name": "Explosiveness",
+    "skill_name": "Giga Punch",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nAlso, when Grit is at 2 or more stacks, increase Attack by 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%."
   },
   "weapon5-1": {
@@ -39,7 +39,7 @@ window.enCharacterWeaponData["사나다"] = {
     "health": 2279.27,
     "attack": 773.01,
     "defense": 391.98,
-    "skill_name": "Lethality",
+    "skill_name": "Knockout Punch",
     "description": "Increase critical damage by 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%.\nWhen gaining Mettle stacks, increase critical rate by 8.2%/10.7%/10.7%/13.2%/13.2%/15.7%/15.7% for 2 turns. This effect stacks up to 2 times.\nWhen Sanada activates a critical with a skill, Theurgy, or Resonance, increase that damage by 34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0%."
   }
 };
@@ -51,7 +51,7 @@ window.jpCharacterWeaponData["사나다"] = {
     "health": 1823.43,
     "attack": 618.71,
     "defense": 313.75,
-    "skill_name": "爆発力",
+    "skill_name": "ギガフィスト",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\nさらに『闘争心』を２つ以上獲得している時、攻撃力が22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%上昇する。"
   },
   "weapon5-1": {
@@ -59,7 +59,7 @@ window.jpCharacterWeaponData["사나다"] = {
     "health": 2279.27,
     "attack": 773.01,
     "defense": 391.98,
-    "skill_name": "必殺力",
+    "skill_name": "バニッシュフィスト",
     "description": "クリティカルダメージが36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%上昇する。\n『剛拳』を獲得した時、２ターンの間、クリティカル率が8.2%/10.7%/10.7%/13.2%/13.2%/15.7%/15.7%上昇する。この効果は最大２つまで累積できる。\n自身のスキル／テウルギア／意識奏功でクリティカルが発生した場合、その与ダメージが34.0%/44.0%/44.0%/54.0%/54.0%/64.0%/64.0%上昇する。"
   }
 };

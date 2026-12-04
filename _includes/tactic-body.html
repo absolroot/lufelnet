@@ -4,21 +4,27 @@
     var path = String(window.location.pathname || '/');
     var lowerPath = path.toLowerCase();
 
-    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn)(\/|$)/);
+    var pathLangMatch = lowerPath.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
     var pathLang = pathLangMatch ? pathLangMatch[1] : '';
     var queryLang = String(params.get('lang') || '').toLowerCase();
-    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn'].indexOf(queryLang) !== -1 ? queryLang : '');
+    var effectiveLang = pathLang || (['kr', 'en', 'jp', 'cn', 'es'].indexOf(queryLang) !== -1 ? queryLang : '');
 
     var isLegacyRoot = /^\/tactic\/?$/.test(lowerPath);
-    var isCanonicalPath = /^\/(kr|en|jp|cn)\/tactic\/?$/.test(lowerPath);
+    var isCanonicalPath = /^\/(kr|en|jp|cn|es)\/tactic\/?$/.test(lowerPath);
 
+    if (isLegacyRoot && effectiveLang === 'es') {
+        params.delete('lang');
+        params.delete('v');
+        window.location.replace('/es/tactic/' + (params.size ? '?' + params : '') + window.location.hash);
+        return;
+    }
     if (isLegacyRoot && effectiveLang) {
         window.__SEO_PATH_LANG__ = effectiveLang;
         params.delete('lang');
         params.delete('v');
         var remainingLegacy = params.toString();
         var canonicalFromLegacy = '/' + effectiveLang + '/tactic/';
-        history.replaceState(null, '', canonicalFromLegacy + (remainingLegacy ? '?' + remainingLegacy : ''));
+        history.replaceState(null, '', canonicalFromLegacy + (remainingLegacy ? '?' + remainingLegacy : '') + location.hash);
         return;
     }
 
@@ -30,7 +36,7 @@
         var remainingCanonical = params.toString();
         var canonicalPath = '/' + pathLang + '/tactic/';
         if (path !== canonicalPath || before !== remainingCanonical) {
-            history.replaceState(null, '', canonicalPath + (remainingCanonical ? '?' + remainingCanonical : ''));
+            history.replaceState(null, '', canonicalPath + (remainingCanonical ? '?' + remainingCanonical : '') + window.location.hash);
         }
         return;
     }
@@ -38,20 +44,28 @@
     if (isLegacyRoot && params.has('v')) {
         params.delete('v');
         var remainingRoot = params.toString();
-        history.replaceState(null, '', '/tactic/' + (remainingRoot ? '?' + remainingRoot : ''));
+        history.replaceState(null, '', '/tactic/' + (remainingRoot ? '?' + remainingRoot : '') + location.hash);
     }
 })();
 </script>
-{% if page.alternate_urls %}
+{% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
 {% endfor %}
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] | default: page.alternate_urls.first[1] }}" />
 {% endif %}
 
+<script defer src="https://cdn.jsdelivr.net/npm/lz-string@1.4.4/libs/lz-string.min.js"></script>
 {% include supabase-config.html %}
+{% if page.language == 'es' %}
+<script src="{{ site.baseurl }}/data/es/revelations/revelations.js?h={{ site.data.asset_versions.files['/data/es/revelations/revelations.js'] }}"></script>
+<script>
+  window.tacticSpanishWeapons = { {% for weapon in site.data.wonder_weapon_es %}{{ weapon[0] | jsonify }}: {{ weapon[1].name | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %} };
+</script>
+{% endif %}
 <script defer src="{{ site.baseurl }}/data/kr/wonder/weapons.js?h={{ site.data.asset_versions.files['/data/kr/wonder/weapons.js'] }}"></script>
 <script defer src="{{ site.baseurl }}/data/kr/wonder/skills.js?h={{ site.data.asset_versions.files['/data/kr/wonder/skills.js'] }}"></script>
+{% if page.language == 'es' %}<script defer src="{{ site.baseurl }}/data/es/wonder/skills.js?h={{ site.data.asset_versions.files['/data/es/wonder/skills.js'] }}"></script>{% endif %}
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 
@@ -70,7 +84,7 @@
     <div class="main-wrapper">
       <!-- navigation path -->
       <div class="navigation-path page-entrance-part">
-        <a href="../../">홈</a>
+        <a href="{% if page.language == 'es' %}{{ site.baseurl }}/es/{% else %}../../{% endif %}">홈</a>
         <span class="separator">/</span>
         <span class="current-page">택틱 / 택틱 메이커</span>
     </div>
@@ -424,7 +438,8 @@
       }
 
       // 현재 언어 감지 함수
-      function getCurrentLanguage() {
+      function getTacticDataLanguage() {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'en';
         if (typeof LanguageRouter !== 'undefined' && typeof LanguageRouter.getCurrentLanguage === 'function') {
           const routedLang = LanguageRouter.getCurrentLanguage();
           if (routedLang && ['kr', 'en', 'jp', 'cn'].includes(routedLang)) {
@@ -487,7 +502,7 @@
 
       // KR 데이터를 기본으로, 언어 데이터가 제공하는 표시용 필드만 덮어씀
       function mergeCharacterData(krData, langData) {
-        const currentLang = getCurrentLanguage();
+        const currentLang = getTacticDataLanguage();
 
         if (window.CharacterDataUtils && typeof window.CharacterDataUtils.mergeCharacterData === 'function') {
           return window.CharacterDataUtils.mergeCharacterData({
@@ -510,7 +525,7 @@
         }
         
         __ensureCharacterDataLoadedPromise = (async () => {
-          const lang = getCurrentLanguage();
+          const lang = getTacticDataLanguage();
           let forceKR = false;
           try { forceKR = localStorage.getItem('forceKRList') === 'true'; } catch (_) {}
           const kr = await fetchCharactersData(`/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}`);
@@ -538,6 +553,12 @@
             return true;
           }
           const merged = mergeCharacterData(kr.characterData || {}, lg.characterData || {});
+          if (window.__LUFEL_SPANISH_PAGE__ && window.LufelSpanishNames) {
+            Object.values(merged).forEach(char => {
+              if (char.name) char.name = window.LufelSpanishNames.character(char.name);
+              if (char.codename_en) char.codename_en = window.LufelSpanishNames.codename(char.codename_en);
+            });
+          }
           window.characterData = merged;
           window.characterList = forceKR ? (kr.characterList || { mainParty: [], supportParty: [] })
                                          : (lg.characterList || { mainParty: [], supportParty: [] });
@@ -600,12 +621,9 @@
           }
         }
 
-        const exportBtn = document.querySelector('button[onclick="exportData()"]');
-        if (exportBtn) exportBtn.textContent = getI18nValue('buttonExport', '내보내기');
-        const importBtn = document.querySelector('button[onclick="importData()"]');
-        if (importBtn) importBtn.textContent = getI18nValue('buttonImport', '가져오기');
-        const captureBtn = document.querySelector('button.capture-btn');
-        if (captureBtn) captureBtn.textContent = getI18nValue('buttonCapture', '화면 캡처');
+        document.querySelectorAll('button[onclick="exportData()"]').forEach(btn => btn.textContent = getI18nValue('buttonExport', '내보내기'));
+        document.querySelectorAll('button[onclick="importData()"]').forEach(btn => btn.textContent = getI18nValue('buttonImport', '가져오기'));
+        document.querySelectorAll('button.capture-btn').forEach(btn => btn.textContent = getI18nValue('buttonCapture', '화면 캡처'));
         const mobileLockBtn = document.querySelector('.mobile-lock-btn');
         if (mobileLockBtn) mobileLockBtn.textContent = getI18nValue('buttonLockOrder', '순서 이동 잠금');
 
@@ -682,7 +700,7 @@
 
       // DOM is loaded, initialize initial settings
       document.addEventListener("DOMContentLoaded", async () => {
-        const currentLang = getCurrentLanguage();
+        const currentLang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : getTacticDataLanguage();
         if (typeof initPageI18n === 'function') {
           await initPageI18n('tactic');
           if (typeof setLang === 'function') {
@@ -696,14 +714,14 @@
         applyStaticI18nTexts();
         updateToggleUILabels();
         // CSS에서 언어별 스타일 분기를 위해 <html>에 data-lang 설정
-        try { document.documentElement.setAttribute('data-lang', getCurrentLanguage()); } catch(_) {}
+        try { document.documentElement.setAttribute('data-lang', currentLang); } catch(_) {}
 
         // 언어별 캐릭터 데이터 준비 (전역 주입)
         await ensureCharacterDataLoaded();
 
         // Initialize KR list toggle UI (desktop + mobile)
         (function initKRListToggle(){
-          const currentLang = getCurrentLanguage();
+          const currentLang = getTacticDataLanguage();
           const desktopWrap = document.querySelector('.kr-toggle-container');
           const mobileWrap = document.querySelector('.kr-toggle-mobile');
           const desktopChk = document.getElementById('forceKRListToggleDesktop');
@@ -784,7 +802,7 @@
         
         // 번역 데이터를 먼저 로드하는 함수
         async function loadTranslationData() {
-          const currentLang = getCurrentLanguage();
+          const currentLang = getTacticDataLanguage();
           if (currentLang !== 'kr') {
             // setparty.js의 setupTranslations 함수가 있으면 호출
             if (typeof setupTranslations === 'function') {
@@ -795,7 +813,7 @@
         
         if (sharedData) {
           // 번역 데이터를 먼저 로드한 후 공유 데이터 처리
-          loadTranslationData().then(() => {
+          loadTranslationData().then(async () => {
             const decodedData = processSharedData(sharedData);
 
             if (isMobile()) {
@@ -819,340 +837,25 @@
             //console.log(decodedData);
 
             if (decodedData) {
-              // Add title setting
-              document.querySelector('.title-input').value = decodedData.title;
-              
-              // Set Wonder persona data
-              wonderPersonas = decodedData.w;
-              
-              // Set Wonder persona data
-              const wonderInputs = document.querySelectorAll(".wonder-persona-input");
-              wonderInputs.forEach((input, idx) => {
-                input.value = wonderPersonas[idx] || "";
+              const personas = decodedData.w;
+              await window.preloadPersonaFiles?.(personas.filter(Boolean), true);
+              const personaSkills = Array.from({ length: 9 }, (_, index) => {
+                const slot = index % 3;
+                const persona = Math.floor(index / 3);
+                return slot === 0 ? window.personaFiles?.[personas[persona]]?.uniqueSkill?.name || ''
+                  : decodedData.personaSkills[persona * 2 + slot - 1] || '';
               });
-
-              // Set Wonder weapon
-              document.querySelector(".wonder-weapon-input").value = decodedData.weapon;
-
-              // Set persona skills
-              const skillInputs = document.querySelectorAll(".persona-skill-input");
-              let normalSkillIndex = 0;  // Normal skill index
-
-              skillInputs.forEach((input, index) => {
-                  // Unique skill slot
-                  if (index % 3 === 0) {
-                      const personaIndex = Math.floor(index / 3);
-                      const selectedPersona = decodedData.w[personaIndex];
-                      try {
-                          const store = (typeof window !== 'undefined' && window.personaFiles && Object.keys(window.personaFiles).length)
-                            ? window.personaFiles
-                            : (typeof personaData !== 'undefined' ? personaData : (window.persona && window.persona.personaData) || {});
-                          if (selectedPersona && store[selectedPersona] && store[selectedPersona].uniqueSkill) {
-                              input.value = store[selectedPersona].uniqueSkill.name;
-                              input.disabled = true;
-                              input.classList.add('unique-skill');
-                          }
-                      } catch (_) { /* noop */ }
-                  } 
-                  // Normal skill slot
-                  else {
-                      if (decodedData.personaSkills[normalSkillIndex]) {
-                          input.value = decodedData.personaSkills[normalSkillIndex];
-                      }
-                      normalSkillIndex++;
-                  }
-              });
-              
-              // Restore partyMembers data
-              decodedData.p.forEach((p, idx) => {
-                partyMembers[idx].name = p.name;
-                partyMembers[idx].order = p.order;
-                partyMembers[idx].ritual = p.ritual;
-                
-                // Update party member name input field
-                const partyDiv = document.querySelector(`.party-member[data-index="${idx}"]`);
-                if (partyDiv) {
-                  const nameInput = partyDiv.querySelector(".party-name-input");
-                  const orderSelect = partyDiv.querySelector(".party-order");
-                  const ritualSelect = partyDiv.querySelector(".party-ritual");
-                  const mainRevSelect = partyDiv.querySelector(".main-revelation");
-                  const subRevSelect = partyDiv.querySelector(".sub-revelation");
-                  
-                  if (nameInput) nameInput.value = p.name || "";
-                  if (orderSelect) orderSelect.value = p.order || "";
-                  if (ritualSelect) ritualSelect.value = p.ritual || "0";
-                  
-                  // Set revelation
-                  if (mainRevSelect && p.mainRev) {
-                    mainRevSelect.value = p.mainRev;
-                    // When main revelation is selected, activate sub revelation
-                    if (p.mainRev && revelationData.main[p.mainRev]) {
-                      subRevSelect.disabled = false;
-                      // Set sub revelation options
-                      subRevSelect.innerHTML = '<option value="">-</option>';
-                      revelationData.main[p.mainRev].forEach(subRev => {
-                        const opt = document.createElement("option");
-                        opt.value = subRev;
-                        opt.textContent = subRev;
-                        subRevSelect.appendChild(opt);
-                      });
-                      // Set sub revelation value
-                      if (p.subRev) {
-                        subRevSelect.value = p.subRev;
-                      }
-                    }
-                  }
-                  
-                  // If Wonder, disable ritual and revelation
-                  if (p.n === "원더") {
-                    if (ritualSelect) {
-                      ritualSelect.disabled = true;
-                      ritualSelect.value = "0";
-                    }
-                    if (mainRevSelect) mainRevSelect.disabled = true;
-                    if (subRevSelect) subRevSelect.disabled = true;
-                  }
-                }
-              });
-              
-              // Restore turn data
-              turns = decodedData.t;
-              
-              // Default UI settings
               setupWonderConfig();
-              try {
-                if (typeof setupTranslations === 'function') {
-                  setupTranslations()
-                    .then(() => { try { setupPartySelection(); } catch(_) {} })
-                    .catch(() => { try { setupPartySelection(); } catch(_) {} });
-                } else {
-                  setupPartySelection();
-                }
-              } catch(_) { setupPartySelection(); }
-
-              // 번역 적용 (공유 데이터 로드 후)
-              const currentLang = getCurrentLanguage();
-              if (currentLang !== 'kr') {
-                // 원더 무기 번역 적용
-                const weaponInput = document.querySelector('.wonder-weapon-input');
-                if (weaponInput && weaponInput.value) {
-                  // 번역된 무기 이름으로 표시하되, 실제 값은 한국어 유지
-                  const weaponName = weaponInput.value;
-                  const inputContainer = weaponInput.closest('.input-container');
-                  if (inputContainer && matchWeapons[weaponName]) {
-                    const weapon = matchWeapons[weaponName];
-                    let displayName = weaponName;
-                    if (currentLang === 'en' && weapon.name_en) {
-                      displayName = weapon.name_en;
-                    } else if (currentLang === 'jp' && weapon.name_jp) {
-                      displayName = weapon.name_jp;
-                    }
-                    inputContainer.setAttribute('data-display-text', displayName);
-                    inputContainer.classList.add('show-translation');
-                  }
-                }
-
-                // 페르소나 고유 스킬 번역 적용
-                const skillInputs = document.querySelectorAll('.persona-skill-input');
-                skillInputs.forEach((input, index) => {
-                  if (index % 3 === 0 && input.value) { // 고유 스킬 슬롯
-                    const personaIndex = Math.floor(index / 3);
-                    const selectedPersona = decodedData.w[personaIndex];
-                    const store = (typeof window !== 'undefined' && window.personaFiles && Object.keys(window.personaFiles).length)
-                      ? window.personaFiles
-                      : (typeof personaData !== 'undefined' ? personaData : (window.persona && window.persona.personaData) || {});
-                    if (selectedPersona && store[selectedPersona]) {
-                      const persona = store[selectedPersona];
-                      const u = persona.uniqueSkill || {};
-                      let displayName = input.value;
-                      if (currentLang === 'en' && u.name_en) {
-                        displayName = u.name_en;
-                      } else if (currentLang === 'jp' && u.name_jp) {
-                        displayName = u.name_jp;
-                      }
-                      const inputContainer = input.closest('.input-container');
-                      if (inputContainer) {
-                        inputContainer.setAttribute('data-display-text', displayName);
-                        inputContainer.classList.add('show-translation');
-                      }
-                    }
-                  }
-                });
-
-                // 파티원 캐릭터 이름 번역 적용
-                document.querySelectorAll('.party-name-input').forEach(input => {
-                  if (input.value) {
-                    const charName = input.value;
-                    const inputContainer = input.closest('.input-container');
-                    // window.characterData만 사용 (병합된 데이터, 전역 characterData는 사용하지 않음)
-                    const charData = (typeof window !== 'undefined' && window.characterData) ? window.characterData : null;
-                    if (inputContainer && charData && charData[charName]) {
-                      const char = charData[charName];
-                      // 병합된 데이터의 name 필드 우선 사용 (이미 언어별로 설정됨)
-                      let displayName = (char.name && char.name !== charName) ? char.name : charName;
-                      // 폴백: name 필드가 없거나 원본과 같으면 name_en/name_jp 확인
-                      if (displayName === charName) {
-                        if (currentLang === 'en' && char.name_en) {
-                          displayName = char.name_en;
-                        } else if (currentLang === 'jp' && char.name_jp) {
-                          displayName = char.name_jp;
-                        }
-                      }
-                      inputContainer.setAttribute('data-display-text', displayName);
-                      inputContainer.classList.add('show-translation');
-                    }
-                  }
-                });
-              }
-
-              // Reset revelation values
-              decodedData.p.forEach((p, idx) => {
-                const partyDiv = document.querySelector(`.party-member[data-index="${idx}"]`);
-                if (partyDiv && p.mainRev) {
-                  const mainRevSelect = partyDiv.querySelector(".main-revelation");
-                  const subRevSelect = partyDiv.querySelector(".sub-revelation");
-                  
-                  if (mainRevSelect) {
-                    mainRevSelect.value = p.mainRev;
-                    
-                    if (revelationData.main[p.mainRev]) {
-                      subRevSelect.disabled = false;
-                      subRevSelect.innerHTML = '<option value="">-</option>';
-                      revelationData.main[p.mainRev].forEach(subRev => {
-                        const opt = document.createElement("option");
-                        opt.value = subRev;
-                        opt.textContent = subRev;
-                        subRevSelect.appendChild(opt);
-                      });
-                      
-                      // 계시 옵션 생성 후 번역 적용
-                      if (currentLang !== 'kr') {
-                        for (const option of subRevSelect.options) {
-                          if (option.value) {
-                            // 번역 데이터가 있으면 번역 적용
-                            if (window.languageData && window.languageData[currentLang] && window.languageData[currentLang].revelationMapping) {
-                              option.textContent = window.languageData[currentLang].revelationMapping[option.value] || option.value;
-                            }
-                          }
-                        }
-                      }
-                      
-                      if (p.subRev) {
-                        subRevSelect.value = p.subRev;
-                      }
-                    }
-                  }
-                }
-              });
-
-              // 계시 번역 적용 (공유 데이터 로드 후)
-              if (currentLang !== 'kr') {
-                // 계시 번역 함수
-                function getRevelationDisplayName(revName) {
-                  if (!window.languageData || !window.languageData[currentLang] || !window.languageData[currentLang].revelationMapping) {
-                    return revName;
-                  }
-                  const translated = window.languageData[currentLang].revelationMapping[revName] || revName;
-                  return translated;
-                }
-
-                
-                // 계시 번역 데이터가 없으면 강제로 로드 시도
-                if (!window.languageData || !window.languageData[currentLang] || !window.languageData[currentLang].revelationMapping) {
-                  // setparty.js의 setupTranslations 함수 호출
-                  if (typeof setupTranslations === 'function') {
-                    setupTranslations().then(() => {
-                      // 번역 데이터 로드 후 다시 시도
-                      document.querySelectorAll('.main-revelation, .sub-revelation').forEach(select => {
-                        for (const option of select.options) {
-                          if (option.value) {
-                            option.textContent = getRevelationDisplayName(option.value);
-                          }
-                        }
-                      });
-                    });
-                  }
-                } else {
-                  // 모든 계시 선택기의 옵션 텍스트 번역
-                  document.querySelectorAll('.main-revelation, .sub-revelation').forEach(select => {
-                    for (const option of select.options) {
-                      if (option.value) {
-                        option.textContent = getRevelationDisplayName(option.value);
-                      }
-                    }
-                  });
-                }
-              }
-
-              // characterData 준비 후 렌더링
-              const renderAfterDataReady = () => {
-                const charData = window.characterData || (typeof characterData !== 'undefined' ? characterData : null);
-                const currentLang = (typeof getCurrentLanguage === 'function') ? getCurrentLanguage() : 'kr';
-                const isKrLike = (typeof window.isKrLikeLanguage === 'function')
-                  ? window.isKrLikeLanguage(currentLang)
-                  : (currentLang === 'kr' || currentLang === 'cn');
-                if (isKrLike || (charData && (charData['원더'] || charData['렌'] || charData['레오']))) {
-                  updatePartyImages();
-                  renderTurns();
-                } else {
-                  // characterData 대기 후 재시도
-                  setTimeout(renderAfterDataReady, 200);
-                }
-              };
-              renderAfterDataReady();
-              
-              // Restore action data for each turn
-              turns.forEach((turn, turnIndex) => {
-                const turnContainer = document.querySelector(`.turn-container[data-turn-index="${turnIndex}"]`);
-                if (!turnContainer) return;
-
-                const actionsList = turnContainer.querySelector('.actions');
-                if (!actionsList) return;
-
-                turn.actions.forEach((action, actionIndex) => {
-                  const actionItem = actionsList.children[actionIndex]; 
-                  if (!actionItem) return;
-
-                  // Select character
-                  const charSelect = actionItem.querySelector('.action-character');
-                  if (charSelect) {
-                    // 참고사항 옵션이 없으면 추가
-                    const hasReferenceOption = Array.from(charSelect.options).some(opt => opt.value === '');
-                    if (!hasReferenceOption) {
-                      const referenceText = getI18nValue('uiReference', '참고사항');
-                      const refOption = document.createElement('option');
-                      refOption.value = '';
-                      refOption.textContent = referenceText;
-                      charSelect.insertBefore(refOption, charSelect.firstChild);
-                    }
-                    charSelect.value = action.character || '';
-                  }
-
-                  // Select Wonder persona or skill
-                  if (action.character === "원더") {
-                    const personaSelect = actionItem.querySelector('.wonder-persona-select');
-                    if (personaSelect) {
-                      personaSelect.value = action.wonderPersona;
-                    }
-                  } else {
-                    const skillSelect = actionItem.querySelector('.action-skill');
-                    if (skillSelect) {
-                      skillSelect.value = action.action;
-                    }
-                  }
-
-                  // Input memo
-                  const memoInput = actionItem.querySelector('.action-memo');
-                  if (memoInput) {
-                    memoInput.value = action.memo || "";
-                  }
-                });
-              });
-              
-              // Update auto actions last
-              updateAutoActions();
-              
-            } 
+              await setupPartySelection();
+              window.applyImportedData({
+                title: decodedData.title,
+                party: decodedData.p,
+                wonderPersonas: personas,
+                weapon: decodedData.weapon,
+                personaSkills,
+                turns: decodedData.t
+              }, { keepUrl: true });
+            }
           }).finally(() => window.LufelPageEntrance?.finish());
         } else {
           setupWonderConfig();
@@ -1192,7 +895,7 @@
           // characterData 준비 후 렌더링
           const renderAfterDataReady = () => {
             const charData = window.characterData || (typeof characterData !== 'undefined' ? characterData : null);
-            const currentLang = (typeof getCurrentLanguage === 'function') ? getCurrentLanguage() : 'kr';
+            const currentLang = (typeof getTacticDataLanguage === 'function') ? getTacticDataLanguage() : 'kr';
             const isKrLike = (typeof window.isKrLikeLanguage === 'function')
               ? window.isKrLikeLanguage(currentLang)
               : (currentLang === 'kr' || currentLang === 'cn');

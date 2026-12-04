@@ -1,0 +1,79 @@
+{
+  "battleEntryStats": "· Guarida de los Ladrones 1 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Navegante que potencia ONE MORE y el ataque combinado",
+  "review": {
+    "review": "Riko se incorporó en la versión 2.0. Puedes conseguirla en la historia o mediante contratos de personaje sin esperar a desbloquearla.\n\nMarca al enemigo con Intuición. Al golpear al objetivo marcado con un ataque de afinidad normal o de debilidad, **se reduce un punto adicional de derribo, lo que permite derribarlo incluso sin golpear una debilidad**. Esto facilita los ataques ONE MORE y los ataques combinados. Sus pasivas también aumentan su daño, algo valioso para las misiones de la Habitación Terciopelo.\n\nLa primera habilidad reduce la Defensa, la tercera cura a un aliado y aumenta el daño del equipo, y la segunda se activa automáticamente.",
+    "pros": [
+      "Permite quitar puntos de derribo sin atacar una debilidad.",
+      "Potencia ONE MORE y el ataque combinado.",
+      "Reduce la Defensa enemiga."
+    ],
+    "cons": [
+      "Como su atributo principal es la Velocidad, las mejoras basadas en sus demás atributos aportan menos."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Flores de Ciruelo Dispersas",
+      "description": "Reduce la Defensa de todos los enemigos un 10.0%/10.0%/10.8%/10.8% durante 2 turnos. Si Riko tiene al menos 100 de Velocidad, por cada 10 puntos que superen los 100, la reducción aumenta un 4.9% más, hasta un 29.4%/32.3%/31.8%/34.7%. También aplica Intuición al objetivo principal.\nRecarga: 4 acciones aliadas."
+    },
+    "skill2": {
+      "name": "Sueños en la Niebla",
+      "description": "Aumenta un 10.5%/11.6%/11.3%/12.4% el daño que reciben todos los enemigos durante 2 turnos. Cuando un aliado reduce los puntos de derribo de un enemigo o lo derriba, la recarga se reduce en 1 acción. Al llegar a 0 se activa automáticamente.\nRecarga: 8 acciones aliadas."
+    },
+    "skill3": {
+      "name": "Pétalos de Verngale",
+      "description": "Consume todas las acumulaciones de Información para otorgar Vientos favorables al equipo durante 1 turno y restaurar un 12.7%/12.7%/13.7%/13.7% de los PS del aliado seleccionado.\nVientos favorables aumenta el daño contra los enemigos un 12.6%/13.9%/13.6%/14.9%. El aumento adicional depende de la Velocidad de Riko y de las acumulaciones consumidas. Si tiene al menos 100 de Velocidad, por cada 10 puntos que superen los 100, el daño aumenta un 1.05% adicional, hasta un 6.3%/6.9%/6.8%/7.4%. Requiere al menos 5 acumulaciones de Información.\nRecarga: 8 acciones aliadas."
+    },
+    "skill_highlight": {
+      "name": "Mejora de atributos",
+      "description": "Aumenta los atributos de todos los aliados en una cantidad equivalente al 15% del atributo correspondiente de Riko."
+    },
+    "passive1": {
+      "name": "Tempestad primaveral",
+      "description": "Al inicio del combate, por cada punto de Velocidad de Riko por encima de 100, el equipo obtiene 6 PS, 2 de Ataque y 2 de Defensa. Los aumentos máximos son 360 PS, 120 de Ataque y 120 de Defensa."
+    },
+    "passive2": {
+      "name": "Gloria del ciruelo en flor",
+      "description": "Aumenta el daño de ONE MORE y del ataque combinado un 60.0%."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Aguja de luz de luna",
+      "skill_name": "Reflejo lunar",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Cada acumulación de Intuición consumida aumenta permanentemente el Ataque del equipo un 3.5%/4.6%/4.6%/5.7%/5.7%/6.8%/6.8%. Se acumula hasta 5 veces."
+    },
+    "weapon4-2": {
+      "name": "Ciruelo rojo en flor",
+      "skill_name": "Capullo de flor",
+      "description": "Aumenta la Velocidad en 4.6/4.6/5.9/5.9/7.2/7.2/8.5. Por cada acumulación de Intuición consumida, otorga al equipo una de estas mejoras al azar durante 2 turnos: aumenta el Ataque un 7.0%/9.0%/9.0%/11.0%/11.0%/13.0%/13.0%, la Defensa un 11.0%/14.0%/14.0%/17.0%/17.0%/20.0%/20.0% o los PS máximos un 7.0%/9.0%/9.0%/11.0%/11.0%/13.0%/13.0%. Además, tiene un 5.0%/6.7%/6.7%/8.3%/8.3%/10.0%/10.0% de probabilidad de obtener 1 acumulación de Información."
+    },
+    "weapon5-1": {
+      "name": "Kunoichi: El filo del cielo",
+      "skill_name": "Danza de sombras",
+      "description": "Aumenta la Velocidad en 15.0/15.0/20.0/20.0/25.0/25.0/30.0. Por cada 2 acumulaciones de Intuición consumidas, obtiene 2/3/3/4/4/5/5 acumulaciones de Información y aumenta el daño del equipo un 6.0%/7.8%/7.8%/9.6%/9.6%/11.4%/11.4% durante 1 turno. El máximo de acumulaciones de Información aumenta a 11/12/12/13/13/14/14."
+    }
+  },
+  "operation": {
+    "note": [
+      "· La segunda habilidad se activa automáticamente. Evita usarla de forma manual."
+    ]
+  },
+  "ritual": {
+    "r0_detail": "Cada 3 acciones de aliados, inflige Intuición al enemigo con más Puntos de Derribo. Al atacar a un enemigo con Intuición, gasta sus Acumulaciones de Intuición para otorgar Información a Riko.\nIntuición: aumenta el próximo daño recibido en un 6%. Al atacar, Riko obtiene 2 acumulaciones de Información. Al infligir daño de afinidad normal o de debilidad, disminuye los Puntos de Derribo en 1. Al disminuir los Puntos de Derribo, obtiene 1 acumulación más de Información. Información se acumula hasta 8 veces.",
+    "r1_detail": "Al comienzo de la batalla, inflige Intuición al enemigo con más puntos de derribo.",
+    "r2_detail": "Tras usar Pétalos de Verngale, inflige Intuición al enemigo con más puntos de derribo.",
+    "r3_detail": "Aumenta los niveles de habilidad de Flores de Ciruelo Dispersas y Sueños en la Niebla en 2.",
+    "r4_detail": "Cuando un aliado use un HIGHLIGHT, inflige Intuición al enemigo con más puntos de derribo.",
+    "r5_detail": "Aumenta el nivel de habilidad de Pétalos de Verngale en 2.",
+    "r6_detail": "Si la Velocidad de Riko es 100 o más, al usar Pétalos de Verngale, disminuye el tiempo de reutilización por cada 15 puntos de Velocidad por encima de 100, hasta 4 acciones.",
+    "r0": "Fragancia de la Nevada",
+    "r1": "Tormenta de Primavera",
+    "r2": "Aroma Etéreo",
+    "r3": "Fragancia Armoniosa",
+    "r4": "Mil Flores de Cerezo",
+    "r5": "Equilibrio y Armonía",
+    "r6": "Majestad"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "descriptions": {
+    "마다 스킬1": "Inflige daño de Fuego a un enemigo. Tiene un 80% de probabilidad de causar Quemadura durante 2 turnos.",
+    "심판의 호각": "Inflige daño de Hielo a un enemigo. Si lo derrota, inflige a los demás enemigos daño de Hielo equivalente al 200% del Ataque.",
+    "덧칠된 그림자 감옥": "Los nombres de esta habilidad y de sus estados son provisionales. Durante 3 turnos, los ataques contra el objetivo obtienen un 18% más de Ataque. Si el objetivo recibe daño que explota una debilidad, pasa al estado Pintura maldita. Si recibe daño que no explota una debilidad, pasa al estado Jaula de sombras.\nPintura maldita: aumenta un 8% la amplificación del daño total recibido y un 30% el daño crítico recibido de ataques que explotan una debilidad.\nJaula de sombras: reduce el Ataque un 50% y aumenta un 30% el daño crítico recibido.",
+    "총탄의 열광": "Aumenta la probabilidad de crítico de las habilidades de Disparo un 5.5%/7.2%.",
+    "고압 전류": "Al iniciar el combate con una emboscada, aumenta la probabilidad de crítico un 4.2%/6.0%/7.8%/9.7%.",
+    "역경의 각오": "Cuando el enemigo tiende una emboscada al grupo, aumenta la probabilidad de crítico un 4.6%/6.5%/8.5%/10.5%.",
+    "마도의 재능 V": "Aumenta el daño infligido un 13.0%.",
+    "물리 강화 V": "Aumenta el daño Físico un 13.0%.",
+    "정밀한 사격": "Aumenta el daño de Disparo un 4.7%/6.7%/8.7%.",
+    "핵열 강화": "Aumenta el daño Nuclear un 4.7%/6.7%/8.7%/10.8%.",
+    "축복 강화 I": "Aumenta el daño de Bendición un 4.7%.",
+    "생명 강화": "Aumenta los PS un 5.1%/8.3%/10.8%/13.5%.",
+    "명중 강화 V": "Aumenta la precisión de estados alterados un 19.4%.",
+    "빙결률 UP III": "Aumenta la precisión al causar Congelación un 16.3%.",
+    "빙결률 UP": "Aumenta la precisión al causar Congelación un 8.8%/12.5%/16.3%.",
+    "질풍률 UP II": "Aumenta la precisión al aplicar Azotado por el Viento un 12.5%.",
+    "만능 강화": "Aumenta el daño Todopoderoso un 4.7%/6.7%/8.7%/10.8%."
+  },
+  "personaSkills": {
+    "분노한 진신": {
+      "persona": "자오우곤겐",
+      "slot": "uniqueSkill",
+      "name": "분노한 진신"
+    },
+    "광풍 눈": {
+      "persona": "야마타노오로치",
+      "slot": "uniqueSkill",
+      "name": "광풍 눈"
+    },
+    "한 줄기 냉기": {
+      "persona": "사히모치노카미",
+      "slot": "uniqueSkill",
+      "name": "한 줄기 냉기"
+    },
+    "하마온": {
+      "persona": "멜키세덱",
+      "slot": "innate_skill",
+      "name": "마하부흐"
+    },
+    "절대복종": {
+      "persona": "스라오샤",
+      "slot": "uniqueSkill",
+      "name": "절대복종"
+    },
+    "하마": {
+      "persona": "아크엔젤",
+      "slot": "innate_skill",
+      "name": "하마"
+    },
+    "마한마": {
+      "persona": "미트라",
+      "slot": "innate_skill",
+      "name": "마한마"
+    },
+    "마한마온": {
+      "persona": "바스키",
+      "slot": "innate_skill",
+      "name": "마한마온"
+    },
+    "무드": {
+      "persona": "서큐버스",
+      "slot": "innate_skill",
+      "name": "무드"
+    },
+    "무드온": {
+      "persona": "릴리스",
+      "slot": "innate_skill",
+      "name": "무드온"
+    },
+    "마하무드": {
+      "persona": "누에",
+      "slot": "innate_skill",
+      "name": "마하무드"
+    },
+    "마하무드온": {
+      "persona": "마카브르",
+      "slot": "innate_skill",
+      "name": "마하무드온"
+    },
+    "조화의 균열": {
+      "persona": "년수",
+      "slot": "uniqueSkill",
+      "name": "조화의 균열"
+    },
+    "죽은 자에게 고하는 자비": {
+      "persona": "마카브르",
+      "slot": "uniqueSkill",
+      "name": "죽은 자에게 고하는 자비"
+    },
+    "찰나 장대비 베기": {
+      "persona": "마카브르",
+      "slot": "innate_skill",
+      "name": "찰나 장대비 베기"
+    },
+    "젠틀 펀치": {
+      "persona": "스다마",
+      "slot": "innate_skill",
+      "name": "럭키 펀치"
+    },
+    "어머니의 음송": {
+      "persona": "사라스바티",
+      "slot": "uniqueSkill",
+      "name": "어머니의 음송"
+    },
+    "나락의 파동": {
+      "persona": "트럼페터",
+      "slot": "uniqueSkill",
+      "name": "나락의 파동"
+    },
+    "끝없는 속박": {
+      "persona": "바스키",
+      "slot": "uniqueSkill",
+      "name": "끝없는 속박"
+    },
+    "공격 강화 V": {
+      "persona": "마카브르",
+      "slot": "innate_skill",
+      "name": "공격 강화Ⅴ"
+    },
+    "코칭 I": {
+      "persona": "안드라스",
+      "slot": "innate_skill",
+      "name": "코칭Ⅰ"
+    },
+    "코칭 II": {
+      "persona": "아라미타마",
+      "slot": "innate_skill",
+      "name": "코칭Ⅱ"
+    },
+    "코칭 III": {
+      "persona": "광목천",
+      "slot": "innate_skill",
+      "name": "코칭Ⅲ"
+    }
+  }
+}

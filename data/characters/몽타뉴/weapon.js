@@ -30,7 +30,7 @@ window.enCharacterWeaponData["몽타뉴"] = {
     "health": 1728.63,
     "attack": 607.79,
     "defense": 328.02,
-    "skill_name": "Don Glacial",
+    "skill_name": "Glacial Gift",
     "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Each time Kotone gains Ice Crystal stacks, increase Ice damage by 2.4%/3.1%/3.1%/3.8%/3.8%/4.5%/4.5% for 1 turn. Stacks up to 10 times."
   },
   "weapon5-1": {
@@ -38,7 +38,7 @@ window.enCharacterWeaponData["몽타뉴"] = {
     "health": 2160.41,
     "attack": 759.73,
     "defense": 409.62,
-    "skill_name": "Hiver Éternel",
+    "skill_name": "Eternal Wintertide",
     "description": "Increase critical damage by 36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%. Activate Blade Dancer at 8+ Ice Crystal stacks and increase its damage by 46.0%/68.0%/68.0%/90.0%/90.0%/112.0%/112.0%. Increase the power of Durandal of Ice at 8+ Ice Crystal stacks."
   }
 };
@@ -50,6 +50,7 @@ window.jpCharacterWeaponData["몽타뉴"] = {
     "health": 1728.63,
     "attack": 607.79,
     "defense": 328.02,
+    "skill_name": "氷の贈り物",
     "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。『氷晶』を獲得するごとに、１ターンの間、氷結属性の与ダメージが2.4%/3.1%/3.1%/3.8%/3.8%/4.5%/4.5%上昇する。この効果は最大１０個まで累積できる。"
   },
   "weapon5-1": {
@@ -57,6 +58,7 @@ window.jpCharacterWeaponData["몽타뉴"] = {
     "health": 2160.41,
     "attack": 759.73,
     "defense": 409.62,
+    "skill_name": "永遠の雪夜",
     "description": "クリティカルダメージが36.3%/36.3%/47.2%/47.2%/58.1%/58.1%/69.0%上昇する。『氷晶』が８つ以上で『氷上の舞姫』が使用可能となり、『氷上の舞姫』の与ダメージが46.0%/68.0%/68.0%/90.0%/90.0%/112.0%/112.0%上昇する。同時に『氷晶』が８つ以上の時、『氷塊のデュランダル』が強化される。"
   }
 };

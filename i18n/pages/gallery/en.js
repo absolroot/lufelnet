@@ -1,4 +1,9 @@
 window.I18N_PAGE_GALLERY_EN = {
+    searchLabel: "Search",
+    categoryLabel: "Category",
+    tagLabel: "Tag",
+    sortLabel: "Sort order",
+    viewerLabel: "Image viewer",
     pageTitle: 'Gallery',
     pageDescription: 'Browse in-game illustrations, cutscenes, and various images.',
     navCurrent: 'Gallery',
@@ -39,6 +44,11 @@ window.I18N_PAGE_GALLERY_EN = {
 
     // Gallery Categories
     categories: {
+        collaboration: "Collaborations",
+        illust: "Illustrations",
+        story: "Story",
+        summer: "Summer",
+        allout: "All-Out Attack",
         'group': 'Group'
     }
 };

@@ -5,11 +5,11 @@
         initialized: false,
         bound: false,
         sortedCharacters: [],
+        selectedSearchKey: null,
         searchIndex: {},
         setDataset: null,
         refresh: null,
-        cachedCards: null,
-        debounceTimer: null      // debounce timer for search input
+        cachedCards: null
     });
 
     const nicknameMap = {
@@ -256,7 +256,8 @@
         const lang = getCurrentLang();
 
         if (lang === 'en') {
-            return getDisplayCodename(charData, lang) || charData.name_en || charData.name || characterName;
+            const codename = getDisplayCodename(charData, lang);
+            return window.LufelSpanishNames?.codename(codename) || codename || window.LufelSpanishNames?.character(charData.name_en) || charData.name_en || charData.name || characterName;
         }
         if (lang === 'jp') {
             return charData.name_jp || charData.name || characterName;
@@ -302,6 +303,16 @@
                 char.position
             ].filter(Boolean);
 
+            if (window.__LUFEL_SPANISH_PAGE__ && window.I18nService) {
+                if (window.LufelSpanishNames) {
+                    const identity = window.LufelSpanishNames.identity(name);
+                    if (identity) terms.push(identity.name, identity.codename);
+                }
+                terms.push(window.I18nService.translateTerm(char.element), window.I18nService.translateTerm(char.position));
+                Object.entries(window.I18N_PAGE_CHARACTER_ES.filterLabels).forEach(([key, label]) => {
+                    if (char.tag && char.tag.replace(/\s/g, '').includes(key.replace(/\s/g, ''))) terms.push(label);
+                });
+            }
             if (char.element) {
                 const enElement = searchTranslations.en.elements[char.element];
                 const jpElement = searchTranslations.jp.elements[char.element];
@@ -326,7 +337,8 @@
                 terms.push('oracle');
             }
 
-            nextIndex[name] = terms.join(' ').toLowerCase();
+            const indexed = terms.join(' ').toLowerCase();
+            nextIndex[name] = window.__LUFEL_SPANISH_PAGE__ ? indexed + ' ' + indexed.normalize('NFD').replace(/[\u0301\u0308]/g, '').normalize('NFC') : indexed;
         });
 
         state.searchIndex = nextIndex;
@@ -450,18 +462,17 @@
 
         const matched = new Set();
         const idx = state.searchIndex;
-        const names = Object.keys(idx);
+        const names = state.selectedSearchKey ? [state.selectedSearchKey] : Object.keys(idx);
         for (let i = 0, len = names.length; i < len; i++) {
             const indexed = idx[names[i]];
-            if (queries.some((q) => indexed.includes(q))) {
+            if (names[i] === state.selectedSearchKey || queries.some((q) => indexed.includes(q) || window.LufelSpanishNames?.matches?.(names[i], q))) {
                 matched.add(names[i]);
             }
         }
 
         for (let i = 0, len = cards.length; i < len; i++) {
             const card = cards[i];
-            const img = card.querySelector('.character-img');
-            const characterName = img ? img.alt : '';
+            const characterName = card.querySelector('[data-character-prefetch]')?.dataset.characterPrefetch;
             card.classList.toggle('hidden-by-search', !matched.has(characterName));
         }
 
@@ -490,7 +501,7 @@
             const key = String(characterName || '').toLowerCase();
             const indexed = String(state.searchIndex[characterName] || '');
             const queryMatch = queries.some((q) => {
-                return displayName.includes(q) || codename.includes(q) || codenameEn.includes(q) || key.includes(q) || indexed.includes(q);
+                return displayName.includes(q) || codename.includes(q) || codenameEn.includes(q) || key.includes(q) || indexed.includes(q) || window.LufelSpanishNames?.matches(characterName, q);
             });
             const nicknameMatch = nicknameEntries.some(([nickname, realName]) => {
                 const nick = nickname.toLowerCase();
@@ -512,6 +523,7 @@
             div.textContent = displayName;
             div.addEventListener('click', () => {
                 const searchInput = document.getElementById('characterSearch');
+                state.selectedSearchKey = name;
                 if (searchInput) searchInput.value = displayName;
                 dropdown.style.display = 'none';
                 filterBySearch(String(displayName).toLowerCase());
@@ -561,13 +573,10 @@
         const dropdown = document.getElementById('searchDropdown');
         if (searchInput) {
             searchInput.addEventListener('input', (event) => {
+                state.selectedSearchKey = null;
                 const value = String(event.target.value || '');
                 renderDropdown(value);
-                // Debounce filter execution (150ms) to avoid excessive DOM updates
-                if (state.debounceTimer) clearTimeout(state.debounceTimer);
-                state.debounceTimer = setTimeout(() => {
-                    filterBySearch(value.toLowerCase());
-                }, 150);
+                filterBySearch(value.toLowerCase());
             });
 
             searchInput.addEventListener('blur', () => {
@@ -603,7 +612,6 @@
             const input = document.getElementById('characterSearch');
             const value = input ? String(input.value || '').toLowerCase() : '';
             filterBySearch(value);
-            applyFilters();
         };
 
         state.refresh();

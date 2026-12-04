@@ -1,9 +1,11 @@
 window.personaFiles = window.personaFiles || {};
 window.personaFiles["미트라"] = {
+  "es_detail_ready": true,
   "id": "232",
   "key": "미트라",
   "name": "미트라",
   "name_en": "Mitra",
+  "name_es": "Mitra",
   "name_jp": "ミトラ",
   "grade": "4",
   "star": "4",
@@ -24,9 +26,11 @@ window.personaFiles["미트라"] = {
     {
       "name": "축복받은 혈통",
       "name_en": "Blessed Bloodline",
+      "name_es": "Linaje bendito",
       "name_jp": "祝福された血統",
       "desc": "공격력이 11.6% 증가한다. 축복 속성 스킬 시전 시 소모하는 SP가 33%까지 감소한다.",
       "desc_en": "Increase Attack by 11.6%. Decrease SP cost of Bless skills by 33%.",
+      "desc_es": "Aumenta el Ataque un 11.6%. Reduce el coste en PE de las habilidades de Bendición un 33%.",
       "desc_jp": "攻撃力が１１.６%上昇する。祝福属性スキルのＳＰ消費量を３３%低下させる。",
       "name_cn": "被祝福的血统",
       "desc_cn": "攻击力提升11.6%。释放祝福属性技能时，消耗的精力值降低33%。"
@@ -34,9 +38,11 @@ window.personaFiles["미트라"] = {
     {
       "name": "축복받은 혈통Ⅰ",
       "name_en": "Blessed Bloodline I",
+      "name_es": "Linaje bendito I",
       "name_jp": "祝福された血統Ⅰ",
       "desc": "공격력이 11.6% 증가한다. 축복 속성 스킬 시전 시 소모하는 SP가 38%까지 감소한다.",
       "desc_en": "Increase Attack by 11.6%. Decrease SP cost of Bless skills by 38%.",
+      "desc_es": "Aumenta el Ataque un 11.6%. Reduce el coste en PE de las habilidades de Bendición un 38%.",
       "desc_jp": "攻撃力が１１.６%上昇する。祝福属性スキルのＳＰ消費量を３８%低下させる。",
       "name_cn": "被祝福的血统Ⅰ",
       "desc_cn": "攻击力提升11.6%。释放祝福属性技能时，消耗的精力值降低38%。"
@@ -44,9 +50,11 @@ window.personaFiles["미트라"] = {
     {
       "name": "축복받은 혈통Ⅱ",
       "name_en": "Blessed Bloodline II",
+      "name_es": "Linaje bendito II",
       "name_jp": "祝福された血統Ⅱ",
       "desc": "공격력이 11.6% 증가한다. 축복 속성 스킬 시전 시 소모하는 SP가 42%까지 감소한다.",
       "desc_en": "Increase Attack by 11.6%. Decrease SP cost of Bless skills by 42%.",
+      "desc_es": "Aumenta el Ataque un 11.6%. Reduce el coste en PE de las habilidades de Bendición un 42%.",
       "desc_jp": "攻撃力が１１.６%上昇する。祝福属性スキルのＳＰ消費量を４２%低下させる。",
       "name_cn": "被祝福的血统Ⅱ",
       "desc_cn": "攻击力提升11.6%。释放祝福属性技能时，消耗的精力值降低42%。"
@@ -56,9 +64,11 @@ window.personaFiles["미트라"] = {
     {
       "name": "축복 강화Ⅱ",
       "name_en": "Bless Boost II",
+      "name_es": "Aumento de Bendición II",
       "name_jp": "祝福ブースタⅡ",
       "desc": "축복 속성 대미지가 6.7% 증가한다.",
       "desc_en": "Increase Bless damage by 6.7%.",
+      "desc_es": "Aumenta el daño de Bendición un 6.7%.",
       "desc_jp": "祝福属性の与ダメージが６.７%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -69,9 +79,11 @@ window.personaFiles["미트라"] = {
     {
       "name": "하마 성공률 UPⅡ",
       "name_en": "Divine Guidance II",
+      "name_es": "Guía divina II",
       "name_jp": "天上の導きⅡ",
       "desc": "즉사 스킬 성공률이 4.2% 증가한다.",
       "desc_en": "Increase the success rate of insta-kill skills by 4.2%.",
+      "desc_es": "Aumenta la probabilidad de éxito de las habilidades de muerte instantánea un 4.2%.",
       "desc_jp": "即死スキルの成功率が４.２%上昇する。",
       "cost": "",
       "level": "6/7/8",
@@ -82,9 +94,11 @@ window.personaFiles["미트라"] = {
     {
       "name": "마한마",
       "name_en": "Mahama",
+      "name_es": "Mahama",
       "name_jp": "マハンマ",
       "desc": "모든 적에게 공격력 39.9/44.0/48.1%의 축복 속성 대미지를 주고, 생명이 50% 이하인 적에게 낮은 확률로 축복 속성 즉사 효과를 추가하며 생명이 낮을수록 확률이 높아진다.",
       "desc_en": "Deal Bless damage to all foes equal to 39.9/44.0/48.1% of Attack. Low chance to deal a Bless insta-kill effect to foes with 50% or less HP. Increase chance based on foe's lost HP.",
+      "desc_es": "Inflige a todos los enemigos daño de Bendición equivalente al 39.9/44.0/48.1% del Ataque. Si tienen un 50% de sus PS o menos, hay una pequeña probabilidad de eliminarlos al instante con Bendición. La probabilidad aumenta en función de los PS que hayan perdido.",
       "desc_jp": "敵全体に攻撃力39.9/44.0/48.1%の祝福属性ダメージを与える。ＨＰ５０%以下の敵に低確率で祝福属性の即死効果を与える。敵のＨＰが低いほど確率が上がる。",
       "cost": "SP 19",
       "level": "6/7/8",
@@ -95,9 +109,11 @@ window.personaFiles["미트라"] = {
     {
       "name": "코우가",
       "name_en": "Kouga",
+      "name_es": "Kouga",
       "name_jp": "コウガ",
       "desc": "1명의 적에게 공격력 123.2/130.7/138.2%의 축복 속성 대미지를 주고, 자신은 축복 효과 1~2개를 획득한다.",
       "desc_en": "Deal Bless damage to 1 foe equal to 123.2/130.7/138.2% of Attack. Gain 1 to 2 Blessing stacks.",
+      "desc_es": "Inflige a un enemigo daño de Bendición equivalente al 123.2/130.7/138.2% del Ataque. Obtiene entre 1 y 2 cargas de Bendición.",
       "desc_jp": "敵単体に攻撃力123.2/130.7/138.2%の祝福属性ダメージを与える。自身に１～２つの祝印を獲得する。",
       "cost": "SP 20",
       "level": "6/7/8",
@@ -109,9 +125,11 @@ window.personaFiles["미트라"] = {
   "uniqueSkill": {
     "name": "마하코우가",
     "name_en": "Makouga",
+    "name_es": "Makouga",
     "name_jp": "マハコウガ",
     "desc": "모든 적에게 공격력 61.3/65.0/68.7%의 축복 속성 대미지를 주고, 자신은 축복 효과 1~2개를 획득한다.",
     "desc_en": "Deal Bless damage to all foes equal to 61.3/65.0/68.7% of Attack. Gain 1 to 2 Blessing stacks.",
+    "desc_es": "Inflige a todos los enemigos daño de Bendición equivalente al 61.3/65.0/68.7% del Ataque. Obtiene entre 1 y 2 cargas de Bendición.",
     "desc_jp": "敵全体に攻撃力61.3/65.0/68.7%の祝福属性ダメージを与える。自身に１～２つの祝印を獲得する。",
     "priority": 0,
     "icon": "Default",
@@ -122,9 +140,11 @@ window.personaFiles["미트라"] = {
   "highlight": {
     "name": "HIGHLIGHT",
     "name_en": "Highlight",
+    "name_es": "HIGHLIGHT",
     "name_jp": "ハイライト",
     "desc": "모든 적에게 공격력 180.0%/192.6%/205.2%의 축복 속성 대미지를 준다.",
     "desc_en": "Deal Bless damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
+    "desc_es": "Inflige a todos los enemigos daño de Bendición equivalente al 180.0%/192.6%/205.2% del Ataque.",
     "desc_jp": "敵全体に攻撃力180.0%/192.6%/205.2%の祝福属性ダメージを与える。",
     "priority": 0,
     "name_cn": "HIGHLIGHT",

@@ -5,6 +5,7 @@ window.t = window.t || function (key, defaultValue) { return defaultValue || key
 // 다국어 지원 함수
 // 언어별 SEO 설정 함수
 function updateSEOContent() {
+    if (window.personaSpanishNames) return;
     if (window.SeoEngine && typeof window.SeoEngine.setContextHint === 'function') {
         window.SeoEngine.setContextHint({
             domain: 'persona',
@@ -202,6 +203,17 @@ document.addEventListener('DOMContentLoaded', async () => {
             await initPageI18n('persona', { preloadLanguages: 'active-and-kr' });
         }
 
+        if (window.personaSpanishNames) {
+            document.querySelectorAll('#filterModal .filter-options label').forEach(label => {
+                const input = label.querySelector('input');
+                if (!input) return;
+                const text = ['element', 'position'].includes(input.name) ? I18nService.translateTerm(input.value)
+                    : window.t(input.name === 'grade' ? 'filterGrade' : 'filterRarity') + ' ' + input.value;
+                input.setAttribute('aria-label', text);
+                label.title = text;
+                label.querySelectorAll('img').forEach(img => { img.alt = ''; });
+            });
+        }
         // 2. Load Core Modules
         Navigation.load('persona');
         VersionChecker.check();
@@ -231,10 +243,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 });
 
+function formatPersonaNumbers(value) {
+    return window.personaSpanishNames
+        ? value.replace(/(\d)\.(?=\d)/g, '$1,').replace(/(\d)%/g, '$1\u00a0%')
+        : value;
+}
+
 function renderPersonaSkillDescription(element, level = globalSkillLevel) {
     const original = element.dataset.originalText;
     if (level === null) {
-        element.textContent = original;
+        element.textContent = formatPersonaNumbers(original);
         return;
     }
 
@@ -248,11 +266,11 @@ function renderPersonaSkillDescription(element, level = globalSkillLevel) {
         const span = document.createElement('span');
         span.className = 'skill-level-values';
         const value = values[level] || values[0];
-        span.textContent = value + (u3 === '%' && !value.endsWith('%') ? '%' : '');
-        text.append(original.slice(end, match.index), span);
+        span.textContent = formatPersonaNumbers(value + (u3 === '%' && !value.endsWith('%') ? '%' : ''));
+        text.append(formatPersonaNumbers(original.slice(end, match.index)), span);
         end = match.index + series.length;
     }
-    text.append(original.slice(end));
+    text.append(formatPersonaNumbers(original.slice(end)));
     element.replaceChildren(text);
 }
 
@@ -267,7 +285,7 @@ function appendTierParagraphs(container, text, className) {
         if (!paragraph) continue;
         const element = document.createElement('p');
         element.className = className;
-        element.textContent = paragraph;
+        element.textContent = formatPersonaNumbers(paragraph);
         container.appendChild(element);
     }
 }
@@ -339,7 +357,7 @@ async function initializePageContent() {
             // Add card background with optimization
             const cardBg = document.createElement('img');
             ResponsiveImages.set(cardBg, `${window.SITE_BASEURL}/assets/img/persona/persona-card-${personaSource[personaName].element}.webp`, cardSizes);
-            cardBg.alt = "card background";
+            cardBg.alt = "";
             cardBg.className = 'card-background';
             cardBg.loading = index < 6 ? 'eager' : 'lazy';
             if (index < 6) cardBg.fetchPriority = 'high';
@@ -357,7 +375,7 @@ async function initializePageContent() {
             // Add rarity cover
             const coverStar = document.createElement('img');
             ResponsiveImages.set(coverStar, `${window.SITE_BASEURL}/assets/img/persona/persona-cover-star${personaSource[personaName].star}.webp`, cardSizes);
-            coverStar.alt = "rarity cover";
+            coverStar.alt = window.personaSpanishNames ? window.t('filterRarity') + ' ' + personaSource[personaName].star : 'rarity cover';
             coverStar.className = 'cover-star';
             coverStar.loading = index < 6 ? 'eager' : 'lazy';
 
@@ -397,7 +415,7 @@ async function initializePageContent() {
             if (personaSource[personaName].wild_emblem_rainbow) {
                 const wildEmblem = document.createElement('img');
                 wildEmblem.src = `${window.SITE_BASEURL}/assets/img/persona/wild-emblem-rainbow.png`;
-                wildEmblem.alt = "Repression Medal";
+                wildEmblem.alt = window.t('repressionMedal', 'Repression Medal');
                 wildEmblem.className = 'wild-emblem';
                 wildEmblem.loading = 'lazy';
                 wildEmblem.decoding = 'async';
@@ -431,7 +449,12 @@ async function initializePageContent() {
             // Collapsed-mode name caption under the card
             const nameCaption = document.createElement('div');
             nameCaption.className = 'persona-name';
-            nameCaption.textContent = displayName;
+            nameCaption.textContent = window.personaSpanishNames?.[personaName] || displayName;
+            img.alt = nameCaption.textContent;
+            if (window.personaSpanishNames) {
+                elementIcon.alt = I18nService.translateTerm(persona.element);
+                positionIcon.alt = I18nService.translateTerm(persona.position);
+            }
 
             cardSection.appendChild(nameCaption);
 
@@ -541,7 +564,14 @@ async function initializePageContent() {
         let tierDesc = persona.tier_desc;
         let comment = persona.comment;
 
-        if (currentLang === 'en') {
+        if (window.personaSpanishDetails?.has(personaName)) {
+            displayName = persona.name_es;
+            uniqueSkillName = persona.uniqueSkill?.name_es || '';
+            uniqueSkillEffect = persona.uniqueSkill?.desc_es || '';
+            highlightEffect = persona.highlight?.desc_es || '';
+            tierDesc = persona.tier_desc_es;
+            comment = persona.comment_es;
+        } else if (currentLang === 'en') {
             displayName = persona.name_en || personaName;
             uniqueSkillName = persona.uniqueSkill?.name_en || persona.uniqueSkill?.name || uniqueSkillName;
             uniqueSkillEffect = persona.uniqueSkill?.desc_en || persona.uniqueSkill?.desc || persona.uniqueSkill?.effect_en || persona.uniqueSkill?.effect || uniqueSkillEffect;
@@ -596,7 +626,7 @@ async function initializePageContent() {
         leftDiv.innerHTML = `
             <div style="display:flex; align-items:center; gap:8px;">
                 <h2>${displayName}</h2>
-                <img class="persona-grade-img" src="${baseUrl}/assets/img/persona/persona-grade${persona.grade}.webp" alt="Grade ${persona.grade}">
+                <img class="persona-grade-img" src="${baseUrl}/assets/img/persona/persona-grade${persona.grade}.webp" alt="${window.t('filterGrade', 'Grade')} ${persona.grade}">
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
                 <img src="${baseUrl}/assets/img/persona/속성_${persona.element}.png" alt="${persona.element}" style="width:20px; height:20px; object-fit:contain;">
@@ -629,7 +659,7 @@ async function initializePageContent() {
                     <button type="button" class="${btnClass(0)}" data-level="0" aria-pressed="${lvl === 0}">6</button>
                     <button type="button" class="${btnClass(1)}" data-level="1" aria-pressed="${lvl === 1}">7</button>
                     <button type="button" class="${btnClass(2)}" data-level="2" aria-pressed="${lvl === 2}">8</button>
-                    <button type="button" class="${btnClass('ALL')}" data-level="ALL" aria-pressed="${lvl === 'ALL'}">ALL</button>
+                    <button type="button" class="${btnClass('ALL')}" data-level="ALL" aria-pressed="${lvl === 'ALL'}">${window.personaSpanishNames ? 'Todos' : 'ALL'}</button>
                 </div>
             </div>
         `;
@@ -695,7 +725,8 @@ async function initializePageContent() {
                 if (!p) return;
                 let name = p.name; let effects = p.desc;
                 const priority = typeof persona.passive_priority === 'number' ? persona.passive_priority : 0;
-                if (currentLang === 'en') { name = p.name_en || name; effects = p.desc_en || effects; }
+                if (window.personaSpanishDetails?.has(personaName)) { name = p.name_es; effects = p.desc_es; }
+                else if (currentLang === 'en') { name = p.name_en || name; effects = p.desc_en || effects; }
                 else if (currentLang === 'jp') { name = p.name_jp || name; effects = p.desc_jp || effects; }
                 else if (currentLang === 'cn') { name = p.name_cn || name; effects = p.desc_cn || effects; }
                 let baseName = name; let roman = '';
@@ -764,7 +795,7 @@ async function initializePageContent() {
             const current = instinctVariants[activeInstinctIndex] || instinctVariants[0];
             if (!current) return;
             const text = Array.isArray(current.effects) ? current.effects.join('\n') : current.effects;
-            instinctEffectP.textContent = text || '';
+            instinctEffectP.textContent = formatPersonaNumbers(text || '');
             instinctTitle.textContent = current.baseName || current.name || instinctTitle.textContent;
             // Re-highlight if needed (tooltips)
             if (typeof addTooltips === 'function') try { addTooltips(); } catch (_) { }
@@ -845,7 +876,8 @@ async function initializePageContent() {
                     const skillInfo = personaSkillList[skill.name];
                     if (!skillInfo) return '';
                     let skillName = skill.name; let skillDescription = skillInfo.description;
-                    if (currentLang === 'en') { skillName = skillInfo.name_en || skill.name; skillDescription = skillInfo.description_en || skillInfo.description; }
+                    if (window.personaSpanishDetails?.has(personaName)) { skillName = skillInfo.name_es; skillDescription = skillInfo.description_es; }
+                    else if (currentLang === 'en') { skillName = skillInfo.name_en || skill.name; skillDescription = skillInfo.description_en || skillInfo.description; }
                     else if (currentLang === 'jp') { skillName = skillInfo.name_jp || skill.name; skillDescription = skillInfo.description_jp || skillInfo.description; }
                     else if (currentLang === 'cn') { skillName = skillInfo.name_cn || skill.name; skillDescription = skillInfo.description_cn || skillInfo.description; }
 
@@ -870,7 +902,7 @@ async function initializePageContent() {
                                 '1': 'rgb(255, 255, 255, 0.8)',
                                 '0': 'rgb(255, 255, 255, 0.4)'
                             };
-                            const pLabel = pMap[String(skill.priority)] || '';
+                            const pLabel = window.personaSpanishNames ? `${4 - Number(skill.priority)}.ª` : (pMap[String(skill.priority)] || '');
                             const pColor = cMap[String(skill.priority)] || 'rgba(255, 255, 255, 0.9)';
                             return `<span class="priority-label" style="display:inline-block; font-size: 9px !important; min-width: 24px; margin-right: 0px !important; box-sizing: border-box; background: #222; padding: 1px 3px; border-radius: 4px; text-align: center; color: ${pColor};">${pLabel}</span>`;
                         })()}
@@ -888,7 +920,10 @@ async function initializePageContent() {
             const recommendedDescSpans = recommendedSkills.querySelectorAll('.skill-description');
             recommendedDescSpans.forEach((span) => {
                 // type 이 "패시브" 인 추천 스킬은 스킬 레벨 토글의 영향을 받지 않는다.
-                if (span.dataset.passive === 'true') return;
+                if (span.dataset.passive === 'true') {
+                    span.textContent = formatPersonaNumbers(span.textContent);
+                    return;
+                }
                 initializePersonaSkillDescription(span);
             });
             infoSection.appendChild(recommendedSkills);
@@ -919,7 +954,10 @@ async function initializePageContent() {
                         let skillName = skill.name;
                         let skillDescription = skill.desc;
 
-                        if (currentLang === 'en') {
+                        if (window.personaSpanishDetails?.has(personaName)) {
+                            skillName = skill.name_es;
+                            skillDescription = skill.desc_es;
+                        } else if (currentLang === 'en') {
                             skillName = skill.name_en;
                             skillDescription = skill.desc_en;
                         } else if (currentLang === 'jp') {
@@ -936,7 +974,7 @@ async function initializePageContent() {
                         return `<li>
                                     <div class="skill-info">
                                         <div class="skill-name-container">
-                                            <span class="innate-level">Lv.${skill.learn_level}</span>
+                                            <span class="innate-level">${window.personaSpanishNames ? 'Niv. ' : 'Lv.'}${skill.learn_level}</span>
                                             <img src="${window.SITE_BASEURL}/assets/img/persona/속성_${safeIcon}.png" alt="${safeIcon}" class="skill-icon">
                                             <span class="skill-name">${skillName}</span>
                                         </div>
@@ -965,6 +1003,7 @@ async function initializePageContent() {
 
     // Update Page Title & Meta Tags
     function updatePageSEO(originalName, localizedName, description) {
+        if (window.personaSpanishNames || /\/persona\/?$/.test(location.pathname)) return;
         const slugMap = window.__PERSONA_SLUG_MAP;
         const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)\/persona\//);
         let entityKey = originalName;
@@ -1011,6 +1050,22 @@ async function initializePageContent() {
 
                 clickTarget.onclick = (e) => {
                     e.stopPropagation();
+                    if (window.personaSpanishDetails) {
+                        const name = container.dataset.name;
+                        const slug = window.__PERSONA_SLUG_MAP?.[name]?.slug;
+                        if (slug) {
+                            const lang = window.personaSpanishDetails.has(name) ? 'es' : 'en';
+                            const path = `/${lang}/persona/${slug}/`;
+                            if (location.pathname !== path) {
+                                const target = new URL(location.href);
+                                target.pathname = path;
+                                target.searchParams.delete('name');
+                                target.searchParams.delete('persona');
+                                location.assign(target.href);
+                                return;
+                            }
+                        }
+                    }
 
                     // 1. Highlight Selection
                     containers.forEach(c => c.classList.remove('selected'));
@@ -1023,13 +1078,18 @@ async function initializePageContent() {
                     // 3. Update URL (SEO / Deep Linking)
                     const targetName = container.dataset.name;
                     const slugMap = window.__PERSONA_SLUG_MAP;
-                    const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn)\/persona\//);
+                    const pathMatch = window.location.pathname.match(/^\/(kr|en|jp|cn|es)\/persona\//);
                     if (slugMap && slugMap[targetName] && pathMatch) {
                         var lang = pathMatch[1];
                         var newPath = '/' + lang + '/persona/' + slugMap[targetName].slug + '/';
                         if (window.location.pathname !== newPath) {
-                            window.history.pushState({ name: targetName }, '', newPath);
+                            const destination = new URL(location.href);
+                            destination.pathname = newPath;
+                            destination.searchParams.delete('name');
+                            destination.searchParams.delete('persona');
+                            window.history.pushState({ name: targetName }, '', destination);
                         }
+                        Navigation.syncDetailLanguages('persona', slugMap[targetName].slug, window.personaPublishedSpanish?.has(targetName));
                     } else {
                         const url = new URL(window.location);
                         if (url.searchParams.get('name') !== targetName) {
@@ -1051,6 +1111,17 @@ async function initializePageContent() {
         const sourceName = sourceContainer.dataset.name;
 
         if (!detailPanel || detailRequest?.source === sourceContainer) return;
+        if (window.personaSpanishDetails && !window.personaSpanishDetails.has(sourceName)) {
+            const heading = document.createElement('h2');
+            heading.textContent = window.personaSpanishNames[sourceName] || personaSource[sourceName]?.name_en || sourceName;
+            const link = document.createElement('a');
+            link.href = `/en/persona/${window.__PERSONA_SLUG_MAP[sourceName].slug}/`;
+            link.textContent = window.t('englishGuide');
+            detailPanel.replaceChildren(heading, link);
+            detailPanel.removeAttribute('aria-busy');
+            detailRequest = null;
+            return;
+        }
         const request = { source: sourceContainer };
         detailRequest = request;
         personaSkillValueAnimation?.finish();
@@ -1085,6 +1156,11 @@ async function initializePageContent() {
 
         // Append to panel
         detailPanel.appendChild(infoSection);
+        if (window.personaSpanishNames) {
+            infoSection.querySelectorAll('img[alt]').forEach(img => {
+                img.alt = window.I18nService.translateTerm(img.alt);
+            });
+        }
         const entrance = window.LufelPageEntrance;
         if (entrance && !entrance.finish()) {
             entrance.stagger(detailPanel);
@@ -1194,7 +1270,7 @@ async function initializePageContent() {
         };
 
         filterCache.elements.forEach(val => {
-            const label = window.t ? window.t(`elements.${val}`, val) : val;
+            const label = window.personaSpanishNames ? I18nService.translateTerm(val) : (window.t ? window.t(`elements.${val}`, val) : val);
             activeFiltersContainer.appendChild(createTag(label, 'element', val, `${window.SITE_BASEURL}/assets/img/persona/속성_${val}.png`));
         });
         filterCache.positions.forEach(val => {
@@ -1206,7 +1282,7 @@ async function initializePageContent() {
                 '방위': 'guardian',
                 '구원': 'medic'
             }[val];
-            const label = window.t && positionKey ? window.t(`positions.${positionKey}`, val) : val;
+            const label = window.personaSpanishNames ? I18nService.translateTerm(val) : (window.t && positionKey ? window.t(`positions.${positionKey}`, val) : val);
             activeFiltersContainer.appendChild(createTag(label, 'position', val, `${window.SITE_BASEURL}/assets/img/persona/직업_${val}.png`));
         });
         filterCache.rarities.forEach(val => {
@@ -1357,8 +1433,8 @@ async function initializePageContent() {
                 let nameA = a;
                 let nameB = b;
                 if (currentLang === 'en') {
-                    nameA = personaSource[a].name_en || a;
-                    nameB = personaSource[b].name_en || b;
+                    nameA = window.personaSpanishNames?.[a] || personaSource[a].name_en || a;
+                    nameB = window.personaSpanishNames?.[b] || personaSource[b].name_en || b;
                 } else if (currentLang === 'jp') {
                     nameA = personaSource[a].name_jp || a;
                     nameB = personaSource[b].name_jp || b;

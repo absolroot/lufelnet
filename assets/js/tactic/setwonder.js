@@ -23,18 +23,6 @@ function getPersonaStore() {
 }
 
 // 현재 언어 감지 함수
-function getCurrentLanguage() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const urlLang = urlParams.get('lang');
-  if (urlLang && ['kr', 'en', 'jp', 'cn'].includes(urlLang)) {
-    return urlLang;
-  }
-  const savedLang = localStorage.getItem('preferredLanguage');
-  if (savedLang && ['kr', 'en', 'jp', 'cn'].includes(savedLang)) {
-    return savedLang;
-  }
-  return 'kr';
-}
 
 function getCharacterDisplayCodename(char, lang) {
   if (!char) return '';
@@ -60,7 +48,7 @@ function getWonderI18nText(key, fallback = '') {
 
 // 페르소나 이름 번역 함수
 function getPersonaDisplayName(personaName) {
-  const currentLang = getCurrentLanguage();
+  const currentLang = getTacticDataLanguage();
   if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr') || !personaName) {
     return personaName;
   }
@@ -71,6 +59,7 @@ function getPersonaDisplayName(personaName) {
   }
   
   const persona = personaStore[personaName];
+  if (window.__LUFEL_SPANISH_PAGE__ && persona.name_es) return persona.name_es;
   if (currentLang === 'en' && persona.name_en) {
     return persona.name_en;
   } else if (currentLang === 'jp' && persona.name_jp) {
@@ -84,11 +73,12 @@ window.getPersonaDisplayName = getPersonaDisplayName;
 
 // 무기 이름 번역 함수
 function getWeaponDisplayName(weaponName) {
-  const currentLang = getCurrentLanguage();
+  const currentLang = getTacticDataLanguage();
   if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr') || !matchWeapons[weaponName]) {
     return weaponName;
   }
 
+  if (window.tacticSpanishWeapons?.[weaponName]) return window.tacticSpanishWeapons[weaponName];
   const weapon = matchWeapons[weaponName];
   if (currentLang === 'en' && weapon.name_en) {
     return weapon.name_en;
@@ -100,7 +90,7 @@ function getWeaponDisplayName(weaponName) {
 
 // 스킬 이름 번역 함수
 function getSkillDisplayName(skillName) {
-  const currentLang = getCurrentLanguage();
+  const currentLang = getTacticDataLanguage();
   if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr')) {
     return skillName;
   }
@@ -108,6 +98,7 @@ function getSkillDisplayName(skillName) {
   // personaSkillList에서 찾기
   if (personaSkillList[skillName]) {
     const skill = personaSkillList[skillName];
+    if (window.__LUFEL_SPANISH_PAGE__ && skill.name_es) return skill.name_es;
     if (currentLang === 'en' && skill.name_en) {
       return skill.name_en;
     } else if (currentLang === 'jp' && skill.name_jp) {
@@ -120,7 +111,7 @@ function getSkillDisplayName(skillName) {
 
 // 플레이스홀더 텍스트 번역 함수
 function getPlaceholderText(type) {
-    const lang = getCurrentLanguage();
+    const lang = getTacticDataLanguage();
     const placeholders = {
         persona: {
             kr: '-',
@@ -143,7 +134,7 @@ function getPlaceholderText(type) {
 
 // 고유스킬 이름 번역 함수 (페르소나 데이터에서)
 function getUniqueSkillDisplayName(personaName, skillName) {
-  const currentLang = getCurrentLanguage();
+  const currentLang = getTacticDataLanguage();
   const personaStore = getPersonaStore() || {};
   if (((window.isKrLikeLanguage && window.isKrLikeLanguage(currentLang)) || currentLang === 'kr') || !personaStore[personaName]) {
     return skillName;
@@ -151,6 +142,7 @@ function getUniqueSkillDisplayName(personaName, skillName) {
   
   const persona = personaStore[personaName];
   if (persona.uniqueSkill) {
+    if (window.__LUFEL_SPANISH_PAGE__ && persona.uniqueSkill.name_es) return persona.uniqueSkill.name_es;
     if (currentLang === 'en' && persona.uniqueSkill.name_en) {
       return persona.uniqueSkill.name_en;
     } else if (currentLang === 'jp' && persona.uniqueSkill.name_jp) {
@@ -208,7 +200,7 @@ const createWeaponDropdownItems = (filter = "") => {
   }
   // 언어별 표시 이름으로 정렬
   try {
-    const lang = getCurrentLanguage();
+    const lang = getTacticDataLanguage();
     const locale = ((window.isKrLikeLanguage && window.isKrLikeLanguage(lang)) || lang === 'kr') ? 'ko-KR' : (lang === 'jp' ? 'ja-JP' : 'en');
     filteredWeapons.sort((a, b) => getWeaponDisplayName(a).localeCompare(getWeaponDisplayName(b), locale, { sensitivity: 'base' }));
   } catch (_) { /* no-op */ }
@@ -243,7 +235,7 @@ const createWeaponDropdownItems = (filter = "") => {
       const displayName = getWeaponDisplayName(weapon);
       weaponInput.setAttribute('data-display-value', displayName);
       const inputContainer = weaponInput.closest('.input-container');
-      if (getCurrentLanguage() !== 'kr') {
+      if (getTacticDataLanguage() !== 'kr') {
         inputContainer.setAttribute('data-display-text', displayName);
         inputContainer.classList.add('show-translation');
       } else {
@@ -282,7 +274,7 @@ weaponInput.addEventListener("blur", function() {
     }
 
     // 값에 따른 번역 표시 적용
-    if (this.value && getCurrentLanguage() !== 'kr') {
+    if (this.value && getTacticDataLanguage() !== 'kr') {
       const displayName = getWeaponDisplayName(this.value);
       inputContainer.setAttribute('data-display-text', displayName);
       inputContainer.classList.add('show-translation');
@@ -573,7 +565,7 @@ function renderPortalList(filter) {
   list.innerHTML = '';
   const { type, input, personaIndex, skillSlot } = __globalDropdownCtx;
   // Locale-aware sorter (KR/EN/JP, with better JP collation)
-  const __lang = (typeof getCurrentLanguage === 'function') ? getCurrentLanguage() : 'kr';
+  const __lang = (typeof getTacticDataLanguage === 'function') ? getTacticDataLanguage() : 'kr';
   const __locale = ((window.isKrLikeLanguage && window.isKrLikeLanguage(__lang)) || __lang === 'kr') ? 'ko-KR' : (__lang === 'jp' ? 'ja-JP' : 'en');
   let __collator;
   try {
@@ -594,7 +586,7 @@ function renderPortalList(filter) {
       });
     }
     try {
-      const lang = getCurrentLanguage();
+      const lang = getTacticDataLanguage();
       const locale = ((window.isKrLikeLanguage && window.isKrLikeLanguage(lang)) || lang === 'kr') ? 'ko-KR' : (lang === 'jp' ? 'ja-JP' : 'en');
       items.sort((a, b) => getPersonaDisplayName(a).localeCompare(getPersonaDisplayName(b), locale, { sensitivity: 'base' }));
     } catch(_){}
@@ -650,7 +642,7 @@ function renderPortalList(filter) {
         input.setAttribute('data-display-value', displayName);
         const container = input.closest('.input-container');
         if (container) {
-          if (getCurrentLanguage() !== 'kr') {
+          if (getTacticDataLanguage() !== 'kr') {
             container.setAttribute('data-display-text', displayName);
             container.classList.add('show-translation');
           } else {
@@ -697,7 +689,7 @@ function renderPortalList(filter) {
           if (val) {
             const displayName = getSkillDisplayName(val);
             input.setAttribute('data-display-value', displayName);
-            if (getCurrentLanguage() !== 'kr') {
+            if (getTacticDataLanguage() !== 'kr') {
               container.setAttribute('data-display-text', displayName);
               container.classList.add('show-translation');
             } else {
@@ -738,7 +730,7 @@ function renderPortalList(filter) {
       });
     } catch(_){}
     skills.forEach(s => {
-      const lang = getCurrentLanguage();
+      const lang = getTacticDataLanguage();
       const data = personaSkillList[s.name] || {};
       const iconName = (lang === 'en' || lang === 'jp') ? (data.icon_gl || data.icon || '') : (data.icon || '');
       addRow(getSkillDisplayName(s.name), { value: s.name, iconName });
@@ -770,12 +762,12 @@ function renderPortalList(filter) {
           ch && ch.name_en ? String(ch.name_en).toLowerCase() : '',
           ch && ch.name_jp ? String(ch.name_jp).toLowerCase() : ''
         ].filter(Boolean);
-        return names.some(n => n.includes(f));
+        return names.some(n => n.includes(f)) || window.LufelSpanishNames?.matches?.(ch, f);
       });
     }
     filtered = [...filtered].sort((a,b)=>{
       const da = (function(c){
-        const lang = getCurrentLanguage();
+        const lang = getTacticDataLanguage();
         if (!characterData[c]) return c;
         const ch = characterData[c];
         if (lang === 'en') return getCharacterDisplayCodename(ch, lang) || ch.name_en || c;
@@ -783,7 +775,7 @@ function renderPortalList(filter) {
         return c; // KR은 KR 키(표시용)
       })(a);
       const db = (function(c){
-        const lang = getCurrentLanguage();
+        const lang = getTacticDataLanguage();
         if (!characterData[c]) return c;
         const ch = characterData[c];
         if (lang === 'en') return getCharacterDisplayCodename(ch, lang) || ch.name_en || c;
@@ -820,7 +812,7 @@ function renderPortalList(filter) {
       item.appendChild(iconImg);
       const nameSpan = document.createElement('span');
       const disp = (function(c){
-        const lang = getCurrentLanguage();
+        const lang = getTacticDataLanguage();
         if (!characterData[c]) return c;
         const ch = characterData[c];
         if (lang === 'en') return getCharacterDisplayCodename(ch, lang) || ch.name_en || c;
@@ -847,7 +839,7 @@ function renderPortalList(filter) {
   } else if (type === 'rev-main') {
     if (typeof revelationData === 'undefined' || !revelationData.main) return;
     const mains = Object.keys(revelationData.main);
-    const currentLang = getCurrentLanguage();
+    const currentLang = getTacticDataLanguage();
     let filtered = mains;
     if (filter) {
       const f = filter.toLowerCase();
@@ -918,7 +910,7 @@ function renderPortalList(filter) {
         if (domVal) main = domVal;
       } catch(_) {}
     }
-    const currentLang = getCurrentLanguage();
+    const currentLang = getTacticDataLanguage();
     // 주 계시가 표시명으로 들어온 경우 KR 키로 역매핑 시도
     if (main && !revelationData.main[main]) {
       try {
@@ -1054,13 +1046,13 @@ inputs.forEach((input, idx) => {
         uniqueSkillInput.disabled = true;
         uniqueSkillInput.classList.add('unique-skill');
         // 고유 스킬 아이콘 표시 (언어에 따라 icon_gl 우선)
-        const lang = getCurrentLanguage();
+        const lang = getTacticDataLanguage();
         const u = store[newPersona]?.uniqueSkill || {};
         const uniqueIconKey = (lang === 'en' || lang === 'jp') ? (u.icon_gl || u.icon || '') : (u.icon || '');
         setSkillIconOnInputWithElement(uniqueSkillInput, uniqueIconKey);
         
         // 번역된 스킬 이름으로 표시
-        if (getCurrentLanguage() !== 'kr') {
+        if (getTacticDataLanguage() !== 'kr') {
           const displaySkillName = getUniqueSkillDisplayName(newPersona, uniqueSkillName);
           uniqueSkillInput.setAttribute('data-display-value', displaySkillName);
           const skillInputContainer = uniqueSkillInput.closest('.input-container');
@@ -1114,7 +1106,7 @@ inputs.forEach((input, idx) => {
 
 // 기존 입력값들 번역 표시 초기화
 function initializeTranslations() {
-  const currentLang = getCurrentLanguage();
+  const currentLang = getTacticDataLanguage();
   
   // inputs가 아직 준비되지 않았을 수 있으므로 다시 쿼리
   const personaInputs = document.querySelectorAll(".wonder-persona-input");
@@ -1169,7 +1161,7 @@ window.initializeTranslations = initializeTranslations;
 
 // 아이콘/오버레이 적용을 외부에서도 호출할 수 있게 전역 노출
 window.wonderApplySkillInputDecor = function() {
-  const currentLang = getCurrentLanguage();
+  const currentLang = getTacticDataLanguage();
   const skillInputs = document.querySelectorAll('.persona-skill-input');
   skillInputs.forEach((input) => {
     const val = input.value;
@@ -1258,10 +1250,11 @@ function getSkillPriority(skillName) {
 function resolveSkillKey(name) {
   if (!name) return '';
   if (personaSkillList[name]) return name; // 이미 KR 키
-  const lang = getCurrentLanguage();
+  const lang = getTacticDataLanguage();
   // EN/JP로 들어왔을 가능성: 전체 검색
   for (const [kr, data] of Object.entries(personaSkillList)) {
     if (!data) continue;
+    if (data.name_es && data.name_es === name) return kr;
     if (data.name_en && data.name_en === name) return kr;
     if (data.name_jp && data.name_jp === name) return kr;
   }
@@ -1280,7 +1273,7 @@ function resolveSkillKey(name) {
 function setSkillIconOnInput(inputEl, skillName) {
   const baseKey = resolveSkillKey(skillName);
   const data = personaSkillList[baseKey];
-  const lang = getCurrentLanguage();
+  const lang = getTacticDataLanguage();
   let icon = '';
   if (data) {
     if (lang === 'en' || lang === 'jp') {

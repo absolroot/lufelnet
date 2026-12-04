@@ -1,0 +1,44 @@
+{
+  "role": "Atacante de Fuego en área",
+  "review": {
+    "review": "Ann, una de las ladronas de Persona 5, inflige daño de Fuego a varios enemigos. Al golpear con habilidades de Fuego acumula Pasión. Después la consume para activar La Vie en Rose y potenciar sus ataques.\n\nRinde bien desde el principio del juego, especialmente con aliados que pueden causar Quemadura. Su arma exclusiva también puede quemar a los enemigos.\n\nSu HIGHLIGHT potencia las habilidades de Fuego durante el turno siguiente. Para aprovecharlo, **activa el HIGHLIGHT justo antes del turno de Ann y usa Sol Caído mientras tenga La Vie en Rose**.",
+    "pros": ["Es fácil de conseguir porque forma parte del grupo de ladrones permanentes.", "Inflige buen daño de Fuego a varios enemigos."],
+    "cons": ["No puedes elegir exactamente cuándo se activa La Vie en Rose."]
+  },
+  "operation": {"note": ["· Ajusta el orden de las habilidades 1 y 3 según cuándo se active La Vie en Rose."]},
+  "party": {
+    "friends": [
+      {"comment": "Causa Quemadura y aumenta el daño de Fuego que reciben los enemigos."},
+      {"comment": "Reduce la Defensa de todos los enemigos, causa Quemadura y aumenta el daño de Fuego que reciben."},
+      {"comment": "Reduce la Defensa de todos los enemigos y aumenta el daño de Fuego que reciben los enemigos quemados."}
+    ]
+  },
+  "skill": {
+    "skill1": {"name": "Rosa Carmesí", "description": "Inflige daño de Fuego a todos los enemigos equivalente al 94.8%/104.5%/100.6%/110.3% del Ataque y aumenta el Ataque de Ann un 20% durante 2 turnos.\nCon La Vie en Rose, reduce durante 2 turnos el Ataque de los enemigos en una cantidad equivalente al 8% del Ataque de Ann. Su propio Ataque aumenta en la misma cantidad."},
+    "skill2": {"name": "Trifuego", "description": "Inflige daño de Fuego a un enemigo equivalente al 134.2%/148.0%/142.5%/156.2% del Ataque, con un 75% de probabilidad de causar Quemadura.\nSi Ann tiene La Vie en Rose y al objetivo le queda menos del 50% de sus PS, inflige daño adicional equivalente al 30% del daño de esta habilidad."},
+    "skill3": {"name": "Sol Caído", "description": "Inflige daño de Fuego a todos los enemigos equivalente al 96.3%/106.2%/102.3%/112.1% del Ataque, con un 30% de probabilidad de causar Quemadura.\nCon La Vie en Rose, el daño de las habilidades aumenta un 30%."},
+    "skill_highlight": {"name": "HIGHLIGHT", "description": "Inflige daño de Fuego a todos los enemigos equivalente al 195.2%/215.2%/207.2%/227.2% del Ataque. El daño de las habilidades de Fuego de Ann aumenta un 78.1%/86.1%/82.9%/90.9% durante 1 turno."},
+    "passive1": {"name": "Tensión creciente", "description": "Al usar una habilidad o un HIGHLIGHT, activa Fuego Técnico. Si se activa Incendio, el daño de esa habilidad o HIGHLIGHT aumenta un 30.0%."},
+    "passive2": {"name": "El Palo y la Zanahoria", "description": "Cuando termina La Vie en Rose, restaura al aliado con menos PS una cantidad equivalente al 45.0% del Ataque de Ann."}
+  },
+  "weapon": {
+    "weapon4-1": {"name": "Cinta de Mascarada", "skill_name": "Danza de las llamas", "description": "Aumenta el Ataque un 12.0%/16.0%/16.0%/20.0%/20.0%/24.0%/24.0%. Al atacar a un enemigo con Quemadura, aumenta el Ataque un 23.7%/23.7%/30.8%/30.8%/37.9%/37.9%/45.0%."},
+    "weapon5-1": {"name": "Espina de rosa", "skill_name": "Pira de Amor", "description": "Aumenta el daño de Fuego un 24.2%/24.2%/31.5%/31.5%/38.8%/38.8%/46.1%. Al activar La Vie en Rose, causa Quemadura a 1 enemigo al azar. Cada enemigo quemado aumenta el daño de Fuego un 25.5%/33.5%/33.5%/41.5%/41.5%/49.5%/49.5%, hasta un máximo del 76%/100%/100%/124%/124%/148%/148%."}
+  },
+  "ritual": {
+    "r0": "Pasión",
+    "r0_detail": "Cuando Ann inflige daño de Fuego con una habilidad, obtiene 1 acumulación de Pasión por enemigo alcanzado, hasta 4 por habilidad.\nSi al actuar tiene 4 acumulaciones de Pasión o más, las consume todas para obtener La Vie en Rose durante 1 turno.\nLa Vie en Rose aumenta su Ataque un 30%/40%/50% en los niveles 1/50/70, respectivamente. No puede obtener La Vie en Rose en dos acciones consecutivas.",
+    "r1": "Seguidilla",
+    "r1_detail": "Al activar La Vie en Rose, aumenta el Ataque de todo el equipo un 25% durante 1 turno.",
+    "r2": "Matrimonio de Llamas",
+    "r2_detail": "Cuando termina La Vie en Rose, ejecuta 2 ataques de seguimiento contra enemigos al azar. Cada ataque inflige daño de Fuego equivalente al 66% del Ataque de Ann.",
+    "r3": "Hermosos Pecados",
+    "r3_detail": "Aumenta en 3 los niveles de Sol Caído y Tácticas de Ladrón.",
+    "r4": "Corazones en Llamas",
+    "r4_detail": "Mejora el HIGHLIGHT. Cuando Ann lo usa, su Ataque aumenta un 100% durante 1 turno.",
+    "r5": "Maquillaje",
+    "r5_detail": "Aumenta en 3 los niveles de Rosa Carmesí y Trifuego.",
+    "r6": "Hora del Castigo",
+    "r6_detail": "Al atacar con una habilidad de Fuego, Ann tiene un 60% de probabilidad de obtener 1 acumulación de Pasión.\nMientras La Vie en Rose está activo, el daño de Fuego aumenta un 11% por cada acumulación de Pasión consumida, hasta un 110%."
+  }
+}

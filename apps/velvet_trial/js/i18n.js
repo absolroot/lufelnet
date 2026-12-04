@@ -1,8 +1,9 @@
 const VelvetTrialI18n = (function () {
-  const SUPPORTED = ['kr', 'en', 'jp', 'cn'];
+  const SUPPORTED = ['kr', 'en', 'jp', 'cn', 'es'];
   const PACKS = {
     kr: 'I18N_PAGE_VELVET_TRIAL_KR',
     en: 'I18N_PAGE_VELVET_TRIAL_EN',
+    es: 'I18N_PAGE_VELVET_TRIAL_ES',
     jp: 'I18N_PAGE_VELVET_TRIAL_JP',
     cn: 'I18N_PAGE_VELVET_TRIAL_CN'
   };
@@ -29,7 +30,7 @@ const VelvetTrialI18n = (function () {
   function detectLang() {
     try {
       const path = String(window.location.pathname || '').toLowerCase();
-      const match = path.match(/^\/(kr|en|jp|cn)(\/|$)/);
+      const match = path.match(/^\/(kr|en|jp|cn|es)(\/|$)/);
       if (match && match[1]) return normalizeLang(match[1]);
     } catch (_) {}
 
@@ -60,7 +61,7 @@ const VelvetTrialI18n = (function () {
 
   function t(key, vars) {
     const pack = getPack(currentLang);
-    const fallback = getPack('kr');
+    const fallback = getPack(currentLang === 'es' ? 'en' : 'kr');
     const value = Object.prototype.hasOwnProperty.call(pack, key)
       ? pack[key]
       : (Object.prototype.hasOwnProperty.call(fallback, key) ? fallback[key] : key);

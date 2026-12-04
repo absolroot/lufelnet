@@ -86,7 +86,7 @@ window.I18N_PAGE_SYNERGY_EN = {
     soulmateLabelFriend: 'Friendship',
     soulmateNotice: 'In this event, you will make an important decision in addition to the choices above.',
     patchPendingSuffix: '(Patch Pending)',
-    msgKrFallbackNotice: 'Content that has not been released or updated by the administrator may be displayed in Chinese/Korean. Separate translation work is not planned, and we ask that you use a translator even if it is inconvenient.',
+    msgKrFallbackNotice: 'This preview covers the KR/CN servers. Some entries are shown in Korean or Chinese where a localized text is unavailable.',
     currencyArcadeKeywords: ['게임 센터', 'Arcade', 'ゲーム', 'ゲームセンター'],
     currencyCashKeywords: ['현금', 'Money', '所持金'],
     currencyBattingKeywords: ['야구 포인트', 'Batting Points', 'バッティングポイント'],

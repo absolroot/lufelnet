@@ -1,0 +1,100 @@
+{
+  "battleEntryStats": "· Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Navegante que potencia el daño elemental",
+  "review": {
+    "review": "Yumi otorga potentes bonificaciones al daño elemental y rinde mejor cuando varios aliados comparten elemento. Cada vez que un aliado inflige daño elemental, reúne una acumulación de ese elemento. **Con tres acumulaciones prepara un cóctel. Cuantas más sean del mismo elemento, mayor será su calidad.**\n\nCon la segunda habilidad puede convertir un cóctel de baja calidad en uno de la máxima. La tercera le permite **potenciar considerablemente el daño de un elemento concreto**. Su arma exclusiva aumenta el Ataque y modifica los tiempos de recarga, lo que puede cambiar la rotación.\n\nFue la primera navegante de 5★. Comparte con el equipo el **20% de sus atributos**, frente al 15% de los navegantes de 4★, por lo que mejorar sus propios atributos resulta especialmente importante. En A6 puede almacenar 4 cócteles en vez de 3, una mejora considerable.\n\nAl nivel 100, las mejoras de Mindscape potencian los equipos de un mismo elemento. Si todos los personajes salvo Wonder empiezan el combate con el mismo elemento, pueden obtener un 20% de perforación. Esta composición no es habitual y la mejora por sí sola no suele superar las mecánicas de navegantes posteriores. **Conviene priorizar las bonificaciones de Ataque y daño crítico para los navegantes**, ya que esos atributos también refuerzan su apoyo al equipo.",
+    "pros": [
+      "Otorga un multiplicador de daño elevado.",
+      "Aumenta los atributos del equipo según sus propios atributos.",
+      "También permite recuperar PS al infligir daño y recuperar SP."
+    ],
+    "cons": [
+      "Su sistema de cócteles requiere familiarizarse con varios efectos.",
+      "Rinde mejor con varios aliados del mismo elemento."
+    ]
+  },
+  "skill": {
+    "skill1": {
+      "name": "Combinación Tentadora",
+      "description": "Aumenta el Ataque del equipo durante 3 turnos en una cantidad equivalente al 8.7% del Ataque de Yumi (se tienen en cuenta hasta 4600/5060/5980/6440 puntos de Ataque). Cuando un aliado usa una habilidad, consume 1 cóctel para potenciar sus efectos. Se consumen primero los de mayor calidad. La potencia correspondiente al cóctel Hecho a Medida, Estándar o Básico es del 120%, 100% o 50%, respectivamente.\nRecarga: 6 acciones aliadas."
+    },
+    "skill2": {
+      "name": "Mezcla Encantadora",
+      "description": "Durante 2 turnos, aumenta el daño de un aliado un 1% por cada 230 puntos de Ataque de Yumi (hasta 4600/5060/5980/6440 puntos de Ataque) y sus PS máximos un 13.0%/13.0%/14.6%/14.6%. Durante 1 turno, cuando el aliado inflige daño, recupera PS equivalentes al 2% del daño infligido. Al activar la habilidad, consume un cóctel Básico o Estándar para obtener uno Hecho a Medida.\nRecarga: 4 acciones aliadas."
+    },
+    "skill_highlight": {
+      "name": "Mejora de atributos",
+      "description": "Aumenta los atributos de todos los aliados en combate en una cantidad equivalente al 20% del atributo correspondiente de Yumi."
+    },
+    "passive1": {
+      "name": "Fiesta de cócteles",
+      "description": "Aumenta un 4% el daño elemental del equipo según los elementos principales de sus miembros."
+    },
+    "passive2": {
+      "name": "Tomando Órdenes",
+      "description": "Al inicio del combate, obtiene 3 acumulaciones de Mezclador del elemento más común entre los aliados."
+    },
+    "skill3": {
+      "name": "Mezcla Vigorizante",
+      "description": "Consume todos los Cócteles para aumentar el daño de atributo del equipo según el atributo del aliado objetivo durante 2 turnos.\nEl daño de atributo aumentará en un 1% por cada 230 del ATQ de Yumi (hasta 4600/5060/5980/6440 de ATQ). Cada Cóctel Hecho a medida, Estándar y Básico consumido cambiará este efecto en un 120%, 100% y 50% respectivamente.\nAumenta estos efectos para el aliado objetivo 1.2 veces. Si se consumen 2 o más Cócteles Estándar o mejores, también aumenta el daño crítico del aliado objetivo en un 20.0%/22.0%/22.4%/24.4%.\nTiempo de enfriamiento: 8 acciones de aliados. (Esta habilidad requiere Cócteles)."
+    }
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Adivino de la noche estrellada",
+      "skill_name": "Beso Seductor",
+      "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Tras usar una habilidad, aumenta el daño del objetivo principal un 4.8%/6.0%/6.0%/7.2%/7.2%/8.4%/8.4% durante 2 turnos. Si la habilidad consume cócteles, el daño aumenta un 3.6%/4.5%/4.5%/5.4%/5.4%/6.3%/6.3% adicional."
+    },
+    "weapon5-1": {
+      "name": "Pluma de luna",
+      "skill_name": "Banquete a la Luz de la Luna",
+      "description": "Aumenta el Ataque un 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%. Por cada cóctel consumido, otorga al equipo una de estas mejoras al azar durante 2 turnos: aumenta el Ataque un 6.0%/7.8%/7.8%/9.6%/9.6%/11.4%/11.4%, el daño un 4.0%/5.2%/5.2%/6.4%/6.4%/7.6%/7.6% o la probabilidad de crítico un 5.0%/6.5%/6.5%/8.0%/8.0%/9.5%/9.5%. No se acumulan. La mejora se aplica al 120% si el cóctel era Hecho a Medida, al 100% si era Estándar o al 50% si era Básico. Por cada 2 cócteles obtenidos, la recarga de Yumi se reduce en 1 turno."
+    }
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el Ataque de todos los navegantes."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el daño crítico de todos los navegantes."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Sin hielo",
+        "desc": "Al inicio del combate, por cada aliado que comparta un elemento, sin contar a Wonder, los aliados de ese elemento obtienen un 15.0%/22.5%/30.0% de Ataque. Con 3 aliados de ese elemento también obtienen un 10.0%/15.0%/20.0% de perforación. Con 2 aliados obtienen un 4.0%/6.0%/8.0%. Cuando Yumi consigue un cóctel, aumenta el daño de todos los aliados durante 2 turnos según su calidad. Se acumula hasta 3 veces.\nHecho a Medida: 5.0%/7.5%/10.0%.\nEstándar: 2.5%/3.8%/5.0%.\nBásico: 1.2%/1.9%/2.5%."
+      },
+      {
+        "name": "A medida",
+        "desc": "Al consumir un cóctel Hecho a Medida, aumenta el efecto de la habilidad un 1.5%/2.2%/3.0% más un 3% por nivel de Conciencia de Yumi."
+      }
+    ]
+  },
+  "operation": {
+    "note": [
+      "· Como el cóctel inicial depende de los elementos del equipo, ten en cuenta la primera Persona de Wonder.",
+      "· Ajusta la rotación al equipo y a las reducciones de recarga de su arma exclusiva."
+    ]
+  },
+  "ritual": {
+    "r0_detail": "Cuando un aliado inflige daño con una habilidad, Resonancia, HIGHLIGHT o Teúrgia, Yumi obtiene 1 acumulación de Mezclador del atributo correspondiente.\nDespués de obtener 3 acumulaciones de Mezclador, estas cambian a un Cóctel (máx. 3).\nSi los 3 Mezcladores tienen el mismo atributo, crea un Cóctel Hecho a Medida. Si 2 son iguales, crea un Cóctel Estándar. Si los 3 son diferentes, crea un Cóctel Básico.\nCuando Yumi usa una habilidad, consume acumulaciones de Cóctel para activar varios efectos para el equipo y recuperar 8 de PE de todos los aliados.",
+    "r1_detail": "Al ganar un Cóctel, gana de forma aleatoria 1 acumulación de Mezclador de los atributos gastados.\nAl activar Combinación Tentadora o Mezcla Vigorizante, gasta 1 Cóctel Básico o Estándar para ganar 1 Cóctel Estándar o Hecho a Medida.",
+    "r2_detail": "Al ganar un Cóctel, aumenta el daño del grupo en un 16% durante 2 turnos.",
+    "r3_detail": "Aumenta los niveles de habilidad de Mezcla Encantadora y Mezcla Revitalizante en 3.",
+    "r4_detail": "Cuando un aliado usa un HIGHLIGHT o Teúrgia, aumenta su Ataque en un 10% durante 1 turno. Además, obtiene 1 Cóctel Hecho a Medida.",
+    "r5_detail": "Aumenta el nivel de Combinación Tentadora en 3.",
+    "r6_detail": "El número máximo de acumulaciones de Cóctel aumenta a 4.\nAl comienzo de la batalla, gana 1 Cóctel Hecho a Medida. Después de cada 3 Cócteles ganados, gana 1 Cóctel A medida más.\nCuando se gasta un Cóctel A medida, Estándar o Básico para activar una habilidad, aumenta el efecto de la habilidad del 120%/100%/50% hasta el 135%/120%/75% (incluye Combinación Tentadora, Mezcla Vigorizante y Banquete a la Luz de la Luna).",
+    "r0": "Experto Bartender",
+    "r1": "Mojito",
+    "r2": "Desarmador",
+    "r3": "Martini",
+    "r4": "Bloody Mary",
+    "r5": "Anticuado",
+    "r6": "XYZ"
+  }
+}

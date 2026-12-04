@@ -1,0 +1,95 @@
+{
+  "battleEntryStats": "· Guarida de los Ladrones Nv. 50: 65 / Guarida de los Ladrones Nv. 70: 110 (o superior) / Calificación de la Guarida de los Ladrones",
+  "role": "Navegante que concede dos turnos de combate adicionales",
+  "review": {
+    "review": "Hatsune Miku llegó a todos los servidores con el primer aniversario de la versión global. Los efectos adicionales de Siente el Ritmo y Sonido Claro cambian según la canción. Miku obtiene una pista correspondiente a cada canción. Solo puede mantener uno de los dos efectos por canción, así que la rotación depende de si el equipo necesita más probabilidad de crítico, perforación u otra mejora.\n\n<div class=\"miku-song-diagram\" aria-label=\"Efectos de las habilidades según la canción y activación de Concierto Virtual\">\n    <div class=\"miku-diagram-grid miku-diagram-head\">\n        <div class=\"miku-diagram-cell miku-song-head\">Canción</div>\n        <div class=\"miku-diagram-cell miku-skill-head\">\n            <span>Habilidad 1</span>\n            <strong>Aumento del Ataque</strong>\n        </div>\n        <div class=\"miku-diagram-cell miku-skill-head\">\n            <span>Habilidad 2</span>\n            <strong>Aumento del daño</strong>\n        </div>\n        <div class=\"miku-diagram-cell miku-song-head\">Pista obtenida</div>\n    </div>\n    <div class=\"miku-diagram-grid miku-diagram-row\">\n        <div class=\"miku-diagram-cell miku-song-cell\">\n            <img src=\"/data/characters/미쿠/music_HEAVEN.png\" width=\"52\" height=\"52\" alt=\"Heaven\">\n            <span>Heaven</span>\n        </div>\n        <div class=\"miku-diagram-cell\" data-mobile-label=\"Habilidad 1: Aumento del Ataque + \">Aumento de la perforación</div>\n        <div class=\"miku-diagram-cell\" data-mobile-label=\"Habilidad 2: Aumento del daño + \">Recuperación de PS</div>\n        <div class=\"miku-diagram-cell miku-melody-cell\" data-mobile-label=\"Pista obtenida\">\n            <img src=\"/data/characters/미쿠/icon_heaven.png\" width=\"26\" height=\"34\" alt=\"Interrumpir Pista\">\n        </div>\n    </div>\n    <div class=\"miku-diagram-grid miku-diagram-row\">\n        <div class=\"miku-diagram-cell miku-song-cell\">\n            <img src=\"/data/characters/미쿠/music_춘람.png\" width=\"52\" height=\"52\" alt=\"Spring Storm\">\n            <span>Spring Storm</span>\n        </div>\n        <div class=\"miku-diagram-cell\" data-mobile-label=\"Habilidad 1: Aumento del Ataque + \">Aumento del daño del equipo</div>\n        <div class=\"miku-diagram-cell\" data-mobile-label=\"Habilidad 2: Aumento del daño + \">Aumento del daño por debilidad</div>\n        <div class=\"miku-diagram-cell miku-melody-cell\" data-mobile-label=\"Pista obtenida\">\n            <img src=\"/data/characters/미쿠/icon_춘람.png\" width=\"26\" height=\"34\" alt=\"Pista crítica\">\n        </div>\n    </div>\n    <div class=\"miku-diagram-grid miku-diagram-row\">\n        <div class=\"miku-diagram-cell miku-song-cell\">\n            <img src=\"/data/characters/미쿠/music_불장난.png\" width=\"52\" height=\"52\" alt=\"Play-With-Fire\">\n            <span>Play-With-Fire</span>\n        </div>\n        <div class=\"miku-diagram-cell\" data-mobile-label=\"Habilidad 1: Aumento del Ataque + \">Aumento del daño crítico</div>\n        <div class=\"miku-diagram-cell\" data-mobile-label=\"Habilidad 2: Aumento del daño + \">Aumento de la probabilidad de crítico</div>\n        <div class=\"miku-diagram-cell miku-melody-cell\" data-mobile-label=\"Pista obtenida\">\n            <img src=\"/data/characters/미쿠/icon_불장난.png\" width=\"26\" height=\"34\" alt=\"Pista experta\">\n        </div>\n    </div>\n    <div class=\"miku-skill3-flow\">\n        <div class=\"miku-flow-melodies\">\n            <img src=\"/data/characters/미쿠/icon_heaven.png\" width=\"24\" height=\"31\" alt=\"Interrumpir Pista\">\n            <img src=\"/data/characters/미쿠/icon_춘람.png\" width=\"24\" height=\"31\" alt=\"Pista crítica\">\n            <img src=\"/data/characters/미쿠/icon_불장난.png\" width=\"24\" height=\"31\" alt=\"Pista experta\">\n        </div>\n        <span class=\"miku-flow-arrow\">→</span>\n        <div class=\"miku-skill3-card\">\n            <span class=\"miku-skill3-label\">Habilidad 3</span>\n            <strong>Concierto Virtual</strong>\n            <p>Los enemigos no actúan · Los aliados actúan durante 2 turnos · Reactiva los efectos de las 3 pistas · Aumenta el daño crítico · Restaura SP</p>\n        </div>\n    </div>\n</div>\n\n**Concierto Virtual**\n\nLa tercera habilidad, Atracción Principal, consume 3 pistas diferentes. **Los enemigos dejan de actuar y los aliados reciben 2 turnos de combate.** Las mejoras otorgadas por Miku se prolongan 2 turnos. Procura usar tanto la primera como la segunda habilidad durante los 2 turnos previos al concierto para mantener ambas mejoras básicas. Mientras los enemigos no actúan, tampoco se descuenta la duración de los efectos negativos que tengan. En A2, al empezar el concierto se activan todos los efectos de las dos primeras habilidades durante 2 turnos. La rotación sigue siendo importante fuera del concierto.\n\n**Comparación con Manaka**\n\nLa mayoría de los atacantes concentra el daño cada 2 turnos. Tanto Miku como Manaka permiten aprovechar un ciclo adicional. En general, Miku tiene ventaja cuando también hay atacantes secundarios, ya que concede turnos a todo el equipo. La habilidad de Manaka que permite repetir un turno **conserva las acumulaciones del atacante**. Por eso puede rendir mejor con atacantes que las consumen en un solo golpe o necesitan 3 turnos de preparación.\n\n**Diferencias entre servidores**\n\nLa sincronización de Mindscape llegó primero a KR/CN/TW y aumenta considerablemente los valores de las habilidades de Miku. La guía prevé su incorporación posterior en EN/JP/SEA. Se puede seguir la misma rotación en la versión global, pero conviene valorar su rendimiento con los porcentajes de las habilidades, el arma exclusiva y la Conciencia de esa versión.",
+    "pros": [
+      "Potencia la perforación, el daño por debilidad, la probabilidad de crítico y el daño crítico.",
+      "Concierto Virtual concede 2 turnos adicionales al equipo."
+    ],
+    "cons": [
+      "La rotación exige conocer los efectos que tienen las dos primeras habilidades con cada canción."
+    ]
+  },
+  "skill": {
+    "skill3": {
+      "name": "Atracción Principal",
+      "description": "Requiere 3 tipos de pista. Miku las consume todas, activa Concierto Virtual y cambia la canción a Ghost Rule. Los enemigos dejan de actuar y los aliados reciben 2 turnos adicionales. Estos turnos no cuentan como acciones adicionales ni para el total de acciones realizadas, pero sí reducen la duración de las mejoras, los efectos negativos y el daño continuo.\nAl activar Concierto Virtual, prolonga 2 turnos las mejoras otorgadas por sus habilidades, arma y talentos. Reactiva los efectos de las pistas obtenidas durante 2 turnos. Por cada 100 puntos de Ataque de Miku (hasta 4400/4840/4928/5368), aumenta un 0.34% el daño crítico de todo el equipo durante 2 turnos, hasta un 15.0%/16.5%/16.8%/18.3%. También restaura 35 SP a todos los aliados.\nDurante el concierto no se pueden usar habilidades de apoyo ni avanza su recarga. El concierto termina al concluir los turnos adicionales de los aliados.\nRecarga: 6 acciones de Wonder, sin contar las acciones adicionales."
+    },
+    "skill1": {
+      "name": "Siente el Ritmo",
+      "description": "Aumenta el Ataque del equipo en un 0.57% por cada 100 puntos de Ataque de Miku (acumulable hasta un límite de 4400/4840/4928/5368 puntos de Ataque de Miku, con un aumento máximo de 25.0%/27.5%/28.0%/30.5%). Dura 3 turnos. También otorga efectos al equipo según la canción que se esté reproduciendo.\nHeaven: Si Miku no tiene el efecto de Interrumpir Pista, aumenta la tasa de perforación del equipo en un 0.2% por cada 100 puntos de Ataque de Miku (hasta un límite de 4400/4840/4928/5368 puntos de Ataque de Miku, con un aumento máximo de 9.0%/9.9%/10.1%/11.0%). Dura 3 turnos. Además, obtiene Interrumpir Pista.\nSpring Storm: Si Miku no tiene Pista Crítica, aumenta el daño del equipo en un 0.34% por cada 100 puntos de Ataque de Miku (hasta un límite de 4400/4840/4928/5368 puntos de Ataque de Miku, con un aumento máximo de 15.0%/16.5%/16.8%/18.3%). Dura 3 turnos. Además, obtiene Pista Crítica.\nPlay-With-Fire: Si Miku no tiene Pista Experta, aumenta el daño crítico del equipo en un 0.41% por cada 100 puntos de Ataque de Miku (hasta un límite de 4400/4840/4928/5368 puntos de Ataque de Miku, con un aumento máximo de 18.0%/19.8%/20.2%/22.0%). Dura 3 turnos. Además, obtiene Pista Experta.\nTiempo de recarga: 4 acciones de aliados."
+    },
+    "skill2": {
+      "name": "Sonido Claro",
+      "description": "Aumenta el daño del equipo en un 0.34% por cada 100 puntos de Ataque de Miku (acumulable hasta un límite de 4400/4840/4928/5368 puntos de Ataque de Miku, con un aumento máximo de 15.0%/16.5%/16.8%/18.3%). Dura 3 turnos. También otorga efectos al equipo según la canción que se esté reproduciendo.\nHeaven: Si Miku no tiene el efecto de Interrumpir Pista, restaura HP al equipo en función del 30% de su HP máx. Además, obtiene Interrumpir Pista.\nSpring Storm: Si Miku no tiene Pista Crítica, aumenta el daño de debilidad del equipo en un 0.11% por cada 100 puntos de Ataque de Miku (hasta un límite de 4400/4840/4928/5368 puntos de Ataque de Miku, con un aumento máximo de 4.8%/5.3%/5.4%/5.9%). Dura 3 turnos. Además, obtiene Pista Crítica.\nPlay-With-Fire: Si Miku no tiene Pista Experta, aumenta la probablidad crítica del equipo en un 0.2% por cada 100 puntos de Ataque de Miku (hasta un límite de 4400/4840/4928/5368 puntos de Ataque de Miku, con un aumento máximo de 9.0%/9.9%/10.1%/11.0%). Dura 3 turnos. Además, obtiene Pista Experta.\nTiempo de recarga: 4 acciones de aliados"
+    },
+    "skill_highlight": {
+      "name": "Mejora de atributos",
+      "description": "Aumenta las estadísticas del equipo en un 20% de las estadísticas de Miku."
+    },
+    "passive1": {
+      "name": "Lista de Canciones",
+      "description": "Al obtener una Pista, aumenta el Ataque del equipo en un 12.0% durante 3 turnos. Se acumula hasta 3 veces."
+    },
+    "passive2": {
+      "name": "Favorito de los Fans",
+      "description": "Cuando Concierto Virtual está activo, aumenta el daño del equipo en un 24.0%."
+    }
+  },
+  "ritual": {
+    "r1_detail": "Obtiene un 15% de amplificación de habilidad. Al activar Concierto Virtual, reinicia la recarga del HIGHLIGHT de todos los aliados. Durante el concierto, aumenta un 10% la amplificación de daño final de HIGHLIGHT y Teúrgia, y duplica la velocidad de carga de ambos medidores.",
+    "r2_detail": "Al activar Concierto Virtual, aplica todos los efectos de Siente el Ritmo y Sonido Claro durante 2 turnos. Mientras dura el concierto, la amplificación de daño final del equipo aumenta un 8%.",
+    "r0_detail": "Durante la batalla, Miku puede cambiar el escenario de batalla y la canción que se está reproduciendo durante los turnos de sus aliados, y los efectos de sus habilidades se potencian según la canción actual. Cuando las habilidades de Miku estén disponibles, la canción actual cambiará automáticamente.\nAl usar Siente el Ritmo o Sonido Claro en canciones donde Miku ya haya obtenido la Pista correspondiente, vuelve a aplicar el mismo efecto adicional.",
+    "r3_detail": "Aumenta los niveles de habilidad de Siente el Ritmo y Atracción Principal en 3.",
+    "r4_detail": "Cuando un aliado activa un HIGHLIGHT o Teúrgia, aumenta el Ataque de ese aliado en un 25% durante 2 turnos.",
+    "r5_detail": "Aumenta el nivel de la habilidad Sonido Claro en 3.",
+    "r6_detail": "Cuando termina Concierto Virtual, todos los enemigos reciben una cantidad fija de daño Todopoderoso igual al 100% del daño total recibido por cada objetivo durante Concierto Virtual.",
+    "r0": "Escenario Virtual",
+    "r1": "Pantalla Holográfica",
+    "r2": "Mar Azul Verdoso",
+    "r3": "Resonando en tu Corazón",
+    "r4": "Cantemos Juntos",
+    "r5": "Alcanzando tu Corazón",
+    "r6": "Canción Sin Fin"
+  },
+  "operation": {
+    "basic": [
+      {
+        "label": "Probabilidad de crítico",
+        "value": "- › 2 (Play-With-Fire) › 1 (Heaven) › 2 (Spring Storm) › 3 (Ghost Rule) › 2 (Play-With-Fire) › 1 (Heaven)"
+      },
+      {
+        "label": "Daño crítico",
+        "value": "- › 1 (Heaven) › 2 (Spring Storm) › 1 (Play-With-Fire) › 3 (Ghost Rule) › 1 (Heaven) › 2 (Spring Storm)"
+      },
+      {
+        "label": "Sin perforación",
+        "value": "- › 2 (Spring Storm) › 1 (Play-With-Fire) › 2 (Heaven) › 3 (Ghost Rule) › 2 (Spring Storm) › 1 (Play-With-Fire)"
+      },
+      {
+        "label": "Sin ventaja elemental",
+        "value": "- › 1 (Heaven) › 2 (Play-With-Fire) › 1 (Spring Storm) › 3 (Ghost Rule) › 1 (Heaven) › 2 (Play-With-Fire)"
+      }
+    ],
+    "note": [
+      "· Elige una de las dos primeras habilidades para cada canción.",
+      "· Las mejoras del turno 4 duran hasta el final del turno 6. Puedes volver a obtener pistas después de usar la tercera habilidad.",
+      "1. Heaven: suele usarse la primera habilidad para potenciar la perforación.",
+      "2. Spring Storm: suele usarse la segunda habilidad.",
+      "3. Play-With-Fire: usa la segunda habilidad para aumentar la probabilidad de crítico o la primera para aumentar el daño crítico."
+    ]
+  },
+  "weapon": {
+    "weapon4-1": {
+      "name": "Líder de Tendencias",
+      "skill_name": "Mil Millones de Reproducciones",
+      "description": "Aumenta el Ataque en 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nAl obtener una Pista, aumenta el Ataque de Miku en 22.0%/29.0%/29.0%/36.0%/36.0%/43.0%/43.0%."
+    },
+    "weapon5-1": {
+      "name": "Ilumina Tu Mundo",
+      "skill_name": "Diva Legendaria",
+      "description": "Aumenta el Ataque en 30.0%/30.0%/39.0%/39.0%/48.0%/48.0%/57.0%.\nAumenta el daño crítico del equipo en 18.1%/23.5%/23.5%/28.9%/28.9%/34.3%/34.3%. Por cada Pista obtenida, aumenta el daño crítico del equipo en un 3.0%/3.9%/3.9%/4.8%/4.8%/5.7%/5.7% adicional durante 3 turnos. Se acumula hasta 3 veces.\nCuando Concierto Virtual está activo, obtén Amplificación de Habilidad igual al 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%."
+    }
+  }
+}

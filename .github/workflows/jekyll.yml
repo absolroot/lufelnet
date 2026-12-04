@@ -58,6 +58,9 @@ jobs:
     - name: Test independent per-file asset hashes
       run: npm run assets:hashes:test && npm run assets:cache-policy:test
 
+    - name: Test media routing
+      run: node --test _workers/pages-media/worker.test.mjs
+
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
@@ -78,6 +81,7 @@ jobs:
         test ! -e _site/apps/patch-console-state
         test ! -e _site/apps/patch-console.html
         test ! -e _site/apps/patch-console.js
+        python3 scripts/build/pages-media.py prepare _site
 
     - name: Upload artifact
       uses: actions/upload-pages-artifact@v4

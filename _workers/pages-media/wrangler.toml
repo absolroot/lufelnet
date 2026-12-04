@@ -1,0 +1,17 @@
+name = "lufelnet-pages-media"
+main = "worker.mjs"
+compatibility_date = "2026-12-04"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "lufel.net/assets/img/gallery/*"
+zone_name = "lufel.net"
+
+[[routes]]
+pattern = "lufel.net/apps/guides/data/assets/*"
+zone_name = "lufel.net"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "lufelnet-pages-media"

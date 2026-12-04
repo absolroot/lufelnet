@@ -1376,7 +1376,7 @@ class PullSimulator {
                 fixedDate: release.fixedDate,
                 dateSeaShift: release.dateSeaShift,
                 fixedDateSeaShift: release.fixedDateSeaShift,
-                date: releaseDate,
+                date: (this.isSeaServer && release.seaDate) || releaseDate,
                 characters: release.characters || [],
                 note: release.note,
                 days: release.days,
@@ -1386,7 +1386,7 @@ class PullSimulator {
                 placeholderNoteKey: release.placeholderNoteKey,
             });
 
-            // Update lastDate after adding the release
+            // Preserve the existing projected cadence even with a confirmed SEA date.
             const interval = getScenarioInterval(release);
             if (releaseDate) {
                 const parts = releaseDate.split('-');

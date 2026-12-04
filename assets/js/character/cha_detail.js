@@ -1324,9 +1324,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const files = characterName === '원더'
             ? wonderAllOutFiles
             : [`${characterName}.png`];
-        let pendingImages = files.length;
         let currentIndex = 0;
-        let slides = [];
+        const slides = [];
+        const observeVisibility = 'IntersectionObserver' in window;
 
         const updateLabels = () => {
             const displayName = getAllOutDisplayName(characterName, character);
@@ -1364,23 +1364,22 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         };
 
+        const loadCurrent = () => {
+            const image = slides[currentIndex]?.querySelector('.character-allout__image');
+            if (!image?.dataset.src) return;
+            image.src = image.dataset.src;
+            delete image.dataset.src;
+        };
+
         const showSlide = (index) => {
             if (slides.length < 2) return;
             currentIndex = (index + slides.length) % slides.length;
             updateCarousel();
+            loadCurrent();
         };
 
-        const finishLoading = () => {
-            pendingImages -= 1;
-            if (pendingImages > 0) return;
-
-            slides = Array.from(track.querySelectorAll('.character-allout__slide'));
-            if (!slides.length) {
-                section.hidden = true;
-                return;
-            }
-
-            dots.innerHTML = '';
+        const renderControls = () => {
+            dots.replaceChildren();
             if (slides.length > 1) {
                 slides.forEach((slide, index) => {
                     const dot = document.createElement('button');
@@ -1398,10 +1397,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 dots.hidden = true;
             }
 
-            currentIndex = 0;
             updateLabels();
             updateCarousel();
-            section.classList.add('is-ready');
         };
 
         files.forEach((fileName) => {
@@ -1410,40 +1407,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const image = document.createElement('img');
             image.className = 'character-allout__image';
-            image.loading = 'eager';
+            image.loading = observeVisibility ? 'eager' : 'lazy';
             image.decoding = 'async';
-            image.addEventListener('load', finishLoading, { once: true });
+            image.addEventListener('load', () => section.classList.add('is-ready'), { once: true });
             image.addEventListener('error', () => {
+                const index = slides.indexOf(slide);
+                slides.splice(index, 1);
                 slide.remove();
-                finishLoading();
+                if (!slides.length) {
+                    section.hidden = true;
+                    return;
+                }
+                if (index < currentIndex) currentIndex -= 1;
+                currentIndex = Math.min(currentIndex, slides.length - 1);
+                renderControls();
+                loadCurrent();
             }, { once: true });
 
             slide.appendChild(image);
             track.appendChild(slide);
+            slides.push(slide);
             image.dataset.src = `${BASE_URL}/assets/img/gallery/allout/${encodeURIComponent(fileName)}`;
         });
 
+        renderControls();
         prevButton.addEventListener('click', () => showSlide(currentIndex - 1));
         nextButton.addEventListener('click', () => showSlide(currentIndex + 1));
         window.addEventListener('languageDetected', updateLabels);
         section.hidden = false;
 
-        const loadImages = () => {
-            track.querySelectorAll('.character-allout__image[data-src]').forEach((image) => {
-                image.src = image.dataset.src;
-                delete image.dataset.src;
-            });
-        };
-
-        if ('IntersectionObserver' in window) {
+        if (observeVisibility) {
             const observer = new IntersectionObserver((entries) => {
-                if (!entries.some((entry) => entry.isIntersecting)) return;
+                if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio > 0)) return;
                 observer.disconnect();
-                loadImages();
-            }, { rootMargin: '1600px 0px' });
+                loadCurrent();
+            }, { threshold: 0.01 });
             observer.observe(section);
         } else {
-            loadImages();
+            loadCurrent();
         }
     }
 

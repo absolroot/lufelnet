@@ -53,7 +53,12 @@ async function loadKeys(kid) {
 }
 
 export async function release(request, env, path, checkAuth = authenticated) {
-    if (!await checkAuth(request)) return new Response(null, { status: 403 });
+    if (!await checkAuth(request)) return new Response(null, {
+        status: 403, headers: { 'X-LufelNet-Release': 'denied', 'Cache-Control': 'no-store' }
+    });
+    if (request.method === 'GET' && path === 'status') return new Response(null, {
+        status: 204, headers: { 'X-LufelNet-Release': 'ok', 'Cache-Control': 'no-store' }
+    });
     if (request.method === 'GET' && path === 'inventory') {
         const result = [];
         let cursor;

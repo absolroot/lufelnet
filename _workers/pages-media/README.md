@@ -10,6 +10,8 @@ GitHub Pages는 페이지와 일반 자산을 계속 제공합니다. 갤러리 
 
 자동화가 적용되는 첨부파일 형식은 `scripts/build/pages-media.py`의 `IMAGES`와 `EXTRA`에 정의돼 있습니다. Worker 코드나 경로를 변경했을 때는 `npx --yes wrangler@4.145.0 deploy --config _workers/pages-media/wrangler.toml`로 배포합니다. 로컬 빌드 크기는 `python scripts/build/pages-media.py _site --check-only`로 예상할 수 있습니다.
 
+Cloudflare에서 갤러리의 `thumbs/`, `back/`, `2/`, `hidden/`에는 Worker가 없는 세부 경로를 적용해 Pages로 직행합니다. 캐릭터 상세에서 총공격 섹션이 화면에 들어올 때 현재 이미지 한 장을 요청합니다. 원더의 다른 그림은 해당 슬라이드로 이동할 때 요청합니다.
+
 ## 무료 사용량 보호
 
 루페르넷에 저장 2.5GB, UTC 월간 Class A 25,000건, Class B 2,000,000건 상한을 둡니다. 기존 객체를 포함해 저장량을 계산하며, 실패한 쓰기도 예약량에 보수적으로 반영합니다. 읽기 예약량이 소진되면 다음 달까지 R2 조회 대신 GitHub 원본을 사용합니다. 이 상한은 루페르넷 Worker를 통과하는 작업에 적용됩니다. 시뮬레이터와 다른 계정 내 작업에는 각자 사용량이 더해집니다. [R2 무료 한도](https://developers.cloudflare.com/r2/pricing/)

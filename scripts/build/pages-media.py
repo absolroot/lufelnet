@@ -1,6 +1,7 @@
 """Automatically publish byte-identical public assets before a Pages deployment."""
 
 import argparse
+import base64
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -85,27 +86,46 @@ class Publisher:
                 response = request(endpoint + joiner + 'audience=' + quote(RELEASE, safe=''),
                                    headers={'Authorization': 'Bearer ' + auth})
                 self.token = json.loads(response)['value']
+                payload = self.token.split('.')[1]
+                claims = json.loads(base64.urlsafe_b64decode(payload + '=' * (-len(payload) % 4)))
+                expected = {'iss': 'https://token.actions.githubusercontent.com', 'aud': RELEASE, 'event_name': 'push',
+                            'repository_id': '936766278', 'repository': 'absolroot/lufelnet', 'ref': 'refs/heads/main',
+                            'workflow_ref': 'absolroot/lufelnet/.github/workflows/jekyll.yml@refs/heads/main'}
+                invalid = [name for name, value in expected.items() if claims.get(name) != value]
+                if invalid:
+                    raise RuntimeError('Unexpected GitHub OIDC claim(s): ' + ', '.join(invalid))
                 self.expires = time.monotonic() + 210
             return {'Authorization': 'Bearer ' + self.token}
 
+    def call(self, endpoint, source=None):
+        # The ephemeral bearer stays in curl's stdin, never in arguments or output.
+        headers = self.headers()
+        config = ''.join('header = ' + json.dumps(f'{name}: {value}') + '\n' for name, value in headers.items())
+        args = ['curl', '--silent', '--show-error', '--config', '-', '--max-time', '90',
+                '--retry', '3', '--retry-max-time', '100',
+                '--write-out', '\n%{http_code}\t%header{x-lufelnet-release}\t%header{cf-mitigated}']
+        if source is not None:
+            args += ['--request', 'PUT', '--header', 'Content-Type: application/octet-stream',
+                     '--data-binary', '@' + str(source)]
+        result = subprocess.run(args + [RELEASE + '/' + endpoint], input=config.encode('utf-8'),
+                                capture_output=True, check=True)
+        body, status_line = result.stdout.rsplit(b'\n', 1)
+        status, release_marker, edge_marker = status_line.decode().split('\t')
+        if status == '507':
+            return None
+        if status not in ('200', '204'):
+            detail = 'OIDC denial' if release_marker == 'denied' else 'Cloudflare challenge' if edge_marker else 'edge response'
+            raise RuntimeError(f'Media publish endpoint returned HTTP {status} ({detail})')
+        return json.loads(body) if body else True
+
     def inventory(self):
-        try:
-            rows = json.loads(request(RELEASE + '/inventory', headers=self.headers()))
-        except HTTPError as exc:
-            if exc.code != 507:
-                raise
-            return {}
+        rows = self.call('inventory') or []
         return {row[0]: (int(row[1]), row[2]) for row in rows}
 
     def upload(self, sha, source, size):
-        try:
-            response = request(RELEASE + '/' + sha, data=source.read_bytes(), method='PUT',
-                               headers={**self.headers(), 'Content-Type': 'application/octet-stream'})
-        except HTTPError as exc:
-            if exc.code != 507:
-                raise
+        result = self.call(sha, source)
+        if result is None:
             return None
-        result = json.loads(response)
         expected = 'objects/' + sha
         if result['key'] != expected or result['size'] != size:
             raise RuntimeError('R2 did not acknowledge the expected immutable object')
@@ -215,9 +235,17 @@ def prepare(site, check_only=False, publisher=None, raw_check=raw_available):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('site', type=Path)
+    parser.add_argument('site', type=Path, nargs='?')
     parser.add_argument('--check-only', action='store_true')
+    parser.add_argument('--probe', action='store_true')
     args = parser.parse_args()
+    if args.probe:
+        if not Publisher().call('status'):
+            raise RuntimeError('Media release publisher is unavailable')
+        print('Authenticated the production media publisher')
+        return
+    if args.site is None:
+        parser.error('Specify a Jekyll build directory')
     site = args.site.resolve()
     if not site.is_relative_to(ROOT / '_site'):
         raise RuntimeError('The output must be inside this checkout’s _site directory')

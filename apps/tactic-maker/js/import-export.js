@@ -152,7 +152,7 @@ export class ImportExport {
 
             const { data, error } = await supabase
                 .from('tactics')
-                .select('title, query, tactic_version')
+                .select('id, title, query, tactic_version')
                 .eq('url', code)
                 .maybeSingle();
 
@@ -195,6 +195,7 @@ export class ImportExport {
             
             // Switch to non-edit mode and hide loading overlay
             this.onSharedDataLoaded();
+            window.LufelBehavior?.tacticPost('load_tactic', data.id, 'v3');
 
         } catch (error) {
             console.error('[ImportExport] Failed to fetch library data:', error);

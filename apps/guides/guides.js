@@ -756,6 +756,7 @@ const Guides = {
         `;
 
         container.innerHTML = html;
+        window.LufelBehavior?.article(container.querySelector('.guide-article'), guide.id);
         window.LufelNitroAds?.initializePlacements?.();
         this.updateLanguageTexts();
     },

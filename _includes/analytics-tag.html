@@ -27,11 +27,10 @@
         const script = document.createElement('script');
         script.async = true;
         script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-        script.onload = function () {
-          gtag('config', GA_ID);
-        };
         document.head.appendChild(script);
       }
+
+      gtag('config', GA_ID);
 
       triggerEvents.forEach((eventName) => {
         window.addEventListener(eventName, onTrigger, { passive: true, once: true });

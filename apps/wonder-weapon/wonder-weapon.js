@@ -708,13 +708,13 @@
       const finalWeapon = targetWeapon || selectedWeapon;
 
       if (finalWeapon) {
-        selectWeapon(finalWeapon, false, shouldReplaceUrl ? 'replace' : 'none');
+        selectWeapon(finalWeapon, false, shouldReplaceUrl ? 'replace' : 'none', 'entry');
       }
     }, 0);
   }
 
   // 무기 선택 함수
-  async function selectWeapon(krName, userInitiated = false, historyMode = 'auto') {
+  async function selectWeapon(krName, userInitiated = false, historyMode = 'auto', source = 'automatic') {
     if (selectedWeapon === krName) return;
 
     selectedWeapon = krName;
@@ -740,6 +740,8 @@
 
     // 상세 정보 렌더링
     renderWeaponDetail(krName);
+    const slug = getWeaponSlugEntry(krName).slug;
+    window.LufelBehavior?.weapon(document.getElementById('weaponDetail'), slug, userInitiated ? 'tab' : source);
 
     // 모바일에서 detail까지 자동 스크롤 (사용자 클릭 시에만)
     if (userInitiated && window.innerWidth <= 768) {
@@ -1422,7 +1424,7 @@
   window.addEventListener('popstate', () => {
     const weapon = resolveWeaponFromDetailPath(location.pathname);
     if (weapon) {
-      selectWeapon(weapon, false, 'none');
+      selectWeapon(weapon, false, 'none', 'history');
     } else if (selectedWeapon && isWonderWeaponRootPath(location.pathname)) {
       location.reload();
     }

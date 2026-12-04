@@ -1410,6 +1410,7 @@ const attachDragListeners = (element, force = false) => {
     const characterName = targetImage.alt;
     const lang = getCurrentCharacterLinkLang();
     const href = buildCharacterDetailHref(characterName, lang);
+    window.LufelBehavior?.tierCharacter(href);
 
     if (openInNewTab) {
       window.open(href, '_blank', 'noopener');

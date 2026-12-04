@@ -778,6 +778,8 @@ class TacticsViewer {
 
             // UI 업데이트
             const likeButton = document.querySelector(`[data-post-id="${tacticId}"] .like-button`);
+            window.LufelBehavior?.tacticPost('like_tactic', tacticId,
+                this.allTactics.find(tactic => String(tactic.id) === String(tacticId))?.tactic_version);
             const likesCount = document.querySelector(`[data-post-id="${tacticId}"] .likes-count`);
             if (likeButton) likeButton.classList.add('liked');
             if (likeButton) likeButton.disabled = true;
@@ -812,6 +814,7 @@ class TacticsViewer {
         const goTo = page => {
             if (page === this.currentPage || page < 1 || page > totalPages || pagination.hasAttribute('aria-busy')) return;
             this.currentPage = page;
+            window.LufelBehavior?.action('paginate');
             this.renderTactics();
         };
         prevButton.onclick = () => goTo(this.currentPage - 1);
@@ -980,6 +983,7 @@ class TacticsViewer {
                 });
 
                 this.updateMobileCharacterFilterCount();
+                window.LufelBehavior?.action('filter_character', 'count_' + selected.length);
                 this.applyFilters();
                 this.renderTactics();
                 // URL 상태 동기화 (CSV)
@@ -1076,6 +1080,7 @@ class TacticsViewer {
 
         const performSearch = () => {
             this.searchKeyword = searchInput.value.trim();
+            if (this.searchKeyword) window.LufelBehavior?.action('search');
             this.applyFilters();
             this.renderTactics();
         };

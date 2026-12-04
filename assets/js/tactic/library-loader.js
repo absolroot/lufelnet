@@ -33,7 +33,7 @@
 
     const { data, error } = await supabase
       .from('tactics')
-      .select('title, query')
+      .select('id, title, query')
       .eq('url', code)
       .maybeSingle();
 
@@ -56,6 +56,7 @@
     }
 
     window.applyImportedData(payload, { keepUrl: true, titleOverride: data.title });
+    window.LufelBehavior?.tacticPost('load_tactic', data.id, 'legacy');
     window.LufelPageEntrance?.finish();
 
     // library 로드 후 번역 적용

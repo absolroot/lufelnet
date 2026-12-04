@@ -1493,7 +1493,7 @@ class DefenseCalc {
                 if (startTarget && !isDragging && Date.now() - startTime < 300) {
                     // 클릭으로 판단
                     const bossId = parseInt(startTarget.getAttribute('data-boss-id'));
-                    if (bossId) this.selectBoss(bossId);
+                    if (bossId) this.selectBoss(bossId, e.isTrusted);
                 }
                 if (isDragging) {
                     isDragging = false;
@@ -1506,7 +1506,7 @@ class DefenseCalc {
                 if (startTarget && !isDragging && Date.now() - startTime < 300) {
                     // 클릭으로 판단
                     const bossId = parseInt(startTarget.getAttribute('data-boss-id'));
-                    if (bossId) this.selectBoss(bossId);
+                    if (bossId) this.selectBoss(bossId, e.isTrusted);
                 }
                 if (isDragging) {
                     isDragging = false;
@@ -1593,7 +1593,7 @@ class DefenseCalc {
         });
     }
 
-    selectBoss(bossId) {
+    selectBoss(bossId, userInitiated = false) {
         this.selectedBossId = bossId;
         const boss = bossData.find(b => b.id === bossId);
         if (!boss) return;
@@ -1636,6 +1636,7 @@ class DefenseCalc {
         }
 
         this.updateDamageCalculation();
+        if (userInitiated) window.LufelBehavior?.bossPreset(bossId);
     }
 
     updateDamageCalculation() {

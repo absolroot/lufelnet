@@ -877,7 +877,7 @@
     }
 
     // Generate full release schedule
-    function generateFullSchedule() {
+    function generateFullSchedule(isSea = false) {
         const releases = [...window.ReleaseScheduleData.manualReleases];
         const charData = window.characterData || {};
 
@@ -902,9 +902,11 @@
                 const explicitDate = item.date || item.fixedDate;
                 const pendingDate = item.schedulePending === true || item.version === '???';
                 const releaseDate = pendingDate ? null : (explicitDate ? parseDate(explicitDate) : lastDate);
+                // A confirmed regional date does not re-anchor unrelated projections.
+                const displayDate = !pendingDate && isSea ? item.seaDate : null;
                 releases.push({
                     version: item.version,
-                    date: releaseDate ? formatDateStr(releaseDate) : null,
+                    date: displayDate || (releaseDate ? formatDateStr(releaseDate) : null),
                     characters: item.characters,
                     collaboration: item.collaboration,
                     note: item.note,
@@ -2048,7 +2050,7 @@
                     applyServerDelayToData(isChecked);
 
                     // Re-generate schedule
-                    releases = generateFullSchedule();
+                    releases = generateFullSchedule(isChecked);
                     renderCurrentBanner(releases);
                     const filter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
                     renderTimeline(releases, filter);
@@ -2088,7 +2090,7 @@
             // Apply SEA server delay if needed
             applyServerDelayToData(isSea);
 
-            const releases = generateFullSchedule();
+            const releases = generateFullSchedule(isSea);
             renderTimeline(releases);
             renderCurrentBanner(releases);
             initFilters(releases, isSea);

@@ -255,12 +255,12 @@ class Navigation {
                 items: [
                     { key: 'schedule-release', textKey: 'scheduleRelease', icon: 'schedule.png', url: `/${currentLang}/schedule/` },
                     { key: 'pull-calc', textKey: 'pullPlanner', icon: 'pull-calc.png', url: `/${currentLang}/pull-calc/` },
-                    { key: 'pullSimulator', textKey: 'pullSimulator', icon: 'pull-stat.png', url: `https://sim.lufel.net/${spanish ? 'en' : currentLang}/`, external: true },
+                    { key: 'pullSimulator', textKey: 'pullSimulator', icon: 'jiaohu-dollMachine.png', url: `https://sim.lufel.net/${spanish ? 'en' : currentLang}/`, external: true },
                     { key: 'material-calc', textKey: 'materialCalc', icon: 'material.png', url: `/${currentLang}/material-calc/` },
                     { key: 'defense-calc', textKey: 'defenseCalc', icon: 'defense-calc.png', url: `/${currentLang}/defense-calc/` },
                     { key: 'critical-calc', textKey: 'criticalCalc', icon: 'critical.png', url: `/${currentLang}/critical-calc/` },
                     { key: 'share', textKey: 'shareHub', icon: 'shouji-shemei01.png', url: `/${currentLang}/share/` },
-                    { key: 'pullTracker', textKey: 'pullTracker', icon: (currentLang === 'en' || currentLang === 'jp') ? 'pull.png' : 'jiaohu-dollMachine.png', url: `/${currentLang}/pull-tracker/` },
+                    { key: 'pullTracker', textKey: 'pullTracker', icon: 'pull.png', url: `/${currentLang}/pull-tracker/` },
                     { key: 'pay-calc', textKey: 'payCalc', icon: 'calculator.png', url: `/${currentLang}/pay-calc/` }
                 ]
             },

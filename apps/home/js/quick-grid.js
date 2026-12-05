@@ -181,15 +181,15 @@
         revelations: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/qishi.png`,
         wonderweapon: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/wonder-weapon.png`,
         maps: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/maps.png`,
-        pullTracker: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/pull.png`,
-        pullTracker_global: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/pull-stat.png`,
+        pullTracker: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/jiaohu-dollMachine.png`,
+        pullTracker_global: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/pull.png`,
         materialCalc: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/material.png`,
         defenseCalc: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/defense-calc.png`,
         criticalCalc: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/critical.png`,
         tacticLibrary: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/tactic.png`,
         tacticMaker: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/tactic-maker.png`,
         tier: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/tier.png`,
-        pullSimulator: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/jiaohu-dollMachine.png`,
+        pullSimulator: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/pull-stat.png`,
         gallery: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/gallery.png`,
         schedule: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/schedule.png`,
         synergy: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/synergy.png`,
@@ -279,7 +279,7 @@
             img.className = 'quick-icon';
             img.alt = key;
             img.loading = 'lazy';
-            const iconSrc = iconMap[key] || `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/home.png`;
+            const iconSrc = (key === 'pullTracker' && (lang === 'en' || lang === 'jp') ? iconMap.pullTracker_global : iconMap[key]) || `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/home.png`;
             ResponsiveImages.set(img, iconSrc, '(max-width: 768px) 40px, 48px');
             // schedule 아이콘 스케일 0.9 적용
             if (key === 'schedule') {

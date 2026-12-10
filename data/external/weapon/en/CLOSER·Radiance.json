@@ -1,0 +1,33 @@
+{
+  "data": {
+    "fiveStar": [
+      {
+        "name": "Sol's Radiance",
+        "quality": 5,
+        "skill": "Increase critical rate by 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%.\nWhen activating a Highlight, increase critical damage by 32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8%.\nFor each Light or Shadow stack gained in total, increase Highlight Damage Amplification by 2.0%/2.6%/2.6%/3.2%/3.2%/3.8%/3.8%. Stacks up to 6 times. Permanent.",
+        "stat": {
+          "attack": 773.01,
+          "defense": 414.04,
+          "hp": 2180.22
+        },
+        "user": "Shieldmaiden Motoha"
+      }
+    ],
+    "fourStar": [
+      {
+        "name": "Dusken Storm",
+        "quality": 4,
+        "skill": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. When spending Light stacks, increase Shieldmaiden Motoha's Attack by 7.3%/9.6%/9.6%/11.9%/11.9%/14.2%/14.2%, and when spending Shadow stacks, increase Shieldmaiden Motoha's Defense by 7.3%/9.6%/9.6%/11.9%/11.9%/14.2%/14.2%. Each effect stacks up to 3 times. Permanent.",
+        "stat": {
+          "attack": 618.71,
+          "defense": 331.38,
+          "hp": 1744.19
+        },
+        "user": "Shieldmaiden Motoha"
+      }
+    ],
+    "name": "Shieldmaiden Motoha"
+  },
+  "msg": "OK",
+  "status": 0
+}

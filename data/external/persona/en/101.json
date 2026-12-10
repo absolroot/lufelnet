@@ -13,7 +13,7 @@
   },
   "fixed_skill": {
     "cost": "체력 8.0%",
-    "desc": "Deal Gun damage to 1 foe equal to 203.3%/221.6%/239.9% of Attack. 75% chance to inflict Marked for 2 turns.\nMarked: Decrease Defense by 29.6%/32.3%/34.9%.",
+    "desc": "Deal Gun damage to 1 foe equal to 203.3%/221.6%/239.9% of Attack. Inflict Marked for 2 turns.\nMarked: Decrease Defense by 29.6%/32.3%/34.9%.",
     "level": "6/7/8",
     "name": "Tatra Shot"
   },

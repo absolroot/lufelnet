@@ -13,7 +13,7 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Deal Ice damage to all foes equal to 100.0/105.0/110.0% of Attack. 100.0/105.0/110.0% chance to inflict Freeze on the main target for 2 turns.",
+    "desc": "Deal Ice damage to all foes equal to 100.0/105.0/110.0% of Attack. 100.0/105.0/110.0% chance to inflict Freeze on all foes for 2 turns.",
     "level": "6/7/8",
     "name": "Raging Blizzard"
   },

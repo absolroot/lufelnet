@@ -2,6 +2,53 @@
   "data": {
     "boss": [
       {
+        "bonusRule": "All ally Electric attack Score x 3",
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [
+                "Ice",
+                "Curse"
+              ],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-scathach.png",
+            "level": "89",
+            "name": "スカアハ",
+            "skill": "1016,1404,257",
+            "sn": "544101",
+            "stat": {}
+          },
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [
+                "Phys",
+                "Gun",
+                "Wind",
+                "Bless"
+              ],
+              "Weak": [
+                "Electric"
+              ]
+            },
+            "image": "B-guaiwutouxiang-cuchulainn.png",
+            "level": "89",
+            "name": "クー・フーリン",
+            "skill": "1023,1154",
+            "sn": "544102",
+            "stat": {}
+          }
+        ],
+        "scoreRatio": 2.0,
+        "sn": "448401"
+      },
+      {
         "bonusRule": "All ally Fire attack Score x 3",
         "enemy": [
           {
@@ -10,8 +57,8 @@
               "Nullify": [],
               "Reflect": [],
               "Resistant": [
+                "Ice",
                 "Electric",
-                "Nuclear",
                 "Bless",
                 "Curse"
               ],
@@ -23,46 +70,17 @@
             "level": "89",
             "name": "リリス",
             "skill": "607,603",
-            "sn": "541101",
+            "sn": "544111",
             "stat": {}
           }
         ],
         "scoreRatio": 2.0,
-        "sn": "438401"
-      },
-      {
-        "bonusRule": "All ally Bless attack Score x 3",
-        "enemy": [
-          {
-            "adapt": {
-              "Absorb": [],
-              "Nullify": [],
-              "Reflect": [],
-              "Resistant": [
-                "Ice",
-                "Electric",
-                "Curse"
-              ],
-              "Weak": [
-                "Fire",
-                "Bless"
-              ]
-            },
-            "image": "B-guaiwutouxiang-chernobog.png",
-            "level": "89",
-            "name": "チェルノボグ",
-            "skill": "1016,1026",
-            "sn": "541111",
-            "stat": {}
-          }
-        ],
-        "scoreRatio": 1.0,
-        "sn": "438402"
+        "sn": "448402"
       }
     ],
-    "buff": "底無しの闇: シールドが付与された時、自身は『第六感』を獲得する。\n『第六感』：2ターンの間、与える最終ダメージが４０%上昇する。",
-    "endTime": "2026-12-10 10:30:00",
-    "startTime": "2026-11-26 11:30:00"
+    "buff": "高圧怒涛: 戦闘開始時、味方は『狂戦意』状態になる。\n『狂戦意』：スキル／ハイライト／テウルギア／意識奏功でダメージを与える時、選択した対象１体ごとに、与える最終ダメージが２０%上昇する。",
+    "endTime": "2026-12-24 06:30:00",
+    "startTime": "2026-12-10 11:30:00"
   },
   "msg": "OK",
   "status": 0

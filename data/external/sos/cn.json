@@ -37,18 +37,18 @@
               "Nullify": [],
               "Reflect": [],
               "Resistant": [
-                "Electric",
-                "Psychokinesis"
+                "Wind",
+                "Bless"
               ],
               "Weak": [
-                "Wind"
+                "Psychokinesis"
               ]
             },
-            "image": "B-guaiwutouxiang-ookuni.png",
+            "image": "B-guaiwutouxiang-quetzalcoatl.png",
             "level": "89",
-            "name": "被操控的大国主",
-            "skill": "1016,1021,1404",
-            "sn": 552111,
+            "name": "被操控的羽蛇神",
+            "skill": "406,403",
+            "sn": 553111,
             "stat": {}
           }
         ],
@@ -56,9 +56,9 @@
         "sn": 78402
       }
     ],
-    "buff": "先民圣所: 造成弱点伤害时，获得『先祖赐福』，同时若造成的伤害为双属性伤害或追加伤害，增益效果强化为『先祖神佑』。『先祖赐福』：最终伤害提升20%，若强化为『先祖神佑』，最终伤害提升增加至40%，持续2回合。",
-    "endTime": "2026-12-10 06:30:00",
-    "startTime": "2026-11-19 07:30:00"
+    "buff": "古骸复苏: 战斗开始时，为所有友方添加『蛮荒觉醒』：造成弱点伤害时，最终伤害提升20%；造成双属性伤害、枪械技能伤害时，最终伤害提升20%。",
+    "endTime": "2026-12-24 06:30:00",
+    "startTime": "2026-12-10 07:30:00"
   },
   "msg": "OK",
   "status": 0

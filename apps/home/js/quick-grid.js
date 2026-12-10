@@ -181,7 +181,7 @@
         revelations: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/qishi.png`,
         wonderweapon: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/wonder-weapon.png`,
         maps: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/maps.png`,
-        pullTracker: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/pull.png`,
+        pullTracker: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/jiaohu-dollMachine.png`,
         pullTracker_global: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/pull-stat.png`,
         materialCalc: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/material.png`,
         defenseCalc: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/defense-calc.png`,

@@ -404,8 +404,7 @@
     margin-bottom: 32px;
 }
 
-.synergy-detail-content,
-#synergy-detail-ad-mount:not([hidden]) {
+.synergy-detail-content {
     display: contents;
 }
 
@@ -597,6 +596,14 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: 16px;
+}
+
+.dialog-events-container > .synergy-events-ad-slot {
+    grid-column: 1 / -1;
+}
+
+.dialog-events-container > .synergy-events-ad-slot > .nitro-ad-container--synergy-events {
+    margin-bottom: 0;
 }
 
 @media (min-width: 769px) {

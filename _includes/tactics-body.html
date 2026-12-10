@@ -96,10 +96,12 @@
 
                 <div class="view-tabs" id="regionButtons" role="group" aria-label="지역" data-i18n-aria="region_filter_label">
                     <button type="button" aria-pressed="true" class="tab-button active" data-region="ALL">{% if page.language == 'es' %}Todos{% else %}ALL{% endif %}</button>
-                    <button type="button" aria-pressed="false" class="tab-button" data-region="KR">KR</button>
-                    <button type="button" aria-pressed="false" class="tab-button" data-region="CN">CN</button>
-                    <button type="button" aria-pressed="false" class="tab-button" data-region="GLB">GLB</button>
-                    <button type="button" aria-pressed="false" class="tab-button" data-region="JP">JP</button>
+                    <button type="button" aria-pressed="false" class="tab-button" data-region="kr-cn-tw" data-region-members="{{ site.data.tactic_region_groups['kr-cn-tw'] | join: ',' }}">KR / CN / TW</button>
+                    <button type="button" aria-pressed="false" class="tab-button" data-region="global" data-region-members="{{ site.data.tactic_region_groups.global | join: ',' }}">GLB / JP / SEA</button>
+                    <button type="button" aria-pressed="false" class="tab-button" data-region="KR" data-region-members="kr">KR</button>
+                    <button type="button" aria-pressed="false" class="tab-button" data-region="CN" data-region-members="cn">CN</button>
+                    <button type="button" aria-pressed="false" class="tab-button" data-region="GLB" data-region-members="en,sea">GLB</button>
+                    <button type="button" aria-pressed="false" class="tab-button" data-region="JP" data-region-members="jp">JP</button>
                 </div>
 
                 <div class="tactic-library-category-row">
@@ -115,6 +117,13 @@
             </div>
 
             <div class="posts-container tactic-library-results">
+                {% assign detail_labels = site.data.character_detail_labels[page.language] %}
+                <button type="button" class="tactic-linked-ritual" id="tacticLinkedRitual" hidden
+                    data-ritual-label="{{ detail_labels.characterTacticRitual | escape }}"
+                    data-clear-label="{{ detail_labels.characterTacticClearRitual | escape }}">
+                    <span></span>
+                    {% include action-icon.html name="reset" size=14 %}
+                </button>
                 <div class="posts-list page-entrance-part" id="postsList"
                     data-page-entrance-stagger=".post-item" data-page-entrance-stagger-scroll></div>
                 <p id="tacticLibraryEmpty" class="tactic-library-empty" role="status"></p>

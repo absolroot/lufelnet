@@ -242,7 +242,7 @@
     /**
      * Calculate running balance history for the chart
      */
-    PullSimulator.prototype.calculateRunningBalance = function () {
+    PullSimulator.prototype.calculateRunningBalance = function (incomeEvents) {
         const today = this.getKSTToday();
 
         let currentBalance = this.calculateTotalEmberForGraph();
@@ -255,99 +255,16 @@
             return;
         }
 
-        //console.log('[Graph] calculateRunningBalance called with', this.targets.length, 'targets');
-
-        // Use the same calculation logic as timeline cards and pull plan
-        // Collect all character cards between today and last target, in order
-        const allReleases = this.scheduleReleases.length > 0
-            ? this.scheduleReleases
-            : (window.ReleaseScheduleData ? this.parseScheduleData(window.ReleaseScheduleData) : []);
-
-        const sortedReleases = [...allReleases]
-            .filter(r => r && r.date)
-            .sort((a, b) => new Date(a.date) - new Date(b.date));
-
-        // Determine current (ongoing) release: latest release whose date is <= today
-        /*
-        const currentRelease = (() => {
-            let cur = null;
-            for (const r of sortedReleases) {
-                const d = new Date(r.date);
-                d.setHours(0, 0, 0, 0);
-                if (d <= today) cur = r;
-                else break;
-            }
-            return cur;
-        })();*/
-        const currentRelease = (() => {
-            let cur = null;
-            for (const r of sortedReleases) {
-                const d = this.parseGameDate(r.date);
-
-                if (d <= today) cur = r;
-                else break;
-            }
-            return cur;
-        })();
-
-        // Get last target date
-        const sortedTargets = [...this.targets].sort((a, b) => new Date(a.date) - new Date(b.date));
-        // 3. lastTargetDate 구하는 부분 교체
-        const lastTargetDate = sortedTargets.length > 0
-            ? this.parseGameDate(sortedTargets[sortedTargets.length - 1].date)
-            : today;
-
-        // Interval income is granted at interval endDate, and Once income (if any) is granted at:
-        // - today for current ongoing version
-        // - banner start date for future versions
-        //
-        // IMPORTANT:
-        // Iterate all releases (not just current/future) so we don't miss
-        // a past release whose interval endDate is exactly today.
-        // This keeps graph logic aligned with pull plan income event boundaries.
-        sortedReleases.forEach(release => {
-            const releaseDate = this.parseGameDate(release.date);
-            if (releaseDate > lastTargetDate) return;
-
-            // Filter out 4-star characters
-            const fiveStarChars = this.getRenderableScheduleCharacters(release);
-            const firstCharName = fiveStarChars.length > 0 ? fiveStarChars[0] : null;
-            if (!firstCharName) return;
-
-            const income = this.calculateCharacterIncome(release.date, release.version, null, firstCharName);
-            if (!income || !income.interval || !income.interval.endDate) return;
-
-            // Once income at start date
-            if ((income.totalIncomeOnceEquivalent || 0) > 0) {
-                const onceDate = (currentRelease && release.date === currentRelease.date && String(release.version) === String(currentRelease.version))
-                    ? new Date(today)
-                    : new Date(releaseDate);
-                if (onceDate >= today && onceDate <= lastTargetDate) {
-                    events.push({
-                        date: onceDate,
-                        type: 'income',
-                        amount: income.totalIncomeOnceEquivalent,
-                        label: this.getCharacterName(firstCharName),
-                        charName: firstCharName
-                    });
-                }
-            }
-
-            // Interval income at end date
-            const endDate = this.parseGameDate(income.interval.endDate);
-            if (endDate >= today && endDate <= lastTargetDate) {
-                events.push({
-                    date: endDate,
-                    type: 'income',
-                    amount: income.totalIncomeRecurringEquivalent || income.totalIncome,
-                    label: this.getCharacterName(firstCharName),
-                    charName: firstCharName
-                });
-            }
+        incomeEvents.forEach(income => {
+            events.push({
+                date: income.date,
+                type: 'income',
+                amount: income.baseIncome + income.ember + income.ticket * 150 + income.weaponTicket * 100,
+                label: this.getCharacterName(income.charName)
+            });
         });
 
-        // Add all targets as expense events
-        sortedTargets.forEach(target => {
+        this.targets.forEach(target => {
             const targetDate = this.parseGameDate(target.date);
             const extraPurchase = (target.extraEmber || 0) + (target.extraTicket || 0) * 150 + (target.extraWeaponTicket || 0) * 100;
             events.push({

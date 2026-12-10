@@ -63,6 +63,33 @@
     "r5": "Sueño Interminable",
     "r6": "Baile de Máscaras"
   },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de todos los aliados de elemento Bendición."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el multiplicador de daño de Bendición de todos los aliados de ese elemento."
+        },
+        {
+          "desc": "Reduce el daño de Bendición que reciben los aliados de ese elemento."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Brillo compartido",
+        "desc": "Avance de KR/CN; los nombres de las habilidades son provisionales.\nAl usar Invitación para elegir al Compañero de Baile, Kasumi obtiene 1 acumulación adicional de Paso de Iniciación. Cada vez que Kasumi o su Compañero de Baile usa una habilidad de Persona, el daño de Bendición y el daño crítico del otro aumentan permanentemente un 17.5%/26.2%/35.0% y un 17.5%/26.2%/35.0%, respectivamente. Se acumula hasta 2 veces."
+      },
+      {
+        "name": "Danza espléndida",
+        "desc": "Reduce 1 turno la recarga de la transformación en Mascarada.\nPor cada acumulación de Paso, aumenta un 40% el daño de las habilidades de Persona y del HIGHLIGHT de Kasumi.\nAl transformarse en Mascarada, durante 2 turnos aumenta el Ataque de todos los aliados un 15.0%/22.5%/30.0% más un 10% por nivel de Conciencia de Kasumi, su propia amplificación de daño total un 3.0%/4.5%/6.0% más un 10% por nivel, y la amplificación de daño total de su Compañero de Baile un 3.0%/4.5%/6.0% más un 3% por nivel. Si el Compañero de Baile es de elemento Bendición, este último efecto se duplica."
+      }
+    ]
+  },
   "operation": {
     "note": [
       "· ON indica la activación de Mascarada.",

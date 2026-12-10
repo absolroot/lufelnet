@@ -2,8 +2,8 @@ window.characterSetting = window.characterSetting || {};
 window.characterSetting["모토하·청광"] = {
     "role": "2체 타게팅 HILGIHT 딜러",
     "video": ["I5tky0jXdXA"],
-    "video_en": [""],
-    "video_jp": ["", ""],
+    "video_en": ["18Cv8EmJHnQ"],
+    "video_jp": ["geK6ogBkTM0"],
     "main_revelation": ["순수"],
     "sub_revelation": ["변화"],
     "sub_revel2": ["공격력","대미지 보너스"],

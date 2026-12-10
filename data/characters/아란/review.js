@@ -10,24 +10,24 @@
 결과적으로 **방어력 감소, HIGHLIGHT 피해 증가, 공격력 증가, 반사 지원**을 동시에 제공하는 복합형 서포터에 가깝다.
 
 특히 함께 출시된 모토하·청광이 기본적으로 적 2체를 타겟팅하기 때문에 『죄』 전파와 궁합이 좋다.`,
-        review_en: `A 4★ Curse debuffer who assigns [Sin] to 2 enemies and then spreads [Sinful Karma] and related debuffs through those marked targets.
+        review_en: `A 4★ Curse debuffer who assigns [Judgment] to 2 enemies and then spreads [Mortal Sin] and related debuffs through those marked targets.
 
 Skill 3 can be used once per turn without consuming a turn, making it very reliable to maintain a 2-target debuff setup throughout battle.
 
-Skill 1 stacks [Sinful Karma] on enemies marked with [Sin] and copies it to other enemies carrying [Sin], while Skill 2 functions as a unique defensive tool that turns the party's affinity into Repel.
+Skill 1 stacks [Mortal Sin] on enemies marked with [Judgment] and copies it to other enemies carrying [Judgment], while Skill 2 functions as a unique defensive tool that turns the party's affinity into Repel.
 
 As a result, she plays more like a hybrid support who simultaneously provides **Defense Down, increased HIGHLIGHT damage taken, Attack buffs, and reflect-based utility**.
 
-She also pairs especially well with Radiance Motoha, who naturally targets 2 enemies and can make strong use of [Sin] propagation.`,
-        review_jp: `4★呪怨デバッファーで、敵2体に『罪』を指定し、その対象を起点に『罪業』と各種弱体効果を広げていく構造を持つ。
+She also pairs especially well with Shieldmaiden Motoha, who naturally targets 2 enemies and can make strong use of [Judgment] propagation.`,
+        review_jp: `4★呪怨デバッファーで、敵2体に『断罪』を指定し、その対象を起点に『報復』と各種弱体効果を広げていく構造を持つ。
 
 スキル3はターンを消費せず毎ターン1回使用できるため、戦闘中を通して2体対象ベースのデバフ運用を非常に安定して維持できる。
 
-スキル1は『罪』対象に『罪業』を蓄積し、同じ『罪』対象間でそれを複製する。スキル2は味方全体の適応性を反射へ変える特殊な防御スキルとして機能する。
+スキル1は『断罪』対象に『報復』を蓄積し、同じ『断罪』対象間でそれを複製する。スキル2は味方全体の適応性を反射へ変える特殊な防御スキルとして機能する。
 
 その結果、**防御力低下、HIGHLIGHT被ダメージ増加、攻撃力増加、反射支援**を同時に提供できる複合型サポーターに近い。
 
-特に同時実装のモトハ・晴光は基本的に敵2体を対象にするため、『罪』の伝播と相性が良い。`,
+特に同時実装の素羽・生命欲の暴走は基本的に敵2体を対象にするため、『断罪』の伝播と相性が良い。`,
         review_cn: `4星诅咒减益手，核心机制是先给2名敌人指定『罪』，再围绕这些目标扩散『罪业』与相关弱化效果。
 
 技能3每回合都能在**不消耗回合**的前提下使用1次，因此整场战斗里都能很稳定地维持2目标减益框架。
@@ -64,7 +64,7 @@ She also pairs especially well with Radiance Motoha, who naturally targets 2 ene
           "Her debuff spread is much better in 2-target focused fights."
         ],
         cons_jp: [
-          "『罪』の伝播効率を活かすには、2体対象の戦闘環境が重要。"
+          "『断罪』の伝播効率を活かすには、2体対象の戦闘環境が重要。"
         ],
         cons_cn: [
           "若想最大化『罪』的扩散效率，最好是在双目标环境中使用。"

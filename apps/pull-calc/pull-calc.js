@@ -408,6 +408,8 @@ class PullSimulator {
 
         // Targets (selected characters)
         this.targets = [];
+        this.inactiveTargets = [];
+        this.scheduleMoves = { global: [], sea: [] };
 
         // Schedule data cache
         this.scheduleReleases = [];
@@ -430,6 +432,11 @@ class PullSimulator {
         // Apply server delay before building schedule
         applyServerDelayToData(this.isSeaServer);
         this.buildSchedule();
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && this.plannerScheduleDate !== this.formatGameDate(this.getKSTToday())) {
+                this.buildSchedule();
+            }
+        });
     }
 
     // ==================== KST (UTC+9) Date Helpers ====================
@@ -441,13 +448,8 @@ class PullSimulator {
      */
     getKSTToday() {
         const now = new Date();
-        // 1. Get UTC time in ms
-        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-        // 2. Add 9 hours for KST
-        const kstDate = new Date(utc + (9 * 60 * 60 * 1000));
-
-        // 3. Return as UTC midnight (Logical KST)
-        return new Date(Date.UTC(kstDate.getFullYear(), kstDate.getMonth(), kstDate.getDate()));
+        const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+        return new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate()));
     }
 
     /**
@@ -509,7 +511,6 @@ class PullSimulator {
             onChange: () => {
                 this.extraIncomeRows = this.extraIncomeManager ? this.extraIncomeManager.getRows() : [];
                 this.buildSchedule();
-                this.recalculate();
             }
         });
         this.extraIncomeRows = this.extraIncomeManager ? this.extraIncomeManager.getRows() : [];
@@ -739,7 +740,12 @@ class PullSimulator {
             if (savedPity) this.pity = { ...this.pity, ...JSON.parse(savedPity) };
 
             const savedTargets = localStorage.getItem('pullCalc_targets');
-            if (savedTargets) this.targets = JSON.parse(savedTargets);
+            if (savedTargets) {
+                const targets = JSON.parse(savedTargets);
+                if (Array.isArray(targets)) {
+                    this.targets = targets.filter(target => typeof target?.name === 'string');
+                }
+            }
 
             const savedScheduleScenario = localStorage.getItem('pullCalc_scheduleScenario');
             if (savedScheduleScenario && ['3weeks', '2weeks'].includes(savedScheduleScenario)) {
@@ -751,11 +757,10 @@ class PullSimulator {
                 this.isSeaServer = savedIsSeaServer === 'true';
             }
 
-            // Reschedule on load when schedule changes
-            window.addEventListener('load', this.handleScheduleScenarioChange.bind(this));
         } catch (e) {
             console.warn('Failed to load saved data:', e);
         }
+        this.loadScheduleMoves();
     }
 
     saveData() {
@@ -763,7 +768,7 @@ class PullSimulator {
             localStorage.setItem('pullCalc_assets', JSON.stringify(this.assets));
             localStorage.setItem('pullCalc_income', JSON.stringify(this.income));
             localStorage.setItem('pullCalc_pity', JSON.stringify(this.pity));
-            localStorage.setItem('pullCalc_targets', JSON.stringify(this.targets));
+            localStorage.setItem('pullCalc_targets', JSON.stringify(this.getSavedTargets()));
             localStorage.setItem('pullCalc_scheduleScenario', this.scheduleScenario);
             localStorage.setItem('pullCalc_isSeaServer', this.isSeaServer.toString());
         } catch (e) {
@@ -1063,48 +1068,22 @@ class PullSimulator {
 
         // Reset targets
         this.targets = [];
+        this.inactiveTargets = [];
 
         // Save data
         this.saveData();
 
         // Rebuild schedule and recalculate
         this.buildSchedule();
-        this.recalculate();
     }
 
 
     handleScheduleScenarioChange() {
-        const newValue = document.getElementById('inputScheduleScenario')?.value || DEFAULT_SCHEDULE_SCENARIO;
+        const newValue = document.getElementById('inputScheduleScenario')?.value;
+        if (!['2weeks', '3weeks'].includes(newValue)) return;
         this.scheduleScenario = newValue;
         this.saveData();
         this.buildSchedule();
-
-        // Update target dates to match new schedule
-        // After buildSchedule(), scheduleReleases has new dates
-        if (this.targets.length > 0 && this.scheduleReleases.length > 0) {
-            this.targets.forEach(target => {
-                // Find matching release by version and character name
-                const matchingRelease = this.scheduleReleases.find(release => {
-                    return release.characters &&
-                        release.characters.includes(target.name);
-                });
-
-                if (matchingRelease && matchingRelease.date) {
-                    // Update target date to match new schedule
-                    target.date = matchingRelease.date;
-                    console.log(`[ScheduleScenario] Updated target ${target.name} (${target.version}) date to ${matchingRelease.date}`);
-                }
-            });
-
-            // Re-sort targets by date
-            this.targets.sort((a, b) => new Date(a.date) - new Date(b.date));
-            this.saveData();
-
-            // Update timeline selection after dates are updated
-            this.updateTimelineSelection();
-        }
-
-        this.recalculate();
     }
 
     calculateTotalEmber() {
@@ -1149,12 +1128,10 @@ class PullSimulator {
             return;
         }
 
-        const releases = this.parseScheduleData(scheduleData);
-        this.scheduleReleases = releases;
-        this.reconcileRenamedTargets();
-        this.reconcilePlannerPlaceholderTargets(releases);
-
         const today = this.getKSTToday();
+        this.plannerScheduleDate = this.formatGameDate(today);
+        const releases = this.refreshPlannerSchedule(scheduleData, today);
+        const timelineScroll = container.querySelector('.timeline-viewport')?.scrollLeft || 0;
         const thirtyDaysAgo = this.addDays(today, -30);
 
         // Separate past and future releases
@@ -1226,29 +1203,24 @@ class PullSimulator {
             </div>
         `;
 
-        let html = headerHtml + '<div class="timeline-grid">';
+        const timelineReleases = relevantReleases.map(release => ({
+            ...release, characters: this.getRenderableScheduleCharacters(release)
+        })).filter(release => release.characters.length);
+        const movement = this.getTimelineMovement(timelineReleases);
+        let html = headerHtml + this.renderTimelineOrderControls(movement) + '<div class="timeline-viewport"><div class="timeline-grid">';
         // Daily income should accumulate only between future cards.
         // The first future card should use (today -> releaseDate),
         // and subsequent future cards should use (prevFutureDate -> releaseDate).
         let prevFutureDate = null;
-        relevantReleases.forEach(release => {
-            // Filter out 4-star characters
-            const fiveStarChars = this.getRenderableScheduleCharacters(release);
-
-            if (fiveStarChars.length > 0) {
-                const releaseDateObj = this.parseGameDate(release.date);
-                const baselinePrev = releaseDateObj > today ? prevFutureDate : null;
-
-                html += this.renderVersionColumn({ ...release, characters: fiveStarChars }, baselinePrev);
-
-                // Update only when this is a future release (so past releases don't affect daily calc)
-                if (releaseDateObj > today) {
-                    prevFutureDate = release.date;
-                }
-            }
+        timelineReleases.forEach((release, index) => {
+            const isFuture = this.parseGameDate(release.date) > today;
+            html += this.renderVersionColumn(release, isFuture ? prevFutureDate : null, movement[index]);
+            if (isFuture) prevFutureDate = release.date;
         });
-        html += '</div>';
+        html += '</div></div>';
         container.innerHTML = html;
+        container.querySelector('.timeline-viewport').scrollLeft = timelineScroll;
+        this.bindTimelineOrder(container);
 
         // Re-bind schedule scenario dropdown (it was re-created by innerHTML replacement)
         const scheduleScenarioEl = container.querySelector('#inputScheduleScenario');
@@ -1285,7 +1257,7 @@ class PullSimulator {
                     const charName = card.dataset.character;
                     const version = card.dataset.version;
                     const date = card.dataset.date;
-                    this.toggleTarget(charName, version, date);
+                    this.toggleTarget(charName, version, date, card.dataset.bannerId);
                 });
             }
         });
@@ -1299,26 +1271,8 @@ class PullSimulator {
             });
         }
 
-        // Filter out past cards from saved targets
-        const initialTargetCount = this.targets.length;
-        this.targets = this.targets.filter(target => {
-            if (!target.date) return true; // Keep targets without date (shouldn't happen, but safe)
-            const targetDate = this.parseGameDate(target.date);
-            // Keep only future cards (targetDate > today) - exclude today as well
-            return targetDate > today;
-        });
-
-        // Save if any targets were removed
-        if (this.targets.length < initialTargetCount) {
-            this.saveData();
-        }
-
         this.updateTimelineSelection();
-
-        // If there are saved targets, render the plan and chart
-        if (this.targets.length > 0) {
-            this.recalculate();
-        }
+        this.recalculate();
     }
 
     parseScheduleData(scheduleData) {
@@ -1338,6 +1292,8 @@ class PullSimulator {
 
         (scheduleData.manualReleases || []).forEach(release => {
             releases.push({
+                bannerId: getPlannerBannerId(release),
+                plannerFixed: true,
                 version: release.version,
                 incomeVersion: release.incomeVersion,
                 date: release.date,
@@ -1345,6 +1301,7 @@ class PullSimulator {
                 note: release.note,
                 days: release.days ?? scheduleData.intervalRules.beforeV4,
                 plannerPlaceholder: !!release.plannerPlaceholder,
+                plannerPlaceholderResolvedCharacter: release.plannerPlaceholderResolvedCharacter,
                 placeholderId: release.placeholderId,
                 placeholderLabelKey: release.placeholderLabelKey,
                 placeholderNoteKey: release.placeholderNoteKey,
@@ -1370,6 +1327,8 @@ class PullSimulator {
             const explicitDate = release.date || release.fixedDate;
             const releaseDate = explicitDate || computedDate;
             releases.push({
+                bannerId: getPlannerBannerId(release),
+                plannerPlaceholderResolvedCharacter: release.plannerPlaceholderResolvedCharacter,
                 version: release.version,
                 incomeVersion: release.incomeVersion,
                 explicitDate: !!explicitDate,
@@ -1507,7 +1466,7 @@ class PullSimulator {
         return this.t(key, 'Unconfirmed planning slot');
     }
 
-    reconcileRenamedTargets() {
+    reconcileRenamedTargets(save = true) {
         if (!Array.isArray(this.targets)) return;
 
         // Saved plans predate the Starlight character key rename.
@@ -1515,51 +1474,26 @@ class PullSimulator {
             '렌·스타 나이트': '렌·댄싱 스타',
             '모르가나·스타 나이트': '모르가나·댄싱 스타'
         };
-        const canonicalTargets = new Set(this.targets
-            .filter(target => target && !renamedCharacters[target.name])
-            .map(target => JSON.stringify([target.name, target.date])));
+        const canonicalTargets = this.targets.filter(target => target && !renamedCharacters[target.name]);
         let changed = false;
         this.targets = this.targets.filter(target => {
             const canonicalName = renamedCharacters[target?.name];
             if (!canonicalName || !window.characterData?.[canonicalName]) return true;
 
             changed = true;
-            const key = JSON.stringify([canonicalName, target.date]);
             // Keep the current-key plan, including its settings, if both exist.
-            if (canonicalTargets.has(key)) return false;
+            const duplicate = canonicalTargets.some(current => {
+                if (current.name !== canonicalName) return false;
+                if (current.bannerId && target.bannerId) return current.bannerId === target.bannerId;
+                return current.date === target.date
+                    && (!current.version || !target.version || String(current.version) === String(target.version));
+            });
+            if (duplicate) return false;
             target.name = canonicalName;
-            canonicalTargets.add(key);
+            canonicalTargets.push(target);
             return true;
         });
-        if (changed) this.saveData();
-    }
-
-    reconcilePlannerPlaceholderTargets(releases = []) {
-        if (!Array.isArray(this.targets) || this.targets.length === 0) return;
-
-        let changed = false;
-        this.targets.forEach(target => {
-            if (!target || !target.placeholderId) return;
-
-            const release = releases.find(item => item?.placeholderId === target.placeholderId);
-            if (!release || !Array.isArray(release.characters)) return;
-
-            const resolvedName = release.characters.find(charName => !!window.characterData?.[charName]);
-            if (resolvedName && target.name !== resolvedName) {
-                target.name = resolvedName;
-                target.placeholderLabelKey = undefined;
-                target.placeholderNoteKey = undefined;
-                changed = true;
-            }
-
-            if (target.date !== release.date || String(target.version) !== String(release.version)) {
-                target.date = release.date;
-                target.version = release.version;
-                changed = true;
-            }
-        });
-
-        if (changed) this.saveData();
+        if (changed && save) this.saveData();
     }
 
     /**
@@ -1568,7 +1502,7 @@ class PullSimulator {
      */
     // calculateCharacterIncome is defined in pull-calc-plan.js
 
-    renderVersionColumn(release, prevDate = null) {
+    renderVersionColumn(release, prevDate = null, movement = null) {
         const releaseDate = this.parseGameDate(release.date);
         const today = this.getKSTToday();
         const diffDays = Math.ceil((releaseDate - today) / (1000 * 60 * 60 * 24));
@@ -1588,16 +1522,17 @@ class PullSimulator {
         const dateStr = this.formatDateShort(releaseDate);
 
         let cardsHtml = '';
-        release.characters.forEach(charName => {
-            cardsHtml += this.renderCharCard(charName, release.version, release.date, diffDays, prevDate, release);
+        release.characters.forEach((charName, index) => {
+            cardsHtml += this.renderCharCard(charName, release.version, release.date, diffDays, prevDate, release,
+                movement, index === 0);
         });
 
         return `
-            <div class="version-column">
+            <div class="version-column" ${this.timelineOrderAttributes(release, movement)}>
                 <div class="version-header">
                     <div class="version-subheader">
                         <div class="version-badge">v${release.version}</div>
-                        <div class="version-date">${dateStr}</div>
+                        <time class="version-date" datetime="${release.date}">${dateStr}</time>
                     </div>
                     <div class="version-days ${daysClass}">${daysText}</div>
                 </div>
@@ -1606,14 +1541,14 @@ class PullSimulator {
         `;
     }
 
-    renderCharCard(charName, version, date, diffDays, prevDate = null, release = null) {
+    renderCharCard(charName, version, date, diffDays, prevDate = null, release = null, movement = null, first = false) {
         const charData = window.characterData?.[charName] || {};
         const isPlaceholder = this.isPlannerPlaceholderCharacter(charName, release);
         const displayName = isPlaceholder ? this.getPlannerPlaceholderLabel(release) : this.getCharacterName(charName);
         const position = charData.position || '';
         const element = charData.element || '';
         const isReleased = diffDays <= 0;
-        const isSelected = this.targets.some(t => t.name === charName && t.date === date);
+        const isSelected = this.targets.some(target => this.matchesGoal(target, charName, version, date, release?.bannerId));
         const isSpoilerHidden = this.shouldHidePlannerSpoiler(diffDays);
 
         let metaHtml = '';
@@ -1744,8 +1679,8 @@ class PullSimulator {
 
         return `
             <div class="char-card ${isSelected ? 'selected' : ''} ${isReleased ? 'released' : ''} ${isPlaceholder ? 'planner-placeholder' : ''} ${isSpoilerHidden ? 'planner-spoiler' : ''}"
-                 data-character="${charName}" data-version="${version}" data-date="${date}" ${isSpoilerHidden ? (window.__LUFEL_SPANISH_PAGE__ ? 'aria-label="Contenido adelantado oculto"' : 'aria-label="Spoiler hidden"') : ''}>
-                ${avatarHtml}
+                 data-character="${charName}" data-version="${version}" data-date="${date}" data-banner-id="${release?.bannerId || ''}" ${isSpoilerHidden ? (window.__LUFEL_SPANISH_PAGE__ ? 'aria-label="Contenido adelantado oculto"' : 'aria-label="Spoiler hidden"') : ''}>
+                ${movement ? `<div class="planner-order-portrait">${avatarHtml}</div>` : avatarHtml}
                 <div class="char-info">
                     <div class="char-name">${displayName}</div>
                     ${placeholderNoteHtml}
@@ -1753,6 +1688,7 @@ class PullSimulator {
                     <div class="char-days ${isReleased ? 'released' : ''}">${daysText}</div>
                 </div>
                 ${incomeHtml}
+                ${first && movement ? this.renderTimelineOrderButtons(release, movement) : ''}
             </div>
         `;
     }
@@ -1813,16 +1749,26 @@ class PullSimulator {
     }
 
 
-    toggleTarget(charName, version, date) {
-        const index = this.targets.findIndex(t => t.name === charName && t.date === date);
+    matchesGoal(target, charName, version, date, bannerId) {
+        if (target.name !== charName) return false;
+        if (target.bannerId && bannerId) return target.bannerId === bannerId;
+        return target.date === date && (target.version == null || String(target.version) === String(version));
+    }
+
+    toggleTarget(charName, version, date, bannerId) {
+        const index = this.targets.findIndex(target => this.matchesGoal(target, charName, version, date, bannerId));
 
         if (index >= 0) {
             this.targets.splice(index, 1);
         } else {
             const release = (Array.isArray(this.scheduleReleases) ? this.scheduleReleases : [])
-                .find(item => item?.date === date && String(item.version) === String(version) && Array.isArray(item.characters) && item.characters.includes(charName));
+                .find(item => item.characters.includes(charName) && (bannerId
+                    ? item.bannerId === bannerId
+                    : item.date === date && String(item.version) === String(version)));
             const isPlaceholder = this.isPlannerPlaceholderCharacter(charName, release);
             this.targets.push({
+                bannerId: release?.bannerId,
+                characterKey: window.characterData?.[charName]?.codename,
                 name: charName,
                 date: date,
                 version: version,
@@ -1846,9 +1792,8 @@ class PullSimulator {
 
     updateTimelineSelection() {
         document.querySelectorAll('.char-card').forEach(card => {
-            const charName = card.dataset.character;
-            const date = card.dataset.date;
-            const isSelected = this.targets.some(t => t.name === charName && t.date === date);
+            const { character, version, date, bannerId } = card.dataset;
+            const isSelected = this.targets.some(target => this.matchesGoal(target, character, version, date, bannerId));
             card.classList.toggle('selected', isSelected);
         });
     }
@@ -1863,8 +1808,10 @@ class PullSimulator {
         this.extraIncomeRows = this.extraIncomeManager ? this.extraIncomeManager.getRows() : [];
 
         const targetCosts = this.calculateTargetCosts();
-        this.calculateRunningBalance();
-        this.renderPlanList(targetCosts);
+        const incomeEvents = this.targets.length ? this.collectPlannerIncomeEvents() : [];
+        this.calculateRunningBalance(incomeEvents);
+        this.renderPlanList(targetCosts, incomeEvents);
+        this.renderInactivePlannerGoals();
         this.renderChart();
     }
 

@@ -342,7 +342,7 @@
               "id": "tenshukaku_top",
               "name": "천수각 맨 위층",
               "name_en": "Upper Castle Keep",
-              "name_jp": "天守閣の最上層",
+              "name_jp": "天守閣の最上階",
               "file": [
                 "palace/미야자와 팰리스/세트장·천수각 맨 위층_0_data.json"
               ],
@@ -953,7 +953,7 @@
                 {
                   "id": "electric_tower_top",
                   "name": "전기 에너지탑 최상층",
-                  "name_en": "Upper Blockade Area",
+                  "name_en": "Upper Blockade Tower",
                   "name_jp": "封鎖エリア上層",
                   "file": [
                     "palace/아카시 팰리스/댐·전기 에너지탑 최상층_0_data.json"
@@ -971,7 +971,7 @@
                 {
                   "id": "electric_tower_lower",
                   "name": "전기 에너지탑 하층",
-                  "name_en": "Lower Blockade Area",
+                  "name_en": "Lower Blockade Tower",
                   "name_jp": "封鎖エリア下層",
                   "file": [
                     "palace/아카시 팰리스/댐·전기 에너지탑 하층_0_data.json"
@@ -989,7 +989,7 @@
                 {
                   "id": "electric_tower_high",
                   "name": "전기 에너지탑 상",
-                  "name_en": "Upper Blockade Tower",
+                  "name_en": "Upper Blockade Area",
                   "name_jp": "封鎖エリア上",
                   "file": [
                     "palace/아카시 팰리스/댐·급수탑 전기탑 1_0_data.json"
@@ -1007,7 +1007,7 @@
                 {
                   "id": "electric_tower_low",
                   "name": "전기 에너지탑 하",
-                  "name_en": "Lower Blockade Tower",
+                  "name_en": "Lower Blockade Area",
                   "name_jp": "封鎖エリア下",
                   "file": [
                     "palace/아카시 팰리스/댐·급수탑 전기탑 2_0_data.json"
@@ -1497,15 +1497,15 @@
         {
           "id": "library",
           "name": "히라노 아란 팰리스",
-          "name_en": "",
-          "name_jp": "",
+          "name_en": "Aran's Palace",
+          "name_jp": "アラン・パレス",
           "icon": "yishijie-icon-gongdian-yalan.png",
           "submaps": [
             {
               "id": "library_entrance",
               "name": "입구 로비",
-              "name_en": "",
-              "name_jp": "",
+              "name_en": "Entrance Hall",
+              "name_jp": "エントランスホール",
               "file": [
                 "palace/히라노 아란 팰리스/아란 도서관·입구 로비_0_data.json"
               ],
@@ -1520,8 +1520,8 @@
             {
               "id": "library_staircase_to_basement",
               "name": "지하로 통하는 계단",
-              "name_en": "",
-              "name_jp": "",
+              "name_en": "Underground Stairs",
+              "name_jp": "地下に続く階段",
               "file": [],
               "description": "",
               "description_en": "",
@@ -1530,8 +1530,8 @@
                 {
                   "id": "circle_staircase_1",
                   "name": "회전 계단 1",
-                  "name_en": "",
-                  "name_jp": "",
+                  "name_en": "Spiral Staircase 1",
+                  "name_jp": "螺旋階段１",
                   "file": [
                     "palace/히라노 아란 팰리스/아란 도서관·지하로 통하는 계단 1_0_data.json"
                   ],
@@ -1548,8 +1548,8 @@
                 {
                   "id": "circle_staircase_2",
                   "name": "회전 계단 2",
-                  "name_en": "",
-                  "name_jp": "",
+                  "name_en": "Spiral Staircase 2",
+                  "name_jp": "螺旋階段２",
                   "file": [
                     "palace/히라노 아란 팰리스/아란 도서관·지하로 통하는 계단 2_0_data.json"
                   ],
@@ -1566,8 +1566,8 @@
                 {
                   "id": "circle_staircase_3",
                   "name": "회전 계단 3",
-                  "name_en": "",
-                  "name_jp": "",
+                  "name_en": "Spiral Staircase 3",
+                  "name_jp": "螺旋階段３",
                   "file": [
                     "palace/히라노 아란 팰리스/아란 도서관·지하로 통하는 계단 3_0_data.json",
                     "palace/히라노 아란 팰리스/아란 도서관·지하로 통하는 계단 3_1_data.json"
@@ -1587,8 +1587,8 @@
             {
               "id": "library_children_section",
               "name": "어린이 구역",
-              "name_en": "",
-              "name_jp": "",
+              "name_en": "Children's Area",
+              "name_jp": "子どもエリア",
               "file": [
                 "palace/히라노 아란 팰리스/아란 도서관·B1 어린이 구역_0_data.json"
               ],
@@ -1603,8 +1603,8 @@
             {
               "id": "library_large_section",
               "name": "대형 서고",
-              "name_en": "",
-              "name_jp": "",
+              "name_en": "Book Repository",
+              "name_jp": "大書庫",
               "file": [
                 "palace/히라노 아란 팰리스/아란 도서관·B2 대형 서고_0_data.json",
                 "palace/히라노 아란 팰리스/아란 도서관·B2 대형 서고_1_data.json",
@@ -1621,8 +1621,8 @@
             {
               "id": "library_dark_section",
               "name": "어두운 골목",
-              "name_en": "",
-              "name_jp": "",
+              "name_en": "Back Alley",
+              "name_jp": "裏路地",
               "file": [
                 "palace/히라노 아란 팰리스/아란 도서관·B3 어두운 골목_0_data.json"
               ],
@@ -1637,8 +1637,8 @@
             {
               "id": "library_forbidden_section",
               "name": "금서고",
-              "name_en": "",
-              "name_jp": "",
+              "name_en": "Banned Section",
+              "name_jp": "禁書庫",
               "file": [
                 "palace/히라노 아란 팰리스/아란 도서관·B4 금서고_0_data.json"
               ],
@@ -2407,8 +2407,8 @@
         {
           "id": "lost_mercy",
           "name": "자비를 잃은 길",
-          "name_en": "",
-          "name_jp": "",
+          "name_en": "Path of Akzeriyyuth",
+          "name_jp": "慈悲奪われし路",
           "icon": "yinxiangkongjian-ditu-5.png",
           "submaps": [
             {

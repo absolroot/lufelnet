@@ -166,7 +166,7 @@ const penetrateData = {
       "target_en": "Self",
       "target_jp": "自分",
       "target_cn": "自身",
-      "skillIcon": "/assets/img/skill-element/축복주원.png",
+      "skillIcon": "/assets/img/skill-element/축복주원-루미나.png",
       "skillName": "어두운 하늘의 빛",
       "skillName_en": "Skill 3",
       "skillName_jp": "スキル3",

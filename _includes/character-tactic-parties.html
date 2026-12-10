@@ -1,0 +1,76 @@
+<div id="character-tactic-parties" data-language="{{ include.language | escape }}"
+    data-source="https://tactic-parties.lufel.net/v1/"
+    data-fallback-global="{{ site.baseurl }}/data/tactic-parties/global.json?h={{ site.data.asset_versions.files['/data/tactic-parties/global.json'] }}"
+    data-fallback-kr-cn-tw="{{ site.baseurl }}/data/tactic-parties/kr-cn-tw.json?h={{ site.data.asset_versions.files['/data/tactic-parties/kr-cn-tw.json'] }}"
+    data-fallback-kr-cn-tw-spoiler-free="{{ site.baseurl }}/data/tactic-parties/kr-cn-tw-spoiler-free.json?h={{ site.data.asset_versions.files['/data/tactic-parties/kr-cn-tw-spoiler-free.json'] }}"
+    data-sample="{{ include.labels.characterTacticSample | escape }}"
+    data-count="{{ include.labels.characterTacticCount | escape }}"
+    data-ritual="{{ include.labels.characterTacticRitual | escape }}"
+    data-loading="{{ include.labels.characterTacticLoading | escape }}"
+    data-empty="{{ include.labels.characterTacticEmpty | escape }}"
+    data-empty-ritual="{{ include.labels.characterTacticEmptyRitual | escape }}"
+    data-unavailable="{{ include.labels.characterTacticUnavailable | escape }}">
+    <section class="tactic-party-card" aria-labelledby="tactic-party-library-title" hidden>
+        <header class="tactic-party-header">
+            <h3 id="tactic-party-library-title" class="party-label">
+                <a class="tactic-party-title-link" data-tactic-library-link href="/{{ include.language | escape }}/tactic/library/">
+                    {{ include.labels.characterTacticTitle | escape }}
+                    <span class="tactic-party-chevron" aria-hidden="true"></span>
+                </a>
+            </h3>
+            <div class="tactic-party-filters">
+                <div class="tactic-party-groups" role="group" aria-label="{{ include.labels.characterTacticServerGroup | escape }}">
+                    <button type="button" data-tactic-group="kr-cn-tw" aria-pressed="false">KR / CN / TW</button>
+                    <button type="button" data-tactic-group="global" aria-pressed="false">GLB / JP / SEA</button>
+                </div>
+                <div class="tactic-party-rituals" role="group" aria-label="{{ include.labels.characterTacticRitualFilter | escape }}">
+                    <span class="tactic-party-ritual-label" aria-hidden="true">{{ include.labels.characterTacticRitualLabel | escape }}</span>
+                    <button type="button" data-tactic-ritual="all" aria-pressed="true">{{ include.labels.characterTacticAllRituals | escape }}</button>
+                    <button type="button" data-tactic-ritual="0" aria-pressed="false" aria-label="{{ include.labels.characterTacticRitualZero | escape }}">
+                        <span class="tactic-party-full-label">{{ include.labels.characterTacticRitualZero | escape }}</span>
+                        <span class="tactic-party-short-label" aria-hidden="true">0</span>
+                    </button>
+                    <button type="button" data-tactic-ritual="1+" aria-pressed="false" aria-label="{{ include.labels.characterTacticRitualOnePlus | escape }}">
+                        <span class="tactic-party-full-label">{{ include.labels.characterTacticRitualOnePlus | escape }}</span>
+                        <span class="tactic-party-short-label" aria-hidden="true">1+</span>
+                    </button>
+                    <button type="button" data-tactic-ritual="6" aria-pressed="false" aria-label="{{ include.labels.characterTacticRitualSix | escape }}">
+                        <span class="tactic-party-full-label">{{ include.labels.characterTacticRitualSix | escape }}</span>
+                        <span class="tactic-party-short-label" aria-hidden="true">6</span>
+                    </button>
+                </div>
+                <button type="button" class="tactic-party-reveal" data-tactic-party-reveal hidden>{{ include.labels.showSpoilers | escape }}</button>
+            </div>
+        </header>
+        <p class="tactic-party-status" data-tactic-party-status role="status" hidden></p>
+        <div data-tactic-party-results hidden>
+            <ul class="tactic-party-examples" role="list" aria-label="{{ include.labels.characterTacticExamples | escape }}"
+                data-tactic-party-examples hidden></ul>
+            <div class="tactic-party-frequency">
+                <div class="tactic-party-frequency-heading">
+                    <div class="tactic-party-frequency-title">
+                        <h4 id="tactic-party-frequency-title">{{ include.labels.characterTacticTeammates | escape }}</h4>
+                        <span class="tactic-party-sample" data-tactic-party-sample aria-live="polite"></span>
+                    </div>
+                    <div class="tactic-party-frequency-filter" data-tactic-frequency-filter role="group" aria-labelledby="tactic-party-frequency-title" hidden>
+                        <button type="button" data-tactic-frequency="all" aria-pressed="true">{{ include.labels.characterTacticAllRituals | escape }}</button>
+                        <button type="button" data-tactic-frequency="recent" aria-pressed="false">{{ include.labels.characterTacticRecentTactics | escape }}</button>
+                    </div>
+                </div>
+                <div data-tactic-party-teammates>
+                    <div data-tactic-party-row hidden>
+                        <ul class="tactic-party-teammates" role="list"></ul>
+                    </div>
+                    <div class="tactic-party-role" data-tactic-party-row="combat" hidden>
+                        <h5 class="tactic-party-role-label" id="tactic-party-combat">{{ include.labels.characterTacticCombat | escape }}</h5>
+                        <ul class="tactic-party-teammates" role="list" aria-labelledby="tactic-party-combat"></ul>
+                    </div>
+                    <div class="tactic-party-role" data-tactic-party-row="navigator" hidden>
+                        <h5 class="tactic-party-role-label" id="tactic-party-navigator">{{ include.labels.characterTacticNavigator | escape }}</h5>
+                        <ul class="tactic-party-teammates" role="list" aria-labelledby="tactic-party-navigator"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

@@ -2,7 +2,11 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const read = file => fs.readFileSync(file, 'utf8');
-const template = read('_includes/character-detail-body.html');
+const template = [
+  read('_includes/character-detail-body.html'),
+  read('_includes/tactics-body.html'),
+  read('_includes/character-tactic-parties.html').replaceAll('include.labels.', 'detail_labels.')
+].join('\n');
 const keys = [...new Set(Array.from(template.matchAll(/{{\s*detail_labels\.(\w+)\s*\|/g), match => match[1]))].sort();
 const languages = {};
 for (const lang of ['kr', 'en', 'jp', 'cn', 'es']) {
@@ -13,7 +17,15 @@ for (const lang of ['kr', 'en', 'jp', 'cn', 'es']) {
   const labels = window['I18N_PAGE_CHARACTER_' + lang.toUpperCase()];
   const common = window['I18N_COMMON_' + lang.toUpperCase()];
   languages[lang] = Object.fromEntries(keys.map(key => {
-    const value = key === 'revelations' ? common.nav.revelations : labels[key];
+    const ritualLevels = {
+      characterTacticRitualLabel: '',
+      characterTacticRitualZero: '0',
+      characterTacticRitualOnePlus: '1+',
+      characterTacticRitualSix: '6'
+    };
+    const value = Object.hasOwn(ritualLevels, key)
+      ? labels.characterTacticRitual?.replace('{count}', ritualLevels[key]).trim()
+      : key === 'revelations' ? common.nav.revelations : labels[key];
     if (typeof value !== 'string' || !value.trim()) throw new Error(`Missing initial character label ${lang}.${key}`);
     return [key, value];
   }));

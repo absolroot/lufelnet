@@ -458,6 +458,7 @@
                 <span id="loadingText">로딩 중...</span>
             </div>
         </div>
+        <p id="plannerOrderStatus" class="planner-order-status" role="status"></p>
     </section>
 
     <!-- Balance Chart Section -->
@@ -487,7 +488,7 @@
     <!-- Plan Section -->
     <section class="plan-section section-card-cut">
         <div class="section-header">
-            <h2 id="planTitle">뽑기 계획</h2>
+            <h2 id="planTitle" tabindex="-1">뽑기 계획</h2>
             <span class="plan-count" id="planCount">(0)</span>
         </div>
         <div class="plan-description" id="planDescription">
@@ -496,6 +497,7 @@
         <div class="plan-list" id="planList">
             <!-- Plan items will be rendered here -->
         </div>
+        <details class="planner-inactive-goals" id="plannerInactiveGoals" hidden></details>
     </section>
     </div>
 </div>
@@ -504,6 +506,7 @@
 <script type="module" src="{{ site.baseurl }}/i18n/service/i18n-service.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-service.js'] }}"></script>
 <script defer src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>
 <script src="{{ site.baseurl }}/apps/pull-calc/pull-calc.js?h={{ site.data.asset_versions.files['/apps/pull-calc/pull-calc.js'] }}"></script>
+<script src="{{ site.baseurl }}/apps/pull-calc/pull-calc-schedule.js?h={{ site.data.asset_versions.files['/apps/pull-calc/pull-calc-schedule.js'] }}"></script>
 <script src="{{ site.baseurl }}/apps/pull-calc/pull-calc-extra.js?h={{ site.data.asset_versions.files['/apps/pull-calc/pull-calc-extra.js'] }}"></script>
 <script src="{{ site.baseurl }}/apps/pull-calc/pull-calc-plan.js?h={{ site.data.asset_versions.files['/apps/pull-calc/pull-calc-plan.js'] }}"></script>
 <script src="{{ site.baseurl }}/apps/pull-calc/pull-calc-graph.js?h={{ site.data.asset_versions.files['/apps/pull-calc/pull-calc-graph.js'] }}" data-chart-src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>

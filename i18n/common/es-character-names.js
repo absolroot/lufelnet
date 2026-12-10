@@ -20,7 +20,7 @@
         ["모르가나·댄싱 스타", "모르가나·댄싱 스타", "Morgana·Starlight", "MONA·Starlight"],
         ["모토하", "아라이 모토하", "Motoha Arai", "CLOSER"],
         ["모토하·여름", "아라이 모토하·여름", "Motoha Tropical", "CLOSER-Tropical"],
-        ["모토하·청광", "아라이 모토하·청광", "Radiance Motoha", "CLOSER-Radiance"],
+        ["모토하·청광", "아라이 모토하·청광", "Shieldmaiden Motoha", "CLOSER-Radiance"],
         ["아란", "히라노 아란", "Aran Hirano", "ANRI"],
         ["아란·서리꽃", "히라노 아란·서리꽃", "Aran Hirano·Lumina", "ANRI·Lumina"],
         ["몽타뉴", "코토네 몽타뉴", "Kotone Montagne", "MONT"],

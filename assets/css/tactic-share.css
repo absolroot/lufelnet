@@ -967,7 +967,7 @@ small { color: #6c757d; display: block; margin-top: 0.5rem; }
     box-sizing: border-box;
     display: grid;
     width: 100%;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: minmax(max-content, 1fr) repeat(2, minmax(max-content, 1.7fr)) repeat(4, minmax(max-content, 1fr));
     gap: 0;
     border: 1px solid var(--library-line);
     background: #191919;
@@ -978,14 +978,41 @@ small { color: #6c757d; display: block; margin-top: 0.5rem; }
     min-width: 0;
     min-height: 44px;
     color: var(--library-muted);
-    padding: 2px 0;
+    padding: 2px 8px;
     border: 0;
     border-radius: 0;
     background: transparent;
+    white-space: nowrap;
 }
 
 .tactic-library-toolbar #regionButtons .tab-button + .tab-button {
     border-inline-start: 1px solid var(--library-line);
+}
+
+@media (max-width: 590px) {
+    .tactic-library-toolbar #regionButtons {
+        grid-template-columns: repeat(20, minmax(0, 1fr));
+    }
+
+    .tactic-library-toolbar #regionButtons .tab-button {
+        grid-column: span 5;
+    }
+
+    .tactic-library-toolbar #regionButtons .tab-button[data-region="ALL"] {
+        grid-column: span 4;
+    }
+
+    .tactic-library-toolbar #regionButtons .tab-button:is([data-region="kr-cn-tw"], [data-region="global"]) {
+        grid-column: span 8;
+    }
+
+    .tactic-library-toolbar #regionButtons .tab-button:nth-child(n+4) {
+        border-top: 1px solid var(--library-line);
+    }
+
+    .tactic-library-toolbar #regionButtons .tab-button[data-region="KR"] {
+        border-inline-start: 0;
+    }
 }
 
 .tactic-library-toolbar #regionButtons .tab-button.active {
@@ -1190,5 +1217,26 @@ small { color: #6c757d; display: block; margin-top: 0.5rem; }
 }
 
 @media (min-width: 1280px) {
-    .tactic-library-toolbar { grid-template-columns: minmax(0, 1fr) minmax(220px, .85fr); }
+    .tactic-library-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+}
+
+.tactic-linked-ritual:not([hidden]) {
+    align-items: center;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 0;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-size: .8125rem;
+    gap: 8px;
+    margin-bottom: 10px;
+    min-height: 34px;
+    padding: 4px 9px;
+}
+
+.tactic-linked-ritual:is(:hover, :focus-visible) span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }

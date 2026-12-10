@@ -7,15 +7,15 @@
     },
     "skill2": {
       "name": "Sol que nunca se pone",
-      "description": "Otorga a todos los aliados un escudo de 1561/1721/1657/1817 y 1 punto de Derribo. Provoca a todos los enemigos y reduce el daño recibido por Motoha un 39.0%/43.0%/41.4%/45.4% hasta el comienzo de su siguiente turno. Entonces activa automáticamente el daño de Estocada del trueno. Por cada vez que Motoha reciba daño de habilidad durante el efecto, aumenta el daño de habilidad de ese ataque un 5%. Obtiene Sombra."
+      "description": "Otorga a todos los aliados un escudo de 1873/2065/1989/2181 y 1 punto de Derribo. Provoca a todos los enemigos y reduce el daño recibido por Motoha un 46.8%/51.6%/49.7%/54.5% hasta el comienzo de su siguiente turno. Entonces activa automáticamente el daño de Estocada del trueno. Por cada vez que Motoha reciba daño de habilidad durante el efecto, aumenta el daño de habilidad de ese ataque un 5%. Obtiene Sombra."
     },
     "skill3": {
       "name": "Rayo del cielo",
-      "description": "Entra inmediatamente en Doncella resuelta durante 2 turnos. Inflige daño Eléctrico equivalente al 162.9%/179.6%/172.9%/189.6% del Ataque a dos objetivos, que pueden ser el mismo enemigo. Contra objetivos con Descarga fulgurante inflige el 120% del daño de habilidad habitual. Doncella resuelta aumenta el multiplicador de habilidad del HIGHLIGHT un 55,8%."
+      "description": "Entra inmediatamente en Doncella resuelta durante 2 turnos. Inflige daño Eléctrico equivalente al 162.9%/179.6%/172.9%/189.6% del Ataque a dos objetivos, que pueden ser el mismo enemigo. Contra objetivos con Descarga fulgurante inflige el 120% del daño de habilidad habitual. Doncella resuelta aumenta el multiplicador de habilidad del HIGHLIGHT un 55.8%/61.5%/59.3%/65.0%."
     },
     "skill_highlight": {
       "name": "Resplandor del crepúsculo",
-      "description": "Requiere al menos 3 acumulaciones entre Luz y Sombra. Elige dos enemigos, que pueden ser el mismo, para lanzar Lanza de luz y Lanza de sombra. La lanza de Luz inflige daño Eléctrico equivalente al 223.3%/246.2%/237.0%/259.9% del Ataque. La de Sombra inflige daño fijo igual al 100% del daño de la primera, ignora afinidades y quita 1 punto de Derribo. Contra dos enemigos distintos infligen el 115% del daño de habilidad normal. Contra el mismo enemigo, aumenta el daño crítico de la habilidad un 30%. Consume 3 acumulaciones, primero las de Luz. Cada Luz aumenta el Ataque de la primera lanza un 29.3%/32.3%/31.1%/34.1% y cada Sombra otorga a todos los aliados un escudo de 488/538/518/568 durante 2 turnos."
+      "description": "Requiere al menos 3 acumulaciones entre Luz y Sombra. Elige dos enemigos, que pueden ser el mismo, para lanzar Lanza de luz y Lanza de sombra. La lanza de Luz inflige daño Eléctrico equivalente al 223.3%/246.2%/237.0%/259.9% del Ataque. La de Sombra inflige daño fijo igual al 100% del daño de la primera, ignora afinidades y quita 1 punto de Derribo. Contra dos enemigos distintos infligen el 115% del daño de habilidad normal. Contra el mismo enemigo, aumenta el daño crítico de la habilidad un 30%. Consume 3 acumulaciones, primero las de Luz. Cada Luz aumenta el Ataque de la primera lanza un 29.3%/32.3%/31.1%/34.1% y cada Sombra otorga a todos los aliados un escudo de 585/645/621/681 durante 2 turnos."
     },
     "passive1": {
       "name": "Baño de oro",
@@ -30,14 +30,14 @@
     "weapon4-1": {
       "name": "Soberano del sol",
       "nameSource": "LufelNet",
-      "nameOriginal": "Ruler of Sun",
+      "nameOriginal": "Dusken Storm",
       "skill_name": "Brillo del mediodía",
       "description": "Aumenta el Ataque un 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. Gastar Luz aumenta el Ataque un 7.3%/9.6%/9.6%/11.9%/11.9%/14.2%/14.2% y gastar Sombra aumenta la Defensa un 7.3%/9.6%/9.6%/11.9%/11.9%/14.2%/14.2%. Ambas mejoras son permanentes y cada una se acumula hasta 3 veces."
     },
     "weapon5-1": {
       "name": "Vanguardia de la expedición",
       "nameSource": "LufelNet",
-      "nameOriginal": "Expedition's Edge",
+      "nameOriginal": "Sol's Radiance",
       "skill_name": "Resplandor del ocaso",
       "description": "Aumenta la probabilidad de crítico un 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%. Al activar un HIGHLIGHT, aumenta el daño crítico un 32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8%. Por cada acumulación de Luz o Sombra obtenida, aumenta permanentemente la amplificación de daño de HIGHLIGHT un 2.0%/2.6%/2.6%/3.2%/3.2%/3.8%/3.8%, hasta 6 veces."
     }

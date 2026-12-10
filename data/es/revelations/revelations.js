@@ -747,7 +747,7 @@
     "set4": "Aumenta el Ataque un 25 % durante 2 turnos. Al asestar un golpe crítico, se vuelve a aplicar el efecto.",
     "aliases": {
       "cn": "坚韧",
-      "en": "Tenacity",
+      "en": "Strength",
       "jp": "強靭"
     },
     "types": [

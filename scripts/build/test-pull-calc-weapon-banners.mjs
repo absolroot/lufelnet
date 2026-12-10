@@ -8,6 +8,7 @@ const context = vm.createContext({
     window: {}
 });
 vm.runInContext(fs.readFileSync(new URL('../../apps/pull-calc/pull-calc.js', import.meta.url), 'utf8'), context);
+vm.runInContext(fs.readFileSync(new URL('../../apps/pull-calc/pull-calc-schedule.js', import.meta.url), 'utf8'), context);
 const planner = vm.runInContext('Object.create(PullSimulator.prototype)', context);
 planner.charPityStats = { median: 110 };
 planner.weaponPityStats = { median: 70 };
@@ -106,7 +107,8 @@ await new Promise(resolve => setImmediate(resolve));
 assert.equal(chartBalances.at(-1), 5000);
 planner.targets[0].characterTarget = 'A2';
 context.window.characterData = { Revealed: { rarity: 5 } };
-planner.reconcilePlannerPlaceholderTargets([{ ...release, characters: ['Revealed'] }]);
+const revealed = { ...release, characters: ['Revealed'] };
+planner.resolvePlannerGoals([revealed], [revealed], planner.parseGameDate('2026-12-01'));
 assert.equal(JSON.parse(savedTargets)[0].name, 'Revealed');
 assert.equal(JSON.parse(savedTargets)[0].characterTarget, 'A2');
 

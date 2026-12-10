@@ -52,74 +52,92 @@ window.characterSkillsData["아란"] = {
 window.enCharacterSkillsData["아란"] = {
   "name": "Aran Hirano",
   "skill1": {
-    "name": "Forbidden Etching",
+    "name": "Cursed Grimoire",
     "element": "주원",
     "type": "단일피해",
-    "description": "Deal Curse damage to 1 foe equal to 153.7%/169.5%/160.0%/175.8% of Attack.\nIf the target has [Sin], inflict 2 [Bad Karma] stacks, then copy target's [Bad Karma] stacks to other foes with [Sin]. \nIf the target has [Bad Karma], increase this damage by 20%. \n[Bad Karma]: Decrease Defense by 3.9%/4.3%/4.1%/4.5% for 2 turns (based on Aran's ailment accuracy, up to 11.7%/12.9%/12.2%/13.4% bonus Defense Down at 161.0%/177.5%/167.6%/184.1% ailment accuracy). Stacks up to 4 times."
+    "description": "Deal Curse damage to 1 foe equal to 153.7%/169.5%/160.0%/175.8%.\nIf the target is in the Judgment state, inflict 2 Mortal Sin stacks, and also replicate all Mortal Sin stacks and inflict them on other foes in the Judgment state.\nWhen the target is in the Mortal Sin state, increase this attack's skill damage by 20%.\nMortal Sin: Decrease Defense by 3.9%/4.3%/4.1%/4.5%. Decrease Defense more based on Aran's ailment accuracy (counts up to 161.0%/177.5%/167.6%/184.1% of ailment accuracy, up to a maximum of 11.7%/12.9%/12.2%/13.4%). Lasts 2 turns. Stacks up to 4 times.",
+    "sp": 22,
+    "cool": 0
   },
   "skill2": {
-    "name": "Mirror of Vengeance",
+    "name": "Dark Mirror",
     "element": "버프",
     "type": "버프",
-    "description": "Change all allies' affinities to Repel and increase Repel ratio from 20% to 100% for 2 turns (based on Aran's ailment accuracy, up to 97.6%/107.6%/101.6%/111.6% bonus Repel ratio at 161.0%/177.5%/167.6%/184.1% ailment accuracy). Lose this effect at the start of Aran's next turn or after repelling 1 skill damage. \nWhen repelling damage, if foes have [Sin], inflict 2 [Bad Karma] stacks. This Repel effect does not nullify certain debuff effects from certain damage."
+    "description": "Change all allies' affinities to Repel, and increase ratio of Repel damage from 20% to 100%. Also, increase Repel damage ratio more based on Aran's ailment accuracy (counts up to 161.0%/177.5%/167.6%/184.1% of ailment accuracy, up to a maximum of 97.6%/107.6%/101.6%/111.6%). Lasts for 2 turns.\nThis effect is lost on Aran's next action, or after skill damage is repelled once.\nWhen damage is repelled, if the target is in the Judgment state, inflict 2 Mortal Sin stacks.\nThis repel effect cannot repel certain special damage. Also, it cannot negate some debuffs inflicted by damage taken.",
+    "sp": 24,
+    "cool": 2
   },
   "skill3": {
-    "name": "Eye of Condemnation",
+    "name": "Eye of Judgment",
     "element": "디버프",
     "type": "디버프",
-    "description": "Select 2 foes and inflict [Sin] on them (can select the same target). \nReactivate: Change [Sin]'s targets.\nAfter using this skill, Aran can use other skills.\nIncrease [Sin]'s Transfer Effect Amplification by 19.5%/21.5%/20.3%/22.3% (based on Aran's ailment accuracy, up to 78.1%/86.1%/81.3%/89.3% bonus Transfer Effect Amplification at 161.0%/177.5%/167.6%/184.1% ailment accuracy)."
+    "description": "Select 2 foes (can be the same foe), and inflict Judgment on both of them.\nWhen reactivated: You can reselect the target of Judgment.\nThis skill does not cost an action, but it can only be used once per turn (this skill is not treated as a normal skill).\nIncrease Judgment's damage replication effect by 19.5%/21.5%/20.3%/22.3%. Increase damage replication effect more based on Aran's ailment accuracy (up to 161.0%/177.5%/167.6%/184.1% of ailment accuracy, up to 78.1%/86.1%/81.3%/89.3%).",
+    "sp": 0,
+    "cool": 0
   },
   "skill_highlight": {
     "element": "주원",
     "type": "단일피해",
-    "description": "Deal Curse damage to 1 foe equal to 361.8%/398.9%/376.6%/413.7% of Attack.\nIf foes have [Sin], increase their HIGHLIGHT damage taken by 14.6%/16.1%/15.2%/16.7%. Lasts for 3 turns. Copy this effect to other foes with [Sin]."
+    "description": "Deal 361.8%/398.9%/376.6%/413.7% Curse damage to 1 foe. When the foe is in the Judgment state, increase Highlight damage taken by 14.6%/16.1%/15.2%/16.7%, and replicate this effect on other foes in the Judgment state. Lasts for 3 turns.",
+    "cool": 4
   },
   "passive1": {
-    "name": "Reverse Blade",
+    "name": "Avenger of Tragedy",
     "element": "패시브",
-    "description": "When Aran is on the field, increase all allies' damage dealt to foes with [Sin] by 24.0%."
+    "description": "When Aran is on the field, increase party's damage dealt to foes in the Judgment state by 24.0%.",
+    "cool": 0
   },
   "passive2": {
-    "name": "Ritual Fire",
+    "name": "Spiral of Retribution",
     "element": "패시브",
-    "description": "When Aran is on the field, for each foe with [Sin], increase all allies' ATK by 18.0%."
+    "description": "When Aran is on the field, for each foe in the Judgment state, increase party's Attack by 18.0%.",
+    "cool": 0
   }
 };
 
 window.jpCharacterSkillsData["아란"] = {
-  "name": "平野亜蘭",
+  "name": "平野 亜蘭",
   "skill1": {
-    "name": "禁典の蝕痕",
+    "name": "禁書の呪い",
     "element": "주원",
     "type": "단일피해",
-    "description": "敵単体に攻撃力153.7%/169.5%/160.0%/175.8%の呪怨属性ダメージを与える。対象が『罪』状態の場合、『罪業』を2つ付与し、対象の『罪業』スタック数を『罪』状態の他の敵にコピーする。対象に『罪業』がある場合、今回のダメージが20%上昇する。\n『罪業』：防御力が3.9%/4.3%/4.1%/4.5%低下（自身の状態異常命中の161.0%/177.5%/167.6%/184.1%分、最大11.7%/12.9%/12.2%/13.4%まで追加低下）し、2ターン持続する（最大4スタック）。"
+    "description": "敵単体に153.7%/169.5%/160.0%/175.8%の呪怨属性ダメージを与える。\n対象が『断罪』状態ならば、『報復』を２つ付与し、さらに累積している『報復』を複製して、他の『断罪』状態の敵に付与する。\n対象が『報復』状態の時、この攻撃のスキルダメージが２０%上昇する。\n『報復』：2ターンの間、防御力が3.9%/4.3%/4.1%/4.5%低下する。追加で防御力が亜蘭の状態異常命中に応じて低下する（最大で状態異常命中161.0%/177.5%/167.6%/184.1%分まで参照し、最大11.7%/12.9%/12.2%/13.4%まで）。最大４つまで累積できる。",
+    "sp": 22,
+    "cool": 0
   },
   "skill2": {
     "name": "復讐の冥鏡",
     "element": "버프",
     "type": "버프",
-    "description": "2ターンの間、味方全体の全耐性を「反射」に変更し、反射ダメージ倍率を20%から100%（自身の状態異常命中の161.0%/177.5%/167.6%/184.1%分、最大97.6%/107.6%/101.6%/111.6%まで追加上昇）に引き上げる。平野亜蘭の次の行動後、またはスキルダメージを1回反射した後に消失する。反射時に攻撃者が『罪』状態であれば、『罪業』を2つ付与する。一部のスキルに付随する弱体効果は無効化できない."
+    "description": "２ターンの間、味方全体のすべての属性相性が反射に変化し、反射ダメージ割合が２０%から１００%になる。さらに亜蘭の状態異常命中に応じて反射ダメージ割合が上昇する（最大で状態異常命中161.0%/177.5%/167.6%/184.1%分まで参照し、最大97.6%/107.6%/101.6%/111.6%まで）。\nスキルダメージを１回反射するか、亜蘭が次に行動すると、このスキル効果は消失する。\nダメージを反射した時、対象が『断罪』状態ならば、『報復』を２つ付与する。\nこの反射効果は一部の特殊なダメージを反射することはできない。また、一部のダメージに付随する弱体効果を無効化することはできない。",
+    "sp": 24,
+    "cool": 2
   },
   "skill3": {
     "name": "断罪の瞳",
     "element": "디버프",
     "type": "디버프",
-    "description": "敵2体を選択し、それぞれに『罪』を付与する（同一目標を重複選択可能）。再発動時、対象を再選択する。このスキルはターンを消費しないが、1ターンに1回のみ発動可能。\n『罪』の伝導効果が19.5%/21.5%/20.3%/22.3%増幅（自身の状態異常命中の161.0%/177.5%/167.6%/184.1%分、最大78.1%/86.1%/81.3%/89.3%まで追加増幅）される."
+    "description": "敵２体（同じ敵を選択可能）を選択し、それぞれに『断罪』を付与する。\n再発動時：『断罪』の対象を再選択する。\nこのスキルは行動を消費しないが、ターン中に一度しか使用できない（このスキルは通常のスキルとして扱わない）。\n『断罪』のダメージ複製効果が19.5%/21.5%/20.3%/22.3%上昇する。追加でダメージ複製効果が自身の状態異常命中に応じて上昇する（最大で状態異常命中161.0%/177.5%/167.6%/184.1%分まで、最大78.1%/86.1%/81.3%/89.3%まで）。",
+    "sp": 0,
+    "cool": 0
   },
   "skill_highlight": {
     "element": "주원",
     "type": "단일피해",
-    "description": "敵単体に攻撃力361.8%/398.9%/376.6%/413.7%の呪怨属性ダメージを与える。対象が『罪』状態の場合、3ターンの間、対象の被HIGHLIGHTダメージを14.6%/16.1%/15.2%/16.7%上昇させ、その効果を『罪』状態の他の敵にコピーする."
+    "description": "敵単体に361.8%/398.9%/376.6%/413.7%の呪怨属性ダメージを与える。敵が『断罪』状態の時、３ターンの間、受けるハイライトダメージが14.6%/16.1%/15.2%/16.7%上昇し、この効果を他の『断罪』状態の敵にも複製する。",
+    "cool": 4
   },
   "passive1": {
-    "name": "逆刃",
+    "name": "悲壮なる復讐者",
     "element": "패시브",
-    "description": "平野亜蘭が戦場にいる時、味方全体が『罪』状態の敵に与えるダメージが 24.0%上昇する。"
+    "description": "亜蘭が場にいる時、味方全体の『断罪』状態の敵への与ダメージが24.0%上昇する。",
+    "cool": 0
   },
   "passive2": {
-    "name": "祭炎",
+    "name": "渦巻く復讐心",
     "element": "패시브",
-    "description": "平野亜蘭が戦場にいる時、戦場に『罪』状態の敵が1体存在するごとに、味方全体の攻撃力が18.0%上昇する。"
+    "description": "亜蘭が場にいる時、『断罪』状態の敵が１体存在するごとに、味方全体の攻撃力が18.0%上昇する。",
+    "cool": 0
   }
 };
 

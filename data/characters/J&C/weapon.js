@@ -25,7 +25,7 @@ window.WeaponData["J&C"] = {
 
 window.enCharacterWeaponData["J&C"] = {
   "weapon5-1": {
-    "name": "Warden's Judgement",
+    "name": "Warden's Judgment",
     "health": 2378.39,
     "attack": 660.68,
     "defense": 440.46,

@@ -4313,7 +4313,9 @@
                                     },
                                     "cost": "SP 19"
                                 }
-                            ]
+                            ],
+                            "name_jp": "トール",
+                            "name_en": "Thor"
                         }
                     ],
                     [
@@ -4392,7 +4394,9 @@
                                     },
                                     "cost": "SP 20"
                                 }
-                            ]
+                            ],
+                            "name_jp": "ナーガ",
+                            "name_en": "Naga"
                         }
                     ],
                     [
@@ -4471,14 +4475,20 @@
                                     },
                                     "cost": "SP 20"
                                 }
-                            ]
+                            ],
+                            "name_jp": "ナーガ",
+                            "name_en": "Naga"
                         }
                     ]
                 ],
                 "tutorial": {
                     "sn": 849711,
                     "title": "토르 능력 소개",
-                    "content": "토르는 스킬 시전 후 메인 목표에게 2턴 동안 지속되는 ‘감전’ 효과를 1중첩 부여한다. 아군이 전격 대미지를 줄 때, 토르는 ‘감전’ 효과가 있는 유닛에게 전격 대미지를 1회 준다."
+                    "content": "토르는 스킬 시전 후 메인 목표에게 2턴 동안 지속되는 ‘감전’ 효과를 1중첩 부여한다. 아군이 전격 대미지를 줄 때, 토르는 ‘감전’ 효과가 있는 유닛에게 전격 대미지를 1회 준다.",
+                    "title_jp": "トールの能力紹介",
+                    "content_jp": "トールがスキルを使用した時、２ターンの間、選択した対象を『<color=#FF423F>追雷</color>』状態にします。シャドウが電撃属性ダメージを与えた時、トールは『追雷』状態の対象に電撃属性ダメージを１回与えます。",
+                    "title_en": "Thor's Skills",
+                    "content_en": "When Thor uses a skill, inflict <color=#FF423F>Rolling Thunder</color> on the main target for 2 turns. When a Shadow deals Electric damage, Thor deals 1 more hit of Electric damage to the target with Rolling Thunder."
                 }
             }
         },
@@ -4568,14 +4578,20 @@
                                     },
                                     "cost": "SP 21"
                                 }
-                            ]
+                            ],
+                            "name_jp": "ラクシュミ",
+                            "name_en": "Lakshmi"
                         }
                     ]
                 ],
                 "tutorial": {
                     "sn": 849011,
                     "title": "락슈미 능력 소개",
-                    "content": "1. 락슈미는 자신을 위해 ‘환상적인 춤’을 추가합니다. 대미지를 받을 시 ‘환상적인 춤’을 1중첩 소모하여 자신이 90%의 최종 대미지 감면을 획득합니다. 전투 시작 시 락슈미가 ‘환상적인 춤’을 6중첩 획득합니다.\n2. 턴 시작 시마다 락슈미는 자신의 디버프를 최대 5개 제거하며, ‘환상적인 춤’을 해당 수량만큼 획득합니다."
+                    "content": "1. 락슈미는 자신을 위해 ‘환상적인 춤’을 추가합니다. 대미지를 받을 시 ‘환상적인 춤’을 1중첩 소모하여 자신이 90%의 최종 대미지 감면을 획득합니다. 전투 시작 시 락슈미가 ‘환상적인 춤’을 6중첩 획득합니다.\n2. 턴 시작 시마다 락슈미는 자신의 디버프를 최대 5개 제거하며, ‘환상적인 춤’을 해당 수량만큼 획득합니다.",
+                    "title_jp": "ラクシュミの能力紹介",
+                    "content_jp": "１．戦闘開始時、ラクシュミは『<color=#FF423F>蓮華の舞衣</color>』を６つ獲得します。\n『蓮華の舞衣』：ダメージを受ける時に１つ消費し、その最終ダメージを９０%低下させます。\n２．毎ターン開始時、ラクシュミは自身の弱体効果を最大３つ解除し、解除した数に応じて『蓮華の舞衣』を獲得します。",
+                    "title_en": "Lakshmi's Skills",
+                    "content_en": "1. At the start of battle, Lakshmi gains 6 Lotus Raiment stacks.\nLotus Raiment: Spend 1 stack when taking damage, and decrease that final damage taken by 90%.\n2. At the start of each turn, Lakshmi removes up to 3 debuffs from itself, and gains Lotus Raiment stacks based on the number removed."
                 }
             }
         },
@@ -4670,14 +4686,20 @@
                                     },
                                     "cost": "SP 21"
                                 }
-                            ]
+                            ],
+                            "name_jp": "ラクシュミ",
+                            "name_en": "Lakshmi"
                         }
                     ]
                 ],
                 "tutorial": {
                     "sn": 849021,
                     "title": "락슈미 능력 소개",
-                    "content": "1. 락슈미는 자신을 위해 ‘환상적인 춤’을 추가합니다. 대미지를 받을 시 ‘환상적인 춤’을 1중첩 소모하여 자신이 90%의 최종 대미지 감면을 획득합니다. 전투 시작 시 락슈미가 ‘환상적인 춤’을 6중첩 획득합니다.\n2. 턴마다 전체 아군 괴도에게 랜덤 ‘춤추기’ 효과를 1종 추가하며, 아군 괴도가 춤추기에 해당하는 동작을 완료한 후 락슈미에게 ‘환상적인 춤’이 3중첩 추가됩니다.\n춤추기 1: HIGHLIGHT/테우르기아 스킬 시전\n춤추기 2: 버프 스킬 시전\n춤추기 3: 디버프 스킬 시전"
+                    "content": "1. 락슈미는 자신을 위해 ‘환상적인 춤’을 추가합니다. 대미지를 받을 시 ‘환상적인 춤’을 1중첩 소모하여 자신이 90%의 최종 대미지 감면을 획득합니다. 전투 시작 시 락슈미가 ‘환상적인 춤’을 6중첩 획득합니다.\n2. 턴마다 전체 아군 괴도에게 랜덤 ‘춤추기’ 효과를 1종 추가하며, 아군 괴도가 춤추기에 해당하는 동작을 완료한 후 락슈미에게 ‘환상적인 춤’이 3중첩 추가됩니다.\n춤추기 1: HIGHLIGHT/테우르기아 스킬 시전\n춤추기 2: 버프 스킬 시전\n춤추기 3: 디버프 스킬 시전",
+                    "title_jp": "ラクシュミの能力紹介",
+                    "content_jp": "１．戦闘開始時、ラクシュミは『<color=#FF423F>蓮華の舞衣</color>』を６つ獲得します。\n『蓮華の舞衣』：ダメージを受ける時に１つ消費し、その最終ダメージを９０%低下させます。\n２．毎ターン、怪盗全体にランダムな『<color=#FF423F>誘舞</color>』を１つ付与します。それぞれの怪盗が『誘舞』で指定された以下の行動をした後、ラクシュミに『蓮華の舞衣』を３つ付与します。\n「ハイライト／テウルギアを発動」\n「強化効果を持つ補助スキルを使用」\n「弱体効果を持つスキルを使用」",
+                    "title_en": "Lakshmi's Skills",
+                    "content_en": "1. At the start of battle, Lakshmi gains 6 <color=#FF423F>Lotus Raiment</color> stacks.\nLotus Raiment: Spend 1 stack when taking damage, and decrease that final damage taken by 90%.\n2. At the start of each turn, each Phantom Thief is inflicted with 1 random <color=#FF423F>Enticing Dance</color>. After a target takes one of the following actions specified by Enticing Dance, Lakshmi gains 3 Lotus Raiment stacks.\nActivate a Highlight or Theurgy\nUse a utility skill that provides a buff\nUse a skill that inflicts a debuff"
                 }
             }
         },
@@ -4772,14 +4794,20 @@
                                     },
                                     "cost": "SP 21"
                                 }
-                            ]
+                            ],
+                            "name_jp": "ラクシュミ",
+                            "name_en": "Lakshmi"
                         }
                     ]
                 ],
                 "tutorial": {
                     "sn": 849031,
                     "title": "락슈미 능력 소개",
-                    "content": "1. 락슈미는 자신을 위해 ‘환상적인 춤’을 추가합니다. 대미지를 받을 시 ‘환상적인 춤’을 1중첩 소모하여 자신이 90%의 최종 대미지 감면을 획득합니다. 전투 시작 시 락슈미가 ‘환상적인 춤’을 6중첩 획득합니다.\n2. 2턴마다 아군 중 공격력이 가장 높은 괴도 1명을 2턴 동안 ‘춤추기’ 상태에 빠뜨립니다(선택되었던 캐릭터는 중복 선택되지 않음). ‘춤추기’ 상태의 괴도 대미지가 대폭 감소합니다. ‘춤추기’ 상태에서 HIGHLIGHT/테우르기아, 페르소나 스킬, 일반 공격 시전 시, 춤추기 상태를 해제하고 자신의 공격력을 대폭 강화합니다."
+                    "content": "1. 락슈미는 자신을 위해 ‘환상적인 춤’을 추가합니다. 대미지를 받을 시 ‘환상적인 춤’을 1중첩 소모하여 자신이 90%의 최종 대미지 감면을 획득합니다. 전투 시작 시 락슈미가 ‘환상적인 춤’을 6중첩 획득합니다.\n2. 2턴마다 아군 중 공격력이 가장 높은 괴도 1명을 2턴 동안 ‘춤추기’ 상태에 빠뜨립니다(선택되었던 캐릭터는 중복 선택되지 않음). ‘춤추기’ 상태의 괴도 대미지가 대폭 감소합니다. ‘춤추기’ 상태에서 HIGHLIGHT/테우르기아, 페르소나 스킬, 일반 공격 시전 시, 춤추기 상태를 해제하고 자신의 공격력을 대폭 강화합니다.",
+                    "title_jp": "ラクシュミの能力紹介",
+                    "content_jp": "１．戦闘開始時、ラクシュミは『<color=#FF423F>蓮華の舞衣</color>』を６つ獲得します。\n『蓮華の舞衣』：ダメージを受ける時に１つ消費し、その最終ダメージを９０%低下させます。\n２．２ターンごとに、攻撃力が最も高い怪盗１体を『<color=#FF423F>封舞</color>』状態にします。この効果は２ターン持続し、一度対象になった怪盗は選択されません。\n『封舞』：与ダメージが大幅に低下します。近接攻撃／スキル／ハイライト／テウルギアを使用した後、この状態が解除され、さらに自身の攻撃力が大幅に上昇します。",
+                    "title_en": "Lakshmi's Skills",
+                    "content_en": "1. At the start of battle, Lakshmi gains 6 <color=#FF423F>Lotus Raiment</color> stacks.\nLotus Raiment: Spend 1 stack when taking damage, and decrease that final damage taken by 90%.\n2. Every 2 turns, inflict the Phantom Thief with the highest Attack with <color=#FF423F>Sealing Dance</color>. This effect lasts for 2 turns, and after a Phantom Thief is targeted, they cannot be targeted again.\nSealing Dance: Greatly decrease damage dealt. After using a melee attack, skill, Highlight, or Theurgy, this effect is removed, and the target's Attack is greatly increased."
                 }
             }
         },
@@ -4880,7 +4908,9 @@
                                     },
                                     "cost": "SP 22"
                                 }
-                            ]
+                            ],
+                            "name_jp": "オオクニヌシ",
+                            "name_en": "Okuninushi"
                         }
                     ],
                     [
@@ -4965,7 +4995,9 @@
                                     },
                                     "cost": "SP skillLv*-1+28"
                                 }
-                            ]
+                            ],
+                            "name_jp": "バロン",
+                            "name_en": "Barong"
                         }
                     ],
                     [
@@ -5050,7 +5082,9 @@
                                     },
                                     "cost": "SP skillLv*-1+28"
                                 }
-                            ]
+                            ],
+                            "name_jp": "バロン",
+                            "name_en": "Barong"
                         }
                     ]
                 ],
@@ -5165,7 +5199,9 @@
                                     },
                                     "cost": "SP 22"
                                 }
-                            ]
+                            ],
+                            "name_jp": "ヴァスキ",
+                            "name_en": "Vasuki"
                         }
                     ],
                     [
@@ -5250,7 +5286,9 @@
                                     },
                                     "cost": "SP skillLv*-1+28"
                                 }
-                            ]
+                            ],
+                            "name_jp": "バロン",
+                            "name_en": "Barong"
                         }
                     ],
                     [
@@ -5335,7 +5373,9 @@
                                     },
                                     "cost": "SP skillLv*-1+28"
                                 }
-                            ]
+                            ],
+                            "name_jp": "バロン",
+                            "name_en": "Barong"
                         }
                     ]
                 ],

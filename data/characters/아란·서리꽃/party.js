@@ -6,7 +6,7 @@ window.recommendParty["아란·서리꽃"] = {
     "persona": [
         {
             "type": "CRITICAL",
-            "list": ["가브리엘", "라파엘", "디오니소스"]
+            "list": ["가브리엘", "라파엘", "디오니소스", "바알"]
         }
     ],
     "party": [

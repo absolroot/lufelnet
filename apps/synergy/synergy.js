@@ -922,7 +922,6 @@
         } else {
             selectedCharacter = null;
             setSynergyDetailContent(`<div class="detail-placeholder">${getI18nText('noResults')}</div>`);
-            syncSynergyEventsAd(false);
         }
     }
 
@@ -933,41 +932,41 @@
     }
 
     const SYNERGY_EVENTS_AD_ID = 'synergy-events-banner';
-    const SYNERGY_EVENTS_AD_MARKER = '<!-- synergy-events-ad -->';
+    const SYNERGY_EVENTS_AD_SLOT = '<div class="synergy-events-ad-slot"></div>';
 
-    function setSynergyDetailContent(beforeHtml, afterHtml = '') {
-        const beforeContainer = document.getElementById('characterDetailBeforeAd');
-        const afterContainer = document.getElementById('characterDetailAfterAd');
-        if (!beforeContainer || !afterContainer) return false;
-
-        beforeContainer.innerHTML = beforeHtml;
-        afterContainer.innerHTML = afterHtml;
-        return true;
+    function moveSynergyEventsAd(adContainer, parent) {
+        if (adContainer.parentElement === parent) return;
+        // Preserve the loaded ad iframe when the browser supports state-preserving moves.
+        if (adContainer.isConnected && typeof parent.moveBefore === 'function') {
+            parent.moveBefore(adContainer, null);
+        } else {
+            parent.appendChild(adContainer);
+        }
     }
 
-    function syncSynergyEventsAd(shouldShow) {
+    function setSynergyDetailContent(html) {
+        const content = document.getElementById('characterDetailContent');
         const mount = document.getElementById('synergy-detail-ad-mount');
-        if (!mount) return;
-
-        if (!shouldShow) {
-            mount.hidden = true;
-            return;
-        }
+        if (!content || !mount) return;
 
         let adContainer = document.getElementById(SYNERGY_EVENTS_AD_ID)?.closest('.nitro-ad-container--synergy-events');
+        if (adContainer) {
+            moveSynergyEventsAd(adContainer, mount);
+        }
+
+        content.innerHTML = html;
+        const adSlot = content.querySelector('.synergy-events-ad-slot');
+        if (!adSlot) return;
+
         if (!adContainer) {
             const template = document.getElementById('synergy-detail-ad-template');
             const templateAdContainer = template?.content?.firstElementChild;
             if (!templateAdContainer) return;
             adContainer = templateAdContainer.cloneNode(true);
-            mount.appendChild(adContainer);
         }
 
-        mount.hidden = false;
-
-        if (typeof window.LufelNitroAds?.initializePlacements === 'function') {
-            window.LufelNitroAds.initializePlacements();
-        }
+        moveSynergyEventsAd(adContainer, adSlot);
+        window.LufelNitroAds?.initializePlacements?.();
     }
 
     // 캐릭터 선택 (전역으로 노출)
@@ -1002,7 +1001,6 @@
         if (!detail) {
             const errorText = t('msgLoadError');
             setSynergyDetailContent(`<div style="padding: 40px; text-align: center; color: rgba(255,255,255,0.5);">${errorText}</div>`);
-            syncSynergyEventsAd(false);
             return;
         }
 
@@ -1513,6 +1511,11 @@
 
         // 2. 협력 이벤트 (Advance Dialog)
         if (data.advance_dialog && data.advance_dialog.length > 0) {
+            const showEventsAd = data.visit_dialog?.length > 0;
+            const inlineAdIndex = showEventsAd
+                ? data.advance_dialog.findIndex((dialog, index) =>
+                    dialog.rank_up?.to === 15 && data.advance_dialog[index - 1]?.rank_up?.to === 13)
+                : -1;
             html += `
                 <div class="detail-section">
                     <h3 class="detail-section-title collapsible">
@@ -1522,7 +1525,10 @@
                     <div class="section-content">
                         <div class="dialog-events-container">
             `;
-            data.advance_dialog.forEach(dialog => {
+            data.advance_dialog.forEach((dialog, index) => {
+                if (index === inlineAdIndex) {
+                    html += SYNERGY_EVENTS_AD_SLOT;
+                }
                 const rankFrom = dialog.rank_up?.from || 0;
                 const rankTo = dialog.rank_up?.to || 0;
                 const chevronSvg = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" class="rank-chevron"><path d="M4 2L8 6L4 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -1587,14 +1593,11 @@
                     </div>
                 `;
             });
-            html += `</div></div></div>`;
-        }
+            html += '</div></div></div>';
 
-        if (
-            data.advance_dialog && data.advance_dialog.length > 0
-            && data.visit_dialog && data.visit_dialog.length > 0
-        ) {
-            html += SYNERGY_EVENTS_AD_MARKER;
+            if (showEventsAd && inlineAdIndex === -1) {
+                html += SYNERGY_EVENTS_AD_SLOT;
+            }
         }
 
         // 3. 도시 이벤트 (Visit Dialog)
@@ -2150,15 +2153,8 @@
             }, 0);
         }
 
-        const adMarkerIndex = html.indexOf(SYNERGY_EVENTS_AD_MARKER);
-        const hasEventsAd = adMarkerIndex >= 0;
-        const beforeAdHtml = hasEventsAd ? html.slice(0, adMarkerIndex) : html;
-        const afterAdHtml = hasEventsAd
-            ? html.slice(adMarkerIndex + SYNERGY_EVENTS_AD_MARKER.length)
-            : '';
-        setSynergyDetailContent(beforeAdHtml, afterAdHtml);
+        setSynergyDetailContent(html);
         window.LufelPageEntrance?.revealImage(detailContainer.querySelector('.detail-header-image'));
-        syncSynergyEventsAd(hasEventsAd);
 
         setupAlbumGallery(detailContainer);
 

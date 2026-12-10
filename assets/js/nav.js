@@ -260,7 +260,7 @@ class Navigation {
                     { key: 'defense-calc', textKey: 'defenseCalc', icon: 'defense-calc.png', url: `/${currentLang}/defense-calc/` },
                     { key: 'critical-calc', textKey: 'criticalCalc', icon: 'critical.png', url: `/${currentLang}/critical-calc/` },
                     { key: 'share', textKey: 'shareHub', icon: 'shouji-shemei01.png', url: `/${currentLang}/share/` },
-                    { key: 'pullTracker', textKey: 'pullTracker', icon: 'pull.png', url: `/${currentLang}/pull-tracker/` },
+                    { key: 'pullTracker', textKey: 'pullTracker', icon: 'jiaohu-dollMachine.png', url: `/${currentLang}/pull-tracker/` },
                     { key: 'pay-calc', textKey: 'payCalc', icon: 'calculator.png', url: `/${currentLang}/pay-calc/` }
                 ]
             },

@@ -26,39 +26,39 @@ window.WeaponData["아란"] = {
 
 window.enCharacterWeaponData["아란"] = {
   "weapon4-1": {
-    "name": "Final Reckoning",
-    "health": 1776,
-    "attack": 560,
-    "defense": 331,
-    "skill_name": "Coming Omen",
-    "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. When user directly inflicts [Bad Karma], increase user's Curse damage by 17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4% for 2 turns."
+    "name": "Faida di Sangue",
+    "health": 1776.03,
+    "attack": 560.39,
+    "defense": 331.38,
+    "skill_name": "Blood for Blood",
+    "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%.\nWhen Aran inflicts Mortal Sin on foes during her action, increase her Curse damage by 17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4% for 2 turns."
   },
   "weapon5-1": {
-    "name": "Twin Reflections",
-    "health": 2219,
-    "attack": 700,
-    "defense": 414,
-    "skill_name": "Curse of Destruction",
-    "description": "Increase ailment accuracy by 36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%.\nIncrease [Sin]'s Transfer Effect Amplification by 52.0%/68.0%/68.0%/84.0%/84.0%/100.0%/100.0%.\nIncrease all allies' critical damage dealt to foes with [Sin] by 13.6%/17.7%/17.7%/21.8%/21.8%/25.9%/25.9%."
+    "name": "Piercing Truth",
+    "health": 2219.84,
+    "attack": 700.3,
+    "defense": 414.04,
+    "skill_name": "Life for a Life",
+    "description": "Increase ailment accuracy by 36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%.\nIncrease Judgment's damage replication effect by 52.0%/68.0%/68.0%/84.0%/84.0%/100.0%/100.0%.\nIncrease the party's critical damage to foes in the Judgment state by 13.6%/17.7%/17.7%/21.8%/21.8%/25.9%/25.9%."
   }
 };
 
 window.jpCharacterWeaponData["아란"] = {
   "weapon4-1": {
-    "name": "最終清算",
-    "health": 1776,
-    "attack": 560,
-    "defense": 331,
-    "skill_name": "",
-    "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。能動的に『罪業』状態を付与した時、自身の呪怨属性ダメージが17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4%上昇し、2ターン持続する。"
+    "name": "カーマイン",
+    "health": 1776.03,
+    "attack": 560.39,
+    "defense": 331.38,
+    "skill_name": "罪咎染む緋刃",
+    "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。\n自身の行動で『報復』状態を付与した時、２ターンの間、自身の呪怨属性ダメージが17.6%/23.2%/23.2%/28.8%/28.8%/34.4%/34.4%上昇する。"
   },
   "weapon5-1": {
-    "name": "鏡中の双影",
-    "health": 2219,
-    "attack": 700,
-    "defense": 414,
-    "skill_name": "",
-    "description": "状態異常命中が36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%上昇する。『罪』の伝導効果が52.0%/68.0%/68.0%/84.0%/84.0%/100.0%/100.0%増幅される。味方全体が『罪』状態の敵に与えるクリティカル効果が13.6%/17.7%/17.7%/21.8%/21.8%/25.9%/25.9%上昇する。"
+    "name": "ユディト・ヴェリタス",
+    "health": 2219.84,
+    "attack": 700.3,
+    "defense": 414.04,
+    "skill_name": "真実描く裁刃",
+    "description": "状態異常命中が36.0%/36.0%/47.0%/47.0%/58.0%/58.0%/69.0%上昇する。\n『断罪』のダメージ複製効果が52.0%/68.0%/68.0%/84.0%/84.0%/100.0%/100.0%上昇する。\n味方全体が『断罪』状態の敵に与えるクリティカルダメージが13.6%/17.7%/17.7%/21.8%/21.8%/25.9%/25.9%上昇する。"
   }
 };
 

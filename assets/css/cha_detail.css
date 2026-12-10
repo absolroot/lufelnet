@@ -2307,7 +2307,7 @@ h2 {
 .party-section {
     margin-bottom: 20px;
     padding: 10px;
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--recommended-party-surface, rgba(0, 0, 0, 0.1));
     border-radius: 8px;
     display: flex;
     align-items: center;
@@ -2340,20 +2340,20 @@ h2 {
     align-items: center;
     width: 70px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all var(--recommended-party-hover-transition);
     padding: 6px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: var(--recommended-party-member-surface, rgba(255, 255, 255, 0.03));
+    border: 1px solid var(--recommended-party-member-border, rgba(255, 255, 255, 0.05));
 }
 
 .party-member:hover {
     background: rgba(255, 255, 255, 0.08);
     border-color: rgba(255, 255, 255, 0.15);
-    transform: translateY(-1px);
+    transform: translateY(var(--recommended-party-hover-lift));
 }
 
 .party-member img {
-    width: 50px;
+    width: var(--recommended-party-portrait-width, 50px);
     height: 60px;
     object-fit: cover;
     margin-bottom: 4px;
@@ -2512,7 +2512,7 @@ h2 {
 }
 
 .party-member .character-name {
-    font-size: 12px;
+    font-size: var(--recommended-party-name-size, 12px);
     text-align: center;
     word-break: keep-all;
     margin-top: 2px;
@@ -2522,7 +2522,7 @@ h2 {
 }
 
 .party-member span {
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--recommended-party-name-color, rgba(255, 255, 255, 0.9));
     font-size: 10px;
     text-align: center;
     line-height: 1.2;
@@ -2559,7 +2559,7 @@ h2 {
     }
 
     .party-member img {
-        width: 45px;
+        width: var(--recommended-party-portrait-width, 45px);
         height: 45px;
     }
 
@@ -3345,10 +3345,14 @@ h2 {
     border-bottom: 0;
 }
 
-.nitro-ad-container--character-card:has([data-nitro-placement-sized]) {
+.nitro-ad-container--character-card:not(.nitro-ad-container--character-party):has([data-nitro-placement-sized]) {
     margin-top: 12px;
     padding-top: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nitro-ad-container--character-party:has([data-nitro-placement-sized]) {
+    margin-block-start: 32px;
 }
 
 .nitro-ad-container--character-operation .nitro-ad-slot[data-nitro-reserve-space="true"] {
@@ -3456,15 +3460,37 @@ h2 {
 }
 
 /* 라인업(friends) 레이아웃: PC 2열, 모바일 1열 */
+.recommended-party-card {
+    --recommended-party-section-gap: 40px;
+    --recommended-party-hover-lift: -1px;
+    --recommended-party-hover-transition: 0.2s ease;
+    --recommended-party-surface: rgba(0, 0, 0, 0.1);
+    --recommended-party-member-surface: rgba(255, 255, 255, 0.03);
+    --recommended-party-member-border: rgba(255, 255, 255, 0.05);
+    --recommended-party-portrait-width: 50px;
+    --recommended-party-name-size: 12px;
+    --recommended-party-name-color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 1200px) {
+    .recommended-party-card {
+        --recommended-party-portrait-width: 45px;
+    }
+}
+
 .friends-lineup {
-    margin-bottom: 40px;
+    margin-bottom: var(--recommended-party-section-gap);
+}
+
+.friends-title,
+.party-label {
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 .friends-title {
     margin: 0 0 16px;
-    font-size: 16px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.8);
 }
 
 .friends-list {
@@ -3478,7 +3504,7 @@ h2 {
     align-items: flex-start;
     gap: 16px;
     padding: 16px;
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--recommended-party-surface, rgba(0, 0, 0, 0.1));
     border-radius: 6px;
 }
 
@@ -3541,10 +3567,7 @@ h2 {
 }
 
 .party-label {
-    margin: 0 0 0px;
-    font-size: 16px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
 }
 
 .recommended-party-note {

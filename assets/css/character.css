@@ -865,4 +865,13 @@ textarea {
     }
 }
 
+@media (min-width: 769px) and (max-width: 1200px) {
+    .nitro-ad-container--character-search {
+        /* Borrow the wrapper's 16px side padding when a scrollbar narrows the slot. */
+        width: auto;
+        margin-inline: clamp(-16px, calc((100% - 728px) / 2), 0px);
+        transform: none;
+    }
+}
+
 /* 스크롤바 스타일링 */

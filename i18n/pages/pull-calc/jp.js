@@ -4,6 +4,21 @@
  */
 
 window.I18N_PAGE_PULL_CALC_JP = {
+    plannerOrderHelp: "キャラクターの画像を左右にドラッグして、予想実装順を変更できます。",
+    plannerOrderHidden: "ネタバレ非表示",
+    plannerOrderUnavailable: "スケジュールにない契約",
+    plannerOrderConflict: "日程の更新により移動を保留した契約",
+    plannerOrderReset: "初期スケジュールに戻す",
+    plannerOrderPrevious: "{name}を前に移動",
+    plannerOrderNext: "{name}を後ろに移動",
+    plannerOrderApplied: "予想スケジュールを更新しました。",
+    plannerOrderResetDone: "初期スケジュールに戻しました。",
+    plannerOrderSaveError: "このブラウザーに保存できないため、今回の表示にのみ反映されます。",
+    plannerGoalInactive: "計算対象外の目標",
+    plannerGoalReleased: "開催済みの契約",
+    plannerGoalUnavailable: "最新の日程で確認できません",
+    plannerGoalRemove: "{name}の目標を削除",
+    plannerGoalDelete: "削除",
     pageTitle: 'ガチャプランナー',
     pageDescription: '予測リリーススケジュールを基に、目標キャラクター獲得に必要なリソースを計算してプランを立てられます。',
     navCurrent: 'ガチャプランナー',

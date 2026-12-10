@@ -340,8 +340,8 @@ Object.assign(window.characterData, {
         "persona_en": "Awilda",
         "persona_jp": "アルビルダ",
         "name": "아라이 모토하·청광",
-        "name_en": "Radiance Motoha",
-        "name_jp": "素羽・晴光",
+        "name_en": "Shieldmaiden Motoha",
+        "name_jp": "素羽・生命欲の暴走",
         "name_cn": "新井素羽·晴光",
         "name_tw": "",
         "codename": "CLOSER·Radiance",
@@ -858,6 +858,7 @@ Object.assign(window.characterData, {
         "persona_cn": "千代女"
     },
     "카스미": {
+        "has_innate": true,
         "limit": true,
         "persona5": true,
         "tag": "HIGHLIGHT, 변신, 크리티컬 확률",

@@ -54,7 +54,7 @@ const mapping_en = {
     "결단": "Cruelty",
     "획득": "Gain",
     "타락": "Debauch",
-    "강인": "Tenacity",
+    "강인": "Strength",
 };
 
 // English revelation data
@@ -117,7 +117,7 @@ const enRevelationData = {
         "결단": "Cruelty",
         "획득": "Gain",
         "타락": "Debauch",
-        "강인": "Tenacity",
+        "강인": "Strength",
     },
     "main": {
         "Ego": ["Failure", "Cruelty"], // 자아
@@ -126,7 +126,7 @@ const enRevelationData = {
         "Acuity": ["Wealth", "Satiety", "Hindrance"], // 예리
         "Perseverance": ["Sorrow", "Change", "Gain", "Happiness"], // 돌파
         "Hope": ["Labor", "Ruin", "Change", "Disappointment"], // 희망
-        "Creation": ["Worry", "Reconcilation","Tenacity"], // 창조
+        "Creation": ["Worry", "Reconcilation","Strength"], // 창조
         "Integrity": ["Pleasure", "Labor", "Ruin"], // 진정성
         "Resolve": ["Virtue", "Labor", "Prudence"], // 결심
         "Awareness": ["Truth", "Control", "Hindrance"], // 깨달음
@@ -146,7 +146,7 @@ const enRevelationData = {
         "Wealth": ["Acuity", "Purity"], // 번영
         "Cruelty": [], // 결단
         "Debauch": ["Purity"], // 타락
-        "Tenacity": ["Creation"], // 강인
+        "Strength": ["Creation"], // 강인
         "Satiety": ["Acuity"], // 풍족
         "Gain": ["Perseverance"], // 획득
         "Sorrow": ["Perseverance"], // 슬픔
@@ -342,7 +342,7 @@ const enRevelationData = {
             "set4": "DMG Dealt increased by 12%. This effect increases to 24% during an Extra Turn.",
             "type": ["미출시"]
         },
-        "Tenacity": { //강인
+        "Strength": { //강인
             "set2": "Gun damage increased by 10%.",
             "set4": "Increase ATK by 25% for 2 turns; Gain this effect again when you cause a critical hit.",
             "type": ["총격","미출시"]
@@ -395,7 +395,7 @@ const enRevelationData = {
         "Creation": {
             "Reconcilation": "At the start of battle, increases the DMG Dealt of the ally with the lowest SPD by 12%, doesn't stack.",
             "Worry": "Increases CRIT DMG by 15%/ 30%/ 45% when you have 100%/ 150%/ 200% SP Recovery.",
-            "Tenacity": "When using Theurgy, ATK increases by 30% and DMG Dealt increases by 25%."
+            "Strength": "When using Theurgy, ATK increases by 30% and DMG Dealt increases by 25%."
             //"type": ["미출시"]
         },
         "Integrity": { // 진정성

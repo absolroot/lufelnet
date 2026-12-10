@@ -2175,7 +2175,8 @@ document.addEventListener('DOMContentLoaded', () => {
             skillCard.className = 'skill-card';
             skillCard.dataset.skillType = type;
 
-            const iconPath = skill.element ? `${BASE_URL}/assets/img/skill-element/${skill.element}.png` : '';
+            const elementIcon = skill.elementIcon || skill.element;
+            const iconPath = elementIcon ? `${BASE_URL}/assets/img/skill-element/${elementIcon}.png` : '';
 
             let costText = '';
             const costParts = [];

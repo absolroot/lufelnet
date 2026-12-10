@@ -92,7 +92,7 @@
             tierPending: 'KR TBD'
         },
         en: {
-            headerLead: 'The default route aims to secure Radiance Motoha first, then spend the remaining picks on flexible buffers and support thieves.\nYou can also skip rerolling and start with one strong standalone damage dealer.',
+            headerLead: 'The default route aims to secure Shieldmaiden Motoha first, then spend the remaining picks on flexible buffers and support thieves.\nYou can also skip rerolling and start with one strong standalone damage dealer.',
             dayRule: 'Day 1: 80 + next 14 days: 80 = <strong>2 event selectors</strong>',
             mailRule: 'Mailbox rewards = <strong>1 event selector + 1 standard selector</strong>',
             slotTitles: { reroll: 'Reroll', event1: 'Event Selector 1', event2: 'Event Selector 2', katayama: 'Event Selector 3', standard: 'Standard Selector 1', qa: 'New Player Q&A' },
@@ -110,7 +110,7 @@
             tierPending: 'KR/TW TBD'
         },
         jp: {
-            headerLead: '基本ルートはまず素羽・晴光を確保し、残りは汎用性の高いバッファーやサポート怪盗に回す考え方です。\nリセマラを省略して、単体で強いアタッカー1人から始める形でも進められます。',
+            headerLead: '基本ルートはまず素羽・生命欲の暴走を確保し、残りは汎用性の高いバッファーやサポート怪盗に回す考え方です。\nリセマラを省略して、単体で強いアタッカー1人から始める形でも進められます。',
             dayRule: '初日80 + 14日累計80 = <strong>イベント選択券2枚</strong>',
             mailRule: 'メール受取 = <strong>イベント選択券1枚 + 恒常選択券1枚</strong>',
             slotTitles: { reroll: 'リセマラ', event1: 'イベント選択券1', event2: 'イベント選択券2', katayama: 'イベント選択券3', standard: '恒常選択券1', qa: '初心者Q&A' },

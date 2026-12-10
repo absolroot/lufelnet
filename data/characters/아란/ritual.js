@@ -23,38 +23,38 @@ window.ritualData["아란"] = {
 
 window.enCharacterRitualData["아란"] = {
   "name": "Aran Hirano",
-  "r0": "Susanna's Spying Glass",
-  "r0_detail": "Aran can inflict foes with [Sin]. There can only be 2 foes with [Sin]. [Sin]: Copy 10% of damage taken by a foe with [Sin] to other foes with [Sin].\n[Sin]'s target can be the same foe: Copy 5% of the target's damage taken to the same target.\nWhen a foe with [Sin] is defeated, its [Sin] is past to other foes.\n[Sin]'s transfer ratio can be affected by Transfer Effect Amplification.",
+  "r0": "Repayment of Sins",
+  "r0_detail": "Aran can inflict Judgment on foes (up to 2 on the field).\nJudgment: Replicate 10% of the damage taken by a foe in the Judgment state and deal to another foe in the Judgment state. Judgment can be inflicted on the same target multiple times, in which case 5% of the damage taken is replicated and dealt to that target. When a foe in the Judgment state is defeated, its Judgment state is transferred to another foe. Judgment's damage replication ratio is affected by Damage Replication Effect Increase.",
   "r1": "Judith's Dagger",
-  "r1_detail": "Increase foes' damage taken by 5% for each [Bad Karma] stack. \nIncrease [Mirror of Vengeance]'s Repel ratio to 400%.",
-  "r2": "Jael's Hammer Scar",
-  "r2_detail": "[Forbidden Etching] and [Mirror of Vengeance] inflict 1 more [Bad Karma] stack. \nIncrease the maximum stacks of [Bad Karma] by 2.",
-  "r3": "Painting Goddess's Composition",
-  "r3_detail": "Increase the skill levels of [Forbidden Etching] and [Thief Tactics] by 2.",
-  "r4": "Saint Catherine's Wheel Mark",
-  "r4_detail": "HIGHLIGHT Enhanced: Regain 15 HIGHLIGHT Energy. When foes with [Sin] are attacked by a HIGHLIGHT, increase Attack for that damage by 25%. Lasts for 3 turns. Copy this effect to other foes with [Sin].",
+  "r1_detail": "For each Mortal Sin stack, inflict another 5% damage taken increase effect.\nDark Mirror increases the base repel damage ratio up to 400%.",
+  "r2": "Jael's Hammer",
+  "r2_detail": "Increase Mortal Sin stacks inflicted by Cursed Grimoire and Dark Mirror by 1. Increase maximum number of Mortal Sin stacks by 2.",
+  "r3": "Esther's Plea",
+  "r3_detail": "Increase the skill levels of Cursed Grimoire and Thief Tactics by 2.",
+  "r4": "St. Catherine's Wheel",
+  "r4_detail": "Highlight Enhanced: When foes in the Judgment state take Highlight damage, increase that damage's Attack by 25%. Lasts for 3 turns. This effect is replicated on other foes in the Judgment state.\nRefill 15% of the Highlight gauge.",
   "r5": "Magdalene's Penance",
-  "r5_detail": "Increase the skill levels of [Eyes of Judgment] and [Mirror of Vengeance] by 2.",
-  "r6": "Esther's Throne of Rebellion",
-  "r6_detail": "When different [Sin] targets are selected as skill targets, increase Transfer Effect Amplification by 150% more. \nFoes with [Sin] can transfer Down Points damage, Mental Ailments, and Element Ailments to the other foes with [Sin]."
+  "r5_detail": "Increase the skill levels of Eye of Judgment and Dark Mirror by 2.",
+  "r6": "Artemisia's Composition",
+  "r6_detail": "When different foes in the Judgment state are simultaneously selected as damage targets, increase the damage replication effect by 150% more. Also, when a foe in the Judgment state takes Down Point damage, spiritual ailments, or elemental ailments, those states can be replicated on other foes in the Judgment state."
 };
 
 window.jpCharacterRitualData["아란"] = {
-  "name": "平野亜蘭",
-  "r0": "スザンナの鏡",
-  "r0_detail": "平野亜蘭は敵に対して特殊状態の『罪』を付与でき、場に最大2つの『罪』が同時に存在できる。\n『罪』：『罪』を持つ敵が受けたダメージの10%を、『罪』状態の他の敵にコピーする。対象が同一の敵である場合、自身が受けたダメージの5%を自身にコピーする。『罪』を持つ敵が倒れた場合、『罪』は他の生存ユニットに移譲される。『罪』の伝導率は、伝導効果増幅の影響を受ける。",
-  "r1": "ユディトの短剣",
-  "r1_detail": "『罪業』1スタックにつき、被ダメージが5%上昇する効果をさらに付与する。『復讐の冥鏡』の基本反射ダメージ倍率が400%に上昇する。",
-  "r2": "ヤエルの釘跡",
-  "r2_detail": "『禁典の蝕痕』と『復讐の冥鏡』が付与する『罪業』のスタック数が1段階追加で増加する。『罪業』の上限が2段階追加で増加する。",
-  "r3": "絵画の女神の構図",
-  "r3_detail": "『禁典の蝕痕』と『怪盗戦技』のスキルレベルが2上昇し、最大15レベルまで上昇する。",
-  "r4": "聖カタリナの車輪",
-  "r4_detail": "ハイライト能力追加：HIGHLIGHTエネルギーを15ポイント返還する。『罪』状態の敵がHIGHLIGHT攻撃を受ける際、そのダメージに攻撃力25%分のボーナスを3ターンの間追加し、その効果を『罪』状態の他の敵にコピーする。",
-  "r5": "マグダラの方行",
-  "r5_detail": "『断罪の瞳』と『復讐の冥鏡』のスキルレベルが2上昇し、最大15レベルまで上昇する。",
-  "r6": "エステルの反逆の王座",
-  "r6_detail": "『罪』状態の異なる敵が同時にダメージ対象として選択された場合、伝導効果がさらに150%増幅される。『罪』状態の敵は、自身が受けたダウン値ダメージ、精神異常、および元素異常を『罪』状態の他の敵に伝導できるようになる。"
+  "name": "平野 亜蘭",
+  "r0": "罪に相対する少女",
+  "r0_detail": "亜蘭は敵に対して『断罪』を付与することができる（最大で場に２つまで）\n『断罪』：『断罪』状態の敵が受けたダメージの１０%を複製して、他の『断罪』状態の敵に与える。『断罪』は同じ対象に付与することも可能で、その場合は受けたダメージの５%を複製して、その対象に与える。『断罪』を付与された敵が戦闘不能になると、その『断罪』は他の敵に転移する。『断罪』のダメージ複製割合は、ダメージ複製効果上昇の影響を受ける。",
+  "r1": "偽りへの糾弾",
+  "r1_detail": "『報復』１つごとに、追加で被ダメージが５%上昇する効果を付与する。\n『復讐の冥鏡』の基礎反射ダメージ割合が４００%まで上昇する。",
+  "r2": "報復の決意",
+  "r2_detail": "『禁書の呪い』と『復讐の冥鏡』が付与する『報復』が追加で１つ増加する。『報復』の累積上限が２つ増加する。",
+  "r3": "呪いの筆跡",
+  "r3_detail": "『禁書の呪い』、『怪盗戦技』のスキルレベルが２上昇する。",
+  "r4": "断罪の一太刀",
+  "r4_detail": "ハイライト能力追加：対象が『断罪』状態の場合、３ターンの間、対象がハイライトダメージを受けた時、そのダメージの攻撃力が２５%上昇する。この効果は他の『断罪』状態の敵にも複製される。\nハイライトゲージを１５%返還する。",
+  "r5": "罪過問う姿見",
+  "r5_detail": "『断罪の瞳』、『復讐の冥鏡』のスキルレベルが２上昇する。",
+  "r6": "真実を暴く少女",
+  "r6_detail": "異なる『断罪』状態の敵が同時にダメージ対象として選択された時、ダメージ複製効果が追加で１５０%上昇する。さらに『断罪』状態の敵が受けたダウン値ダメージ／行動異常／属性異常を、他の『断罪』状態の敵に複製することができる。"
 };
 
 window.cnCharacterRitualData["아란"] = {

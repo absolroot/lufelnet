@@ -1,0 +1,10 @@
+name = "lufelnet-tactic-parties"
+compatibility_date = "2026-10-01"
+workers_dev = false
+
+[[routes]]
+pattern = "tactic-parties.lufel.net"
+custom_domain = true
+
+[assets]
+directory = "./dist"

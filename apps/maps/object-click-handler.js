@@ -36,7 +36,7 @@
                 const original = record?.[`${field}_en`] || record?.[field] || '';
                 if (record?.[`${field}_es`]) return record[`${field}_es`];
                 const pack = window.MapsI18n.getPack('es');
-                const translated = (field === 'name' && pack.enemyNamesById?.[record?.sn]) || pack.enemyText?.[original];
+                const translated = (field === 'name' && pack.enemyNamesById?.[record?.sn]) || pack.enemyText?.[original] || pack.enemyText?.[record?.[field]];
                 const source = /[가-힣]/.test(original) ? 'KO' : 'EN';
                 return translated || (original ? `${original} (${source})` : '');
             }

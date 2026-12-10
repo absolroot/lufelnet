@@ -287,7 +287,9 @@
 })();
 </script>
 
-{% include supabase-config.html %}
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/character-tactic-parties.css?h={{ site.data.asset_versions.files['/assets/css/character-tactic-parties.css'] }}">
+<script defer src="{{ site.baseurl }}/assets/js/character/spoiler-state.js?h={{ site.data.asset_versions.files['/assets/js/character/spoiler-state.js'] }}"></script>
+<script defer src="{{ site.baseurl }}/assets/js/character/tactic-example.js?h={{ site.data.asset_versions.files['/assets/js/character/tactic-example.js'] }}"></script>
 
 <script defer src="{{ site.baseurl }}/data/persona/index.js?h={{ site.data.asset_versions.files['/data/persona/index.js'] }}"></script>
 <script defer src="{{ site.baseurl }}/data/persona/order.js?h={{ site.data.asset_versions.files['/data/persona/order.js'] }}"></script>
@@ -795,53 +797,28 @@
 
 
     <!-- 추천 페르소나와 파티 섹션 -->
-    <div id="recommended-sections" style="display: none;">
+    <div id="recommended-sections">
         <!-- 추천 페르소나 -->
-        <div class="recommended-persona-card card-style section-card-cut">
+        <div class="recommended-persona-card card-style section-card-cut" style="display: none;">
             <h2>{{ detail_labels.characterDetailRecommendedCombination | escape }}</h2>
             <div id="recommended-persona-content" class="recommended-persona-content">
                 <!-- 페르소나 내용이 여기에 동적으로 추가됨 -->
             </div>
         </div>
 
-        <!-- 추천 파티 -->
-        <div class="recommended-party-card card-style section-card-cut">
-            <h2>{{ detail_labels.characterDetailRecommendedPartyExample | escape }}</h2>
-            <p id="recommended-party-note" class="recommended-party-note" style="display:none;"></p>
-            <div id="recommended-party-content" class="recommended-party-content">
-                <!-- 파티 내용이 여기에 동적으로 추가됨 -->
+        <!-- 추천 파티와 공개 택틱 기록 -->
+        <div id="character-party-area">
+            <div class="recommended-party-card card-style section-card-cut">
+                <h2>{{ detail_labels.characterDetailRecommendedPartyExample | escape }}</h2>
+                <div id="recommended-party-editorial" hidden>
+                    <p id="recommended-party-note" class="recommended-party-note" style="display:none;"></p>
+                    <div id="recommended-party-content" class="recommended-party-content"></div>
+                </div>
+                {% include nitro-ad.html id="character-nature-banner" format="multi-size-banner" class="nitro-ad-container--character-card nitro-ad-container--character-party" lazy=true placeholder=true visible_margin=2400 collapse_until_rendered=true %}
+                {% include character-tactic-parties.html labels=detail_labels language=detail_language %}
             </div>
-            {% include nitro-ad.html id="character-nature-banner" format="multi-size-banner" class="nitro-ad-container--character-card nitro-ad-container--character-party" lazy=true placeholder=true visible_margin=2400 collapse_until_rendered=true %}
         </div>
     </div>
-
-    <!-- 택틱 예시 섹션 -->
-    <!--
-    <div id="character-tactic-examples" class="card-style section-card-cut" style="display:block;">
-        <div class="card-title-row">
-            <h2 id="tactic-examples-title" style="margin:0;">택틱 예시</h2>
-            <!-- 원래 카드 내 3개 프리뷰 로딩은 egress 비용 때문에 비활성화 -->
-    <!--<a id="tactic-examples-more" href="/tactic/tactics.html" style="font-size:13px; text-decoration:none; color:#fff; opacity:0.8;">+ 더보기</a>
-        </div>
-        <!-- egress 절감을 위해 목록 비활성화: 링크로 이동하여 필터 적용된 결과를 보도록 안내 -->
-    <!--<div id="tactic-examples-cta" style="margin-top:12px; font-size:14px; color:#bdbdbd;">
-            <script>
-                (function(){
-                    try {
-                        var name = new URLSearchParams(window.location.search).get('name') || window.__CHARACTER_DEFAULT || '';
-                        var link = document.getElementById('tactic-examples-more');
-                        if (link && name) {
-                            var url = new URL(link.getAttribute('href'), window.location.origin);
-                            url.searchParams.set('char', name);
-                            link.setAttribute('href', url.toString());
-                        }
-                    } catch(_) {}
-                })();
-            </script>
-            <span>아래 링크에서 이 캐릭터로 필터된 택틱을 확인하세요.</span>
-        </div>
-        <!-- <div id="tactic-examples-list" class="posts-list" style="margin-top:12px;"></div> -->
-    <!--</div>-->
 
     <!-- 캐릭터 총공격 이미지 (이미지 로드 성공 시에만 표시) -->
     <section id="character-allout" class="character-allout" role="region" hidden>
@@ -2663,12 +2640,13 @@
         // 추천 파티 이름이 항상 동일한 기준(KR 메타)으로 동작하도록 보장
         await ensureKrNameData();
         const data = window.getSpanishCharacterResource?.(characterName, 'party') || window.recommendParty?.[characterName];
+        const editorial = document.getElementById('recommended-party-editorial');
+        const personaCardEl = document.querySelector('.recommended-persona-card');
         if (!characterName || !data) {
-            document.getElementById('recommended-sections').style.display = 'none';
+            editorial.hidden = true;
+            personaCardEl.style.display = 'none';
             return;
         }
-
-        document.getElementById('recommended-sections').style.display = 'block';
 
         // friends 유무 확인 (name이 하나라도 있을 때만 사용)
         const hasFriends = Array.isArray(data.friends) && data.friends.some(function (f) {
@@ -2683,9 +2661,8 @@
         });
 
         // 추천 페르소나/무기 표시 여부 결정
-        const personaCardEl = document.querySelector('.recommended-persona-card');
         const personaContentEl = document.getElementById('recommended-persona-content');
-        const partyCardEl = document.querySelector('.recommended-party-card');
+
         const hasWeapon = Array.isArray(data.weapon) && data.weapon.some(function (w) { return typeof w === 'string' && w.trim().length > 0; });
         const hasPersona = Array.isArray(data.persona) && data.persona.some(function (category) {
             return Array.isArray(category.list) && category.list.some(function (p) { return typeof p === 'string' && p.trim().length > 0; });
@@ -2731,7 +2708,8 @@
         }
 
         // friends 라인업 로드 (있을 때만)
-        try { loadFriendsLineup(data.friends, partyCardEl, hasFriends); } catch (e) { console.warn('[SAFE:loadFriendsLineup]', e); }
+        editorial.hidden = !(hasFriends || hasParty);
+        try { loadFriendsLineup(data.friends, editorial, hasFriends); } catch (e) { console.warn('[SAFE:loadFriendsLineup]', e); }
 
         // 추천 파티 로드 (실제 파티 데이터가 있을 때만)
         const partyNoteEl = document.getElementById('recommended-party-note');

@@ -4,6 +4,21 @@
  */
 
 window.I18N_PAGE_PULL_CALC_KR = {
+    plannerOrderHelp: "캐릭터 초상화를 좌우로 끌어 예상 출시 순서를 바꿀 수 있습니다.",
+    plannerOrderHidden: "스포일러 숨김",
+    plannerOrderUnavailable: "일정에서 찾을 수 없는 배너",
+    plannerOrderConflict: "일정이 바뀌어 적용을 보류한 배너",
+    plannerOrderReset: "기본 일정으로 되돌리기",
+    plannerOrderPrevious: "{name} 앞 순서로 이동",
+    plannerOrderNext: "{name} 뒤 순서로 이동",
+    plannerOrderApplied: "예상 일정을 반영했습니다.",
+    plannerOrderResetDone: "기본 일정으로 되돌렸습니다.",
+    plannerOrderSaveError: "이 브라우저에 저장할 수 없어 이번 방문에만 적용됩니다.",
+    plannerGoalInactive: "계산에서 제외된 목표",
+    plannerGoalReleased: "이미 시작된 배너",
+    plannerGoalUnavailable: "최신 일정에서 확인할 수 없음",
+    plannerGoalRemove: "{name} 목표 삭제",
+    plannerGoalDelete: "삭제",
     pageTitle: '가챠 플래너',
     pageDescription: '예측 출시 스케줄 기반으로 목표 캐릭터 획득에 필요한 재화를 계산하고 계획을 세울 수 있습니다.',
     navCurrent: '가챠 플래너',

@@ -22,6 +22,29 @@
         return normalizeReleaseVersion(a) === normalizeReleaseVersion(b);
     }
 
+    PullSimulator.prototype.buildPlannerIncomeSchedule = function (releases) {
+        const intervals = new Map();
+        for (const release of releases) {
+            const key = JSON.stringify([release.date, normalizeReleaseVersion(release.version)]);
+            const existing = intervals.get(key);
+            if (!existing) {
+                intervals.set(key, release);
+                continue;
+            }
+            // Some simultaneous contracts have their own schedule rows, but share a single reward period.
+            const fixedDays = [existing, release].filter(item => item.explicitDate && item.days != null)
+                .map(item => Number(item.days)).filter(days => Number.isFinite(days) && days >= 0);
+            intervals.set(key, {
+                ...existing,
+                characters: [...new Set([...existing.characters, ...release.characters])],
+                plannerPlaceholder: existing.plannerPlaceholder || release.plannerPlaceholder,
+                explicitDate: existing.explicitDate || release.explicitDate,
+                days: fixedDays.length ? Math.max(...fixedDays) : undefined
+            });
+        }
+        return [...intervals.values()];
+    };
+
     function positionTargetMenu(menu, button) {
         const rect = button.getBoundingClientRect();
         const viewport = window.visualViewport;
@@ -67,10 +90,7 @@
 
         const startDate = this.parseGameDate(charDate);
 
-        const allReleases = Array.isArray(this.scheduleReleases) ? this.scheduleReleases : [];
-        const sorted = [...allReleases]
-            .filter(r => r && r.date)
-            .sort((a, b) => new Date(a.date) - new Date(b.date));
+        const sorted = this.incomeScheduleReleases;
 
         // Determine "current" release: latest release whose date is <= today
         const currentRelease = (() => {
@@ -211,10 +231,7 @@
         const isOnceRelease = !!currentRelease && currentRelease.date === charDate && isSameReleaseVersion(currentRelease.version, charVersion);
         let isOnceTarget = false;
         if (isOnceRelease && charName && currentRelease && Array.isArray(currentRelease.characters)) {
-            const firstFiveStar = currentRelease.characters.find(n => {
-                const cd = window.characterData?.[n];
-                return cd && cd.rarity !== 4;
-            });
+            const [firstFiveStar] = this.getRenderableScheduleCharacters(currentRelease);
             isOnceTarget = !!firstFiveStar && firstFiveStar === charName;
         }
 
@@ -329,10 +346,35 @@
         };
     };
 
+    PullSimulator.prototype.collectPlannerIncomeEvents = function () {
+        const today = this.getKSTToday();
+        const todayDate = this.formatGameDate(today);
+        const lastTargetDate = this.targets.at(-1).date;
+        const current = this.incomeScheduleReleases.findLast(release => release.date <= todayDate);
+        const events = [];
+        const addIncome = (date, baseIncome, extra, charName) => {
+            if (date < todayDate || date > lastTargetDate) return;
+            events.push({ date: this.parseGameDate(date), baseIncome, ...extra, charName });
+        };
+
+        for (const release of this.incomeScheduleReleases) {
+            if (release.date > lastTargetDate) break;
+            // Award income once per release interval, including banners with multiple characters.
+            const [charName] = this.getRenderableScheduleCharacters(release);
+            if (!charName) continue;
+            const income = this.calculateCharacterIncome(release.date, release.version, null, charName);
+            if (income.totalIncomeOnceEquivalent > 0) {
+                addIncome(release === current ? todayDate : release.date, 0, income.extraIncomeOnce, charName);
+            }
+            addIncome(income.interval.endDate, income.baseIncome, income.extraIncomeRecurring, charName);
+        }
+        return events.sort((a, b) => a.date - b.date);
+    };
+
     /**
      * Render the pull plan list
      */
-    PullSimulator.prototype.renderPlanList = function (targetCosts) {
+    PullSimulator.prototype.renderPlanList = function (targetCosts, incomeEvents) {
         const container = document.getElementById('planList');
         const countEl = document.getElementById('planCount');
 
@@ -352,71 +394,6 @@
             this.assets.weaponTicket,
             this.assets.cognigem
         );
-        const today = this.getKSTToday();
-        let prevPlanDate = null;
-
-        // Precompute income events:
-        // - interval income is granted at interval endDate
-        // - once income is granted at:
-        //   - today for current ongoing version
-        //   - banner startDate for future versions
-        const incomeEvents = [];
-        const allReleases = this.scheduleReleases.length > 0
-            ? this.scheduleReleases
-            : (window.ReleaseScheduleData ? this.parseScheduleData(window.ReleaseScheduleData) : []);
-        const sortedReleases = [...allReleases]
-            .filter(r => r && r.date)
-            .sort((a, b) => new Date(a.date) - new Date(b.date));
-        sortedReleases.forEach(release => {
-            const fiveStarChars = this.getRenderableScheduleCharacters(release);
-
-            // Income is per-banner-interval. Avoid double counting when a banner has multiple 5-stars.
-            const firstCharName = fiveStarChars.length > 0 ? fiveStarChars[0] : null;
-            if (!firstCharName) return;
-
-            const income = this.calculateCharacterIncome(release.date, release.version, null, firstCharName);
-            if (!income || !income.interval || !income.interval.endDate) return;
-
-            const onceEq = income.totalIncomeOnceEquivalent || 0;
-            if (onceEq > 0 && income.extraIncomeOnce) {
-                // Find current ongoing release (latest release <= today)
-                const curRelease = (() => {
-                    let cur = null;
-                    for (const r of sortedReleases) {
-                        const d = this.parseGameDate(r.date);
-                        if (d <= today) cur = r;
-                        else break;
-                    }
-                    return cur;
-                })();
-
-                const isCurrent = !!curRelease && curRelease.date === release.date && String(curRelease.version) === String(release.version);
-                const onceDate = isCurrent ? new Date(today) : this.parseGameDate(release.date);
-                if (onceDate >= today) {
-                    incomeEvents.push({
-                        date: onceDate,
-                        baseIncome: 0,
-                        extraTicket: income.extraIncomeOnce.ticket || 0,
-                        extraWeaponTicket: income.extraIncomeOnce.weaponTicket || 0,
-                        extraEmber: income.extraIncomeOnce.ember || 0
-                    });
-                }
-            }
-
-            const endDate = this.parseGameDate(income.interval.endDate);
-            // Include endDate === today so that "today -> next banner" income applies
-            // when the first target is also today.
-            if (endDate >= today) {
-                incomeEvents.push({
-                    date: endDate,
-                    baseIncome: income.baseIncome || 0,
-                    extraTicket: (income.extraIncomeRecurring && income.extraIncomeRecurring.ticket) ? income.extraIncomeRecurring.ticket : 0,
-                    extraWeaponTicket: (income.extraIncomeRecurring && income.extraIncomeRecurring.weaponTicket) ? income.extraIncomeRecurring.weaponTicket : 0,
-                    extraEmber: (income.extraIncomeRecurring && income.extraIncomeRecurring.ember) ? income.extraIncomeRecurring.ember : 0
-                });
-            }
-        });
-        incomeEvents.sort((a, b) => a.date - b.date);
         let incomeEventIndex = 0;
 
         let html = '';
@@ -428,9 +405,9 @@
             while (incomeEventIndex < incomeEvents.length && incomeEvents[incomeEventIndex].date <= targetDate) {
                 const evt = incomeEvents[incomeEventIndex];
                 currentWallet.addIncome(evt.baseIncome || 0);
-                currentWallet.ticket += evt.extraTicket || 0;
-                currentWallet.weaponTicket += evt.extraWeaponTicket || 0;
-                currentWallet.ember += evt.extraEmber || 0;
+                currentWallet.ticket += evt.ticket || 0;
+                currentWallet.weaponTicket += evt.weaponTicket || 0;
+                currentWallet.ember += evt.ember || 0;
                 incomeEventIndex++;
             }
 
@@ -474,11 +451,6 @@
                 }
             }
             // =================================================================
-
-            // Advance baseline only for future targets
-            if (targetDate > today) {
-                prevPlanDate = new Date(targetDate);
-            }
 
             // Capture wallet state BEFORE extra purchase (base available)
             const walletBase = currentWallet.clone();

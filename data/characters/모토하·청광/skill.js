@@ -51,78 +51,96 @@ window.characterSkillsData["모토하·청광"] = {
 };
 
 window.enCharacterSkillsData["모토하·청광"] = {
-  "name": "Closer·Radiance",
+  "name": "Shieldmaiden Motoha",
   "skill1": {
-    "name": "Thunder Thrust",
+    "name": "Thunderstruck",
     "element": "전격광역",
     "type": "광역피해",
-    "description": "Deal Elec damage to all foes equal to 282.8%/311.8%/300.2%/329.2% of Attack, distribute this damage between all foes. Inflict targets with Shock and [Flashover] for 2 turns. Motoha gains [Light].\n[Flashover]: Increase damage taken by 39.0%/43.0%/41.4%/45.4%."
+    "description": "Deal Electric damage to all foes equal to 282.8%/311.8%/300.2%/329.2% of Attack (this damage is distributed equally among all foes), and inflict Shock and Flashbind on targets for 2 turns.\nGain Light.\nFlashbind: Increase damage taken by 39.0%/43.0%/41.4%/45.4%.",
+    "sp": 20,
+    "cool": 0
   },
   "skill2": {
     "name": "Unsetting Sun",
     "element": "버프",
     "type": "버프",
-    "description": "Grant a 1561/1721/1657/1817 Shield and 1 Down Points to all allies. Inflict all foes with Taunt, decrease Motoha's damage taken by 39.0%/43.0%/41.4%/45.4%. Lasts until the start of Motoha's next turn.\nAt the start of next turn, automatically activate [Thunder Thrust]'s damage, each time Motoha takes skill damage during this effect, increase that [Thunder Thrust]'s Skill Damage by 5%.\nMotoha gains [Shadow]."
+    "description": "Grant 1 Down Point to all allies.\nUntil the start of Shieldmaiden Motoha's next turn, grant a shield to all allies equal to 1873/2065/1989/2181, inflict Taunt on all foes, and increase Shieldmaiden Motoha's damage reduction by 46.8%/51.6%/49.7%/54.5%.\nAt the start of Shieldmaiden Motoha's next turn, automatically activate the damage effect of Thunderstruck on all foes, and for each skill damage taken from foes (between inflicting Taunt and until this skill is activated), increase the skill damage of Thunderstruck by 5%.\nGain Shadow.",
+    "sp": 22,
+    "cool": 0
   },
   "skill3": {
-    "name": "Skyfall Bolt",
+    "name": "Electrified Skies",
     "element": "전격광역",
     "type": "단일피해",
-    "description": "Immediately enter [Resolute Maiden] state. Lasts for 2 turns. \nDeal Elec damage to 2 targets equal to 162.9%/179.6%/172.9%/189.6% of Attack (can select the same target), if skill targets have [Flashover], increase Skill Damage to 120% of its normal damage.\n[Resolute Maiden]: When activating a HIGHLIGHT, increase skill multiplier by 55.8%."
+    "description": "Immediately enter the Go-Getter state for 2 turns.\nDeal Electric damage to 2 foes (the same foe can be selected twice) equal to 162.9%/179.6%/172.9%/189.6% of Attack. If the target is in the Flashbind state, this skill deals 120% of its original damage.\nGo-Getter: When activating a Highlight, increase skill multiplier by 55.8%/61.5%/59.3%/65.0%.",
+    "sp": 24,
+    "cool": 0
   },
   "skill_highlight": {
     "name": "Twilight Radiance",
     "element": "전격광역",
     "type": "단일피해",
-    "description": "Use condition: When Motoha has at least 3 [Light]/[Shadow] stacks. \nSelect 2 foes (can select the same target) and use [Spear of Light] and [Spear of Shadow] on them. \n[Spear of Light]: Deal Elec damage equal to 223.3%/246.2%/237.0%/259.9% of Attack.\n[Spear of Shadow]: Deal fixed damage equal of 100% of [Spear of Light]'s damage. Ignore all affinites and decrease Down Points by 1.\nIf [Spear of Light] and [Spear of Shadow] hit 2 foes, increase Skill Damage to 115% of its normal damage. If they hit the same foe, increase this skill's critical damage by 30%.\nSpend 3 [Light]/[Shadow] stacks (Light will be spent first), for each [Light] stack spent, increase [Spear of Light]'s Attack by 29.3%/32.3%/31.1%/34.1%. For each [Shadow] stack spent, grant a 488/538/518/568 Shield Shield to all allies. Lasts for 2 turns."
+    "description": "Pierce the Dark can be used when Shieldmaiden Motoha has gained 3 or more Light or Shadow stacks, targets 2 foes (the same foe can be selected twice), and activates Spear of Light on the first target and Spear of Shadow against the second.\nSpear of Light: Deal Electric damage equal to 223.3%/246.2%/237.0%/259.9% of Attack.\nSpear of Shadow: Deal fixed damage equal to 100% of the damage dealt by Spear of Light, and reduce the target's Down Points by 1, ignoring affinities.\nWhen Spear of Light and Spear of Shadow hit different foes, they deal 115% of the original damage. When they hit the same foe, increase critical damage by 30%.\nWhen activating Pierce the Dark, spend 3 Light or Shadow stacks (prioritizing Light stacks), and for each Light stack spent, increase Attack by 29.3%/32.3%/31.1%/34.1% when Spear of Light is activated. For each Shadow stack spent, grant all allies a shield equal to 585/645/621/681 for 2 turns.",
+    "cool": 0
   },
   "passive1": {
-    "name": "Gilding",
+    "name": "Glitter of Gold",
     "element": "패시브",
-    "description": "At the start of battle, Motoha enters [Resolute Maiden] state. Lasts for 2 turns. When [Resolute Maiden] is active, increase pierce rate by 15%."
+    "description": "At the start of battle, enter the Go-Getter state for 2 turns. While in the Go-Getter state, increase pierce rate by 15.0%.",
+    "cool": 0
   },
   "passive2": {
     "name": "Unyielding",
     "element": "패시브",
-    "description": "When dealing damage to foes with [Flashover], increase Attack by 42.0%."
+    "description": "When dealing damage to foes in the Flashbind state, increase Attack by 42.0%.",
+    "cool": 0
   }
 };
 
 window.jpCharacterSkillsData["모토하·청광"] = {
-  "name": "素羽・晴光",
+  "name": "素羽・生命欲の暴走",
   "skill1": {
     "name": "瞬雷槍撃",
     "element": "전격광역",
     "type": "광역피해",
-    "description": "敵全体に攻撃力の282.8%/311.8%/300.2%/329.2%の電撃属性ダメージを与える。このダメージは敵全体に均等に分配される。対象を感電および『閃絡』状態にする（2ターン持続）。自身は『光』を獲得する。\n『閃絡』：受けるダメージが39.0%/43.0%/41.4%/45.4%上昇する。"
+    "description": "敵全体に攻撃力282.8%/311.8%/300.2%/329.2%の電撃属性ダメージを与え（このダメージはすべての敵に均等に分配される）、２ターンの間、対象に感電と『閃絡』を付与する。\n『雷光』を獲得する。\n『閃絡』状態：被ダメージが39.0%/43.0%/41.4%/45.4%上昇する。",
+    "sp": 20,
+    "cool": 0
   },
   "skill2": {
-    "name": "不落の日",
+    "name": "沈まぬ太陽",
     "element": "버프",
     "type": "버프",
-    "description": "味方全体がダウン値1ポイントと1561/1721/1657/1817のシールドを獲得する。また、敵全体を挑発し、自身の被ダメージが39.0%/43.0%/41.4%/45.4%低下する。効果は次の自身のターン開始時まで持続する。\n次のターン開始時、自動的に敵全体へ『瞬雷槍撃』のダメージ効果を発動する。 期間中に敵のスキルダメージを受けるたびに、その『瞬雷槍撃』のダメージが5%上昇する。 自身は『影』を獲得する。"
+    "description": "味方全体のダウン値が１増加する。\n自身の次のターン開始まで、味方全体に1873/2065/1989/2181のシールドを付与し、敵全体を挑発し、さらに自身のダメージ軽減が46.8%/51.6%/49.7%/54.5%上昇する。\n自身の次のターン開始時、自動で敵全体に『瞬雷槍撃』のダメージ効果が発動し、挑発してから発動するまでに敵からスキルダメージを１回受けるごとに、この『瞬雷槍撃』のスキルダメージが５%上昇する。\n『紫電』を獲得する。",
+    "sp": 22,
+    "cool": 0
   },
   "skill3": {
-    "name": "凌空雷光",
+    "name": "天翔ける雷",
     "element": "전격광역",
     "type": "단일피해",
-    "description": "直ちに『決意の少女』状態になる（2ターン持続）。 敵2体（同一目標を重複選択可能）に攻撃力の162.9%/179.6%/172.9%/189.6%の電撃属性ダメージを与える。 対象が『閃絡』状態の場合、スキルダメージが元の120%に上昇する。\n『決意の少女』: ハイライト発動時、スキル倍率が55.8%/61.5%/59.3%/65.0%上昇する。"
+    "description": "即座に２ターンの間、『決意の戦乙女』状態になる。\n敵２体（同じ敵を選択可能）に攻撃力162.9%/179.6%/172.9%/189.6%の電撃属性ダメージを与える。対象が『閃絡』状態の場合、スキルダメージが元の１２０%になる。\n『決意の戦乙女』状態：ハイライト発動時、スキル倍率が55.8%/61.5%/59.3%/65.0%上昇する。",
+    "sp": 24,
+    "cool": 0
   },
   "skill_highlight": {
     "name": "黄昏の余暉",
     "element": "전격광역",
     "type": "단일피해",
-    "description": "発動条件：『光』または『影』を合計3スタック以上所持。\n敵2体（同一目標を重複選択可能）を選択し、それぞれに『光の槍』と『影の槍』を放つ。\n『光の槍』：攻撃力の223.3%/246.2%/237.0%/259.9%の電撃属性ダメージを与える。\n『影の槍』：『光の槍』の100%相当の固定ダメージを与え、耐性を無視して対象のダウン値を1ポイント削る。\n『光の槍』と『影の槍』が同時に異なる敵2体に命中した場合、スキルダメージが元の115%に上昇する。 同一の敵に命中した場合、今回のクリティカル効果が30%上昇する。\n『光』または『影』を合計3スタック消費（光を優先的に消費）。 消費した『光』1つにつき『光の槍』の攻撃力が29.3%/32.3%/31.1%/34.1%上昇し、消費した『影』1つにつき味方全体に488/538/518/568のシールドを付与する（2ターン持続）。"
+    "description": "『闇を裂く稲妻』は『雷光』／『紫電』を３つ以上獲得している時に使用可能となり、敵２体（同じ敵を選択可能）を選択し、１体目に『雷光の槍』、２体目に『紫電の槍』が発動する。\n『雷光の槍』：攻撃力223.3%/246.2%/237.0%/259.9%の電撃属性ダメージを与える。\n『紫電の槍』：『雷光の槍』の１００%分に相当する固定ダメージを与え、さらに対象の属性相性を無視してダウン値を１減少させる。\n『雷光の槍』と『紫電の槍』が異なる敵に命中した場合、ダメージが元の１１５%になり、同じ敵に命中した場合、クリティカルダメージが３０%上昇する。\n『闇を裂く稲妻』を発動する時、『雷光』／『紫電』を合計３つ消費（『雷光』を優先して消費）し、『雷光』を１つ消費するごとに、『雷光の槍』発動時の攻撃力が29.3%/32.3%/31.1%/34.1%上昇する。また『紫電』を１つ消費するごとに、２ターンの間、味方全体に585/645/621/681のシールドを付与する。",
+    "cool": 0
   },
   "passive1": {
-    "name": "鎏金",
+    "name": "金色の煌めき",
     "element": "패시브",
-    "description": "戦闘開始時、素羽・晴光は『決意の少女』状態になる（2ターン持続）。『決意の少女』状態の間、貫通が15.0%上昇する。"
+    "description": "戦闘開始時、２ターンの間、『決意の戦乙女』状態になる。『決意の戦乙女』状態の時、貫通が15.0%上昇する。",
+    "cool": 0
   },
   "passive2": {
-    "name": "不屈",
+    "name": "諦め知らず",
     "element": "패시브",
-    "description": "『閃絡』状態の敵にダメージを与える時、攻撃力が42.0%上昇する。"
+    "description": "『閃絡』状態の敵にダメージを与える時、攻撃力が42.0%上昇する。",
+    "cool": 0
   }
 };
 

@@ -10,6 +10,7 @@ const output = path.join(root, 'data', 'tooltips');
 const languages = ['kr', 'en', 'jp', 'cn'];
 const descriptionFields = ['desc', 'descSimple', 'descSynchroniza', 'descSimpleSynchroniza'];
 const present = text => typeof text === 'string' && text.trim() && text !== 'AAAAAA==';
+const publishedConfigText = text => present(text) && !/^(?:btltbc-|btlwip-|tnxotb-|tnxct-)/u.test(text.trim());
 const readJson = async file => JSON.parse((await readFile(file, 'utf8')).replace(/^\uFEFF/, ''));
 const textOnly = html => html.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/gu, '');
 const overrides = await readJson(path.join(output, 'overrides.json')).catch(error => {
@@ -238,7 +239,7 @@ async function generate(lang, sourcePacks, descriptions) {
         ? [`conftranslation${lang}/ConfSkillTips_${code}.json`, `conftranslation${lang}/ConfSkill_${code}.json`]
         : ['default/ConfSkillTips.json', 'battle/ConfSkill.json'];
     const [tipRows, skillRows] = await Promise.all(tables.map(file => readJson(path.join(config, file))));
-    const tips = Object.fromEntries(tipRows.filter(row => present(row.desc) && !/\[SkillTips_desc_\d+\]/u.test(row.desc))
+    const tips = Object.fromEntries(tipRows.filter(row => publishedConfigText(row.desc) && !/\[SkillTips_desc_\d+\]/u.test(row.desc))
         .map(row => [row.sn, textOnly(row.desc)]));
     const provisional = [];
     if (translated) {
@@ -253,7 +254,7 @@ async function generate(lang, sourcePacks, descriptions) {
     for (const row of skillRows) {
         for (const field of descriptionFields) {
             const markup = row[field];
-            if (!present(markup)) continue;
+            if (!publishedConfigText(markup)) continue;
             const key = tooltipText.signature(textOnly(markup));
             if (!key || ambiguous.has(key)) continue;
             const links = readLinks(markup, tips);

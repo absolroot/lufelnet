@@ -12,7 +12,7 @@ window.personaIndex = {
     "wild_emblem_rainbow": false,
     "tier": "S",
     "__path": "data/persona",
-    "__hash": "408b58119286f6d4"
+    "__hash": "7107d205e11d7b15"
   },
   "라파엘": {
     "name": "라파엘",
@@ -132,7 +132,7 @@ window.personaIndex = {
     "wild_emblem_rainbow": true,
     "tier": "S",
     "__path": "data/persona",
-    "__hash": "87be87c1f53ecd57"
+    "__hash": "c8ae760e629f3020"
   },
   "유룽": {
     "name": "유룽",
@@ -507,7 +507,7 @@ window.personaIndex = {
     "wild_emblem_rainbow": false,
     "tier": "C",
     "__path": "data/persona",
-    "__hash": "370a80db41c9332d"
+    "__hash": "2fbc3dd0b6fde704"
   },
   "나르키소스": {
     "name": "나르키소스",

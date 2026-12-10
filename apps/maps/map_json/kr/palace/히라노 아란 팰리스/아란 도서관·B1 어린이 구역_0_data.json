@@ -2724,7 +2724,9 @@
                                         "desc": "1명의 적에게 단일 물리 속성 대미지를 준다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "ビシャモンテン",
+                            "name_en": "Bishamonten"
                         }
                     ],
                     [
@@ -2790,7 +2792,9 @@
                                         "desc": "속성 저항을 보유한 병사는 해당 저항에 대응하는 속성 대미지를 받은 후, 해당 속성의 저항을 다른 모든 병사에게 복제하며, 모든 병사가 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 적용한다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "クヴァンダ",
+                            "name_en": "Kumbhanda"
                         }
                     ],
                     [
@@ -2856,7 +2860,9 @@
                                         "desc": "속성 저항을 보유한 병사는 해당 저항에 대응하는 속성 대미지를 받은 후, 해당 속성의 저항을 다른 모든 병사에게 복제하며, 모든 병사가 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 적용한다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "ヤクシニー",
+                            "name_en": "Yaksini"
                         }
                     ],
                     [
@@ -2922,7 +2928,9 @@
                                         "desc": "속성 저항을 보유한 병사는 해당 저항에 대응하는 속성 대미지를 받은 후, 해당 속성의 저항을 다른 모든 병사에게 복제하며, 모든 병사가 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 적용한다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "クヴァンダ",
+                            "name_en": "Kumbhanda"
                         }
                     ],
                     [
@@ -2988,14 +2996,20 @@
                                         "desc": "속성 저항을 보유한 병사는 해당 저항에 대응하는 속성 대미지를 받은 후, 해당 속성의 저항을 다른 모든 병사에게 복제하며, 모든 병사가 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 적용한다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "ヤクシニー",
+                            "name_en": "Yaksini"
                         }
                     ]
                 ],
                 "tutorial": {
                     "sn": 258011,
                     "title": "비사문천 능력 소개",
-                    "content": "1. 다문: 비사문천은 전투 시작 시 <color=#ff3b37>괴도의 속성을 읽어</color> 병사가 <color=#ff3b37>괴도에 대응하는 속성 저항</color>을 획득하게 한다.\n2. 변진: 속성 저항을 보유한 병사가 <color=#ff3b37>저항에 대응하는 속성 대미지를 받으면</color> 해당 속성의 저항이 다른 모든 병사에게 <color=#ff3b37>복제</color>된다. 동시에 모든 병사의 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 <color=#ff3b37>적용한다</color>.\n3. 군심: 비사문천은 전투 시작 시 선택할 수 없으며, 병사들이 비사문천의 지휘에 따라 같은 목표를 일제히 공격한다. 병사가 하나만 남으면 해당 병사는 도주하여 군정을 회수하고, 비사문천은 선택 불가 상태가 해제되어 전투에 참가한다."
+                    "content": "1. 다문: 비사문천은 전투 시작 시 <color=#ff3b37>괴도의 속성을 읽어</color> 병사가 <color=#ff3b37>괴도에 대응하는 속성 저항</color>을 획득하게 한다.\n2. 변진: 속성 저항을 보유한 병사가 <color=#ff3b37>저항에 대응하는 속성 대미지를 받으면</color> 해당 속성의 저항이 다른 모든 병사에게 <color=#ff3b37>복제</color>된다. 동시에 모든 병사의 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 <color=#ff3b37>적용한다</color>.\n3. 군심: 비사문천은 전투 시작 시 선택할 수 없으며, 병사들이 비사문천의 지휘에 따라 같은 목표를 일제히 공격한다. 병사가 하나만 남으면 해당 병사는 도주하여 군정을 회수하고, 비사문천은 선택 불가 상태가 해제되어 전투에 참가한다.",
+                    "title_jp": "ビシャモンテンの能力紹介",
+                    "content_jp": "１．戦闘開始時、ビシャモンテンは他のシャドウの属性相性を変化させ、<color=#FF423F>怪盗に対応した属性を耐性にします</color>。\n２．シャドウが<color=#FF423F>耐性を持つ属性のダメージを受けた</color>時、その属性相性を他のシャドウに<color=#FF423F>複製</color>し、さらに全てのシャドウの与ダメージが上昇します。また、シャドウが撃破された時、ランダムなシャドウ１体の属性相性を、撃破された対象が持つものに<color=#FF423F>変化</color>させます。\n３．戦闘開始時、ビシャモンテンを攻撃対象として選択できません。他のシャドウはビシャモンテンが指定した対象に集中攻撃を行います。また、他のシャドウが残り１体になるとそのシャドウは逃走し、ビシャモンテンの選択不能状態が解除されます。",
+                    "title_en": "Bishamonten's Skills",
+                    "content_en": "1. At the start of battle, Bishamonten changes other Shadows' affinities, <color=#FF423F>granting resistances based on the attributes of the Phantom Thieves</color>.\n2. When a Shadow <color=#FF423F>takes damage from an attribute it resists</color>, other Shadows <color=#FF423F>replicate</color> its affinities, and all Shadows' damage dealt is increased. Also, when a Shadow is defeated, 1 random Shadow's affinities <color=#FF423F>changes</color> to match those of the defeated Shadow.\n3. At the start of battle, Bishamonten cannot be targeted by attacks. Other Shadows will focus their attacks on a target selected by Bishamonten. Also, when only 1 other Shadow remains, it will flee, and Bishamonten will become targetable."
                 }
             }
         },
@@ -3094,7 +3108,9 @@
                                         "desc": "1명의 적에게 단일 물리 속성 대미지를 준다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "ビシャモンテン",
+                            "name_en": "Bishamonten"
                         }
                     ],
                     [
@@ -3160,7 +3176,9 @@
                                         "desc": "속성 저항을 보유한 병사는 해당 저항에 대응하는 속성 대미지를 받은 후, 해당 속성의 저항을 다른 모든 병사에게 복제하며, 모든 병사가 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 적용한다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "ラクシャーサ",
+                            "name_en": "Rakshasa"
                         }
                     ],
                     [
@@ -3226,7 +3244,9 @@
                                         "desc": "속성 저항을 보유한 병사는 해당 저항에 대응하는 속성 대미지를 받은 후, 해당 속성의 저항을 다른 모든 병사에게 복제하며, 모든 병사가 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 적용한다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "ナーガ",
+                            "name_en": "Naga"
                         }
                     ],
                     [
@@ -3292,7 +3312,9 @@
                                         "desc": "속성 저항을 보유한 병사는 해당 저항에 대응하는 속성 대미지를 받은 후, 해당 속성의 저항을 다른 모든 병사에게 복제하며, 모든 병사가 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 적용한다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "ラクシャーサ",
+                            "name_en": "Rakshasa"
                         }
                     ],
                     [
@@ -3358,14 +3380,20 @@
                                         "desc": "속성 저항을 보유한 병사는 해당 저항에 대응하는 속성 대미지를 받은 후, 해당 속성의 저항을 다른 모든 병사에게 복제하며, 모든 병사가 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 적용한다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "ナーガ",
+                            "name_en": "Naga"
                         }
                     ]
                 ],
                 "tutorial": {
                     "sn": 258021,
                     "title": "비사문천 능력 소개",
-                    "content": "1. 다문: 비사문천은 전투 시작 시 <color=#ff3b37>괴도의 속성을 읽어</color> 병사가 <color=#ff3b37>괴도에 대응하는 속성 저항</color>을 획득하게 한다.\n2. 변진: 속성 저항을 보유한 병사가 <color=#ff3b37>저항에 대응하는 속성 대미지를 받으면</color> 해당 속성의 저항이 다른 모든 병사에게 <color=#ff3b37>복제</color>된다. 동시에 모든 병사의 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 <color=#ff3b37>적용한다</color>.\n3. 군심: 비사문천은 전투 시작 시 선택할 수 없으며, 병사들이 비사문천의 지휘에 따라 같은 목표를 일제히 공격한다. 병사가 하나만 남으면 해당 병사는 도주하여 군정을 회수하고, 비사문천은 선택 불가 상태가 해제되어 전투에 참가한다."
+                    "content": "1. 다문: 비사문천은 전투 시작 시 <color=#ff3b37>괴도의 속성을 읽어</color> 병사가 <color=#ff3b37>괴도에 대응하는 속성 저항</color>을 획득하게 한다.\n2. 변진: 속성 저항을 보유한 병사가 <color=#ff3b37>저항에 대응하는 속성 대미지를 받으면</color> 해당 속성의 저항이 다른 모든 병사에게 <color=#ff3b37>복제</color>된다. 동시에 모든 병사의 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 <color=#ff3b37>적용한다</color>.\n3. 군심: 비사문천은 전투 시작 시 선택할 수 없으며, 병사들이 비사문천의 지휘에 따라 같은 목표를 일제히 공격한다. 병사가 하나만 남으면 해당 병사는 도주하여 군정을 회수하고, 비사문천은 선택 불가 상태가 해제되어 전투에 참가한다.",
+                    "title_jp": "ビシャモンテンの能力紹介",
+                    "content_jp": "１．戦闘開始時、ビシャモンテンは他のシャドウの属性相性を変化させ、<color=#FF423F>怪盗に対応した属性を耐性にします</color>。\n２．シャドウが<color=#FF423F>耐性を持つ属性のダメージを受けた</color>時、その属性相性を他のシャドウに<color=#FF423F>複製</color>し、さらに全てのシャドウの与ダメージが上昇します。また、シャドウが撃破された時、ランダムなシャドウ１体の属性相性を、撃破された対象が持つものに<color=#FF423F>変化</color>させます。\n３．戦闘開始時、ビシャモンテンを攻撃対象として選択できません。他のシャドウはビシャモンテンが指定した対象に集中攻撃を行います。また、他のシャドウが残り１体になるとそのシャドウは逃走し、ビシャモンテンの選択不能状態が解除されます。",
+                    "title_en": "Bishamonten's Skills",
+                    "content_en": "1. At the start of battle, Bishamonten changes other Shadows' affinities, <color=#FF423F>granting resistances based on the attributes of the Phantom Thieves</color>.\n2. When a Shadow <color=#FF423F>takes damage from an attribute it resists</color>, other Shadows <color=#FF423F>replicate</color> its affinities, and all Shadows' damage dealt is increased. Also, when a Shadow is defeated, 1 random Shadow's affinities <color=#FF423F>changes</color> to match those of the defeated Shadow.\n3. At the start of battle, Bishamonten cannot be targeted by attacks. Other Shadows will focus their attacks on a target selected by Bishamonten. Also, when only 1 other Shadow remains, it will flee, and Bishamonten will become targetable."
                 }
             }
         },
@@ -3480,7 +3508,9 @@
                                         "desc": "1명의 적에게 단일 물리 속성 대미지를 준다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "ビシャモンテン",
+                            "name_en": "Bishamonten"
                         }
                     ],
                     [
@@ -3546,7 +3576,9 @@
                                         "desc": "속성 저항을 보유한 병사는 해당 저항에 대응하는 속성 대미지를 받은 후, 해당 속성의 저항을 다른 모든 병사에게 복제하며, 모든 병사가 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 적용한다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "ラクシャーサ",
+                            "name_en": "Rakshasa"
                         }
                     ],
                     [
@@ -3612,7 +3644,9 @@
                                         "desc": "속성 저항을 보유한 병사는 해당 저항에 대응하는 속성 대미지를 받은 후, 해당 속성의 저항을 다른 모든 병사에게 복제하며, 모든 병사가 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 적용한다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "ナーガ",
+                            "name_en": "Naga"
                         }
                     ],
                     [
@@ -3678,7 +3712,9 @@
                                         "desc": "속성 저항을 보유한 병사는 해당 저항에 대응하는 속성 대미지를 받은 후, 해당 속성의 저항을 다른 모든 병사에게 복제하며, 모든 병사가 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 적용한다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "カーリー",
+                            "name_en": "Kali"
                         }
                     ],
                     [
@@ -3744,14 +3780,20 @@
                                         "desc": "속성 저항을 보유한 병사는 해당 저항에 대응하는 속성 대미지를 받은 후, 해당 속성의 저항을 다른 모든 병사에게 복제하며, 모든 병사가 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 적용한다."
                                     }
                                 }
-                            ]
+                            ],
+                            "name_jp": "ハリティー",
+                            "name_en": "Hariti"
                         }
                     ]
                 ],
                 "tutorial": {
                     "sn": 258031,
                     "title": "비사문천 능력 소개",
-                    "content": "1. 다문: 비사문천은 전투 시작 시 <color=#ff3b37>괴도의 속성을 읽어</color> 병사가 <color=#ff3b37>괴도에 대응하는 속성 저항</color>을 획득하게 한다.\n2. 변진: 속성 저항을 보유한 병사가 <color=#ff3b37>저항에 대응하는 속성 대미지를 받으면</color> 해당 속성의 저항이 다른 모든 병사에게 <color=#ff3b37>복제</color>된다. 동시에 모든 병사의 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 <color=#ff3b37>적용한다</color>.\n3. 군심: 비사문천은 전투 시작 시 선택할 수 없으며, 병사들이 비사문천의 지휘에 따라 같은 목표를 일제히 공격한다. 병사가 하나만 남으면 해당 병사는 도주하여 군정을 회수하고, 비사문천은 선택 불가 상태가 해제되어 전투에 참가한다.\n4. 군진: 비사문천은 병사 수량에 따라 각기 다른 속성 저항 효과를 제공한다.\n   필드에 병사 4명 존재 시: 병사가 대응하는 속성의 속성 면역 보유.\n   필드에 병사 3명 존재 시: 병사가 대응하는 속성의 속성 반사 보유.\n   필드에 병사 2명 존재 시: 병사가 대응하는 속성의 속성 흡수 보유.\n   비사문천만 남을 시, 비사문천이 모든 속성 내성을 획득하고 선택 불가 상태가 해제되어 실드를 획득한다."
+                    "content": "1. 다문: 비사문천은 전투 시작 시 <color=#ff3b37>괴도의 속성을 읽어</color> 병사가 <color=#ff3b37>괴도에 대응하는 속성 저항</color>을 획득하게 한다.\n2. 변진: 속성 저항을 보유한 병사가 <color=#ff3b37>저항에 대응하는 속성 대미지를 받으면</color> 해당 속성의 저항이 다른 모든 병사에게 <color=#ff3b37>복제</color>된다. 동시에 모든 병사의 주는 대미지가 증가한다. 사망한 병사가 있을 경우, 자신의 모든 속성 적합성을 생존한 랜덤 병사 1명에게 완벽하게 <color=#ff3b37>적용한다</color>.\n3. 군심: 비사문천은 전투 시작 시 선택할 수 없으며, 병사들이 비사문천의 지휘에 따라 같은 목표를 일제히 공격한다. 병사가 하나만 남으면 해당 병사는 도주하여 군정을 회수하고, 비사문천은 선택 불가 상태가 해제되어 전투에 참가한다.\n4. 군진: 비사문천은 병사 수량에 따라 각기 다른 속성 저항 효과를 제공한다.\n   필드에 병사 4명 존재 시: 병사가 대응하는 속성의 속성 면역 보유.\n   필드에 병사 3명 존재 시: 병사가 대응하는 속성의 속성 반사 보유.\n   필드에 병사 2명 존재 시: 병사가 대응하는 속성의 속성 흡수 보유.\n   비사문천만 남을 시, 비사문천이 모든 속성 내성을 획득하고 선택 불가 상태가 해제되어 실드를 획득한다.",
+                    "title_jp": "ビシャモンテンの能力紹介",
+                    "content_jp": "１．戦闘開始時、ビシャモンテンは他のシャドウの属性相性を変化させ、<color=#FF423F>怪盗に対応した属性を耐性にします</color>。\n２．シャドウが<color=#FF423F>耐性を持つ属性のダメージを受けた</color>時、その属性相性を他のシャドウに<color=#FF423F>複製</color>し、さらに全てのシャドウの与ダメージが上昇します。また、シャドウが撃破された時、ランダムなシャドウ１体の属性相性を、撃破された対象が持つものに<color=#FF423F>変化</color>させます。\n３．戦闘開始時、ビシャモンテンを攻撃対象として選択できません。他のシャドウはビシャモンテンが指定した対象に集中攻撃を行います。また、他のシャドウが残り１体になるとそのシャドウは逃走し、ビシャモンテンの選択不能状態が解除されます。\n４．ビシャモンテンは場にいるシャドウの数に応じて、シャドウに異なる効果を付与します。\n「４：対応する属性相性が無効に変化」\n「３：対応する属性相性が反射に変化」\n「２：対応する属性相性が吸収に変化」\nまた、ビシャモンテンのみになった時、全ての属性相性が耐性に変化し、シールドを獲得します。",
+                    "title_en": "Bishamonten's Skills",
+                    "content_en": "1. At the start of battle, Bishamonten changes other Shadows' affinities, <color=#FF423F>granting resistances based on the attributes of the Phantom Thieves</color>.\n2. When a Shadow <color=#FF423F>takes damage from an attribute it resists</color>, other Shadows <color=#FF423F>replicate</color> its affinities, and all Shadows' damage dealt is increased. Also, when a Shadow is defeated, 1 random Shadow's affinities <color=#FF423F>changes</color> to match those of the defeated Shadow.\n3. At the start of battle, Bishamonten cannot be targeted by attacks. Other Shadows will focus their attacks on a target selected by Bishamonten. Also, when only 1 other Shadow remains, it will flee, and Bishamonten will become targetable.\n4. Based on the number of Shadows on the field, Bishamonten grants different effects to Shadows.\n4: Corresponding affinities change to Null.\n3: Corresponding affinities change to Repel.\n2: Corresponding affinities change to Drain.\nAlso, when only Bishamonten remains, all affinities change to Resist, and it gains a shield."
                 }
             }
         },

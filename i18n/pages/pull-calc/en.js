@@ -4,6 +4,21 @@
  */
 
 window.I18N_PAGE_PULL_CALC_EN = {
+    plannerOrderHelp: "Drag a character portrait left or right to reorder.",
+    plannerOrderHidden: "Spoiler hidden",
+    plannerOrderUnavailable: "Banner missing from the schedule",
+    plannerOrderConflict: "Moves paused after a schedule update",
+    plannerOrderReset: "Restore default schedule",
+    plannerOrderPrevious: "Move {name} earlier",
+    plannerOrderNext: "Move {name} later",
+    plannerOrderApplied: "Updated the predicted schedule.",
+    plannerOrderResetDone: "Restored the default schedule.",
+    plannerOrderSaveError: "This browser couldn’t save the order. Changes apply to this visit only.",
+    plannerGoalInactive: "Goals excluded from the calculation",
+    plannerGoalReleased: "Banner has started",
+    plannerGoalUnavailable: "Couldn’t match the latest schedule",
+    plannerGoalRemove: "Remove goal for {name}",
+    plannerGoalDelete: "Remove",
     pageTitle: 'Pull Planner',
     pageDescription: 'Calculate resources needed to pull your target character based on the predicted release schedule.',
     navCurrent: 'Pull Planner',

@@ -8,17 +8,19 @@
     const POPULAR_CHARACTERS_OVERRIDE = { kr: null, en: null, jp: null };
     const POPULAR_CHARACTERS_FIXED = {
         kr: [
+            { name: '카스미', badge: 'NEW' },
+            { name: '아란·서리꽃', badge: 'HOT' },
             { name: '미쿠', badge: 'HOT' },
             { name: '코토네', badge: 'HOT' },
         ],
         en: [
-            { name: '쇼키·암야', badge: 'NEW' },
-            { name: '슌·프론티어', badge: 'NEW' },
+            { name: '모토하·청광', badge: 'NEW' },
+            { name: '아란', badge: 'NEW' },
             { name: '후카', badge: 'HOT' },
         ],
         jp: [
-            { name: '쇼키·암야', badge: 'NEW' },
-            { name: '슌·프론티어', badge: 'NEW' },
+            { name: '모토하·청광', badge: 'NEW' },
+            { name: '아란', badge: 'NEW' },
             { name: '후카', badge: 'HOT' },
         ],
     };
@@ -250,7 +252,7 @@
         });
 
         const badgeMap = new Map();
-        if (topAuto) badgeMap.set(topAuto, 'NEW');
+        if (topAuto && !fixedItems.some(item => item.badge === 'NEW')) badgeMap.set(topAuto, 'NEW');
         fixedItems.forEach(it => {
             if (!it || !it.name) return;
             if (it.badge) badgeMap.set(it.name, it.badge);

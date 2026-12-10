@@ -26,39 +26,39 @@ window.WeaponData["모토하·청광"] = {
 
 window.enCharacterWeaponData["모토하·청광"] = {
   "weapon4-1": {
-    "name": "Ruler of Sun",
-    "health": 1744,
-    "attack": 618,
-    "defense": 331,
+    "name": "Dusken Storm",
+    "health": 1744.19,
+    "attack": 618.71,
+    "defense": 331.38,
     "skill_name": "Noon Brilliance",
-    "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. When spending [Light], increase user's Attack by 7.3%/9.6%/9.6%/11.9%/11.9%/14.2%/14.2%. \nWhen spending [Shadow], increase user's Defense by 7.3%/9.6%/9.6%/11.9%/11.9%/14.2%/14.2%. These effects are permanent and each stacks up to 3 times."
+    "description": "Increase Attack by 12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%. When spending Light stacks, increase Shieldmaiden Motoha's Attack by 7.3%/9.6%/9.6%/11.9%/11.9%/14.2%/14.2%, and when spending Shadow stacks, increase Shieldmaiden Motoha's Defense by 7.3%/9.6%/9.6%/11.9%/11.9%/14.2%/14.2%. Each effect stacks up to 3 times. Permanent."
   },
   "weapon5-1": {
-    "name": "Expedition's Edge",
-    "health": 2180,
-    "attack": 773,
-    "defense": 414,
+    "name": "Sol's Radiance",
+    "health": 2180.22,
+    "attack": 773.01,
+    "defense": 414.04,
     "skill_name": "Sunset Glow",
-    "description": "Increase critical rate by 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%. \nWhen activating a HIGHLIGHT, increase critical damage by 32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8%. \nFor each [Light]/[Shadow] stack gained, increase HIGHLIGHT Damage Amplification by 2.0%/2.6%/2.6%/3.2%/3.2%/3.8%/3.8%. This effect is permanent and stacks up to 6 times."
+    "description": "Increase critical rate by 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%.\nWhen activating a Highlight, increase critical damage by 32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8%.\nFor each Light or Shadow stack gained in total, increase Highlight Damage Amplification by 2.0%/2.6%/2.6%/3.2%/3.2%/3.8%/3.8%. Stacks up to 6 times. Permanent."
   }
 };
 
 window.jpCharacterWeaponData["모토하·청광"] = {
   "weapon4-1": {
-    "name": "日輪の統治者",
-    "health": 1744,
-    "attack": 618,
-    "defense": 331,
+    "name": "ダスクランス",
+    "health": 1744.19,
+    "attack": 618.71,
+    "defense": 331.38,
     "skill_name": "",
-    "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。『光』を消費した時、自身の攻撃力が7.3%/9.6%/9.6%/11.9%/11.9%/14.2%/14.2%上昇し、『影』を消費した時、自身の防御力が7.3%/9.6%/9.6%/11.9%/11.9%/14.2%/14.2%上昇する。それぞれ最大3スタックまで累積し、その戦闘中永続する。"
+    "description": "攻撃力が12.0%/12.0%/16.0%/16.0%/20.0%/20.0%/24.0%上昇する。『雷光』を消費した時、自身の攻撃力が7.3%/9.6%/9.6%/11.9%/11.9%/14.2%/14.2%上昇し、『紫電』を消費した時、自身の防御力が7.3%/9.6%/9.6%/11.9%/11.9%/14.2%/14.2%上昇する。それぞれ最大３つまで累積でき、効果は永続する。"
   },
   "weapon5-1": {
-    "name": "遠征の先駆者号",
-    "health": 2180,
-    "attack": 773,
-    "defense": 414,
+    "name": "スルーズランス",
+    "health": 2180.22,
+    "attack": 773.01,
+    "defense": 414.04,
     "skill_name": "",
-    "description": "クリティカル率が18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%上昇する。ハイライト発動時、クリティカル効果が32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8%上昇する。『光』または『影』を1つ獲得するたびに、ハイライトダメージ増幅が2.0%/2.6%/2.6%/3.2%/3.2%/3.8%/3.8%上昇する（最大6スタック、その戦闘中永続する）。"
+    "description": "クリティカル率が18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%上昇する。\nハイライト発動時のクリティカルダメージが32.8%/42.8%/42.8%/52.8%/52.8%/62.8%/62.8%上昇する。\n『雷光』／『紫電』を累計で１つ獲得するごとに、ハイライトダメージ増幅が2.0%/2.6%/2.6%/3.2%/3.2%/3.8%/3.8%上昇する。最大６つまで累積でき、効果は永続する。"
   }
 };
 

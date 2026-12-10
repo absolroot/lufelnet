@@ -34,7 +34,16 @@ window.personaFiles["바알"] = {
   "added": "KR/CN v5.5.1",
   "cost": {"blue": 0, "purple": 0, "rainbow": 4000},
   "combination": null,
-  "recommendSkill": [],
+  "recommendSkill": [
+    {
+      "name": "음률 공명",
+      "priority": 3
+    },
+    {
+      "name": "덧칠된 그림자 감옥",
+      "priority": 3
+    }
+  ],
   "passive_priority": 3,
   "passive_skill": [
     {

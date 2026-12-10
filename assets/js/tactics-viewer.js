@@ -186,11 +186,16 @@ class TacticsViewer {
         this.filteredTactics = [];
         this.tacticPreview = new TacticPreview();
         this.currentRegion = 'ALL';
+        this.regionFilters = new Map();
         this.currentType = 'ALL';
         this.userIP = '';
         this.currentLang = getCurrentLanguage();
         this.currentUser = null;
         this.selectedCharacters = [];
+        const query = new URLSearchParams(window.location.search);
+        const ritual = query.get('ritual');
+        const ritualChar = query.get('ritualChar');
+        this.linkedRitual = ritualChar && ['0', '1+', '6'].includes(ritual) ? { name: ritualChar, ritual } : null;
         this.isApplyingSpoiler = false;
         this.ownedTacticIds = new Set();
         this.isLoadingTactics = false;
@@ -206,6 +211,15 @@ class TacticsViewer {
         this.initTypeFilters();
         this.initCharacterFilter();
         this.initMobileCharacterFilter();
+        document.getElementById('tacticLinkedRitual')?.addEventListener('click', () => {
+            this.linkedRitual = null;
+            const url = new URL(window.location.href);
+            url.searchParams.delete('ritual');
+            url.searchParams.delete('ritualChar');
+            window.history.replaceState({}, '', url);
+            this.applyFilters();
+            this.renderTactics();
+        });
         this.initLanguageTexts();
         this.initSpoilerToggle();
         this.initTabs();
@@ -289,7 +303,7 @@ class TacticsViewer {
                 comment: tactic.comment,
                 likes: Number(tactic.likes) || 0,
                 createdAt: new Date(tactic.created_at),
-                party: Array.isArray(tactic.party) ? tactic.party : [],
+                party: this.getActiveParty(tactic),
                 url: tactic.url,
                 region: tactic.region || null,
                 tactic_type: tactic.tactic_type || null,
@@ -309,18 +323,21 @@ class TacticsViewer {
         await this.loadRanking();
     }
 
+    getActiveParty(tactic) {
+        if (!Array.isArray(tactic.party)) return [];
+        const navigatorSlot = tactic.tactic_version === 'v3' ? 3 : 4;
+        const extraSlot = navigatorSlot + 1;
+        const navigator = String(tactic.party[navigatorSlot]?.name || '').trim().toLowerCase();
+        if (!tactic.party[extraSlot] || ['후카', 'fuuka', 'フーカ', '風花'].includes(navigator)) return tactic.party;
+        return tactic.party.map((member, slot) => slot === extraSlot ? null : member);
+    }
+
     applyFilters() {
         let filtered = [...this.allTactics];
 
-        if (this.currentRegion && this.currentRegion !== 'ALL') {
-            filtered = filtered.filter(tactic => {
-                const region = String(tactic.region || '').toLowerCase();
-                if (this.currentRegion === 'GLB') return region === 'en' || region === 'sea';
-                if (this.currentRegion === 'CN') return region === 'cn';
-                if (this.currentRegion === 'JP') return region === 'jp';
-                if (this.currentRegion === 'KR') return region === 'kr';
-                return true;
-            });
+        const allowedRegions = this.regionFilters.get(this.currentRegion);
+        if (allowedRegions) {
+            filtered = filtered.filter(tactic => allowedRegions.has(String(tactic.region || '').trim().toLowerCase()));
         }
 
         if (this.currentType && this.currentType !== 'ALL') {
@@ -359,12 +376,31 @@ class TacticsViewer {
             });
         }
 
+        const linkedRitual = this.selectedCharacters.includes(this.linkedRitual?.name) ? this.linkedRitual : null;
+        const ritualButton = document.getElementById('tacticLinkedRitual');
+        if (ritualButton) {
+            ritualButton.hidden = !linkedRitual;
+            if (linkedRitual) {
+                const character = window.characterData?.[linkedRitual.name];
+                const label = (character?.name || linkedRitual.name) + ' · ' +
+                    ritualButton.dataset.ritualLabel.replace('{count}', linkedRitual.ritual);
+                ritualButton.querySelector('span').textContent = label;
+                ritualButton.setAttribute('aria-label', label + ' · ' + ritualButton.dataset.clearLabel);
+                ritualButton.title = ritualButton.dataset.clearLabel;
+            }
+        }
+
         // 캐릭터 필터 (AND 조건, 최대 4개 선택)
         if (this.selectedCharacters && this.selectedCharacters.length > 0) {
             filtered = filtered.filter(tactic => {
                 try {
                     const party = Array.isArray(tactic.party) ? tactic.party : [];
-                    return this.selectedCharacters.every(name => party.some(p => p && p.name === name));
+                    return this.selectedCharacters.every(name => party.some(member => {
+                        if (member?.name !== name) return false;
+                        if (linkedRitual?.name !== name) return true;
+                        const level = String(member.ritual ?? '').trim();
+                        return linkedRitual.ritual === '1+' ? /^[1-5]$/.test(level) : level === linkedRitual.ritual;
+                    }));
                 } catch (e) { return false; }
             });
         }
@@ -534,14 +570,14 @@ class TacticsViewer {
     }
 
     renderRegionBadge(region) {
-        // 지역 필터가 ALL이 아닐 때는 지역 배지를 렌더하지 않음 (필터 컨텍스트에서 중복 정보 제거)
+        // 그룹 필터에서는 각 게시물의 서버를 표시한다.
         if (!region) return '';
-        if (this.currentRegion && this.currentRegion !== 'ALL') return '';
-        const r = String(region).toLowerCase();
+        if (this.regionFilters.get(this.currentRegion)?.size === 1 || this.currentRegion === 'GLB') return '';
+        const r = String(region).trim().toLowerCase();
         let label = '';
         if (r === 'kr') label = 'KR';
         else if (r === 'jp') label = 'JP';
-        else if (r === 'en' || r === 'sea') label = 'GLB';
+        else if (['en', 'glb', 'global'].includes(r) || (r === 'sea' && this.currentRegion !== 'global')) label = 'GLB';
         else label = r.toUpperCase();
         return `<span class="region-badge">${label}</span>`;
     }
@@ -853,15 +889,29 @@ class TacticsViewer {
     initRegionFilters() {
         const container = document.getElementById('regionButtons');
         if (!container) return;
-        container.addEventListener('click', (e) => {
-            const item = e.target.closest('.tab-button');
-            if (!item) return;
-            container.querySelectorAll('.tab-button').forEach(button => {
+        const buttons = [...container.querySelectorAll('.tab-button[data-region]')];
+        for (const button of buttons) {
+            const members = button.dataset.regionMembers;
+            if (members) this.regionFilters.set(button.dataset.region, new Set(members.split(',')));
+        }
+        const select = item => {
+            buttons.forEach(button => {
                 button.classList.toggle('active', button === item);
                 button.setAttribute('aria-pressed', String(button === item));
             });
             this.currentRegion = item.dataset.region;
-            // 렌더 시점에서 region-badge는 renderRegionBadge에서 조건부 렌더링함
+        };
+        const url = new URL(window.location.href);
+        const initial = buttons.find(button => button.dataset.region === url.searchParams.get('region'));
+        if (initial) select(initial);
+        container.addEventListener('click', (e) => {
+            const item = e.target.closest('.tab-button');
+            if (!buttons.includes(item)) return;
+            select(item);
+            const next = new URL(window.location.href);
+            if (this.currentRegion === 'ALL') next.searchParams.delete('region');
+            else next.searchParams.set('region', this.currentRegion);
+            window.history.replaceState(null, '', next);
             this.applyFilters();
             this.renderTactics();
             this.loadRanking();
@@ -984,12 +1034,17 @@ class TacticsViewer {
 
                 this.updateMobileCharacterFilterCount();
                 window.LufelBehavior?.action('filter_character', 'count_' + selected.length);
+                if (this.linkedRitual && !selected.includes(this.linkedRitual.name)) this.linkedRitual = null;
                 this.applyFilters();
                 this.renderTactics();
                 // URL 상태 동기화 (CSV)
                 try {
                     const params = new URLSearchParams(window.location.search);
                     if (selected.length) params.set('char', selected.join(',')); else params.delete('char');
+                    if (!this.linkedRitual) {
+                        params.delete('ritual');
+                        params.delete('ritualChar');
+                    }
                     const newUrl = `${window.location.pathname}?${params.toString()}`;
                     window.history.replaceState({}, '', newUrl);
                 } catch (_) { }
@@ -1125,15 +1180,11 @@ class TacticsViewer {
             }
 
             // 현재 지역 필터에 따라 집계 대상 선택
-            let regionSet = null;
-            if (this.currentRegion === 'KR') regionSet = new Set(['kr']);
-            if (this.currentRegion === 'CN') regionSet = new Set(['cn']);
-            if (this.currentRegion === 'GLB') regionSet = new Set(['en', 'sea']);
-            if (this.currentRegion === 'JP') regionSet = new Set(['jp']);
+            const regionSet = this.regionFilters.get(this.currentRegion);
 
             const filteredTactics = this.allTactics.filter(tactic => {
                 const inTime = tactic.createdAt >= startDate;
-                const inRegion = !regionSet || regionSet.has((tactic.region || '').toLowerCase());
+                const inRegion = !regionSet || regionSet.has(String(tactic.region || '').trim().toLowerCase());
                 const inType = !this.currentType || this.currentType === 'ALL' || tactic.tactic_type === this.currentType;
                 return inTime && inRegion && inType;
             });

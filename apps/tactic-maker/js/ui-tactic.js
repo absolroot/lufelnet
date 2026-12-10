@@ -1314,9 +1314,10 @@ export class TacticUI {
         }
 
         const skillData = skillsData[skillKey];
-        if (!skillData?.element) return null;
+        const elementIcon = skillData?.elementIcon || skillData?.element;
+        if (!elementIcon) return null;
 
-        return `${this.baseUrl}/assets/img/skill-element/${skillData.element}.png`;
+        return `${this.baseUrl}/assets/img/skill-element/${elementIcon}.png`;
     }
 
     getPersonaSkillIcon(skillName) {

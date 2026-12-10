@@ -45,14 +45,14 @@ window.matchWeapons = {
   },
   "혼돈의 해커스": {
     "element": "총격",
-    "name_en": "Chaos Hex",
-    "name_jp": "カオスヘックス",
+    "name_en": "Hotshot",
+    "name_jp": "トリガーエッジ",
     "where_to_get": "Palace 6",
     "release": "Palace 6",
     "order": "16",
     "effect": "공격력이 28.0%/32.7%/37.3%/42.0%/46.7%/51.3%/56.0% 증가한다.\n원더가 페르소나 스킬 또는 총기 공격 사용 후 1턴 동안 지속되는 『치명적인 본능』을 획득한다. 『치명적인 본능』: 턴 시작 시 자동으로 총알을 장전하며 총기 공격 및 총격 속성 페르소나 스킬이 반드시 크리티컬이 된다. 대미지가 9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0% 증가하고, 총기 공격이 주는 대미지가 추가로 9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0% 증가한다.\n원더가 『치명적인 본능』을 보유하고 있을 때, 아군 전체의 공격력이 11.0%/12.8%/14.7%/16.5%/18.3%/20.2%/22.0% 증가하고, 주는 총격 속성 대미지의 크리티컬 효과가 10.0%/11.7%/13.3%/15.0%/16.7%/18.3%/20.0% 증가한다.",
-    "effect_en": "Increase Attack by 28.0%/32.7%/37.3%/42.0%/46.7%/51.3%/56.0%.\nAfter WONDER uses a Persona skill or Gun attack, gain [Deadly Instinct] for 1 turn.\n[Deadly Instinct]: At the start of the turn, automatically reload all bullets, and Gun attacks plus Gunshot Persona skills are guaranteed to crit. Damage dealt increases by 9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0%, and Gun attack damage additionally increases by 9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0%.\nWhile WONDER has [Deadly Instinct], all allies' Attack increases by 11.0%/12.8%/14.7%/16.5%/18.3%/20.2%/22.0%, and Critical Damage when dealing Gunshot damage increases by 10.0%/11.7%/13.3%/15.0%/16.7%/18.3%/20.0%.",
-    "effect_jp": "攻撃力が28.0%/32.7%/37.3%/42.0%/46.7%/51.3%/56.0%上昇する。\n主人公がペルソナスキルまたは銃撃攻撃を行った後、1ターンの間『致命本能』を獲得する。\n『致命本能』：ターン開始時に弾丸が自動で最大になり、銃撃攻撃および銃撃属性のペルソナスキルが必ずクリティカルになる。与ダメージが9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0%上昇し、銃撃攻撃による与ダメージがさらに9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0%上昇する。\n主人公が『致命本能』を所持している間、味方全体の攻撃力が11.0%/12.8%/14.7%/16.5%/18.3%/20.2%/22.0%上昇し、銃撃属性ダメージを与える時のクリティカル効果が10.0%/11.7%/13.3%/15.0%/16.7%/18.3%/20.0%上昇する。",
+    "effect_en": "Increase Attack by 28.0%/32.7%/37.3%/42.0%/46.7%/51.3%/56.0%.\nAfter WONDER uses a Persona skill or Gun attack, gain [Fully Loaded] for 1 turn.\n[Fully Loaded]: At the start of the action, automatically reload all bullets, and Gun attacks plus Gunshot Persona skills are guaranteed to crit. Damage dealt increases by 9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0%, and Gun attack damage additionally increases by 9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0%.\nWhile WONDER has [Fully Loaded], all allies' Attack increases by 11.0%/12.8%/14.7%/16.5%/18.3%/20.2%/22.0%, and Critical Damage when dealing Gunshot damage increases by 10.0%/11.7%/13.3%/15.0%/16.7%/18.3%/20.0%.",
+    "effect_jp": "攻撃力が28.0%/32.7%/37.3%/42.0%/46.7%/51.3%/56.0%上昇する。\n主人公がペルソナスキルまたは銃撃攻撃を行った後、1ターンの間『フルローデッド』を獲得する。\n『フルローデッド』：行動開始時に弾丸が自動で最大になり、銃撃攻撃および銃撃属性のペルソナスキルが必ずクリティカルになる。与ダメージが9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0%上昇し、銃撃攻撃による与ダメージがさらに9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0%上昇する。\n主人公が『フルローデッド』を所持している間、味方全体の攻撃力が11.0%/12.8%/14.7%/16.5%/18.3%/20.2%/22.0%上昇し、銃撃属性ダメージを与える時のクリティカル効果が10.0%/11.7%/13.3%/15.0%/16.7%/18.3%/20.0%上昇する。",
     "shard": [
       {
         "desc": "교환 - 비밀의 장소 {item-huobi-46.png} 500",

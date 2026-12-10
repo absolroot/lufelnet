@@ -68,6 +68,7 @@ window.ReleaseScheduleData = {
     // 
     // 예시: 유우미(PHOEBE)의 잠금 해제를 3.3버전으로 옮기고 싶을 때:
     // { version: "3.3", characters: ["야오링·사자무"], ..., goldTicketUnlocks: ["PHOEBE"] },
+    // Keep plannerBannerId (or placeholderId) with the lineup when its version or date changes.
     autoGenerateCharacters: [
         // 3.x (2주 간격)
         { version: "3.2.2", date: "2026-02-13", characters: ["미오"], persona: ["트론"], weapon: ["작열의 연옥"], days: 19 },
@@ -91,22 +92,22 @@ window.ReleaseScheduleData = {
         { version: "4.10(5.4.1)", date: "2026-09-24", characters: ["코토네"], collaboration: "p3p",  rev_set:["탄생","분쟁"], dateSeaShift: false, note: "Worldwide Simultaneous Release", days: 21 },
         { version: "4.11(4.6.1)", date: "2026-10-15",characters: ["미츠루"], days: 14 },
         { version: "4.12(4.6.2)", date: "2026-10-29", characters: ["후카"], days: 14 },
-        { version: "4.13(4.7.1)", date: "2026-11-12", characters: ["쇼키·암야"], "main-story": "4-4", persona: ["마카브르"], weapon_stamp: ["크리스탈 트레저"], note: "Janosik IV", days: 0 },
-        { version: "4.13(4.7.1)", date: "2026-11-12", characters: ["슌·프론티어"], days: 14 },
+        { version: "4.13(4.7.1)", plannerBannerId: "dark-night-shoki", date: "2026-11-12", characters: ["쇼키·암야"], "main-story": "4-4", persona: ["마카브르"], weapon_stamp: ["크리스탈 트레저"], note: "Janosik IV", days: 0 },
+        { version: "4.13(4.7.1)", plannerBannerId: "frontier-shun", date: "2026-11-12", characters: ["슌·프론티어"], days: 14 },
         // Nov 11 stream recap: next-patch expectations, not confirmed v4.13 additions.
         // https://www.resetera.com/threads/persona-5-the-phantom-x-ot2-reload-your-desire-p3p-crossover-with-femc-on-24th.1502644/page-91#post-162846662
         { version: "4.14(4.7.2)", date: "2026-11-26", seaDate: "2026-12-04", characters: ["준페이"], mindscape_core: ["토모코·여름", "유우미", "유스케", "J&C"], days: 14 },
-        { version: "5.0(5.0.1)", characters: ["모토하·청광","아란"],  "main-story": "5", mindscape_core: ["아야카"], weapon_stamp: ["마그네틱 스톰"], weapon: ["혼돈의 해커스"], days: 14 },
+        { version: "5.0(5.0.1)", plannerBannerId: "motoha-and-aran", characters: ["모토하·청광","아란"],  "main-story": "5", mindscape_core: ["아야카"], weapon_stamp: ["마그네틱 스톰"], weapon: ["혼돈의 해커스"], days: 14 },
         { version: "5.1", date: "2026-12-24", dateSeaShift: false, characters: ["???"], plannerPlaceholder: true, placeholderId: "global-1-5-anniversary-unit", placeholderLabelKey: "plannerPlaceholderGlobalOneHalfAnniversaryUnit", noteKey: "worldwideSimultaneousRelease", goldTicketUnlocks: ["TURBO"], days: 14 },
-        { version: "5.2(4.8.1)", characters: ["나루미"], mindscape_core: ["YUI"], revelation: ["순수", "타락", "강인"], weapon_stamp: ["천상의 별"], days: 14 },
-        { version: "5.3(4.8.2)", characters: ["코로마루"], mindscape_core: ["렌", "야오링·사자무"], rev_set:["예리","방해"], days: 14  },
-        { version: "5.4(5.0.2)", characters: ["아이기스"], rev_set:["창조","강인"], limitTransitions: [{ from: true, to: false, characters: ["렌", "유스케", "YUI"] }], days: 14},
-        { version: "5.5(5.1.1)", characters: ["렌·댄싱 스타"], mindscape_core: ["몽타뉴·백조", "유카리"], weapon_stamp: ["태고의 역장"], revelation: ["번영", "결단"],  rev_set:["순수","번영"], persona: ["라파엘"], days: 14},
-        { version: "5.6(5.1.2)", characters: ["모르가나·댄싱 스타"], mindscape_core: ["키라", "마코토"], mindscape_sync: ["미쿠"], days: 14},
-        { version: "5.7(5.2.2)", characters: ["안·댄싱 스타"], "main-story": "6-1", mindscape_core: ["리코·매화"], mindscape_nature: true, weapon_stamp: ["메아리의 절규"], persona: ["가브리엘"],  revelation: ["자아"], days: 14},
-        { version: "5.8(5.3.1)", characters: ["아야카·여름"], days: 14, "summer": true, mindscape_core: ["모토하·여름"], revelation: ["반성", "기쁨"],  rev_set:["자아","반성"], weapon:["속삭이는 자의 가시"]},
-        { version: "5.9(5.3.2)", characters: ["이치고·여름"], days: 14, "summer": true, mindscape_core: ["하루"], rev_set:["돌파","기쁨"]},
-        { version: "5.10(5.5.1)", characters: ["아란·서리꽃"], "main-story": "6-2", mainStoryNames: { kr: "은둔자들에게 바치는 진혼곡", cn: "献给隐者们的镇魂歌" }, mindscape_core: ["후타바"], weapon_stamp: ["메커니컬 심판자"], persona: ["바알"], rev_set: ["희망", "실망"], revelation_rework: ["실망"],limitTransitions: [{ from: true, to: false, characters: ["아야카", "마코토"] }], days: 14 },
+        { version: "5.2(4.8.1)", plannerBannerId: "narumi", characters: ["나루미"], mindscape_core: ["YUI"], revelation: ["순수", "타락", "강인"], weapon_stamp: ["천상의 별"], days: 14 },
+        { version: "5.3(4.8.2)", plannerBannerId: "koromaru", characters: ["코로마루"], mindscape_core: ["렌", "야오링·사자무"], rev_set:["예리","방해"], days: 14  },
+        { version: "5.4(5.0.2)", plannerBannerId: "aigis", characters: ["아이기스"], rev_set:["창조","강인"], limitTransitions: [{ from: true, to: false, characters: ["렌", "유스케", "YUI"] }], days: 14},
+        { version: "5.5(5.1.1)", plannerBannerId: "dancing-star-ren", characters: ["렌·댄싱 스타"], mindscape_core: ["몽타뉴·백조", "유카리"], weapon_stamp: ["태고의 역장"], revelation: ["번영", "결단"],  rev_set:["순수","번영"], persona: ["라파엘"], days: 14},
+        { version: "5.6(5.1.2)", plannerBannerId: "dancing-star-morgana", characters: ["모르가나·댄싱 스타"], mindscape_core: ["키라", "마코토"], mindscape_sync: ["미쿠"], days: 14},
+        { version: "5.7(5.2.2)", plannerBannerId: "dancing-star-ann", characters: ["안·댄싱 스타"], "main-story": "6-1", mindscape_core: ["리코·매화"], mindscape_nature: true, weapon_stamp: ["메아리의 절규"], persona: ["가브리엘"],  revelation: ["자아"], days: 14},
+        { version: "5.8(5.3.1)", plannerBannerId: "summer-ayaka", characters: ["아야카·여름"], days: 14, "summer": true, mindscape_core: ["모토하·여름"], revelation: ["반성", "기쁨"],  rev_set:["자아","반성"], weapon:["속삭이는 자의 가시"]},
+        { version: "5.9(5.3.2)", plannerBannerId: "summer-ichigo", characters: ["이치고·여름"], days: 14, "summer": true, mindscape_core: ["하루"], rev_set:["돌파","기쁨"]},
+        { version: "5.10(5.5.1)", plannerBannerId: "frost-aran", characters: ["아란·서리꽃"], "main-story": "6-2", mainStoryNames: { kr: "은둔자들에게 바치는 진혼곡", cn: "献给隐者们的镇魂歌" }, mindscape_core: ["후타바"], weapon_stamp: ["메커니컬 심판자"], persona: ["바알"], rev_set: ["희망", "실망"], revelation_rework: ["실망"],limitTransitions: [{ from: true, to: false, characters: ["아야카", "마코토"] }], days: 14 },
         // --- 예정이지만 언제 나올지 모르는 것들 ---
         { version: "???", characters: ["아마다"], schedulePending: true, click_disable: true },
         { version: "???", characters: ["아라가키"], schedulePending: true, click_disable: true },

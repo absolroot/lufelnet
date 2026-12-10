@@ -1,0 +1,7 @@
+/v1/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+/v1/version.json
+  ! Cache-Control
+  Cache-Control: no-cache

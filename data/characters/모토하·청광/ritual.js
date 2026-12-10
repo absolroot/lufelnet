@@ -22,39 +22,39 @@ window.ritualData["모토하·청광"] = {
 };
 
 window.enCharacterRitualData["모토하·청광"] = {
-  "name": "Closer·Radiance",
-  "r0": "Piercing Light",
-  "r0_detail": "Motoha has a special HIGHLIGHT [Twilight Radiance], it does not deplete HIGHLIGHT Energy, does not have a cooldown, can be stored multiple times, and can activate critical hits.\n\nAt the start of Motoha's turn, gain 1 [Light] stack, gain [Light]/[Shadow] stack when activating specific Persona skills. Stacks up to 6 times.\nWhen activating [Twilight Radiance], spend 3 [Light]/[Shadow] stacks, then activate bonus effects based on [Light]/[Shadow] stack spent (Light will be spent first).",
-  "r1": "Solar Procession",
-  "r1_detail": "When Motoha gains [Light]/[Shadow], upgrade it to [Flowing Light]. When spending [Flowing Light] from [Twilight Radiance], the effects of [Light] and [Shadow] will both activate.\nWhen Motoha enters [Resolute Maiden] state, immediately gain 1 [Flowing Light] stack. When [Resolute Maiden] is active, increase critical rate by 15%.",
-  "r2": "Golden Nightsail",
-  "r2_detail": "Motoha's Persona skill damage counts as HIGHLIGHT damage, and can use [Resolute Maiden]'s HIGHLIGHT skill multiplier increase.",
-  "r3": "Ebon Gold",
-  "r3_detail": "Increase the skill levels of [Unsetting Sun] and [Thief Tactics] by 3.",
-  "r4": "Svalinn's Shield",
-  "r4_detail": "HIGHLIGHT [Twilight Radiance] Enhanced: For each [Flowing Light] stack spent, additionally increase this skill's critical damage by 10%.",
-  "r5": "Elven Light",
-  "r5_detail": "Increase the skill levels of [Thunder Thrust] and [Skyfall Bolt] by 3.",
-  "r6": "Crown of Reshaped Destiny",
-  "r6_detail": "Increase the maximum stacks of [Flowing Light] by 9. At the start of battle, Motoha gains 9 [Flowing Light] stacks.\nWhen activating [Twilight Radiance], gain 1 [Reshape] stack: Increase [Twilight Radiance] Skill Damage by 5%. Stacks up to 5 times (this effect is an independent bonus)."
+  "name": "Shieldmaiden Motoha",
+  "r0": "Pierce the Dark",
+  "r0_detail": "Shieldmaiden Motoha has a special Highlight called Pierce the Dark. Pierce the Dark can be used when Shieldmaiden Motoha has gained 3 or more Light or Shadow stacks. It does not spend the Highlight gauge and does not have a cooldown time. Also, it can be activated multiple times and can inflict critical hits.\nAt the start of Shieldmaiden Motoha's action, gain 1 Light stack. Also, when activating certain skills, gain corresponding Light or Shadow stacks. Light and Shadow stack up to a combined total of 6 times.\nWhen activating Pierce the Dark, spend a total of 3 Light and Shadow stacks (prioritizing Light stacks), and activate additional effects based on the Light and Shadow spent.",
+  "r1": "Thunderbolt Valkyrie",
+  "r1_detail": "Light and Shadow stacks gained by Shieldmaiden Motoha become Penumbra.\nWhen spending Penumbra to activate Pierce the Dark, simultaneously activate the effects of both Light and Shadow.\nWhen entering the Go-Getter state, immediately gain 1 Penumbra stack.\nWhile in the Go-Getter state, increase critical rate by 15%.",
+  "r2": "High-Lightning",
+  "r2_detail": "All of Shieldmaiden Motoha's skill damage dealt is counted as Highlight damage, and the Highlight multiplier increase effect from Go-Getter is applied.",
+  "r3": "Stairway to Heaven",
+  "r3_detail": "Increase the skill levels of Unsetting Sun and Thief Tactics by 3.",
+  "r4": "Dökkálfar's Shadow",
+  "r4_detail": "Pierce the Dark Highlight Enhanced: For each Penumbra stack spent, increase that Pierce the Dark's critical damage by 10%.",
+  "r5": "Ljósálfar's Light",
+  "r5_detail": "Increase the skill levels of Thunderstruck and Electrified Skies by 3.",
+  "r6": "World of Dreams",
+  "r6_detail": "The maximum number of Penumbra stacks is increased by 9.\nAt the start of battle, gain 9 Penumbra stacks.\nEach time Shieldmaiden Motoha activates Pierce the Dark, gain 1 Overhaul stack.\nOverhaul: Increase the damage of Pierce the Dark by 5%. Stacks up to 5 times (this effect is counted independently)."
 };
 
 window.jpCharacterRitualData["모토하·청광"] = {
-  "name": "素羽・晴光",
-  "r0": "闇を切り裂く閃光",
-  "r0_detail": "素羽・晴光は特殊なハイライト『黄昏の余暉』を持つ。 このスキルはハイライトエネルギーを消費せず、クールタイムもなく、複数回分をチャージ可能で、クリティカルも発生する。\n自身のターン開始時に『光』を1つ獲得し、特定のペルソナスキル使用時に『光』または『影』を獲得する（合計最大6スタック）。 『黄昏の余暉』発動時、『光』または『影』を合計3スタック消費し、消費した種類に応じた追加効果を発動する（光を優先的に消費）。",
-  "r1": "日輪巡行",
-  "r1_detail": "獲得する『光』と『影』が『光影流転』に強化される. 『黄昏の余暉』で『光影流転』を消費すると、『光』と『影』の効果が同時に発動する.\n『決意の少女』状態に入ると直ちに『光影流転』を1つ獲得する. また、この状態の間、クリティカル率が15%上昇する.",
-  "r2": "夜遊の黄金の船",
-  "r2_detail": "素羽・晴光が与える全てのペルソナスキルダメージはハイライトダメージとして扱われ、 『決意の少女』状態のハイライト倍率上昇効果が適用される.",
-  "r3": "黒色の金子",
-  "r3_detail": "『不落の日』と『怪盗戦技』のスキルレベルが3上昇し、最大15レベルまで上昇する.",
-  "r4": "スヴァリンの盾",
-  "r4_detail": "ハイライト『黄昏の余暉』能力追加：消費した『光影流転』1つにつき、このスキルのクリティカル効果が追加で10%上昇する.",
-  "r5": "精霊の光",
-  "r5_detail": "『瞬雷槍撃』と『凌空雷光』のスキルレベルが3上昇し、最大15レベルまで上昇する.",
-  "r6": "運命を再構築する冠",
-  "r6_detail": "『光影流転』の上限が9スタック追加され、戦闘開始時に『光影流転』を9スタック獲得する.\n『黄昏の余暉』を発動するたびに『重塑』を1つ獲得する. 『重塑』：『黄昏の余暉』のスキルダメージが5%上昇する（最大5スタック, 独立加算）."
+  "name": "素羽・生命欲の暴走",
+  "r0": "闇を裂く稲妻",
+  "r0_detail": "素羽・生命欲の暴走は、特殊なハイライト『闇を裂く稲妻』を持つ。『闇を裂く稲妻』は『雷光』／『紫電』を３つ以上獲得している時に使用可能となり、ハイライトゲージを消費せず、クールタイムも存在しない。さらに連続で使用可能で、クリティカルを発生できる。\n素羽・生命欲は行動開始時、『雷光』を１つ獲得する。また特定のスキルの発動に応じて『雷光』または『紫電』を獲得し、『雷光』と『紫電』は合計で最大６つまで累積できる。\n『闇を裂く稲妻』を発動する時、『雷光』と『紫電』を合計３つ消費（『雷光』を優先して消費）し、消費した『雷光』と『紫電』に応じて追加効果が発動する。",
+  "r1": "霹靂の戦乙女",
+  "r1_detail": "素羽・生命欲の暴走が獲得する『雷光』／『紫電』が『霹靂』になる。\n『闇を裂く稲妻』発動時に『霹靂』を消費した場合、『雷光』と『紫電』を消費した時の効果が同時に発動する。\n『決意の戦乙女』状態になった時、即座に『霹靂』を１つ獲得する。\n『決意の戦乙女』状態の時、クリティカル率が１５%上昇する。",
+  "r2": "ハイライトニング",
+  "r2_detail": "素羽・生命欲の暴走が与えるすべてのスキルダメージはハイライトダメージとして扱い、『決意の戦乙女』状態のハイライト倍率上昇効果が適用される。",
+  "r3": "天へのきざはし",
+  "r3_detail": "『沈まぬ太陽』、『怪盗戦技』のスキルレベルが３上昇する。",
+  "r4": "雷霆纏う槍",
+  "r4_detail": "ハイライト『闇を裂く稲妻』能力追加：『霹靂』を１つ消費するごとに、その『闇を裂く稲妻』のクリティカルダメージが１０%上昇する。",
+  "r5": "明日への一閃",
+  "r5_detail": "『瞬雷槍撃』、『天翔ける雷』のスキルレベルが３上昇する。",
+  "r6": "夢の跡に広がる世界",
+  "r6_detail": "『霹靂』の最大累積数が９つ増加する。\n戦闘開始時、自身は『霹靂』を９つ獲得する。\n素羽・生命欲の暴走が『闇を裂く稲妻』を発動するたびに、『再誕』を１つ獲得する。\n『再誕』：『闇を裂く稲妻』のダメージが５%上昇し、最大５つまで累積できる（この効果は独立して計算される）。"
 };
 
 window.cnCharacterRitualData["모토하·청광"] = {

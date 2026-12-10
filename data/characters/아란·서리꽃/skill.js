@@ -9,6 +9,7 @@ window.characterSkillsData["아란·서리꽃"] = {
   "skill1": {
     "name": "선악의 거울꽃",
     "element": "축복주원",
+    "elementIcon": "축복주원-루미나",
     "type": "단일피해",
     "sp": 22,
     "cool": 0,
@@ -25,6 +26,7 @@ window.characterSkillsData["아란·서리꽃"] = {
   "skill3": {
     "name": "어두운 하늘의 빛",
     "element": "축복주원",
+    "elementIcon": "축복주원-루미나",
     "type": "단일피해",
     "sp": 26,
     "cool": 1,
@@ -33,6 +35,7 @@ window.characterSkillsData["아란·서리꽃"] = {
   "skill_highlight": {
     "name": "HIGHLIGHT",
     "element": "축복주원",
+    "elementIcon": "축복주원-루미나",
     "type": "단일피해",
     "cool": 4,
     "description": "적 1명에게 공격력 1297.7%/1430.6%/1377.5%/1510.4%의 축복 주원 이중 속성 대미지를 주고, 3턴 동안 자신의 공격력이 48.8%/53.8%/51.8%/56.8% 증가한다.\n이후 아군 전체에 『불멸의 장막』을 부여한다."
@@ -56,6 +59,7 @@ window.enCharacterSkillsData["아란·서리꽃"] = {
   "skill1": {
     "name": "Mirror of Virtue and Sin",
     "element": "축복주원",
+    "elementIcon": "축복주원-루미나",
     "type": "단일피해",
     "sp": 22,
     "cool": 0,
@@ -72,6 +76,7 @@ window.enCharacterSkillsData["아란·서리꽃"] = {
   "skill3": {
     "name": "Light of Dawn",
     "element": "축복주원",
+    "elementIcon": "축복주원-루미나",
     "type": "단일피해",
     "sp": 26,
     "cool": 1,
@@ -80,6 +85,7 @@ window.enCharacterSkillsData["아란·서리꽃"] = {
   "skill_highlight": {
     "name": "HIGHLIGHT",
     "element": "축복주원",
+    "elementIcon": "축복주원-루미나",
     "type": "단일피해",
     "cool": 4,
     "description": "Deal dual attribute Bless/Curse damage to 1 foe equal to 1297.7%/1430.6%/1377.5%/1510.4% of Attack. Increase Aran's Attack by 48.8%/53.8%/51.8%/56.8% for 3 turns, then grant all allies [Everlasting Veil]."
@@ -103,6 +109,7 @@ window.jpCharacterSkillsData["아란·서리꽃"] = {
   "skill1": {
     "name": "聖邪の鏡華",
     "element": "축복주원",
+    "elementIcon": "축복주원-루미나",
     "type": "단일피해",
     "sp": 22,
     "cool": 0,
@@ -119,6 +126,7 @@ window.jpCharacterSkillsData["아란·서리꽃"] = {
   "skill3": {
     "name": "冥天の流光",
     "element": "축복주원",
+    "elementIcon": "축복주원-루미나",
     "type": "단일피해",
     "sp": 26,
     "cool": 1,
@@ -127,6 +135,7 @@ window.jpCharacterSkillsData["아란·서리꽃"] = {
   "skill_highlight": {
     "name": "HIGHLIGHT",
     "element": "축복주원",
+    "elementIcon": "축복주원-루미나",
     "type": "단일피해",
     "cool": 4,
     "description": "敵単体に攻撃力1297.7%/1430.6%/1377.5%/1510.4%の祝福・呪怨複合属性ダメージを与え、3ターンの間、自身の攻撃力が48.8%/53.8%/51.8%/56.8%上昇する。\n味方全体に『不凋の幕』を付与する。"
@@ -150,6 +159,7 @@ window.cnCharacterSkillsData["아란·서리꽃"] = {
   "skill1": {
     "name": "圣邪镜华",
     "element": "축복주원",
+    "elementIcon": "축복주원-루미나",
     "type": "단일피해",
     "sp": 22,
     "cool": 0,
@@ -166,6 +176,7 @@ window.cnCharacterSkillsData["아란·서리꽃"] = {
   "skill3": {
     "name": "冥天流光",
     "element": "축복주원",
+    "elementIcon": "축복주원-루미나",
     "type": "단일피해",
     "sp": 26,
     "cool": 1,
@@ -174,6 +185,7 @@ window.cnCharacterSkillsData["아란·서리꽃"] = {
   "skill_highlight": {
     "name": "HIGHLIGHT",
     "element": "축복주원",
+    "elementIcon": "축복주원-루미나",
     "type": "단일피해",
     "cool": 4,
     "description": "对1名敌人造成1297.7%/1430.6%/1377.5%/1510.4%攻击力的祝福诅咒双属性伤害，并使自身攻击力提升48.8%/53.8%/51.8%/56.8%，持续3回合。\n随后为我方所有同伴添加『不凋帷幕』。"

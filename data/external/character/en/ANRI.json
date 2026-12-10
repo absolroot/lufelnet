@@ -1,0 +1,282 @@
+{
+  "data": {
+    "ascend_skill": [
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "Aran can inflict Judgment on foes (up to 2 on the field).\nJudgment: Replicate 10% of the damage taken by a foe in the Judgment state and deal to another foe in the Judgment state. Judgment can be inflicted on the same target multiple times, in which case 5% of the damage taken is replicated and dealt to that target. When a foe in the Judgment state is defeated, its Judgment state is transferred to another foe. Judgment's damage replication ratio is affected by Damage Replication Effect Increase.",
+        "name": "Repayment of Sins",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 124140,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "For each Mortal Sin stack, inflict another 5% damage taken increase effect.\nDark Mirror increases the base repel damage ratio up to 400%.",
+        "name": "Judith's Dagger",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 124141,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "Increase Mortal Sin stacks inflicted by Cursed Grimoire and Dark Mirror by 1. Increase maximum number of Mortal Sin stacks by 2.",
+        "name": "Jael's Hammer",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 124142,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "Increase the skill levels of Cursed Grimoire and Thief Tactics by 2.",
+        "name": "Esther's Plea",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 124143,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "Highlight Enhanced: When foes in the Judgment state take Highlight damage, increase that damage's Attack by 25%. Lasts for 3 turns. This effect is replicated on other foes in the Judgment state.\nRefill 15% of the Highlight gauge.",
+        "name": "St. Catherine's Wheel",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 124144,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "Increase the skill levels of Eye of Judgment and Dark Mirror by 2.",
+        "name": "Magdalene's Penance",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 124145,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "When different foes in the Judgment state are simultaneously selected as damage targets, increase the damage replication effect by 150% more. Also, when a foe in the Judgment state takes Down Point damage, spiritual ailments, or elemental ailments, those states can be replicated on other foes in the Judgment state.",
+        "name": "Artemisia's Composition",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 124146,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      }
+    ],
+    "assist_skill": [],
+    "final_innate": [],
+    "highlight_skill": {
+      "ascend": "0/5/0/5",
+      "auto_select": "Default",
+      "cooldown": 4,
+      "cost": "",
+      "desc": "Deal 361.8%/398.9%/376.6%/413.7% Curse damage to 1 foe. When the foe is in the Judgment state, increase Highlight damage taken by 14.6%/16.1%/15.2%/16.7%, and replicate this effect on other foes in the Judgment state. Lasts for 3 turns.",
+      "name": "Highlight",
+      "nature": "Curse",
+      "skill_lv": "10/10/12/12",
+      "sn": 124152,
+      "tags": [
+        null
+      ],
+      "target": "Alive Enemy",
+      "target_count": 1
+    },
+    "innate": {
+      "Ailment Acc.": "0.24",
+      "Attack": "0.2"
+    },
+    "innate_awake_skill": [],
+    "innate_skill_type": [
+      "S1/HL",
+      "S2/S3"
+    ],
+    "name": "Aran Hirano",
+    "normal_skill": [
+      {
+        "ascend": "0/5/0/5",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "SP 22",
+        "desc": "Deal Curse damage to 1 foe equal to 153.7%/169.5%/160.0%/175.8%.\nIf the target is in the Judgment state, inflict 2 Mortal Sin stacks, and also replicate all Mortal Sin stacks and inflict them on other foes in the Judgment state.\nWhen the target is in the Mortal Sin state, increase this attack's skill damage by 20%.\nMortal Sin: Decrease Defense by 3.9%/4.3%/4.1%/4.5%. Decrease Defense more based on Aran's ailment accuracy (counts up to 161.0%/177.5%/167.6%/184.1% of ailment accuracy, up to a maximum of 11.7%/12.9%/12.2%/13.4%). Lasts 2 turns. Stacks up to 4 times.",
+        "name": "Cursed Grimoire",
+        "nature": "Curse",
+        "skill_lv": "10/10/12/12",
+        "sn": 124111,
+        "tags": [
+          "Debuff"
+        ],
+        "target": "Alive Enemy",
+        "target_count": 1
+      },
+      {
+        "ascend": "0/5/0/5",
+        "auto_select": "Default",
+        "cooldown": 2,
+        "cost": "SP 24",
+        "desc": "Change all allies' affinities to Repel, and increase ratio of Repel damage from 20% to 100%. Also, increase Repel damage ratio more based on Aran's ailment accuracy (counts up to 161.0%/177.5%/167.6%/184.1% of ailment accuracy, up to a maximum of 97.6%/107.6%/101.6%/111.6%). Lasts for 2 turns.\nThis effect is lost on Aran's next action, or after skill damage is repelled once.\nWhen damage is repelled, if the target is in the Judgment state, inflict 2 Mortal Sin stacks.\nThis repel effect cannot repel certain special damage. Also, it cannot negate some debuffs inflicted by damage taken.",
+        "name": "Dark Mirror",
+        "nature": null,
+        "skill_lv": "10/10/12/12",
+        "sn": 124112,
+        "tags": [
+          "Buff"
+        ],
+        "target": "Alive Ally",
+        "target_count": "All"
+      },
+      {
+        "ascend": "0/5/0/5",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "SP 0",
+        "desc": "Select 2 foes (can be the same foe), and inflict Judgment on both of them.\nWhen reactivated: You can reselect the target of Judgment.\nThis skill does not cost an action, but it can only be used once per turn (this skill is not treated as a normal skill).\nIncrease Judgment's damage replication effect by 19.5%/21.5%/20.3%/22.3%. Increase damage replication effect more based on Aran's ailment accuracy (up to 161.0%/177.5%/167.6%/184.1% of ailment accuracy, up to 78.1%/86.1%/81.3%/89.3%).",
+        "name": "Eye of Judgment",
+        "nature": "Support",
+        "skill_lv": "10/10/12/12",
+        "sn": 124113,
+        "tags": [
+          "Debuff"
+        ],
+        "target": "Alive Enemy",
+        "target_count": 1
+      }
+    ],
+    "passive_skill": [
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "When Aran is on the field, increase party's damage dealt to foes in the Judgment state by 24.0%.",
+        "name": "Avenger of Tragedy",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 124131,
+        "tags": [
+          "Talent"
+        ],
+        "target": "All Allies",
+        "target_count": "All"
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "When Aran is on the field, for each foe in the Judgment state, increase party's Attack by 18.0%.",
+        "name": "Spiral of Retribution",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 124132,
+        "tags": [
+          "Talent"
+        ],
+        "target": "Ally excluding myself",
+        "target_count": "All"
+      }
+    ],
+    "rating": {
+      "Ailment Acc.": 1.4,
+      "Attack": 3470.0,
+      "Unknown Attr": 0.0
+    },
+    "stat": {
+      "Accuracy": "100.0% / 100.0% / 100.0% / 100.0% / 100.0% / 100.0% / 100.0%",
+      "Ailment Acc.": "26.0% / 26.0% / 26.0% / 26.0% / 26.0% / 26.0% / 26.0%",
+      "Ailment Resist.": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Almighty Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Almighty Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Attack": "795.37 / 804.17 / 813.77 / 822.57 / 832.17 / 840.97 / 850.57",
+      "Bless Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Bless Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Crit Mult.": "150.0% / 150.0% / 150.0% / 150.0% / 150.0% / 150.0% / 150.0%",
+      "Crit Rate": "5.0% / 5.0% / 5.0% / 5.0% / 5.0% / 5.0% / 5.0%",
+      "Curse Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Curse Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Damage Down": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Damage Mult.": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Defense": "470.01 / 475.61 / 481.21 / 486.01 / 491.61 / 497.21 / 502.81",
+      "Down Points": "0.0 / 0.0 / 0.0 / 0.0 / 0.0 / 0.0 / 0.0",
+      "Electric Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Electric Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Final Damage Mult.": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Fire Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Fire Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Gun Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Gun Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "HP": "2520.0 / 2548.8 / 2578.4 / 2607.2 / 2636.0 / 2665.6 / 2694.4",
+      "Ice Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Ice Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Nuclear Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Nuclear Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Phys Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Phys Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Pierce Rate": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Psychokinesis Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Psychokinesis Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "SP": "100.0 / 100.0 / 100.0 / 100.0 / 100.0 / 100.0 / 100.0",
+      "SP Recovery": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Shield Effect": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Speed": "105.0 / 105.0 / 105.0 / 105.0 / 105.0 / 105.0 / 105.0",
+      "Wind Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Wind Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%"
+    },
+    "stat_100": null,
+    "sync_normal_skill": [],
+    "theurgia_skill": []
+  },
+  "msg": "OK",
+  "status": 0
+}

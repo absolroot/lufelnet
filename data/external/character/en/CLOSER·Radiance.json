@@ -1,0 +1,284 @@
+{
+  "data": {
+    "ascend_skill": [
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "Shieldmaiden Motoha has a special Highlight called Pierce the Dark. Pierce the Dark can be used when Shieldmaiden Motoha has gained 3 or more Light or Shadow stacks. It does not spend the Highlight gauge and does not have a cooldown time. Also, it can be activated multiple times and can inflict critical hits.\nAt the start of Shieldmaiden Motoha's action, gain 1 Light stack. Also, when activating certain skills, gain corresponding Light or Shadow stacks. Light and Shadow stack up to a combined total of 6 times.\nWhen activating Pierce the Dark, spend a total of 3 Light and Shadow stacks (prioritizing Light stacks), and activate additional effects based on the Light and Shadow spent.",
+        "name": "Pierce the Dark",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 103340,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "Light and Shadow stacks gained by Shieldmaiden Motoha become Penumbra.\nWhen spending Penumbra to activate Pierce the Dark, simultaneously activate the effects of both Light and Shadow.\nWhen entering the Go-Getter state, immediately gain 1 Penumbra stack.\nWhile in the Go-Getter state, increase critical rate by 15%.",
+        "name": "Thunderbolt Valkyrie",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 103341,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "All of Shieldmaiden Motoha's skill damage dealt is counted as Highlight damage, and the Highlight multiplier increase effect from Go-Getter is applied.",
+        "name": "High-Lightning",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 103342,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "Increase the skill levels of Unsetting Sun and Thief Tactics by 3.",
+        "name": "Stairway to Heaven",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 103343,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "Pierce the Dark Highlight Enhanced: For each Penumbra stack spent, increase that Pierce the Dark's critical damage by 10%.",
+        "name": "Dökkálfar's Shadow",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 103344,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "Increase the skill levels of Thunderstruck and Electrified Skies by 3.",
+        "name": "Ljósálfar's Light",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 103345,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "The maximum number of Penumbra stacks is increased by 9.\nAt the start of battle, gain 9 Penumbra stacks.\nEach time Shieldmaiden Motoha activates Pierce the Dark, gain 1 Overhaul stack.\nOverhaul: Increase the damage of Pierce the Dark by 5%. Stacks up to 5 times (this effect is counted independently).",
+        "name": "World of Dreams",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 103346,
+        "tags": [
+          null
+        ],
+        "target": "Myself",
+        "target_count": 1
+      }
+    ],
+    "assist_skill": [],
+    "final_innate": [],
+    "highlight_skill": {
+      "ascend": "0/5/0/5",
+      "auto_select": "AICondition (Based on AAAAAA==)",
+      "cooldown": 0,
+      "cost": "",
+      "desc": "Pierce the Dark can be used when Shieldmaiden Motoha has gained 3 or more Light or Shadow stacks, targets 2 foes (the same foe can be selected twice), and activates Spear of Light on the first target and Spear of Shadow against the second.\nSpear of Light: Deal Electric damage equal to 223.3%/246.2%/237.0%/259.9% of Attack.\nSpear of Shadow: Deal fixed damage equal to 100% of the damage dealt by Spear of Light, and reduce the target's Down Points by 1, ignoring affinities.\nWhen Spear of Light and Spear of Shadow hit different foes, they deal 115% of the original damage. When they hit the same foe, increase critical damage by 30%.\nWhen activating Pierce the Dark, spend 3 Light or Shadow stacks (prioritizing Light stacks), and for each Light stack spent, increase Attack by 29.3%/32.3%/31.1%/34.1% when Spear of Light is activated. For each Shadow stack spent, grant all allies a shield equal to 585/645/621/681 for 2 turns.",
+      "name": "Highlight",
+      "nature": "Electric",
+      "skill_lv": "10/10/13/13",
+      "sn": 103352,
+      "tags": [
+        null
+      ],
+      "target": "Alive Enemy",
+      "target_count": 1
+    },
+    "innate": {
+      "Crit Mult.": "0.24",
+      "Damage Mult.": "0.16"
+    },
+    "innate_awake_skill": [],
+    "innate_skill_type": [
+      "S1/S3",
+      "S2/HL"
+    ],
+    "name": "Shieldmaiden Motoha",
+    "normal_skill": [
+      {
+        "ascend": "0/5/0/5",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "SP 20",
+        "desc": "Deal Electric damage to all foes equal to 282.8%/311.8%/300.2%/329.2% of Attack (this damage is distributed equally among all foes), and inflict Shock and Flashbind on targets for 2 turns.\nGain Light.\nFlashbind: Increase damage taken by 39.0%/43.0%/41.4%/45.4%.",
+        "name": "Thunderstruck",
+        "nature": "Electric",
+        "skill_lv": "10/10/13/13",
+        "sn": 103311,
+        "tags": [
+          "Multi-Target"
+        ],
+        "target": "Alive Enemy",
+        "target_count": "All"
+      },
+      {
+        "ascend": "0/5/0/5",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "SP 22",
+        "desc": "Grant 1 Down Point to all allies.\nUntil the start of Shieldmaiden Motoha's next turn, grant a shield to all allies equal to 1873/2065/1989/2181, inflict Taunt on all foes, and increase Shieldmaiden Motoha's damage reduction by 46.8%/51.6%/49.7%/54.5%.\nAt the start of Shieldmaiden Motoha's next turn, automatically activate the damage effect of Thunderstruck on all foes, and for each skill damage taken from foes (between inflicting Taunt and until this skill is activated), increase the skill damage of Thunderstruck by 5%.\nGain Shadow.",
+        "name": "Unsetting Sun",
+        "nature": null,
+        "skill_lv": "10/10/13/13",
+        "sn": 103312,
+        "tags": [
+          "Shield"
+        ],
+        "target": "Alive Ally",
+        "target_count": "All"
+      },
+      {
+        "ascend": "0/5/0/5",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "SP 24",
+        "desc": "Immediately enter the Go-Getter state for 2 turns.\nDeal Electric damage to 2 foes (the same foe can be selected twice) equal to 162.9%/179.6%/172.9%/189.6% of Attack. If the target is in the Flashbind state, this skill deals 120% of its original damage.\nGo-Getter: When activating a Highlight, increase skill multiplier by 55.8%/61.5%/59.3%/65.0%.",
+        "name": "Electrified Skies",
+        "nature": "Electric",
+        "skill_lv": "10/10/13/13",
+        "sn": 103313,
+        "tags": [
+          "Multi-Attack"
+        ],
+        "target": "Alive Enemy",
+        "target_count": 1
+      }
+    ],
+    "passive_skill": [
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "At the start of battle, enter the Go-Getter state for 2 turns. While in the Go-Getter state, increase pierce rate by 15.0%.",
+        "name": "Glitter of Gold",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 103331,
+        "tags": [
+          "Talent"
+        ],
+        "target": "Myself",
+        "target_count": 1
+      },
+      {
+        "ascend": "0",
+        "auto_select": "Default",
+        "cooldown": 0,
+        "cost": "",
+        "desc": "When dealing damage to foes in the Flashbind state, increase Attack by 42.0%.",
+        "name": "Unyielding",
+        "nature": null,
+        "skill_lv": "3",
+        "sn": 103332,
+        "tags": [
+          "Talent"
+        ],
+        "target": "Myself",
+        "target_count": 1
+      }
+    ],
+    "rating": {
+      "Attack": 2940.0,
+      "Crit Mult.": 2.15,
+      "Crit Rate": 0.55,
+      "Damage Mult.": 0.18
+    },
+    "stat": {
+      "Accuracy": "100.0% / 100.0% / 100.0% / 100.0% / 100.0% / 100.0% / 100.0%",
+      "Ailment Acc.": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Ailment Resist.": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Almighty Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Almighty Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Attack": "1170.01 / 1190.81 / 1212.41 / 1233.21 / 1254.01 / 1275.61 / 1296.41",
+      "Attack Increase": "29.0% / 29.0% / 29.0% / 29.0% / 29.0% / 29.0% / 29.0%",
+      "Bless Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Bless Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Crit Mult.": "150.0% / 150.0% / 150.0% / 150.0% / 150.0% / 150.0% / 150.0%",
+      "Crit Rate": "5.0% / 5.0% / 5.0% / 5.0% / 5.0% / 5.0% / 5.0%",
+      "Curse Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Curse Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Damage Down": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Damage Mult.": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Defense": "626.63 / 637.83 / 649.03 / 660.23 / 671.43 / 683.43 / 694.63",
+      "Down Points": "0.0 / 0.0 / 0.0 / 0.0 / 0.0 / 0.0 / 0.0",
+      "Electric Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Electric Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Final Damage Mult.": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Fire Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Fire Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Gun Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Gun Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "HP": "3300.03 / 3359.23 / 3419.23 / 3478.43 / 3537.63 / 3596.83 / 3656.83",
+      "Ice Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Ice Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Nuclear Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Nuclear Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Phys Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Phys Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Pierce Rate": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Psychokinesis Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Psychokinesis Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "SP": "100.0 / 100.0 / 100.0 / 100.0 / 100.0 / 100.0 / 100.0",
+      "SP Recovery": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Shield Effect": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Speed": "96.0 / 96.0 / 96.0 / 96.0 / 96.0 / 96.0 / 96.0",
+      "Wind Boost": "0% / 0% / 0% / 0% / 0% / 0% / 0%",
+      "Wind Damage Taken": "0% / 0% / 0% / 0% / 0% / 0% / 0%"
+    },
+    "stat_100": null,
+    "sync_normal_skill": [],
+    "theurgia_skill": []
+  },
+  "msg": "OK",
+  "status": 0
+}

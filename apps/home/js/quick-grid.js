@@ -3,7 +3,8 @@
     'use strict';
 
     // New 배지를 표시할 아이템 목록
-    const newItems = ['pullSimulator', 'tier', 'gallery', 'character', 'wonderweapon', 'maps'];
+    const KR_NEW_ITEMS = new Set(['gallery', 'character', 'pullSimulator']);
+    const GLOBAL_NEW_ITEMS = new Set(['tier', 'gallery', 'character', 'wonderweapon', 'maps']);
 
     const HOME_RAW_LANGS = ['kr', 'en', 'jp', 'cn', 'tw', 'sea'];
     const LABEL_KEY_MAP = {
@@ -254,6 +255,7 @@
         injectStyles();
         const lang = getCurrentLanguage();
         const order = getItems(lang);
+        const newItems = ['en', 'jp', 'sea'].includes(lang) ? GLOBAL_NEW_ITEMS : KR_NEW_ITEMS;
         root.innerHTML = '';
         order.forEach(key => {
             const labelText = getLabelByKey(key, lang);
@@ -288,7 +290,7 @@
             iconWrap.appendChild(img);
 
             // New 배지 추가
-            if (newItems.includes(key)) {
+            if (newItems.has(key)) {
                 const badge = document.createElement('div');
                 badge.className = 'quick-new-badge';
                 badge.textContent = 'N';

@@ -1725,7 +1725,10 @@
         }
 
         // 초기 의식 내용 설정
-        try { updateAllRitualContent(); } catch (e) { console.warn('[SAFE:updateAllRitualContent]', e); }
+        try {
+            updateAllRitualContent();
+            window.stageCharacterDetailItems?.(document.querySelector('.ritual-grid'), '.ritual-item');
+        } catch (e) { console.warn('[SAFE:updateAllRitualContent]', e); }
 
         // J&C 의식 설명에도 아이콘 적용
         try {

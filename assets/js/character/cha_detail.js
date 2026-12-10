@@ -1,7 +1,44 @@
-// Stage each party row when it first enters the viewport, just like the detail review.
+// Stage party rows and detail cards when they first enter the viewport.
 (() => {
     const staged = new WeakSet();
+    const stagedItems = new WeakSet();
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function animateEntrance(items) {
+        if (motion.matches) return;
+        const step = Math.min(45, 230 / Math.max(1, items.length - 1));
+        items.forEach((item, index) => {
+            if (!item.isConnected) return;
+            const animation = item.animate([
+                { opacity: 0, translate: '0 8px' },
+                { opacity: 1, translate: '0 0' }
+            ], { duration: 300, delay: index * step, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' });
+            item.addEventListener('focusin', () => animation.finish(), { once: true });
+        });
+    }
+
+    // Long skill and awareness descriptions must not animate before they reach the viewport.
+    window.stageCharacterDetailItems = (grid, selector) => {
+        if (!grid || motion.matches || !Element.prototype.animate) return;
+        const items = Array.from(grid.querySelectorAll(selector)).filter(item => !stagedItems.has(item));
+        if (!items.length) return;
+        items.forEach(item => stagedItems.add(item));
+        if (!('IntersectionObserver' in window)) return animateEntrance(items);
+        const pending = new Set(items);
+        const observer = new IntersectionObserver(entries => {
+            if (motion.matches) return observer.disconnect();
+            const entering = new Set();
+            entries.forEach(({ target, isIntersecting }) => {
+                if (target.isConnected && !isIntersecting) return;
+                observer.unobserve(target);
+                pending.delete(target);
+                if (target.isConnected) entering.add(target);
+            });
+            animateEntrance(items.filter(item => entering.has(item)));
+            if (!pending.size) observer.disconnect();
+        }, { threshold: 0.01 });
+        items.forEach(item => observer.observe(item));
+    };
+
     window.stageCharacterPartyMembers = (row, selector) => {
         if (staged.has(row) || motion.matches || !Element.prototype.animate) return;
         const items = Array.from(row.querySelectorAll(selector));
@@ -9,15 +46,7 @@
         staged.add(row);
         const play = () => {
             if (motion.matches || !row.isConnected) return;
-            const step = Math.min(45, 230 / Math.max(1, items.length - 1));
-            items.forEach((item, index) => {
-                if (!item.isConnected) return;
-                const animation = item.animate([
-                    { opacity: 0, translate: '0 8px' },
-                    { opacity: 1, translate: '0 0' }
-                ], { duration: 300, delay: index * step, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' });
-                item.addEventListener('focus', () => animation.finish(), { once: true });
-            });
+            animateEntrance(Array.from(row.querySelectorAll(selector)));
         };
         if (!('IntersectionObserver' in window)) return play();
         const observer = new IntersectionObserver(entries => {
@@ -35,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Animate each detail card only when it first enters the viewport.
     if ('IntersectionObserver' in window && Element.prototype.animate) {
-        const cards = document.querySelectorAll('.main-wrapper > .card-style:not(.review-card)');
+        const cards = document.querySelectorAll('.main-wrapper > .card-style:not(.review-card, .skills-card, .ritual-card, .innate-card)');
         const observer = new IntersectionObserver(entries => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;
@@ -2260,6 +2289,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // 툴팁 적용
         window.updateSkillDescriptions('0', characterName);
+        window.stageCharacterDetailItems?.(skillsGrid, '.skill-card');
         if (typeof addTooltips === 'function') {
             addTooltips();
         } else {
@@ -2415,6 +2445,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // 데이터가 하나라도 렌더되었다면 카드 표시, 아니면 숨김
             if (grid.children.length > 0) {
                 card.style.display = '';
+                window.stageCharacterDetailItems?.(grid, '.skill-card');
 
                 const isGlobalLang = currentLang === 'en' || currentLang === 'jp';
                 const isGlobalPreview = isGlobalLang && window.characterData?.[characterName]?.has_innate_glb !== true;

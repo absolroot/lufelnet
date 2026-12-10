@@ -127,6 +127,7 @@ Object.assign(window.characterData, {
         "release_order": 10
     },
     "아야카": {
+        "has_innate": true,
         "limit": true,
         "release_order": 9
     },

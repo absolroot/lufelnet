@@ -124,7 +124,7 @@
     ["하루나","weapon5-1","Sweet Pickaxe","Picota dulce"],
     ["치즈코","weapon4-1","Gravitational Force","Fuerza Gravitacional"],
     ["치즈코","weapon5-1","Jolting Pulse","Pulso sacudido"],
-    ["J&C","weapon5-1","Warden's Judgment","Sentencia del Director"],
+    ["J&C","weapon5-1","Warden's Judgement","Sentencia del Director"],
     ["J&C","weapon4-1","Deliverance of Strength","Liberación de la fuerza"],
     ["리코","weapon4-1","Moonlight Needle","Aguja de luz de luna"],
     ["리코","weapon4-2","Red Plum Blossom","Ciruelo rojo en flor"],

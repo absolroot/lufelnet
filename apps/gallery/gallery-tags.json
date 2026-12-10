@@ -823,7 +823,13 @@
     "order": 20260913
   },
   {
-    "filename": "20260914.jpg",
+    "filename": "20260913_2.jpg",
+    "tags": ["YUI","후카"],
+    "category": ["illust"],
+    "order": 20260913
+  },
+  {
+    "filename": "20260914.png",
     "tags": ["YUI"],
     "category": ["illust"],
     "order": 20260914
@@ -833,6 +839,12 @@
     "tags": ["코토네","원더"],
     "category": ["illust"],
     "order": 20260915
+  },
+  {
+    "filename": "20260916.jpg",
+    "tags": ["코토네"],
+    "category": ["illust"],
+    "order": 20260916
   },
   {
     "filename": "20261001.jpg",
@@ -851,5 +863,17 @@
     "tags": ["원더"],
     "category": ["illust","story"],
     "order": 20261121
+  },
+  {
+    "filename": "20261127.jpg",
+    "tags": ["준페이","쇼키","슌"],
+    "category": ["illust"],
+    "order": 20261127
+  },
+  {
+    "filename": "20261210.jpg",
+    "tags": ["모토하"],
+    "category": ["illust"],
+    "order": 20261210
   }
 ]

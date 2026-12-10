@@ -18,7 +18,6 @@ for (const lang of ['kr', 'en', 'jp', 'cn', 'es']) {
   const common = window['I18N_COMMON_' + lang.toUpperCase()];
   languages[lang] = Object.fromEntries(keys.map(key => {
     const ritualLevels = {
-      characterTacticRitualLabel: '',
       characterTacticRitualZero: '0',
       characterTacticRitualOnePlus: '1+',
       characterTacticRitualSix: '6'

@@ -13,14 +13,12 @@
   section.querySelector('[data-tactic-library-link]').href = libraryPath;
   const defaultGroup = ['kr', 'cn', 'tw'].includes(dataLanguage) ? 'kr-cn-tw' : 'global';
   const spoilerState = window.SpoilerState;
-  const slug = window.__CHARACTER_SLUG_MAP?.[name]?.slug;
   const groupButtons = [...section.querySelectorAll('[data-tactic-group]')];
   const ritualButtons = [...section.querySelectorAll('[data-tactic-ritual]')];
   const frequencyFilter = section.querySelector('[data-tactic-frequency-filter]');
   const frequencyButtons = [...frequencyFilter.querySelectorAll('[data-tactic-frequency]')];
   const sample = section.querySelector('[data-tactic-party-sample]');
   const status = section.querySelector('[data-tactic-party-status]');
-  const revealButton = section.querySelector('[data-tactic-party-reveal]');
   const results = section.querySelector('[data-tactic-party-results]');
   const examples = section.querySelector('[data-tactic-party-examples]');
   const teammateRows = [...section.querySelectorAll('[data-tactic-party-row]')].map(row => ({
@@ -33,7 +31,8 @@
   let selectedFrequency = 'all';
   let activeEntry;
   let activeGroupUnavailable = false;
-  let spoilersRevealed = false;
+  let releasedNames;
+  let releaseRosterRequest;
   const locale = { kr: 'ko', cn: 'zh-CN', en: 'en', jp: 'ja', es: 'es' }[lang];
   const numberFormat = new Intl.NumberFormat(locale);
   const percentFormat = new Intl.NumberFormat(locale, { style: 'percent' });
@@ -59,13 +58,30 @@
     return node;
   }
 
-  function portrait(member, { decorative = false, lazy = false } = {}) {
-    if (member.spoiler) {
-      const masked = element('span', 'tactic-party-portrait tactic-party-portrait-masked');
-      if (decorative) masked.setAttribute('aria-hidden', 'true');
-      else masked.append(element('span', 'tactic-party-spoiler-badge', 'SPOILER'));
-      return masked;
+  function appendSpoilerBadge(node) {
+    const badge = element('span', 'tactic-party-spoiler-badge', 'SPOILER');
+    badge.setAttribute('aria-hidden', 'true');
+    node.append(badge);
+  }
+
+  function isSpoiler(member) {
+    return defaultGroup === 'global' && activeGroup === 'kr-cn-tw' &&
+      !spoilerState?.get() && member.name !== name &&
+      !releasedNames?.has(member.name);
+  }
+
+  function loadReleaseRoster() {
+    if (!releaseRosterRequest) {
+      releaseRosterRequest = Promise.resolve(window.CharacterDataUtils?.prepareCharacterData({ lang: dataLanguage }))
+        .then(roster => {
+          releasedNames = new Set(roster?.originalLangCharacterList || []);
+          if (!releasedNames.size) releaseRosterRequest = null;
+        }).catch(() => { releaseRosterRequest = null; });
     }
+    return releaseRosterRequest;
+  }
+
+  function portrait(member, { decorative = false, lazy = false } = {}) {
     const span = element('span', 'tactic-party-portrait');
     const image = document.createElement('img');
     if (lazy) image.loading = 'lazy';
@@ -91,33 +107,48 @@
 
   function renderTeammate(member, sampleSize) {
     const item = document.createElement('li');
-    const link = element(member.spoiler ? 'span' : 'a', 'tactic-party-teammate');
+    const link = element('a', 'tactic-party-teammate');
     const share = member.count / sampleSize;
     const count = anchor.dataset.count.replace('{count}', numberFormat.format(member.count));
-    const label = member.spoiler ? 'SPOILER' : labelFor(member.name);
+    const label = labelFor(member.name);
     const percent = percentFormat.format(share);
-    link.title = count;
-    if (!member.spoiler) {
-      link.href = libraryUrl(member.name);
+    const showLabel = () => {
+      link.title = count;
       link.setAttribute('aria-label', [label, percent, count].join(', '));
-    }
+      nameLabel.removeAttribute('aria-hidden');
+    };
+    const nameLabel = element('strong', 'tactic-party-teammate-name', label);
+    link.href = libraryUrl(member.name);
+    if (isSpoiler(member)) {
+      link.classList.add('spoiler');
+      link.setAttribute('aria-label', anchor.dataset.revealLabel);
+      nameLabel.setAttribute('aria-hidden', 'true');
+      const reveal = () => {
+        link.classList.remove('spoiler');
+        showLabel();
+      };
+      appendSpoilerBadge(link);
+      link.addEventListener('click', event => {
+        if (!link.classList.contains('spoiler')) return;
+        event.preventDefault();
+        event.stopPropagation();
+        reveal();
+      });
+    } else showLabel();
     const track = element('span', 'tactic-party-bar');
     track.setAttribute('aria-hidden', 'true');
     track.style.setProperty('--tactic-party-share', (share * 100) + '%');
     track.append(element('span', 'tactic-party-bar-fill'));
-    link.append(
-      portrait(member, { decorative: true }),
-      element('strong', 'tactic-party-teammate-name', label),
-      track,
-      element('span', 'tactic-party-percent', percent)
-    );
+    link.append(portrait(member, { decorative: true }), nameLabel, track,
+      element('span', 'tactic-party-percent', percent));
     item.append(link);
     return item;
   }
 
   function renderExample(example, index) {
     const item = document.createElement('li');
-    const link = element('a', 'tactic-party-example');
+    const card = element('div', 'tactic-party-example');
+    const link = element('a', 'tactic-party-example-link');
     link.href = libraryUrl();
     const dateValue = new Date(example.date);
     const date = element('time', 'tactic-party-example-date');
@@ -125,26 +156,45 @@
       date.textContent = dateFormat.format(dateValue);
       date.dateTime = example.date;
     }
+    link.append(date);
     const lineup = element('span', 'tactic-party-lineup');
     lineup.append(...example.party.map(member => {
-      const slot = element('span', 'tactic-party-lineup-member');
-      slot.append(portrait(member, { lazy: index >= 3 }));
-      if (!member.spoiler) {
-        const label = labelFor(member.name);
+      const label = labelFor(member.name);
+      const slot = element('a', 'tactic-party-lineup-member');
+      slot.href = link.href;
+      slot.tabIndex = -1;
+      slot.append(portrait(member, { lazy: index >= 3 }), element('span', 'tactic-party-lineup-name', label));
+      const reveal = () => {
+        slot.classList.remove('spoiler');
+        slot.removeAttribute('aria-label');
         slot.title = label;
+        for (const child of slot.children) {
+          if (!child.classList.contains('tactic-party-spoiler-badge')) child.removeAttribute('aria-hidden');
+        }
         if (member.name === name) slot.setAttribute('aria-current', 'true');
-        slot.append(element('span', 'tactic-party-lineup-name', label));
-      }
+      };
+      if (isSpoiler(member)) {
+        slot.classList.add('spoiler');
+        slot.tabIndex = 0;
+        slot.setAttribute('aria-label', anchor.dataset.revealLabel);
+        for (const child of slot.children) child.setAttribute('aria-hidden', 'true');
+        appendSpoilerBadge(slot);
+        slot.addEventListener('click', event => {
+          if (!slot.classList.contains('spoiler')) return;
+          event.preventDefault();
+          event.stopPropagation();
+          reveal();
+        });
+      } else reveal();
       return slot;
     }));
-    link.append(date, lineup);
-    item.append(link);
+    card.append(link, lineup);
+    item.append(card);
     return item;
   }
 
   function fetchGroup(group) {
-    const asset = group === 'kr-cn-tw' && defaultGroup === 'global' && !spoilerState?.get() && !spoilersRevealed
-      ? 'kr-cn-tw-spoiler-free' : group;
+    const asset = group;
     if (!assets.has(asset)) {
       const load = url => fetch(url, { credentials: 'omit', signal: AbortSignal.timeout(5000) })
         .then(response => {
@@ -164,8 +214,8 @@
   }
 
   async function readGroupEntry(group) {
-    const { characters, maskedCharacters } = await fetchGroup(group);
-    if (Object.hasOwn(maskedCharacters || {}, slug)) return maskedCharacters[slug];
+    const [{ characters }] = await Promise.all([fetchGroup(group),
+      group === 'kr-cn-tw' && defaultGroup === 'global' ? loadReleaseRoster() : null]);
     return Object.hasOwn(characters || {}, name) ? characters[name] : null;
   }
 
@@ -194,6 +244,7 @@
       const members = (byRole ? byRole[role] : !role && entry?.teammates) || [];
       row.hidden = !members.length;
       list.replaceChildren(...members.map(member => renderTeammate(member, entry.posts)));
+      if (members.length) window.stageCharacterPartyMembers?.(list, '.tactic-party-teammate');
     }
   }
 
@@ -209,10 +260,6 @@
     for (const button of frequencyButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.tacticFrequency === (useRecent ? 'recent' : 'all')));
     }
-    revealButton.hidden = !entry?.posts || !(
-      entry.examples.some(example => example.party.some(member => member.spoiler)) ||
-      Object.values(summary.teammatesByRole || {}).some(members => members.some(member => member.spoiler))
-    );
     if (summary?.posts) {
       const total = numberFormat.format(summary.posts);
       sample.textContent = anchor.dataset.count.replace('{count}', total);
@@ -237,12 +284,13 @@
     }
     examples.replaceChildren(...entry.examples.map(renderExample));
     examples.hidden = !entry.examples.length;
+    examples.querySelectorAll('.tactic-party-lineup').forEach(lineup =>
+      window.stageCharacterPartyMembers?.(lineup, '.tactic-party-lineup-member'));
   }
 
   async function selectGroup(group, { allowFallback = false } = {}) {
     const request = { group, allowFallback };
     selection = request;
-    revealButton.hidden = true;
     section.setAttribute('aria-busy', 'true');
     if (!section.hidden) {
       if (results.hidden) {
@@ -315,7 +363,6 @@
 
   if (defaultGroup === 'global') {
     spoilerState?.subscribe(({ enabled }) => {
-      spoilersRevealed = false;
       if (!enabled && activeGroup === 'kr-cn-tw') {
         activeEntry = null;
         results.hidden = true;
@@ -329,11 +376,6 @@
       }
     });
   }
-
-  revealButton.addEventListener('click', () => {
-    spoilersRevealed = true;
-    selectGroup(activeGroup);
-  });
 
   for (const button of groupButtons) {
     button.addEventListener('click', () => selectGroup(button.dataset.tacticGroup));

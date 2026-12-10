@@ -1,3 +1,35 @@
+// Stage each party row when it first enters the viewport, just like the detail review.
+(() => {
+    const staged = new WeakSet();
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    window.stageCharacterPartyMembers = (row, selector) => {
+        if (staged.has(row) || motion.matches || !Element.prototype.animate) return;
+        const items = Array.from(row.querySelectorAll(selector));
+        if (!items.length) return;
+        staged.add(row);
+        const play = () => {
+            if (motion.matches || !row.isConnected) return;
+            const step = Math.min(45, 230 / Math.max(1, items.length - 1));
+            items.forEach((item, index) => {
+                if (!item.isConnected) return;
+                const animation = item.animate([
+                    { opacity: 0, translate: '0 8px' },
+                    { opacity: 1, translate: '0 0' }
+                ], { duration: 300, delay: index * step, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' });
+                item.addEventListener('focus', () => animation.finish(), { once: true });
+            });
+        };
+        if (!('IntersectionObserver' in window)) return play();
+        const observer = new IntersectionObserver(entries => {
+            if (!row.isConnected || motion.matches) return observer.disconnect();
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            play();
+        }, { threshold: 0.1 });
+        observer.observe(row);
+    };
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 

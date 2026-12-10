@@ -3655,7 +3655,7 @@
             };
 
             // Start processing members
-            processMembers();
+            processMembers().then(() => window.stageCharacterPartyMembers?.(partyList, '.party-member'));
 
             partySection.appendChild(partyList);
 

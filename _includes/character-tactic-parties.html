@@ -2,9 +2,9 @@
     data-source="https://tactic-parties.lufel.net/v1/"
     data-fallback-global="{{ site.baseurl }}/data/tactic-parties/global.json?h={{ site.data.asset_versions.files['/data/tactic-parties/global.json'] }}"
     data-fallback-kr-cn-tw="{{ site.baseurl }}/data/tactic-parties/kr-cn-tw.json?h={{ site.data.asset_versions.files['/data/tactic-parties/kr-cn-tw.json'] }}"
-    data-fallback-kr-cn-tw-spoiler-free="{{ site.baseurl }}/data/tactic-parties/kr-cn-tw-spoiler-free.json?h={{ site.data.asset_versions.files['/data/tactic-parties/kr-cn-tw-spoiler-free.json'] }}"
     data-sample="{{ include.labels.characterTacticSample | escape }}"
     data-count="{{ include.labels.characterTacticCount | escape }}"
+    data-reveal-label="{{ include.labels.showSpoilers | escape }}"
     data-ritual="{{ include.labels.characterTacticRitual | escape }}"
     data-loading="{{ include.labels.characterTacticLoading | escape }}"
     data-empty="{{ include.labels.characterTacticEmpty | escape }}"
@@ -24,22 +24,17 @@
                     <button type="button" data-tactic-group="global" aria-pressed="false">GLB / JP / SEA</button>
                 </div>
                 <div class="tactic-party-rituals" role="group" aria-label="{{ include.labels.characterTacticRitualFilter | escape }}">
-                    <span class="tactic-party-ritual-label" aria-hidden="true">{{ include.labels.characterTacticRitualLabel | escape }}</span>
                     <button type="button" data-tactic-ritual="all" aria-pressed="true">{{ include.labels.characterTacticAllRituals | escape }}</button>
                     <button type="button" data-tactic-ritual="0" aria-pressed="false" aria-label="{{ include.labels.characterTacticRitualZero | escape }}">
-                        <span class="tactic-party-full-label">{{ include.labels.characterTacticRitualZero | escape }}</span>
-                        <span class="tactic-party-short-label" aria-hidden="true">0</span>
+                        A0
                     </button>
                     <button type="button" data-tactic-ritual="1+" aria-pressed="false" aria-label="{{ include.labels.characterTacticRitualOnePlus | escape }}">
-                        <span class="tactic-party-full-label">{{ include.labels.characterTacticRitualOnePlus | escape }}</span>
-                        <span class="tactic-party-short-label" aria-hidden="true">1+</span>
+                        A1+
                     </button>
                     <button type="button" data-tactic-ritual="6" aria-pressed="false" aria-label="{{ include.labels.characterTacticRitualSix | escape }}">
-                        <span class="tactic-party-full-label">{{ include.labels.characterTacticRitualSix | escape }}</span>
-                        <span class="tactic-party-short-label" aria-hidden="true">6</span>
+                        A6
                     </button>
                 </div>
-                <button type="button" class="tactic-party-reveal" data-tactic-party-reveal hidden>{{ include.labels.showSpoilers | escape }}</button>
             </div>
         </header>
         <p class="tactic-party-status" data-tactic-party-status role="status" hidden></p>

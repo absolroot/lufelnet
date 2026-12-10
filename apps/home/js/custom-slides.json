@@ -121,27 +121,29 @@
       ""
     ]
   },
-    {
-      "kind": "custom",
-      "order": 0,
-      "title": "V5.0 기억과 진실",
-      "title_en": "V5.0 Memory and Truth",
-      "title_jp": "V5.0 記憶と真実",
-      "title_cn": "V5.0「追忆与真相」",
-      "body": "메인 스토리 업데이트 (04.09)",
-      "body_en": "Main story update",
-      "body_jp": "メインストーリーの更新",
-      "body_cn": "主线剧情更新",
-      "background_image": "/assets/img/home/chapter5.mp4",
-      "background_bottom": 125,
-      "background_bottom_mobile": 0,
-      "color": "#e91e63",
-      "link": "",
-      "visible_langs": [""],
-      "regions": [
-        ""
-      ]
-    },
+  {
+    "kind": "custom",
+    "order": 0,
+    "title": "기억과 진실",
+    "title_en": "Bring to Light",
+    "title_es": "Bring to Light",
+    "title_jp": "追想と真実",
+    "title_cn": "追忆与真相",
+    "subtitle": "V5.0 UPDATE",
+    "subtitle_es": "Actualización 5.0",
+    "body": "메인 스토리 5장 업데이트",
+    "body_en": "Main Story Chapter 5",
+    "body_es": "Capítulo 5 de la historia principal",
+    "body_jp": "メインストーリー第5章",
+    "body_cn": "主线剧情第五章",
+    "background_image": "/assets/img/home/chapter5.mp4",
+    "background_bottom": 125,
+    "background_bottom_mobile": 0,
+    "color": "#e91e63",
+    "link": "",
+    "visible_langs": ["kr", "en", "jp"],
+    "regions": ["en", "jp"]
+  },
   {
     "kind": "custom",
     "order": 0,
@@ -213,7 +215,7 @@
     "background_right": 0,
     "color": "#e91e63",
     "link": "",
-    "visible_langs": ["kr", "en", "jp"],
+    "visible_langs": [],
     "regions": ["en", "jp", "sea"]
   },
   {

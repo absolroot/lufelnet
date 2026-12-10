@@ -49,8 +49,11 @@ assert.equal(planner.calculateWeaponCost('R0', true, 'targeted'), 100);
 delete planner.pity.targetedWeaponPity;
 assert.equal(planner.calculateWeaponCost('R0', true, 'targeted'), 9500);
 
+planner.income.recursive = false;
+planner.pity.targetedWeaponPity = 30;
 planner.isSeaServer = true;
-assert.equal(planner.calculateTargetCosts()[2].weaponBanner, 'chance');
+const seaCosts = Array.from(planner.calculateTargetCosts());
+assert.deepEqual(seaCosts, costs, 'SEA supports independent Chance and Targeted pity, costs and material rewards');
 
 const pendingImages = [];
 const requestedImages = [];

@@ -97,8 +97,8 @@ window.ReleaseScheduleData = {
         // Nov 11 stream recap: next-patch expectations, not confirmed v4.13 additions.
         // https://www.resetera.com/threads/persona-5-the-phantom-x-ot2-reload-your-desire-p3p-crossover-with-femc-on-24th.1502644/page-91#post-162846662
         { version: "4.14(4.7.2)", date: "2026-11-26", seaDate: "2026-12-04", characters: ["준페이"], mindscape_core: ["토모코·여름", "유우미", "유스케", "J&C"], days: 14 },
-        { version: "5.0(5.0.1)", plannerBannerId: "motoha-and-aran", characters: ["모토하·청광","아란"],  "main-story": "5", mindscape_core: ["아야카"], weapon_stamp: ["마그네틱 스톰"], weapon: ["혼돈의 해커스"], days: 14 },
-        { version: "5.1", date: "2026-12-24", dateSeaShift: false, characters: ["???"], plannerPlaceholder: true, placeholderId: "global-1-5-anniversary-unit", placeholderLabelKey: "plannerPlaceholderGlobalOneHalfAnniversaryUnit", noteKey: "worldwideSimultaneousRelease", goldTicketUnlocks: ["TURBO"], days: 14 },
+        { version: "5.0(5.0.1)", plannerBannerId: "motoha-and-aran", characters: ["모토하·청광","아란"],  "main-story": "5", mindscape_core: ["아야카"], weapon_stamp: ["마그네틱 스톰"], weapon: ["혼돈의 해커스"], goldTicketUnlocks: ["TURBO"], days: 14 },
+        { version: "5.1", date: "2026-12-24", dateSeaShift: false, characters: ["???"], plannerPlaceholder: true, placeholderId: "global-1-5-anniversary-unit", placeholderLabelKey: "plannerPlaceholderGlobalOneHalfAnniversaryUnit", noteKey: "worldwideSimultaneousRelease", days: 14 },
         { version: "5.2(4.8.1)", plannerBannerId: "narumi", characters: ["나루미"], mindscape_core: ["YUI"], revelation: ["순수", "타락", "강인"], weapon_stamp: ["천상의 별"], days: 14 },
         { version: "5.3(4.8.2)", plannerBannerId: "koromaru", characters: ["코로마루"], mindscape_core: ["렌", "야오링·사자무"], rev_set:["예리","방해"], days: 14  },
         { version: "5.4(5.0.2)", plannerBannerId: "aigis", characters: ["아이기스"], rev_set:["창조","강인"], limitTransitions: [{ from: true, to: false, characters: ["렌", "유스케", "YUI"] }], days: 14},

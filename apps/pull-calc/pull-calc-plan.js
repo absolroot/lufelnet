@@ -604,7 +604,7 @@
             ).join('')}
                                         </div>
                                     </div>
-                                    ${weaponTarget !== 'None' && !this.isSeaServer ? `
+                                    ${weaponTarget !== 'None' ? `
                                         <select class="modal-input plan-weapon-banner" data-index="${index}" aria-label="${this.t('weaponBanner')}">
                                             <option value="chance" ${isTargeted ? '' : 'selected'}>${this.t('weaponBannerChance')}</option>
                                             <option value="targeted" ${isTargeted ? 'selected' : ''}>${this.t('weaponBannerTargeted')}</option>

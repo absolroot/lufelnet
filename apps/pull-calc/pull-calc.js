@@ -967,7 +967,6 @@ class PullSimulator {
             targetedWeaponPityInput.value = this.getTargetedWeaponPity();
             targetedWeaponPityInput.addEventListener('change', () => this.handlePityChange());
         }
-        this.updateTargetedWeaponSettings();
 
         const weapon5050El = document.getElementById('inputWeapon5050Failed');
         if (weapon5050El) {
@@ -1036,11 +1035,6 @@ class PullSimulator {
         this.recalculate();
     }
 
-    updateTargetedWeaponSettings() {
-        const settings = document.getElementById('targetedWeaponPityGroup');
-        if (settings) settings.hidden = this.isSeaServer;
-    }
-
     handleServerChange() {
         const seaServerEl = document.getElementById('inputSeaServer');
         if (!seaServerEl) return;
@@ -1061,7 +1055,6 @@ class PullSimulator {
 
         // User confirmed - apply changes
         this.isSeaServer = newValue;
-        this.updateTargetedWeaponSettings();
 
         // Apply server delay to data
         applyServerDelayToData(this.isSeaServer);
@@ -1827,7 +1820,7 @@ class PullSimulator {
             }
 
             const weaponTarget = target.weaponTarget || 'None';
-            const weaponBanner = !this.isSeaServer && target.weaponBanner === 'targeted' ? 'targeted' : 'chance';
+            const weaponBanner = target.weaponBanner === 'targeted' ? 'targeted' : 'chance';
             const isFirstWeapon = weaponTarget !== 'None' && !usedWeaponPity.has(weaponBanner);
             if (isFirstWeapon) {
                 usedWeaponPity.add(weaponBanner);

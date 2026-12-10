@@ -82,6 +82,7 @@ Object.assign(window.characterData, {
         "release_order": 24
     },
     "마유미": {
+        "limit": false,
         "release_order": 23
     },
     "카스미": {

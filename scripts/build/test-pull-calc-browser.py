@@ -245,6 +245,31 @@ def test_schedule_updates(context, origin):
     print("PASS: persisted drag, inserted mid-schedule banner, newly fixed release, inactive goal recovery and removal")
 
 
+def test_sea_weapon_banners(context, origin):
+    page = open_planner(context, origin, language="en", date=(2026, 12, 10))
+    page.on("dialog", lambda dialog: dialog.accept())
+    for sea in (False, True):
+        page.locator("#inputSeaServer").set_checked(sea)
+        page.locator("#pullSpoilerToggle").check()
+        expect(page.locator("#targetedWeaponPityGroup")).to_be_visible()
+        page.locator("#inputTargetedWeaponPity").fill("30")
+        page.locator("#inputTargetedWeaponPity").press("Tab")
+        page.locator('.char-card[data-banner-id="global-1-5-anniversary-unit"]').click()
+        page.locator('[data-type="weapon"] .target-dropdown-btn').click()
+        page.locator('#pull-weapon-target-0 [data-value="R0"]').click()
+        banner = page.locator(".plan-weapon-banner")
+        expect(banner).to_have_value("chance")
+        banner.select_option("targeted")
+        expect(banner).to_have_value("targeted")
+        assert page.evaluate("pullSimulator.calculateTargetCosts()[0].weaponCost") == 6500
+        page.reload(wait_until="domcontentloaded")
+        expect(page.locator(".plan-weapon-banner")).to_have_value("targeted")
+        expect(page.locator("#inputTargetedWeaponPity")).to_have_value("30")
+        assert page.evaluate("pullSimulator.isSeaServer") == sea
+    page.close()
+    print("PASS: EN/JP and SEA targeted weapon selection, pity, cost and reload")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build_dir", type=Path)
@@ -274,6 +299,9 @@ def main():
                 update = browser.new_context(viewport={"width": 1280, "height": 900}, ignore_https_errors=True)
                 test_schedule_updates(update, origin)
                 update.close()
+                weapon = browser.new_context(viewport={"width": 1280, "height": 900}, ignore_https_errors=True)
+                test_sea_weapon_banners(weapon, origin)
+                weapon.close()
                 browser.close()
         finally:
             server.shutdown()

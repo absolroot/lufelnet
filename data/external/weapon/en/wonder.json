@@ -165,6 +165,17 @@
           "hp": 2051.35
         },
         "user": "Wonder"
+      },
+      {
+        "name": "Hotshot",
+        "quality": 5,
+        "skill": "Increase Attack by 28.0%/32.7%/37.3%/42.0%/46.7%/51.3%/56.0%.\nAfter using a skill or ranged attack, gain Fully Loaded for 1 turn.\nWhen in Fully Loaded state, at the start of the action, ammo is fully reloaded, and Gun skills and ranged attacks deal a guaranteed critical. Also, increase damage dealt by 9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0%, and ranged attack damage by 9.5%/11.1%/12.7%/14.2%/15.8%/17.4%/19.0%.\nWhen in Fully Loaded state, increase all allies' Attack by 11.0%/12.8%/14.7%/16.5%/18.3%/20.2%/22.0%, and critical damage when dealing Gun damage by 10.0%/11.7%/13.3%/15.0%/16.7%/18.3%/20.0%.",
+        "stat": {
+          "attack": 689.45,
+          "defense": 356.79,
+          "hp": 1926.8
+        },
+        "user": "Wonder"
       }
     ],
     "fourStar": [

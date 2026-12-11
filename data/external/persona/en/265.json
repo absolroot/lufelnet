@@ -14,37 +14,37 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Deal Curse damage to all foes equal to 104.0%/109.2%/114.4% of Attack. Also, decrease Defense by 10.0%/10.5%/11.0% and increase continuous damage taken by 20.0%/21.0%/22.0% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Curse damage to all foes equal to 104.0%/109.2%/114.4%/118.0%/121.7% of Attack. Also, decrease Defense by 10.0%/10.5%/11.0%/11.4%/11.7% and increase continuous damage taken by 20.0%/21.0%/22.0%/22.7%/23.4% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Disaster Ward"
   },
   "innate_skill": [
     {
       "cost": "SP 21",
-      "desc": "Deal Curse damage to 1 foe equal to 132.5/140.8/149.1% of Attack. Inflict 1 to 2 Curse stacks on the foe.",
+      "desc": "Deal Curse damage to 1 foe equal to 132.5/140.8/149.1/154.9/160.7% of Attack. Inflict 1 to 2 Curse stacks on the foe.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Eigaon"
     },
     {
       "cost": "",
       "desc": "Increase Curse damage by 8.7%.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Year End Calamity"
     },
     {
       "cost": "SP 21",
-      "desc": "Deal Curse damage to all foes equal to 66.5/70.7/74.9% of Attack. Chance to inflict 1 Curse stack on foes.",
+      "desc": "Deal Curse damage to all foes equal to 66.5/70.7/74.9/77.8/80.8% of Attack. Chance to inflict 1 Curse stack on foes.",
       "learn_level": "30",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Maeigaon"
     },
     {
       "cost": "",
       "desc": "Increase Sleep resistance by 20.3%.",
       "learn_level": "40",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Resist Sleep IV"
     }
   ],
@@ -73,8 +73,8 @@
   "rank": 8,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Curse damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Curse damage to all foes equal to 90.0%/96.3%/102.6%/107.0%/111.4% of Attack. Increase damage taken by 19.6%/21.0%/22.3%/23.3%/24.3% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

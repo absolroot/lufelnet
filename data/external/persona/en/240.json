@@ -11,8 +11,8 @@
   },
   "fixed_skill": {
     "cost": "SP 21",
-    "desc": "Deal Wind damage to all foes equal to 60.8/63.8/66.9% of Attack. 33.8/35.5/37.2% chance to inflict Windswept for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Wind damage to all foes equal to 60.8/63.8/66.9/69.0/71.1% of Attack. 33.8/35.5/37.2/38.4/39.5% chance to inflict Windswept for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Magarudyne"
   },
   "innate_skill": [
@@ -20,28 +20,28 @@
       "cost": "",
       "desc": "Decrease Curse damage taken by 8.7%.",
       "learn_level": "6",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Curse Reduction III"
     },
     {
       "cost": "",
       "desc": "Increase Wind damage by 8.7%.",
       "learn_level": "12",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Wind Boost III"
     },
     {
       "cost": "",
       "desc": "At the start of battle, increase party's Attack by 7.9% for 2 turns or until user changes Personas.",
       "learn_level": "18",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Auto-Mataru III"
     },
     {
       "cost": "",
       "desc": "Decrease Ice damage taken by 8.7%.",
       "learn_level": "25",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Ice Reduction III"
     }
   ],
@@ -66,8 +66,8 @@
   "rank": 5,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Wind damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Wind damage to all foes equal to 180.0%/192.6%/205.2%/214.0%/222.8% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

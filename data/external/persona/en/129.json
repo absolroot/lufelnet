@@ -12,23 +12,23 @@
   },
   "fixed_skill": {
     "cost": "SP 22",
-    "desc": "32.6/34.2/35.9% chance to inflict Dizzy on 1 foe for 2 turns.",
-    "level": "6/7/8",
+    "desc": "32.6/34.2/35.9/37.0/38.1% chance to inflict Dizzy on 1 foe for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Dazzler"
   },
   "innate_skill": [
     {
       "cost": "체력 7.0%",
-      "desc": "Deal Physical damage to 1 foe equal to 82.4/86.5/90.6% of Attack. 9.3/9.8/10.2% chance to inflict Confuse for 2 turns.",
+      "desc": "Deal Physical damage to 1 foe equal to 82.4/86.5/90.6/93.5/96.4% of Attack. 9.3/9.8/10.2/10.6/10.9% chance to inflict Confuse for 2 turns.",
       "learn_level": "4",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Skull Cracker"
     },
     {
       "cost": "",
       "desc": "Increase Dizzy accuracy by 8.8%.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Dizzy Boost I"
     }
   ],
@@ -49,8 +49,8 @@
   "rank": 1,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Physical damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to all foes equal to 90.0%/96.3%/102.6%/107.0%/111.4% of Attack. Increase damage taken by 19.6%/21.0%/22.3%/23.3%/24.3% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

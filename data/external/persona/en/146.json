@@ -11,37 +11,37 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Deal Curse damage to 1 foe equal to 165.0%/173.2%/181.5% of Attack. When the skill is used, for each Blessing stack on the user or Curse stack on the target, increase damage by 10%. Stacks up to 4 times.",
-    "level": "6/7/8",
+    "desc": "Deal Curse damage to 1 foe equal to 165.0%/173.2%/181.5%/187.3%/193.0% of Attack. When the skill is used, for each Blessing stack on the user or Curse stack on the target, increase damage by 10%. Stacks up to 4 times.",
+    "level": "6/7/8/9/10",
     "name": "Underworld Judgment"
   },
   "innate_skill": [
     {
       "cost": "SP 20",
-      "desc": "Deal Bless damage to 1 foe equal to 123.2/130.7/138.2% of Attack. Gain 1 to 2 Blessing stacks.",
+      "desc": "Deal Bless damage to 1 foe equal to 123.2/130.7/138.2/143.4/148.7% of Attack. Gain 1 to 2 Blessing stacks.",
       "learn_level": "5",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Kouga"
     },
     {
       "cost": "SP 20",
-      "desc": "Deal Curse damage to 1 foe equal to 124.2/131.7/139.2% of Attack. Inflict 1 to 2 Curse stacks on the foe.",
+      "desc": "Deal Curse damage to 1 foe equal to 124.2/131.7/139.2/144.4/149.7% of Attack. Inflict 1 to 2 Curse stacks on the foe.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Eiga"
     },
     {
       "cost": "",
       "desc": "Increase Bless damage by 6.7%.",
       "learn_level": "15",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Bless Boost II"
     },
     {
       "cost": "",
       "desc": "Increase Curse damage by 6.7%.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Curse Boost II"
     }
   ],
@@ -66,8 +66,8 @@
   "rank": 4,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Curse damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Curse damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

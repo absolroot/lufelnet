@@ -13,8 +13,8 @@
   },
   "fixed_skill": {
     "cost": "SP 22",
-    "desc": "Increase 1 ally's Defense by 23.3%/24.5%/25.6%. For every 500 of the user's Defense, increase the target's Defense by 3.9%/4.1%/4.3% more, up to 15.6%/16.4%/17.2%. Lasts for 3 turns.",
-    "level": "6/7/8",
+    "desc": "Increase 1 ally's Defense by 23.3%/24.5%/25.6%/26.4%/27.3%. For every 500 of the user's Defense, increase the target's Defense by 3.9%/4.1%/4.3%/4.4%/4.6% more, up to 15.6%/16.4%/17.2%/17.7%/18.3%. Lasts for 3 turns.",
+    "level": "6/7/8/9/10",
     "name": "Rakukaja"
   },
   "innate_skill": [
@@ -22,28 +22,28 @@
       "cost": "",
       "desc": "Increase HP by 10.8%.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "HP Boost III"
     },
     {
       "cost": "",
       "desc": "Decrease damage taken by 8.7%.",
       "learn_level": "16",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Reduction Boost III"
     },
     {
       "cost": "",
       "desc": "At the start of battle, increase party's Defense by 11.8% for 2 turns or until user changes Personas.",
       "learn_level": "24",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Auto-Maraku III"
     },
     {
       "cost": "",
       "desc": "Decrease Speed by 12. Increase HP by 29%.",
       "learn_level": "32",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Ironclad Resolve III"
     }
   ],
@@ -72,8 +72,8 @@
   "rank": 6,
   "showtime_skill": {
     "cost": "",
-    "desc": "Grant a shield to party equal to 48.6%/52.0%/55.4% Attack + 1471/1854/2275 for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Grant a shield to party equal to 48.6%/52.0%/55.4%/57.8%/60.2% Attack + 1471/1854/2275/2591/2925 for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

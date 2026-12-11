@@ -12,8 +12,8 @@
   },
   "fixed_skill": {
     "cost": "SP 22",
-    "desc": "Increase party's critical rate by 6.5%/6.8%/7.2%. For every 10% of the user's critical rate, increase party's critical rate by 1.1%/1.2%/1.2% more, up to 4.4%/4.6%/4.8%. Lasts for 3 turns.",
-    "level": "6/7/8",
+    "desc": "Increase party's critical rate by 6.5%/6.8%/7.2%/7.4%/7.6%. For every 10% of the user's critical rate, increase party's critical rate by 1.1%/1.2%/1.2%/1.2%/1.3% more, up to 4.4%/4.6%/4.8%/5.0%/5.1%. Lasts for 3 turns.",
+    "level": "6/7/8/9/10",
     "name": "Revolution"
   },
   "innate_skill": [
@@ -21,28 +21,28 @@
       "cost": "",
       "desc": "Increase Psychokinesis damage by 10.8%.",
       "learn_level": "9",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Psy Boost IV"
     },
     {
       "cost": "SP 22",
-      "desc": "Deal Psy damage to 1 foe equal to 138.9/145.9/152.9% of Attack. Deal a Technical and increase damage by 50% for foes with a spiritual ailment.",
+      "desc": "Deal Psy damage to 1 foe equal to 138.9/145.9/152.9/157.8/162.7% of Attack. Deal a Technical and increase damage by 50% for foes with a spiritual ailment.",
       "learn_level": "18",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Psycho Force"
     },
     {
       "cost": "",
       "desc": "Decrease Electric damage taken by 10.8%.",
       "learn_level": "27",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Electric Reduction IV"
     },
     {
       "cost": "",
       "desc": "Increase ailment accuracy by 16.2%.",
       "learn_level": "36",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Accuracy Boost IV"
     }
   ],
@@ -71,8 +71,8 @@
   "rank": 7,
   "showtime_skill": {
     "cost": "",
-    "desc": "Increase party's damage by 29.5%/31.6%/33.6% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Increase party's damage by 29.5%/31.6%/33.6%/35.1%/36.5% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

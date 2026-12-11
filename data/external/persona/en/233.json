@@ -13,37 +13,37 @@
   },
   "fixed_skill": {
     "cost": "SP 27",
-    "desc": "Heal 1 ally for 36.0%/37.8%/39.6% Attack + 1089/1348/1626. Increase Defense by 18.0%/18.9%/19.8%. Lasts for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Heal 1 ally for 36.0%/37.8%/39.6%/40.9%/42.1% Attack + 1089/1348/1626/1832/2048. Increase Defense by 18.0%/18.9%/19.8%/20.4%/21.1%. Lasts for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Power of Faith"
   },
   "innate_skill": [
     {
       "cost": "SP 22",
-      "desc": "Increase party's Defense by 16.3%/17.1%/17.9%. For every 500 of the user's Defense, increase party's Defense by 2.7%/2.8%/3.0% more, up to 10.8%/11.3%/11.9%. Lasts for 3 turns.",
+      "desc": "Increase party's Defense by 16.3%/17.1%/17.9%/18.5%/19.1%. For every 500 of the user's Defense, increase party's Defense by 2.7%/2.8%/3.0%/3.1%/3.2% more, up to 10.8%/11.3%/11.9%/12.3%/12.6%. Lasts for 3 turns.",
       "learn_level": "5",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Marakukaja"
     },
     {
       "cost": "",
       "desc": "Increase Defense by 12.5%.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Protect Boost II"
     },
     {
       "cost": "",
       "desc": "Increase healing received by 3.3%.",
       "learn_level": "15",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Divine Grace II"
     },
     {
       "cost": "SP 20",
-      "desc": "Deal Bless damage to 1 foe equal to 123.2/130.7/138.2% of Attack. Gain 1 to 2 Blessing stacks.",
+      "desc": "Deal Bless damage to 1 foe equal to 123.2/130.7/138.2/143.4/148.7% of Attack. Gain 1 to 2 Blessing stacks.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Kouga"
     }
   ],
@@ -64,8 +64,8 @@
   "rank": 3,
   "showtime_skill": {
     "cost": "",
-    "desc": "Restore HP to party equal to 48.6%/52.0%/55.4% Attack + 1471/1854/2275.",
-    "level": "6/7/8",
+    "desc": "Restore HP to party equal to 48.6%/52.0%/55.4%/57.8%/60.2% Attack + 1471/1854/2275/2591/2925.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

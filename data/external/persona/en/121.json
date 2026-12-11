@@ -13,8 +13,8 @@
   },
   "fixed_skill": {
     "cost": "SP 22",
-    "desc": "Deal Electric damage to 1 foe equal to 129.5/136.0/142.5% of Attack. 72.0/75.6/79.2% chance to inflict Shock for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Electric damage to 1 foe equal to 129.5/136.0/142.5/147.0/151.5% of Attack. 72.0/75.6/79.2/81.7/84.2% chance to inflict Shock for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Thunder Reign"
   },
   "innate_skill": [
@@ -22,28 +22,28 @@
       "cost": "",
       "desc": "Increase Attack by 13.5%.",
       "learn_level": "9",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Attack Boost IV"
     },
     {
       "cost": "SP 22",
-      "desc": "Increase next magic damage by 52.1%/54.7%/57.3%. Lasts for 1 turn.",
+      "desc": "Increase next magic damage by 52.1%/54.7%/57.3%/59.1%/61.0%. Lasts for 1 turn.",
       "learn_level": "18",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Concentrate"
     },
     {
       "cost": "SP 22",
-      "desc": "Increase party's Attack by 10.9%/11.4%/12.0%. For every 500 of the user's Attack, increase party's Attack by 0.9%/0.9%/1.0% more, up to 7.2%/7.6%/7.9%. Lasts for 3 turns.",
+      "desc": "Increase party's Attack by 10.9%/11.4%/12.0%/12.4%/12.8%. For every 500 of the user's Attack, increase party's Attack by 0.9%/0.9%/1.0%/1.0%/1.1% more, up to 7.2%/7.6%/7.9%/8.2%/8.4%. Lasts for 3 turns.",
       "learn_level": "27",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Matarukaja"
     },
     {
       "cost": "",
       "desc": "Increase Electric damage by 10.8%.",
       "learn_level": "36",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Elec Boost IV"
     }
   ],
@@ -72,8 +72,8 @@
   "rank": 7,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Electric damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Electric damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

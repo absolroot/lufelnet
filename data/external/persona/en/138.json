@@ -14,8 +14,8 @@
   },
   "fixed_skill": {
     "cost": "SP 27",
-    "desc": "Restore 1 ally's HP equal to 16.2%/17.7%/19.2% of Attack + 490/631/788 and remove 1 random debuff. When a debuff is removed, restore HP by an additional 10.8%/11.8%/12.8% of Attack + 326/420/525.",
-    "level": "6/7/8",
+    "desc": "Restore 1 ally's HP equal to 16.2%/17.7%/19.2%/20.2%/21.3% of Attack + 490/631/788/908/1035 and remove 1 random debuff. When a debuff is removed, restore HP by an additional 10.8%/11.8%/12.8%/13.5%/14.2% of Attack + 326/420/525/605/690.",
+    "level": "6/7/8/9/10",
     "name": "Immaculate"
   },
   "innate_skill": [
@@ -23,28 +23,28 @@
       "cost": "SP 25",
       "desc": "Cure Dizzy, Sleep, or Forget on 1 ally.",
       "learn_level": "5",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Patra"
     },
     {
       "cost": "SP 25",
       "desc": "Cure Burn, Freeze, Shock, or Windswept on 1 ally.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Baisudi"
     },
     {
       "cost": "",
       "desc": "Increase HP by 8.3%.",
       "learn_level": "15",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "HP Boost II"
     },
     {
       "cost": "",
       "desc": "Increase healing by 6%.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Healing Boost II"
     }
   ],
@@ -69,8 +69,8 @@
   "rank": 4,
   "showtime_skill": {
     "cost": "",
-    "desc": "Restore HP to party equal to 48.6%/52.0%/55.4% Attack + 1471/1854/2275.",
-    "level": "6/7/8",
+    "desc": "Restore HP to party equal to 48.6%/52.0%/55.4%/57.8%/60.2% Attack + 1471/1854/2275/2591/2925.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

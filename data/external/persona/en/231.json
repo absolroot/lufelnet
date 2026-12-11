@@ -12,8 +12,8 @@
   },
   "fixed_skill": {
     "cost": "SP 20",
-    "desc": "Deal Nuclear damage to 1 foe equal to 124.2/129.1/134.0% of Attack. Deal a Technical and increase damage by 18% for foes with an elemental ailment.",
-    "level": "6/7/8",
+    "desc": "Deal Nuclear damage to 1 foe equal to 124.2/129.1/134.0/137.4/140.9% of Attack. Deal a Technical and increase damage by 18% for foes with an elemental ailment.",
+    "level": "6/7/8/9/10",
     "name": "Freila"
   },
   "innate_skill": [
@@ -21,28 +21,28 @@
       "cost": "",
       "desc": "Restores 5.0% of max HP and 6 SP when ambushing.",
       "learn_level": "5",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Heat Up II"
     },
     {
       "cost": "",
       "desc": "Decrease SP cost of skills by 3.6%.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Spell Master II"
     },
     {
       "cost": "SP 20",
-      "desc": "Deal Nuclear damage to all foes equal to 61.8/64.2/66.6% of Attack. Deal a Technical and increase damage by 18% for foes with an elemental ailment.",
+      "desc": "Deal Nuclear damage to all foes equal to 61.8/64.2/66.6/68.3/70.0% of Attack. Deal a Technical and increase damage by 18% for foes with an elemental ailment.",
       "learn_level": "15",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Mafreila"
     },
     {
       "cost": "",
       "desc": "Decreases critical hit taken rate by 5%.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Sharp Student II"
     }
   ],
@@ -67,8 +67,8 @@
   "rank": 4,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Nuclear damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Nuclear damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

@@ -13,37 +13,37 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Bless dmg to 1 foe (200.0%/210.0%/220.0% Atk). Increase target's Highlight dmg taken 30.0%/31.5%/33.0% (1 turn).",
-    "level": "6/7/8",
+    "desc": "Bless dmg to 1 foe (200.0%/210.0%/220.0%/227.0%/234.0% Atk). Increase target's Highlight dmg taken 30.0%/31.5%/33.0%/34.0%/35.1% (1 turn).",
+    "level": "6/7/8/9/10",
     "name": "Absolute Obedience"
   },
   "innate_skill": [
     {
       "cost": "SP 21",
-      "desc": "Deal Bless damage to 1 foe equal to 130.8/139.1/147.4% of Attack. Gain 1 to 2 Blessing stacks.",
+      "desc": "Deal Bless damage to 1 foe equal to 130.8/139.1/147.4/153.2/159.0% of Attack. Gain 1 to 2 Blessing stacks.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Kougaon"
     },
     {
       "cost": "SP 20",
-      "desc": "Deal Bless damage to all foes equal to 45.0/49.3/53.6% of Attack. Low chance to deal a Bless insta-kill effect to foes with 50% or less HP. Increase chance based on foe's lost HP.",
+      "desc": "Deal Bless damage to all foes equal to 45.0/49.3/53.6/56.6/59.6% of Attack. Low chance to deal a Bless insta-kill effect to foes with 50% or less HP. Increase chance based on foe's lost HP.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Mahamaon"
     },
     {
       "cost": "",
       "desc": "Increase the success rate of insta-kill skills by 5.4%.",
       "learn_level": "30",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Divine Guidance III"
     },
     {
       "cost": "SP 21",
-      "desc": "Deal Bless damage to all foes equal to 65.8/70.0/74.2% of Attack. Gain 1 to 2 Blessing stacks.",
+      "desc": "Deal Bless damage to all foes equal to 65.8/70.0/74.2/77.1/80.1% of Attack. Gain 1 to 2 Blessing stacks.",
       "learn_level": "40",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Makougaon"
     }
   ],
@@ -72,8 +72,8 @@
   "rank": 8,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Bless damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Bless damage to all foes equal to 90.0%/96.3%/102.6%/107.0%/111.4% of Attack. Increase damage taken by 19.6%/21.0%/22.3%/23.3%/24.3% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

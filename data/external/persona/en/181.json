@@ -13,30 +13,30 @@
   },
   "fixed_skill": {
     "cost": "SP 22",
-    "desc": "Restore 1 ally's HP by 25.7/27.0/28.3% of Attack + 777/962/1161. Cure 1 elemental ailment.",
-    "level": "6/7/8",
+    "desc": "Restore 1 ally's HP by 25.7/27.0/28.3/29.2/30.1% of Attack + 777/962/1161/1308/1462. Cure 1 elemental ailment.",
+    "level": "6/7/8/9/10",
     "name": "Elemental Conversion"
   },
   "innate_skill": [
     {
       "cost": "SP 19",
-      "desc": "Deal Bless damage to 1 foe equal to 115.8/122.5/129.2% of Attack. Gain 0 to 1 Blessing stacks.",
+      "desc": "Deal Bless damage to 1 foe equal to 115.8/122.5/129.2/133.9/138.6% of Attack. Gain 0 to 1 Blessing stacks.",
       "learn_level": "4",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Kouha"
     },
     {
       "cost": "",
       "desc": "Increase healing received by 2.3%.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Divine Grace I"
     },
     {
       "cost": "SP 23",
-      "desc": "Restore party's HP by 16.6/17.4/18.3% of Attack + 502/621/749.",
+      "desc": "Restore party's HP by 16.6/17.4/18.3/18.8/19.4% of Attack + 502/621/749/845/944.",
       "learn_level": "12",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Media"
     }
   ],
@@ -57,8 +57,8 @@
   "rank": 2,
   "showtime_skill": {
     "cost": "",
-    "desc": "Restore HP to party equal to 48.6%/52.0%/55.4% Attack + 1471/1854/2275.",
-    "level": "6/7/8",
+    "desc": "Restore HP to party equal to 48.6%/52.0%/55.4%/57.8%/60.2% Attack + 1471/1854/2275/2591/2925.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

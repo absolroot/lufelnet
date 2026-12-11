@@ -12,8 +12,8 @@
   },
   "fixed_skill": {
     "cost": "SP 22",
-    "desc": "Deal Curse damage to 1 foe equal to 142.5/151.8/161.1% of Attack. Inflict 2 Curse stacks on the foe.",
-    "level": "6/7/8",
+    "desc": "Deal Curse damage to 1 foe equal to 142.5/151.8/161.1/167.6/174.1% of Attack. Inflict 2 Curse stacks on the foe.",
+    "level": "6/7/8/9/10",
     "name": "Demonic Decree"
   },
   "innate_skill": [
@@ -21,21 +21,21 @@
       "cost": "",
       "desc": "Increase Attack by 5.8%.",
       "learn_level": "1",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Attack Boost I"
     },
     {
       "cost": "",
       "desc": "Increase critical damage by 7%.",
       "learn_level": "30",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Pinpoint I"
     },
     {
       "cost": "",
       "desc": "Increase Physical damage by 4.7%.",
       "learn_level": "50",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Phys Boost I"
     }
   ],
@@ -76,8 +76,8 @@
   "rank": 8,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Nuclear damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Nuclear damage to all foes equal to 180.0%/192.6%/205.2%/214.0%/222.8% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

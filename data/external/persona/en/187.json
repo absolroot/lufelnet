@@ -13,37 +13,37 @@
   },
   "fixed_skill": {
     "cost": "체력 6.0%",
-    "desc": "Deal Physical damage to all foes equal to 53.1/55.8/58.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to all foes equal to 53.1/55.8/58.4/60.3/62.1% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Vajra Blast"
   },
   "innate_skill": [
     {
       "cost": "SP 22",
-      "desc": "Increase 1 ally's Defense by 23.3%/24.5%/25.6%. For every 500 of the user's Defense, increase the target's Defense by 3.9%/4.1%/4.3% more, up to 15.6%/16.4%/17.2%. Lasts for 3 turns.",
+      "desc": "Increase 1 ally's Defense by 23.3%/24.5%/25.6%/26.4%/27.3%. For every 500 of the user's Defense, increase the target's Defense by 3.9%/4.1%/4.3%/4.4%/4.6% more, up to 15.6%/16.4%/17.2%/17.7%/18.3%. Lasts for 3 turns.",
       "learn_level": "5",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Rakukaja"
     },
     {
       "cost": "",
       "desc": "Increase critical rate by 5%.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Apt Pupil II"
     },
     {
       "cost": "",
       "desc": "Restores 2.7% of max HP at the start of each turn.",
       "learn_level": "15",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Regenerate II"
     },
     {
       "cost": "",
       "desc": "Decrease Psychokinesis damage taken by 6.7%.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Psy Reduction II"
     }
   ],
@@ -64,8 +64,8 @@
   "rank": 3,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Physical damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to all foes equal to 180.0%/192.6%/205.2%/214.0%/222.8% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

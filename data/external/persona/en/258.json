@@ -16,37 +16,37 @@
   },
   "fixed_skill": {
     "cost": "체력 11.0%",
-    "desc": "Deal Physical damage to 1 foe equal to 40.0%/42.0%/44.0% of Attack (3 hits) and inflict Nightmare. 9.0%/9.5%/9.9% chance to inflict Fear.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to 1 foe equal to 40.0%/42.0%/44.0%/45.4%/46.8% of Attack (3 hits) and inflict Nightmare. 9.0%/9.5%/9.9%/10.2%/10.5% chance to inflict Fear.",
+    "level": "6/7/8/9/10",
     "name": "Verdict of Agony"
   },
   "innate_skill": [
     {
       "cost": "SP 20",
-      "desc": "Deal Curse damage to 1 foe equal to 90.6/99.3/108.0% of Attack. Low chance to deal Curse insta-kill effect to foes with 50% or less HP. Increase chance based on foe's lost HP.",
+      "desc": "Deal Curse damage to 1 foe equal to 90.6/99.3/108.0/114.1/120.2% of Attack. Low chance to deal Curse insta-kill effect to foes with 50% or less HP. Increase chance based on foe's lost HP.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Mudoon"
     },
     {
       "cost": "체력 8.0%",
-      "desc": "Deal Physical damage to all foes equal to 40.8/42.8/44.9% of Attack. 2.6/2.7/2.9% chance to inflict Fear for 3 turns.",
+      "desc": "Deal Physical damage to all foes equal to 40.8/42.8/44.9/46.3/47.7% of Attack. 2.6/2.7/2.9/3.0/3.0% chance to inflict Fear for 3 turns.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Bloodbath"
     },
     {
       "cost": "",
       "desc": "Increase ailment accuracy by 13%.",
       "learn_level": "30",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Accuracy Boost III"
     },
     {
       "cost": "체력 9.0%",
-      "desc": "Deal Physical damage to 1 foe equal to 154.5/162.2/170.0% of Attack.",
+      "desc": "Deal Physical damage to 1 foe equal to 154.5/162.2/170.0/175.4/180.8% of Attack.",
       "learn_level": "40",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Deadly Fury"
     }
   ],
@@ -75,8 +75,8 @@
   "rank": 7,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Physical damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to all foes equal to 90.0%/96.3%/102.6%/107.0%/111.4% of Attack. Increase damage taken by 19.6%/21.0%/22.3%/23.3%/24.3% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

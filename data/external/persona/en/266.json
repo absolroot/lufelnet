@@ -13,37 +13,37 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Increase 1 foe's damage taken by 16.0%/16.8%/17.6% and inflict 1 Serpent's Venom stack for 3 turns.\nSerpent's Venom: Every turn, take Curse damage equal to 12.8%/13.4%/14.1% of the Attack of the Phantom Thief with the highest Attack (this ally's Attack is counted up to a maximum of 300% of Wonder's Attack). Stacks up to 2 times.",
-    "level": "6/7/8",
+    "desc": "Increase 1 foe's damage taken by 16.0%/16.8%/17.6%/18.2%/18.7% and inflict 1 Serpent's Venom stack for 3 turns.\nSerpent's Venom: Every turn, take Curse damage equal to 12.8%/13.4%/14.1%/14.5%/15.0% of the Attack of the Phantom Thief with the highest Attack (this ally's Attack is counted up to a maximum of 300% of Wonder's Attack). Stacks up to 2 times.",
+    "level": "6/7/8/9/10",
     "name": "Venomous Spiral"
   },
   "innate_skill": [
     {
       "cost": "체력 9.0%",
-      "desc": "Decrease this skill's accuracy by 15%, increase critical rate by 16%, and deal Gun damage to all foes equal to 14.9/15.6/16.4% of Attack (3 hits).",
+      "desc": "Decrease this skill's accuracy by 15%, increase critical rate by 16%, and deal Gun damage to all foes equal to 14.9/15.6/16.4/16.9/17.4% of Attack (3 hits).",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Triple Down"
     },
     {
       "cost": "SP 20",
-      "desc": "Deal Bless damage to all foes equal to 45.0/49.3/53.6% of Attack. Low chance to deal a Bless insta-kill effect to foes with 50% or less HP. Increase chance based on foe's lost HP.",
+      "desc": "Deal Bless damage to all foes equal to 45.0/49.3/53.6/56.6/59.6% of Attack. Low chance to deal a Bless insta-kill effect to foes with 50% or less HP. Increase chance based on foe's lost HP.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Mahamaon"
     },
     {
       "cost": "",
       "desc": "Increase critical rate of ranged attacks by 8.9%.",
       "learn_level": "30",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Trigger Happy IV"
     },
     {
       "cost": "",
       "desc": "Increase ailment accuracy by 16.2%.",
       "learn_level": "40",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Accuracy Boost IV"
     }
   ],
@@ -72,8 +72,8 @@
   "rank": 8,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Gun damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Gun damage to all foes equal to 90.0%/96.3%/102.6%/107.0%/111.4% of Attack. Increase damage taken by 19.6%/21.0%/22.3%/23.3%/24.3% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

@@ -13,8 +13,8 @@
   },
   "fixed_skill": {
     "cost": "SP 20",
-    "desc": "Deal Bless damage to 1 foe equal to 90.6/99.3/108.0% of Attack. Low chance to deal a Bless insta-kill effect to foes with 50% or less HP. Increase chance based on foe's lost HP.",
-    "level": "6/7/8",
+    "desc": "Deal Bless damage to 1 foe equal to 90.6/99.3/108.0/114.1/120.2% of Attack. Low chance to deal a Bless insta-kill effect to foes with 50% or less HP. Increase chance based on foe's lost HP.",
+    "level": "6/7/8/9/10",
     "name": "Hamaon"
   },
   "innate_skill": [
@@ -22,28 +22,28 @@
       "cost": "SP 25",
       "desc": "Cure Dizzy, Sleep, or Forget on 1 ally.",
       "learn_level": "5",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Patra"
     },
     {
       "cost": "",
       "desc": "Increase SP recovery rate by 4.4%.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Nurture II"
     },
     {
       "cost": "",
       "desc": "Increase the success rate of insta-kill skills by 2.9%.",
       "learn_level": "15",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Divine Guidance I"
     },
     {
       "cost": "SP 20",
-      "desc": "Deal Bless damage to all foes equal to 61.3/65.0/68.7% of Attack. Gain 1 to 2 Blessing stacks.",
+      "desc": "Deal Bless damage to all foes equal to 61.3/65.0/68.7/71.3/73.9% of Attack. Gain 1 to 2 Blessing stacks.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Makouga"
     }
   ],
@@ -64,8 +64,8 @@
   "rank": 3,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Bless damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Bless damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

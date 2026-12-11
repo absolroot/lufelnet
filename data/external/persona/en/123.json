@@ -15,37 +15,37 @@
   },
   "fixed_skill": {
     "cost": "체력 11.0%",
-    "desc": "Deal Physical damage to 1 foe equal to 174.0%/182.7%/191.4% of Attack. For each debuff on the target, increase this skill's critical rate by 4% (up to 20%).",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to 1 foe equal to 174.0%/182.7%/191.4%/197.5%/203.6% of Attack. For each debuff on the target, increase this skill's critical rate by 4% (up to 20%).",
+    "level": "6/7/8/9/10",
     "name": "Gae Bolg"
   },
   "innate_skill": [
     {
       "cost": "체력 8.0%",
-      "desc": "Increase this skill's critical rate by 20%, and deal Gun damage to 1 foe equal to 107.5/112.9/118.3% of Attack.",
+      "desc": "Increase this skill's critical rate by 20%, and deal Gun damage to 1 foe equal to 107.5/112.9/118.3/122.0/125.8% of Attack.",
       "learn_level": "9",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "One-shot Kill"
     },
     {
       "cost": "",
       "desc": "Increase critical rate by 7.8% when ambushing.",
       "learn_level": "18",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Fortified Moxy III"
     },
     {
       "cost": "SP 22",
-      "desc": "Increase party's Attack by 10.9%/11.4%/12.0%. For every 500 of the user's Attack, increase party's Attack by 0.9%/0.9%/1.0% more, up to 7.2%/7.6%/7.9%. Lasts for 3 turns.",
+      "desc": "Increase party's Attack by 10.9%/11.4%/12.0%/12.4%/12.8%. For every 500 of the user's Attack, increase party's Attack by 0.9%/0.9%/1.0%/1.0%/1.1% more, up to 7.2%/7.6%/7.9%/8.2%/8.4%. Lasts for 3 turns.",
       "learn_level": "27",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Matarukaja"
     },
     {
       "cost": "",
       "desc": "Increase critical rate by 8.1%.",
       "learn_level": "36",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Apt Pupil IV"
     }
   ],
@@ -74,8 +74,8 @@
   "rank": 7,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Physical damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

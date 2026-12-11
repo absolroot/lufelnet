@@ -14,37 +14,37 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Deal Wind damage to 1 foe equal to 155.1%/162.9%/170.6% of Attack. 100.0%/105.0%/110.0% chance to inflict Windswept on the target for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Wind damage to 1 foe equal to 155.1%/162.9%/170.6%/176.0%/181.5% of Attack. 100.0%/105.0%/110.0%/113.5%/117.0% chance to inflict Windswept on the target for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Spike"
   },
   "innate_skill": [
     {
       "cost": "SP 21",
-      "desc": "Deal Wind damage to 1 foe equal to 121.7/127.8/133.9% of Attack. 67.6/71.0/74.4% chance to inflict Windswept for 2 turns.",
+      "desc": "Deal Wind damage to 1 foe equal to 121.7/127.8/133.9/138.1/142.4% of Attack. 67.6/71.0/74.4/76.7/79.1% chance to inflict Windswept for 2 turns.",
       "learn_level": "6",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Garudyne"
     },
     {
       "cost": "SP 22",
-      "desc": "32.6/34.2/35.9% chance to inflict Dizzy on 1 foe for 2 turns.",
+      "desc": "32.6/34.2/35.9/37.0/38.1% chance to inflict Dizzy on 1 foe for 2 turns.",
       "learn_level": "12",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Dazzler"
     },
     {
       "cost": "",
       "desc": "Increase Dizzy accuracy by 16.3%.",
       "learn_level": "18",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Dizzy Boost III"
     },
     {
       "cost": "",
       "desc": "Increase Windswept accuracy by 16.3%.",
       "learn_level": "25",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Windsweep Boost III"
     }
   ],
@@ -69,8 +69,8 @@
   "rank": 5,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Wind damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Wind damage to all foes equal to 90.0%/96.3%/102.6%/107.0%/111.4% of Attack. Increase damage taken by 19.6%/21.0%/22.3%/23.3%/24.3% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

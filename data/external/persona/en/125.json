@@ -12,7 +12,7 @@
   "fixed_skill": {
     "cost": "SP 27",
     "desc": "Deal Ice damage to 1 foe. When defeating a foe with this skill, deal Ice damage equal to 200% of Attack to other foes.",
-    "level": "6/7/8",
+    "level": "6/7/8/9/10",
     "name": "Horn of Judgment"
   },
   "innate_skill": [
@@ -20,21 +20,21 @@
       "cost": "",
       "desc": "Increase Attack by 5.8%.",
       "learn_level": "1",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Attack Boost I"
     },
     {
       "cost": "",
       "desc": "Increase critical damage by 7%.",
       "learn_level": "30",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Pinpoint I"
     },
     {
       "cost": "",
       "desc": "Increase Physical damage by 4.7%.",
       "learn_level": "50",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Phys Boost I"
     }
   ],
@@ -75,8 +75,8 @@
   "rank": 8,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Ice damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Ice damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

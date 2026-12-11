@@ -13,8 +13,8 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Deal Bless damage to all foes equal to 76.0%/79.8%/83.6% of Attack. If main target's HP is below 50%, chance of insta-kill.",
-    "level": "6/7/8",
+    "desc": "Deal Bless damage to all foes equal to 76.0%/79.8%/83.6%/86.3%/88.9% of Attack. If main target's HP is below 50%, chance of insta-kill.",
+    "level": "6/7/8/9/10",
     "name": "Samsara"
   },
   "innate_skill": [
@@ -22,28 +22,28 @@
       "cost": "",
       "desc": "Increase Bless damage by 8.7%.",
       "learn_level": "6",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Bless Boost III"
     },
     {
       "cost": "",
       "desc": "Increase the success rate of insta-kill skills by 5.4%.",
       "learn_level": "12",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Divine Guidance III"
     },
     {
       "cost": "SP 19",
-      "desc": "Deal Almighty damage to 1 foe equal to 41.4/43.5/45.5% of Attack, ignoring their Defense. Restore user's HP equal to 41.4/43.5/45.5% of Attack.",
+      "desc": "Deal Almighty damage to 1 foe equal to 41.4/43.5/45.5/47.0/48.4% of Attack, ignoring their Defense. Restore user's HP equal to 41.4/43.5/45.5/47.0/48.4% of Attack.",
       "learn_level": "18",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Life Drain"
     },
     {
       "cost": "SP 3",
-      "desc": "Drain 25/26/27 SP from 1 foe.",
+      "desc": "Drain 25/26/27/27/28 SP from 1 foe.",
       "learn_level": "25",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Spirit Drain"
     }
   ],
@@ -68,8 +68,8 @@
   "rank": 5,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Bless damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Bless damage to all foes equal to 180.0%/192.6%/205.2%/214.0%/222.8% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

@@ -14,30 +14,30 @@
   },
   "fixed_skill": {
     "cost": "SP 19",
-    "desc": "Deal Curse damage to 1 foe equal to 116.5/123.2/129.9% of Attack. Inflict 0 to 1 Curse stacks on the foe.",
-    "level": "6/7/8",
+    "desc": "Deal Curse damage to 1 foe equal to 116.5/123.2/129.9/134.6/139.3% of Attack. Inflict 0 to 1 Curse stacks on the foe.",
+    "level": "6/7/8/9/10",
     "name": "Eiha"
   },
   "innate_skill": [
     {
       "cost": "SP 19",
-      "desc": "Deal Fire damage to 1 foe equal to 106.2/111.5/116.8% of Attack. 59.0/62.0/64.9% chance to inflict Burn for 2 turns.",
+      "desc": "Deal Fire damage to 1 foe equal to 106.2/111.5/116.8/120.5/124.3% of Attack. 59.0/62.0/64.9/67.0/69.0% chance to inflict Burn for 2 turns.",
       "learn_level": "4",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Agi"
     },
     {
       "cost": "",
       "desc": "Increase Speed by 6.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Agility Master I"
     },
     {
       "cost": "",
       "desc": "Increase damage by 4.7%.",
       "learn_level": "12",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Battle Acumen I"
     }
   ],
@@ -58,8 +58,8 @@
   "rank": 2,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Curse damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Curse damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

@@ -15,37 +15,37 @@
   },
   "fixed_skill": {
     "cost": "체력 11.0%",
-    "desc": "Deal Physical damage to all foes equal to 95.0%/99.8%/104.5% of Attack.\nIf user has no Dragon's Blood, gain Dragon's Blood.\nWhen gaining Dragon's Blood, reset duration, and enhance Dragon's Blood.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to all foes equal to 95.0%/99.8%/104.5%/107.8%/111.2% of Attack.\nIf user has no Dragon's Blood, gain Dragon's Blood.\nWhen gaining Dragon's Blood, reset duration, and enhance Dragon's Blood.",
+    "level": "6/7/8/9/10",
     "name": "Dragonslayer's Sword"
   },
   "innate_skill": [
     {
       "cost": "SP 22",
-      "desc": "Increase party's ailment accuracy and ailment resistance by 6.5%/6.8%/7.2%, and Speed by 3 for 3 turns. For every 25% of the user's ailment accuracy, increase party's ailment accuracy by 1.1%/1.2%/1.2% more, up to 4.4%/4.6%/4.8%.",
+      "desc": "Increase party's ailment accuracy and ailment resistance by 6.5%/6.8%/7.2%/7.4%/7.6%, and Speed by 3 for 3 turns. For every 25% of the user's ailment accuracy, increase party's ailment accuracy by 1.1%/1.2%/1.2%/1.2%/1.3% more, up to 4.4%/4.6%/4.8%/5.0%/5.1%.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Masukukaja"
     },
     {
       "cost": "",
       "desc": "Increase critical rate by 9.7% when ambushing.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Fortified Moxy IV"
     },
     {
       "cost": "SP 22",
-      "desc": "Increase Physical and Gun damage (excluding 1 More) by 52.1%/54.7%/57.3% for 1 turn.",
+      "desc": "Increase Physical and Gun damage (excluding 1 More) by 52.1%/54.7%/57.3%/59.1%/61.0% for 1 turn.",
       "learn_level": "30",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Charge"
     },
     {
       "cost": "",
       "desc": "Increase critical rate by 8.1%.",
       "learn_level": "40",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Apt Pupil IV"
     }
   ],
@@ -74,8 +74,8 @@
   "rank": 7,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Physical damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to all foes equal to 180.0%/192.6%/205.2%/214.0%/222.8% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

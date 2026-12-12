@@ -94,11 +94,34 @@
         }
     }
 
+    function getIdentityNames(character) {
+        if (!character) return [];
+        return [
+            character.name, character.name_en, character.name_jp, character.name_cn, character.name_tw,
+            character.codename, character.codename_en, ...(character.name_aliases || [])
+        ].map(name => String(name || '').trim()).filter(Boolean);
+    }
+
+    function normalizeIdentityName(name) {
+        return String(name || '').normalize('NFKC').toLowerCase().replace(/[\s·・.\-_'’]+/g, '');
+    }
+
+    function findIdentityKey(roster, name) {
+        const token = normalizeIdentityName(name);
+        if (!token) return null;
+        const matches = Object.keys(roster).filter(key =>
+            getIdentityNames(roster[key]).some(candidate => normalizeIdentityName(candidate) === token));
+        return matches.length === 1 ? matches[0] : null;
+    }
+
     function getDisplayCodename(character, lang) {
         if (!character || typeof character !== 'object') return '';
         const normalized = normalizeLang(lang || detectCurrentLanguage());
         if (normalized === 'en' && character.codename_en) {
             return String(character.codename_en).trim();
+        }
+        if (normalized === 'jp' && character.codename_jp) {
+            return String(character.codename_jp).trim();
         }
         if (character.codename) {
             return String(character.codename).trim();
@@ -260,6 +283,9 @@
         parseCharacterScriptData,
         fetchCharacterScriptData,
         getCharacterDataPath,
+        getIdentityNames,
+        normalizeIdentityName,
+        findIdentityKey,
         getDisplayCodename,
         mergeCharacterData,
         prepareCharacterData

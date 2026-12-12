@@ -101,7 +101,7 @@
   function charNameByLang(info){ if(!info) return ''; if(lang==='es') { const name=info.codename_en||info.codename||info.name_en||info.name||''; return window.LufelSpanishNames?.codename(name)||name; } if(lang==='en') return String(info.codename_en||info.codename||info.name_en||info.name||'').trim(); if(lang==='jp') return String(info.name_jp||info.name||'').trim(); if(lang==='cn') return String(info.name_cn||info.name||'').trim(); return String(info.name||'').trim(); }
   function candidateNames(info){
     if (!info) return [];
-    const base=[info.name,info.name_en,info.name_jp,info.name_cn,info.codename,info.codename_en].map(v=>v?String(v).trim():'').filter(Boolean);
+    const base=window.CharacterDataUtils.getIdentityNames(info);
     if (lang==='jp'){
       const extra=[]; for (const s of base){ try{ const no=String(s).replace(/[\s\u3000]+/g,''); if(no && no!==s) extra.push(no);}catch(_){} }
       return Array.from(new Set(base.concat(extra)));
@@ -123,6 +123,8 @@
         const cands=candidateNames(info);
         if (cands.some(nm=> nm===wanted || (lang==='jp' && nm.replace(/[\s\u3000]+/g,'')===wantedNorm))) return cls;
       }
+      const identityKey = window.CharacterDataUtils.findIdentityKey(g, wanted);
+      if (identityKey) return identityKey;
       const candidates=[];
       for (const [cls,info] of Object.entries(g)){
         const cands=candidateNames(info);

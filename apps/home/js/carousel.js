@@ -101,6 +101,7 @@
   function normalizeName(s) {
     if (!s) return '';
     return String(s)
+      .normalize('NFKC')
       .toLowerCase()
       .replace(/[\s·・\.\-_'`~!@#$%^&*()\[\]{}|:;"\\/<>?]+/g, '')
       .trim();
@@ -116,18 +117,8 @@
       const baseItem = baseCharacterData[topKey] || {};
       const aliases = [
         topKey,
-        item.name,
-        item.name_en,
-        item.name_jp,
-        item.name_cn,
-        item.name_tw,
-        item.codename,
-        baseItem.name,
-        baseItem.name_en,
-        baseItem.name_jp,
-        baseItem.name_cn,
-        baseItem.name_tw,
-        baseItem.codename,
+        ...window.CharacterDataUtils.getIdentityNames(item),
+        ...window.CharacterDataUtils.getIdentityNames(baseItem)
       ];
       aliases.forEach(alias => {
         if (!alias) return;

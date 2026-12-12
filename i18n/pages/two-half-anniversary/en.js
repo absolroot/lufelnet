@@ -16,9 +16,9 @@ window.I18N_PAGE_TWO_HALF_ANNIVERSARY_EN = {
             standard: 'Standard pool',
             katayama: 'Up to Katayama'
         },
-        routeRerollWon: 'Motoha·Radiance secured',
+        routeRerollWon: 'Shieldmaiden Motoha secured',
         routeRerollMiss: 'Safe fallback route',
-        routeNoteWon: 'The selector icon is the same, but each source has a different pool. If Motoha·Radiance lands, the second selector is cleanest when it goes to Ayaka.',
+        routeNoteWon: 'The selector icon is the same, but each source has a different pool. If Shieldmaiden Motoha lands, the second selector is cleanest when it goes to Ayaka.',
         routeNoteMiss: 'The selector icon is the same, but each source has a different pool. If the reroll misses, the second selector is safer as a universal support pick.'
     },
     briefing: {
@@ -26,7 +26,7 @@ window.I18N_PAGE_TWO_HALF_ANNIVERSARY_EN = {
         description: 'Understand the default route first, then use the simulator below to adjust it to your own account.',
         badge: 'Fast answer',
         routeTitle: 'Default anniversary route',
-        routeBody: 'This is the cleanest and safest opening line if your reroll lands Motoha·Radiance.',
+        routeBody: 'This is the cleanest and safest opening line if your reroll lands Shieldmaiden Motoha.',
         notesBadge: 'Beginner rules',
         notesTitle: 'How to read this page',
         notesBody: 'The page explains why the recommendation exists before asking you to interact with the simulator.',
@@ -36,7 +36,7 @@ window.I18N_PAGE_TWO_HALF_ANNIVERSARY_EN = {
         rules: {
             reroll: {
                 eyebrow: 'Reroll',
-                title: 'Check Motoha·Radiance first before planning the rest.',
+                title: 'Check Shieldmaiden Motoha first before planning the rest.',
                 body: 'If reroll solves the single-target slot, both event selectors can move toward support value.'
             },
             event: {
@@ -67,7 +67,7 @@ window.I18N_PAGE_TWO_HALF_ANNIVERSARY_EN = {
             },
             event2: {
                 eyebrow: 'Selector 2',
-                body: 'If Motoha·Radiance lands, Ayaka is best. If not, a safer support like Riko·Tempest is the cleaner route.'
+                body: 'If Shieldmaiden Motoha lands, Ayaka is best. If not, a safer support like Riko·Tempest is the cleaner route.'
             },
             standard: {
                 eyebrow: 'Selector 3',
@@ -111,7 +111,7 @@ window.I18N_PAGE_TWO_HALF_ANNIVERSARY_EN = {
         branchHeading: 'Selector 2 is the only real branch',
         branchDescription: 'Manaka is almost fixed for the first event selector. The second event selector is the only slot most new players really need to think about.',
         branchLabels: {
-            ayaka: 'If Motoha·Radiance reroll lands',
+            ayaka: 'If Shieldmaiden Motoha reroll lands',
             rikoTempest: 'Safe fallback after a miss',
             yaolingLionDance: 'If you need AOE damage early',
             makotoYuki: 'If single-target damage comes first'
@@ -139,16 +139,16 @@ window.I18N_PAGE_TWO_HALF_ANNIVERSARY_EN = {
                 review: 'Turn Revert lets a fully buffed damage dealer repeat their best turn, which is why the pick stays valuable for a very long time.',
                 pickWhen: 'Treat the first event selector as almost locked if your goal is the safest beginner route.',
                 caution: 'Awakening 1 speeds up her setup, but even A0 has enough value to justify the pick.',
-                pair: 'Pairs especially well with burst-focused characters like Motoha·Radiance and Ayaka teams.'
+                pair: 'Pairs especially well with burst-focused characters like Shieldmaiden Motoha and Ayaka teams.'
             },
             ayaka: {
                 eyebrow: 'Makoto pool alternative',
                 role: 'Buffer that accelerates HIGHLIGHT burst',
-                why: 'If Motoha·Radiance reroll succeeds, Ayaka becomes the highest-value second event selector.',
+                why: 'If Shieldmaiden Motoha reroll succeeds, Ayaka becomes the highest-value second event selector.',
                 review: 'She accelerates the HIGHLIGHT cycle by forcing enhanced HL usage, which makes the anniversary reroll core feel much stronger immediately.',
-                pickWhen: 'Pick her when Motoha·Radiance is already secured and you want to raise party burst value instead of adding another standalone unit.',
+                pickWhen: 'Pick her when Shieldmaiden Motoha is already secured and you want to raise party burst value instead of adding another standalone unit.',
                 caution: 'She drops in priority if your main damage dealer does not gain much from HIGHLIGHT.',
-                pair: 'The clearest first pairing is Motoha·Radiance.'
+                pair: 'The clearest first pairing is Shieldmaiden Motoha.'
             },
             rikoTempest: {
                 eyebrow: 'Makoto pool safe alternative',
@@ -191,7 +191,7 @@ window.I18N_PAGE_TWO_HALF_ANNIVERSARY_EN = {
                 role: 'Boss-focused Fire single-target dealer',
                 why: 'He is still a strong single-target pick, but the anniversary reroll target already covers that role, so his selector priority drops.',
                 review: 'His own performance is still excellent because he hits hard from A0 and has very few party restrictions.',
-                pickWhen: 'Pick him when you skip the Motoha·Radiance reroll or want to lock in single-target damage immediately.',
+                pickWhen: 'Pick him when you skip the Shieldmaiden Motoha reroll or want to lock in single-target damage immediately.',
                 caution: 'For this page, building the support spine first usually creates the stronger beginner account.',
                 pair: 'Shows more value once the account already has a decent support base.'
             },
@@ -212,7 +212,7 @@ window.I18N_PAGE_TWO_HALF_ANNIVERSARY_EN = {
         items: {
             balanced: {
                 name: 'Balanced Start',
-                body: 'The cleanest default route if your reroll lands Motoha·Radiance.'
+                body: 'The cleanest default route if your reroll lands Shieldmaiden Motoha.'
             },
             support: {
                 name: 'Support Focus',
@@ -224,7 +224,7 @@ window.I18N_PAGE_TWO_HALF_ANNIVERSARY_EN = {
             },
             fallback: {
                 name: 'Reroll Fallback',
-                body: 'The safer route if Motoha·Radiance does not land.'
+                body: 'The safer route if Shieldmaiden Motoha does not land.'
             }
         }
     },
@@ -236,13 +236,13 @@ window.I18N_PAGE_TWO_HALF_ANNIVERSARY_EN = {
         reroll: {
             eyebrow: 'Reroll Target',
             title: 'Anniversary banner check',
-            description: 'Whether you got Motoha·Radiance changes the best use of your second event selector.',
+            description: 'Whether you got Shieldmaiden Motoha changes the best use of your second event selector.',
             pill: 'Before selectors',
             targetLabel: 'Recommended target',
-            toggleWon: 'Got Motoha·Radiance',
+            toggleWon: 'Got Shieldmaiden Motoha',
             toggleMiss: 'Missed the reroll',
             analysisTitle: 'Routing note',
-            analysisWon: 'If Motoha·Radiance is secured, the second event selector can safely move into Ayaka for the cleanest starter party.',
+            analysisWon: 'If Shieldmaiden Motoha is secured, the second event selector can safely move into Ayaka for the cleanest starter party.',
             analysisMiss: 'If the reroll misses, the second event selector should usually shift into safer support value like Riko·Tempest or Yaoling·Lion Dance.'
         },
         event1: {
@@ -256,7 +256,7 @@ window.I18N_PAGE_TWO_HALF_ANNIVERSARY_EN = {
         event2: {
             eyebrow: 'Selector 2',
             title: '5-star selector · Up to Makoto Yuki',
-            description: 'This is the second copy of that selector. Ayaka rises sharply if Motoha·Radiance is already secured.',
+            description: 'This is the second copy of that selector. Ayaka rises sharply if Shieldmaiden Motoha is already secured.',
             selectLabel: 'Browse all alternatives',
             analysisTitle: 'Why this pick',
             analysis: '{name} is being used here to complete the route after the reroll result.'
@@ -290,11 +290,11 @@ window.I18N_PAGE_TWO_HALF_ANNIVERSARY_EN = {
         },
         analysis: {
             rerollWonTitle: 'Reroll core secured',
-            rerollWonBody: 'Landing Motoha·Radiance lets the second event selector move from raw value into party synergy.',
+            rerollWonBody: 'Landing Shieldmaiden Motoha lets the second event selector move from raw value into party synergy.',
             rerollMissTitle: 'Fallback route active',
             rerollMissBody: 'If the reroll misses, do not force the combo line. Shift the second event selector toward broader support value.',
             eventTitle: 'Event selector direction',
-            eventAyakaBody: 'Manaka plus Ayaka is the cleanest anniversary opening once Motoha·Radiance is already secured.',
+            eventAyakaBody: 'Manaka plus Ayaka is the cleanest anniversary opening once Shieldmaiden Motoha is already secured.',
             eventRikoBody: 'Riko·Tempest is the safe line when you want support value that survives many future team changes.',
             eventYaolingBody: 'Yaoling·Lion Dance is the route that most quickly patches missing AOE pressure.',
             eventMakotoBody: 'Makoto Yuki is still strong, but the anniversary reroll target already covers the same general role.',

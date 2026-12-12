@@ -105,7 +105,7 @@
     ["코토네","weapon4-1","Ame-no-Nuboko","Ame-no-Nuboko"],
     ["카스미","weapon4-1","Divine Sword of Sinai","Espada Divina del Sinaí"],
     ["카스미","weapon5-1","Royal Étoile","Étoile Real"],
-    ["카타야마","weapon3-1","Combat Boots","Botas de combate"],
+    ["카타야마","weapon3-1","Steel-Reinforced Boots","Botas de combate"],
     ["카타야마","weapon4-1","Blitzkrieg Bangs","Estallido Blitzkrieg"],
     ["카타야마","weapon5-1","Lightning Riders","Jinetes del Rayo"],
     ["키라","weapon4-1","Undying Embers","Brasas eternas"],

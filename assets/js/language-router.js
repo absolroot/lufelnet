@@ -71,18 +71,13 @@ class LanguageRouter {
             return String(direct.slug);
         }
 
-        const keys = Object.keys(map);
-        for (let i = 0; i < keys.length; i++) {
-            const key = keys[i];
-            const entry = map[key];
-            if (!entry || typeof entry !== 'object' || !entry.slug) continue;
-            if (!Array.isArray(entry.aliases)) continue;
-            if (entry.aliases.includes(rawName) || entry.aliases.includes(trimmedName)) {
-                return String(entry.slug);
-            }
-        }
+        const entries = Object.entries(map);
+        const routeToken = trimmedName.toLowerCase();
+        const route = entries.find(([, entry]) => entry?.slug === routeToken || entry?.aliases?.includes(routeToken));
+        if (route) return route[1].slug;
 
-        return '';
+        const key = window.characterData && window.CharacterDataUtils?.findIdentityKey(window.characterData, trimmedName);
+        return map[key]?.slug || '';
     }
 
     static buildCharacterDetailUrl(characterName, lang) {

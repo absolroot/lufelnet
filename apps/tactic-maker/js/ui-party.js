@@ -864,7 +864,7 @@ export class PartyUI {
             if (activeElements.size > 0 && !activeElements.has(charData.element)) return;
             if (activePositions.size > 0 && !activePositions.has(charData.position)) return;
             if (q) {
-                const text = `${name} ${charData.name || ''} ${charData.name_en || ''} ${charData.name_jp || ''} ${charData.name_cn || ''} ${charData.codename || ''} ${charData.codename_en || ''}`.toLowerCase();
+                const text = [name, ...window.CharacterDataUtils.getIdentityNames(charData)].join(' ').toLowerCase();
                 if (!text.includes(q) && !window.LufelSpanishNames?.matches?.(charData, q)) return;
             }
 

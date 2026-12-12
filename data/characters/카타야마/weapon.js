@@ -34,12 +34,12 @@ window.WeaponData["카타야마"] = {
 window.enCharacterWeaponData["카타야마"] = {
   "name": "Kumi Katayama",
   "weapon3-1": {
-    "name": "Combat Boots",
+    "name": "Steel-Reinforced Boots",
     "health": 1343,
     "attack": 424,
     "defense": 237,
     "skill_name": "Steelspike Kick",
-    "description": "When user has [Super Limit], increase Speed by 7.4/8.5/9.6/10.7/11.8/12.9/14.0."
+    "description": "When Lightning Legs is active, increase Speed by 7.4/8.5/9.6/10.7/11.8/12.9/14.0."
   },
   "weapon4-1": {
     "name": "Blitzkrieg Bangs",
@@ -62,12 +62,12 @@ window.enCharacterWeaponData["카타야마"] = {
 window.jpCharacterWeaponData["카타야마"] = {
   "name": "片山 久未",
   "weapon3-1": {
-    "name": "オペレーションブーツ",
+    "name": "ソーンブーツ",
     "health": 1343,
     "attack": 424,
     "defense": 237,
     "skill_name": "有刺の蹴撃",
-    "description": "自身が『超極限』所持時、SPD +7.4/8.5/9.6/10.7/11.8/12.9/14.0増加する。"
+    "description": "『閃光脚』状態の時、速さが7.4/8.5/9.6/10.7/11.8/12.9/14.0上昇する。"
   },
   "weapon4-1": {
     "name": "レッドヒートブーツ",

@@ -11,7 +11,7 @@
   var COPY = {
     es: {
       title: 'Calculadora de Velocidad de Katayama',
-      weapon3SuperLimit: 'Arma de 3★ (con Super Limit activo)',
+      weapon3SuperLimit: 'Arma de 3★ (con Patadas Relámpago)',
       weapon5: 'Forja del arma de 5★',
       revelationSet: 'Conjunto de Revelación (Reconciliación + Creación)'
     },
@@ -23,13 +23,13 @@
     },
     en: {
       title: 'Katayama Speed Calculator',
-      weapon3SuperLimit: '3-Star Weapon (When Super Limit is active)',
+      weapon3SuperLimit: '3-Star Weapon (When Lightning Legs is active)',
       weapon5: '5-Star Weapon Forge',
       revelationSet: 'Revelation Set Bonus (Reconciliation+Creation)'
     },
     jp: {
       title: '片山 速さ計算機',
-      weapon3SuperLimit: '3★武器（超極限所持時）',
+      weapon3SuperLimit: '3★武器（閃光脚状態の時）',
       weapon5: '5★武器 改造',
       revelationSet: '啓示セット効果（調和+創造）'
     },

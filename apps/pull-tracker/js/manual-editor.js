@@ -163,7 +163,7 @@
                 key,
                 name: displayName,
                 recordName: l === 'es' ? (info.name_en || info.name || key) : displayName,
-                aliases: l === 'es' ? [key, info.name, info.name_en, info.name_jp, info.name_cn, info.codename, info.codename_en] : [],
+                aliases: l === 'es' ? [key, ...window.CharacterDataUtils.getIdentityNames(info)] : (info.name_aliases || []),
                 id: info.id || null,
                 rarity
             });

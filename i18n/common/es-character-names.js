@@ -86,7 +86,7 @@
         "미유·여름": { names: ["Wavecatcher Miyu", "Summer Miyu", "Miyu Sahara·Summer"], codes: ["PUPPET·Wavecatcher"] },
         "모르가나·댄싱 스타": { names: ["Starlight Morgana"], codes: ["mona-star-night"] },
         "모토하·여름": { names: ["Tropical Motoha", "Motoha Arai·Tropical"] },
-        "모토하·청광": { names: ["Motoha Arai·Radiance"], codes: ["closer-sunnyglow"] },
+        "모토하·청광": { names: ["Motoha Arai·Radiance"], codes: ["closer-sunnyglow", "CLOSER·Shieldmaiden"] },
         "아란·서리꽃": { names: ["Lumina Aran", "Linhua Aran"], codes: ["anrilumina", "anri-linhua"] },
         "몽타뉴": { names: ["Montagne Kotone"] },
         "몽타뉴·백조": { names: ["Frostgale Kotone", "Kotone Montagne·Frostgale"] },

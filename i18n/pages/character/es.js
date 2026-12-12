@@ -146,7 +146,7 @@ window.I18N_PAGE_CHARACTER_ES = {
     katayamaCalcGoalLv13: "Nv. 13",
     katayamaCalcGoalLv13M: "Nv. 13 + Mindscape 5",
     katayamaCalcWeapon5: "Forja del arma de 5 estrellas",
-    katayamaCalcWeapon3SuperLimit: "Arma de 3 estrellas (con Super Limit activo)",
+    katayamaCalcWeapon3SuperLimit: "Arma de 3 estrellas (con Patadas Relámpago)",
     katayamaCalcRevelationSet: "Bonificación del conjunto de revelación (Reconciliation + Creation)",
     ichigoSummerCalcTitle: "Calculadora de PS máximos de Ichigo de verano",
     ichigoSummerCalcGoalLv10: "Nv. 10",

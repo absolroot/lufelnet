@@ -1688,9 +1688,7 @@
     // 캐릭터 매칭 후보 이름들(다국어/코드네임 포함)
     function candidateNames(info) {
         if (!info) return [];
-        const base = [info.name, info.name_en, info.name_jp, info.name_cn, info.codename, info.codename_en]
-            .map(v => (v == null ? '' : String(v).trim()))
-            .filter(Boolean);
+        const base = window.CharacterDataUtils.getIdentityNames(info);
         if (lang === 'es' && window.LufelSpanishNames) {
             base.push(window.LufelSpanishNames.character(info.name_en) || '', window.LufelSpanishNames.codename(info.codename_en || info.codename) || '');
         }
@@ -1733,6 +1731,8 @@
                 const cands = candidateNames(info);
                 if (cands.some(nm => nm === wanted || (lang === 'jp' && nm.replace(/[\s\u3000]+/g, '') === wantedNorm))) return cls;
             }
+            const identityKey = window.CharacterDataUtils.findIdentityKey(globalChar, wanted);
+            if (identityKey) return identityKey;
             const candidates = [];
             for (const [cls, info] of Object.entries(globalChar)) {
                 const cands = candidateNames(info);

@@ -163,7 +163,7 @@ window.I18N_PAGE_CHARACTER_JP = {
     katayamaCalcGoalLv13: 'LV13',
     katayamaCalcGoalLv13M: 'LV13+イメジャリー5',
     katayamaCalcWeapon5: '5★武器 改造',
-    katayamaCalcWeapon3SuperLimit: '3★武器（超極限所持時）',
+    katayamaCalcWeapon3SuperLimit: '3★武器（閃光脚状態の時）',
     katayamaCalcRevelationSet: '啓示セット効果（調和+創造）',
     ichigoSummerCalcTitle: '苺・夏 HP計算機',
     ichigoSummerCalcGoalLv10: 'LV10',

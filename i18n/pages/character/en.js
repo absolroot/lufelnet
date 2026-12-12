@@ -163,7 +163,7 @@ window.I18N_PAGE_CHARACTER_EN = {
     katayamaCalcGoalLv13: 'LV13',
     katayamaCalcGoalLv13M: 'LV13+Mind5',
     katayamaCalcWeapon5: '5-Star Weapon Forge',
-    katayamaCalcWeapon3SuperLimit: '3-Star Weapon (When Super Limit is active)',
+    katayamaCalcWeapon3SuperLimit: '3-Star Weapon (When Lightning Legs is active)',
     katayamaCalcRevelationSet: 'Revelation Set Bonus (Reconciliation+Creation)',
     ichigoSummerCalcTitle: 'Ichigo Summer Max HP Calculator',
     ichigoSummerCalcGoalLv10: 'LV10',

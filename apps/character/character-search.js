@@ -52,8 +52,6 @@
         'fuuka': '야마기시 후카',
         '섹토하': '아라이 모토하·청광',
         '3토하': '아라이 모토하·청광',
-        'Radiance Motoha': '모토하·청광',
-        '素羽・晴光': '모토하·청광',
         '춤커': '아마미야 렌·댄싱 스타',
         '춤르가나': '모르가나·댄싱 스타',
 
@@ -244,6 +242,12 @@
         return String(value || '').toLowerCase().replace(/\s+/g, '');
     }
 
+    function buildCharacterSearchQueries(value) {
+        const query = String(value || '').trim().toLowerCase();
+        const identity = window.CharacterDataUtils.normalizeIdentityName(query);
+        return query && identity && identity !== query ? [query, identity] : [query].filter(Boolean);
+    }
+
     function getDisplayCodename(charData, lang) {
         if (!charData) return '';
         if (window.CharacterDataUtils && typeof window.CharacterDataUtils.getDisplayCodename === 'function') {
@@ -283,15 +287,11 @@
             const char = data[name];
             if (!char) return;
 
+            const identityNames = window.CharacterDataUtils.getIdentityNames(char);
             const terms = [
                 name,
-                char.name,
-                char.name_en,
-                char.name_jp,
-                char.name_cn,
-                char.name_tw,
-                char.codename,
-                char.codename_en,
+                ...identityNames,
+                ...identityNames.map(window.CharacterDataUtils.normalizeIdentityName),
                 char.persona,
                 char.persona_en,
                 char.persona_jp,

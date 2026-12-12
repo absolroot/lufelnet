@@ -24,6 +24,8 @@ window.characterList = window.characterList || {
     release_order : 캐릭터 출시 순서
     codename : canonical/shared 코드네임
     codename_en : EN display-only 코드네임 override
+    codename_jp : JP display-only code name from ConfThief
+    name_aliases : 이전 이름과 코드네임 검색 별칭
     persona : 페르소나 이름
     name : 캐릭터 이름
 */
@@ -327,6 +329,7 @@ Object.assign(window.characterData, {
         "skill_item": 6
     },
     "모토하·청광": {
+        "name_aliases": ["Radiance Motoha", "Sunnyglow Motoha", "Motoha·Radiance", "Motoha Arai·Radiance", "CLOSER·Sunnyglow", "素羽・晴光"],
         "limit": true,
         "tag": "HIGHLIGHT, 실드, 관통",
         "tag_en": "",
@@ -345,6 +348,8 @@ Object.assign(window.characterData, {
         "name_cn": "新井素羽·晴光",
         "name_tw": "",
         "codename": "CLOSER·Radiance",
+        "codename_jp": "CLOSER",
+        "codename_en": "CLOSER·Shieldmaiden",
         "skill_item": 6,
         "persona_cn": "阿尔维达"
     },

@@ -1,5 +1,65 @@
 {
-  "data": null,
-  "msg": "SOS not found.",
-  "status": 100
+  "data": {
+    "boss": [
+      {
+        "bonusRule": null,
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [
+                "Fire",
+                "Curse"
+              ],
+              "Weak": [
+                "Bless"
+              ]
+            },
+            "image": "B-guaiwutouxiang-baphomet.png",
+            "level": "89",
+            "name": "被操控的巴風特",
+            "skill": "103,81060,353,904",
+            "sn": 554101,
+            "stat": {}
+          }
+        ],
+        "scoreRatio": 2.0,
+        "sn": 78401
+      },
+      {
+        "bonusRule": null,
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [
+                "Wind",
+                "Bless"
+              ],
+              "Weak": [
+                "Psychokinesis"
+              ]
+            },
+            "image": "B-guaiwutouxiang-quetzalcoatl.png",
+            "level": "89",
+            "name": "被操控的羽蛇神",
+            "skill": "406,403",
+            "sn": 553111,
+            "stat": {}
+          }
+        ],
+        "scoreRatio": 1.0,
+        "sn": 78402
+      }
+    ],
+    "buff": "古骸復蘇: 戰鬥開始時，為所有友方添加『蠻荒覺醒』：造成弱點傷害時，最終傷害提升20%；造成雙屬性傷害、槍械技能傷害時，最終傷害提升20%。",
+    "endTime": "2026-12-24 06:30:00",
+    "startTime": "2026-12-17 08:30:00"
+  },
+  "msg": "OK",
+  "status": 0
 }

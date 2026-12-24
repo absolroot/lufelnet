@@ -148,13 +148,17 @@ html.character-elizabeth .carousel::before,
   height: 720px;
   margin: -96px 0 -24px;
   flex-shrink: 0;
+  opacity: 0;
+}
+
+.thief-anim-wrapper.is-elizabeth-25d[data-loaded="true"] {
   opacity: 1;
 }
 
 @media (max-width: 768px) {
   .thief-anim-wrapper.is-elizabeth-25d {
-    width: 100%;
-    height: 550px;
-    margin: -28px 0 0;
+    width: 118%;
+    height: 520px;
+    margin: -48px 0 -10px;
   }
 }

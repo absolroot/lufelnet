@@ -765,9 +765,9 @@
       const w = mount.clientWidth || 600;
       const h = mount.clientHeight || 580;
       camera.aspect = w / h;
-      const baseZ = w < 480 ? 9.4 : 8.1;
-      const minAspect = 1.08;
-      const aspectScale = camera.aspect < minAspect ? (minAspect / Math.max(camera.aspect, 0.55)) : 1.0;
+      const baseZ = 8.1;
+      const minAspect = 0.96;
+      const aspectScale = camera.aspect < minAspect ? (minAspect / Math.max(camera.aspect, 0.65)) : 1.0;
       camera.position.z = baseZ * aspectScale;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);

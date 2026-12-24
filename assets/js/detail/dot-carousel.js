@@ -2,10 +2,21 @@ document.addEventListener('DOMContentLoaded', () => {
     
 // 캐러셀 초기화
     const carousel = document.querySelector('.carousel-inner');
+    if (!carousel) return;
+    const slides = Array.from(carousel.querySelectorAll('.carousel-item'));
     const dots = document.querySelectorAll('.dot');
     let currentSlide = 0;
     let slideWidth = carousel.clientWidth; // 개별 슬라이드 너비(px)
     const slideGap = 200; // CSS gap과 동일하게 유지
+
+    function updateSlideVisibility() {
+        slides.forEach((slide, index) => {
+            const isActive = index === currentSlide;
+            slide.classList.toggle('is-active', isActive);
+            slide.classList.toggle('is-inactive', !isActive);
+            slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        });
+    }
 
     // 도트 클릭 이벤트
     dots.forEach((dot, index) => {
@@ -17,11 +28,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function moveToSlide(index) {
         currentSlide = index;
         const offsetPx = -index * (slideWidth + slideGap);
+        carousel.classList.remove('is-dragging');
         carousel.style.transition = '';
         carousel.style.transform = `translateX(${offsetPx}px)`;
         prevTranslate = offsetPx;
         currentTranslate = offsetPx;
         updateDots();
+        updateSlideVisibility();
+        window.dispatchEvent(new CustomEvent('lufel:carousel-slide', { detail: { index: currentSlide } }));
     }
 
     function updateDots() {
@@ -59,7 +73,8 @@ document.addEventListener('DOMContentLoaded', () => {
             isDragging = true;
             startPos = e.pageX;
         }
-        // 드래그 시작: 전환 제거
+        // 드래그 시작: 전환 제거 및 인접 슬라이드 표시 허용
+        carousel.classList.add('is-dragging');
         carousel.style.transition = 'none';
         prevTranslate = currentTranslate;
     }
@@ -87,6 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function dragEnd() {
         if (!isDragging) return;
         isDragging = false;
+        carousel.classList.remove('is-dragging');
 
         const movedBy = currentTranslate - prevTranslate;
         const threshold = slideWidth * 0.2;
@@ -106,8 +122,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 초기 도트 상태 설정
+    // 초기 도트 및 슬라이드 가시성 설정
     updateDots();
+    updateSlideVisibility();
 
     // 리사이즈 대응: 슬라이드 너비 갱신 및 현재 위치 보정
     window.addEventListener('resize', () => {

@@ -1,0 +1,149 @@
+{
+  "엘리자베스": {
+    "slug": "elizabeth",
+    "wrapperClass": "is-elizabeth-25d",
+    "mountFn": "mountElizabeth",
+    "cssPath": "/data/characters/엘리자베스/elizabeth-25d.css",
+    "jsPath": "/data/characters/엘리자베스/elizabeth-25d.js",
+    "assetBase": "/assets/img/character-25d/elizabeth",
+    "preloadImage": "/assets/img/character-25d/elizabeth/elizabeth.webp",
+    "waitForReady": false,
+    "mountOpts": {
+      "bgMode": "dh-persp",
+      "bgOpacity": 0.36
+    }
+  },
+  "모토하·청광": {
+    "slug": "closer-radiance",
+    "wrapperClass": "is-closer-radiance-25d",
+    "mountFn": "mountCloserRadiance",
+    "cssPath": "/data/characters/모토하·청광/closer-radiance-25d.css",
+    "jsPath": "/data/characters/모토하·청광/closer-radiance-25d.js",
+    "assetBase": "/assets/img/character-25d/closer-radiance",
+    "preloadImage": "/assets/img/character-25d/closer-radiance/closer_radiance.webp",
+    "waitForReady": true,
+    "mountOpts": {}
+  },
+  "아란·서리꽃": {
+    "slug": "anri-linhua",
+    "wrapperClass": "is-anri-linhua-25d",
+    "mountFn": "mountAnriLinhua",
+    "cssPath": "/data/characters/아란·서리꽃/anri-linhua-25d.css",
+    "jsPath": "/data/characters/아란·서리꽃/anri-linhua-25d.js",
+    "assetBase": "/assets/img/character-25d/anri-linhua",
+    "preloadImage": "/assets/img/character-25d/anri-linhua/anri_linhua.webp",
+    "waitForReady": true,
+    "mountOpts": {}
+  },
+  "코토네": {
+    "slug": "kotone",
+    "wrapperClass": "is-kotone-25d",
+    "mountFn": "mountKotone",
+    "cssPath": "/data/characters/코토네/kotone-25d.css",
+    "jsPath": "/data/characters/코토네/kotone-25d.js",
+    "assetBase": "/assets/img/character-25d/kotone",
+    "preloadImage": "/assets/img/character-25d/kotone/kotone_body.webp",
+    "waitForReady": true,
+    "mountOpts": {}
+  },
+  "유키 마코토": {
+    "slug": "makoto",
+    "wrapperClass": "is-makoto-25d",
+    "mountFn": "mountMakoto",
+    "cssPath": "/data/characters/유키 마코토/makoto-25d.css",
+    "jsPath": "/data/characters/유키 마코토/makoto-25d.js",
+    "assetBase": "/assets/img/character-25d/makoto",
+    "preloadImage": "/assets/img/character-25d/makoto/makoto.webp",
+    "waitForReady": true,
+    "mountOpts": {
+      "flame": 0.45,
+      "gun": 0.55,
+      "hair": 0.65,
+      "jacket": 0.85
+    }
+  },
+  "이치고·여름": {
+    "slug": "berry-summer",
+    "wrapperClass": "is-berry-summer-25d",
+    "mountFn": "mountBerrySummer",
+    "cssPath": "/data/characters/이치고·여름/berry-summer-25d.css",
+    "jsPath": "/data/characters/이치고·여름/berry-summer-25d.js",
+    "assetBase": "/assets/img/character-25d/berry-summer",
+    "preloadImage": "/assets/img/character-25d/berry-summer/base_body.webp",
+    "waitForReady": true,
+    "mountOpts": {
+      "sidehair": 1.5,
+      "water": 0.4,
+      "crab": 0.4,
+      "bust": 0.55
+    }
+  },
+  "미유·여름": {
+    "slug": "puppet-wavecatcher",
+    "wrapperClass": "is-puppet-wavecatcher-25d",
+    "mountFn": "mountPuppetWavecatcher",
+    "cssPath": "/data/characters/미유·여름/puppet-wavecatcher-25d.css",
+    "jsPath": "/data/characters/미유·여름/puppet-wavecatcher-25d.js",
+    "assetBase": "/assets/img/character-25d/puppet-wavecatcher",
+    "preloadImage": "/assets/img/character-25d/puppet-wavecatcher/body.webp",
+    "waitForReady": true,
+    "mountOpts": {}
+  },
+  "아야카·여름": {
+    "slug": "chord-summer",
+    "wrapperClass": "is-chord-summer-25d",
+    "mountFn": "mountChordSummer",
+    "cssPath": "/data/characters/아야카·여름/chord-summer-25d.css",
+    "jsPath": "/data/characters/아야카·여름/chord-summer-25d.js",
+    "assetBase": "/assets/img/character-25d/chord-summer",
+    "preloadImage": "/assets/img/character-25d/chord-summer/base_body.webp",
+    "waitForReady": true,
+    "mountOpts": {}
+  },
+  "아이기스": {
+    "slug": "aegis",
+    "wrapperClass": "is-aegis-25d",
+    "mountFn": "mountAegis",
+    "cssPath": "/data/characters/아이기스/aegis-25d.css",
+    "jsPath": "/data/characters/아이기스/aegis-25d.js",
+    "assetBase": "/assets/img/character-25d/aegis",
+    "preloadImage": "/assets/img/character-25d/aegis/base_body.webp",
+    "waitForReady": true,
+    "mountOpts": {
+      "amp": 0.66
+    }
+  },
+  "이치고": {
+    "slug": "berry",
+    "wrapperClass": "is-berry-25d",
+    "mountFn": "mountBerry",
+    "cssPath": "/assets/css/berry-25d.css",
+    "jsPath": "/assets/js/berry-25d.js",
+    "assetBase": "/assets/img/character-25d/berry",
+    "preloadImage": "/assets/img/character-25d/berry/berry.webp",
+    "waitForReady": true,
+    "mountOpts": {}
+  },
+  "코로마루": {
+    "slug": "koromaru",
+    "wrapperClass": "is-koromaru-25d",
+    "mountFn": "mountKoromaru",
+    "cssPath": "/data/characters/코로마루/koromaru-25d.css",
+    "jsPath": "/data/characters/코로마루/koromaru-25d.js",
+    "assetBase": "/assets/img/character-25d/koromaru",
+    "preloadImage": "/assets/img/character-25d/koromaru/base_body.webp",
+    "waitForReady": true,
+    "mountOpts": {}
+  },
+  "미나미·여름": {
+    "slug": "marian-beachflower",
+    "wrapperClass": "is-marian-beachflower-25d",
+    "mountFn": "mountMarianBeachflower",
+    "cssPath": "/data/characters/미나미·여름/marian-beachflower-25d.css",
+    "jsPath": "/data/characters/미나미·여름/marian-beachflower-25d.js",
+    "assetBase": "/assets/img/character-25d/marian-beachflower",
+    "preloadImage": "/assets/img/character-25d/marian-beachflower/base_body.webp",
+    "waitForReady": true,
+    "mountOpts": {}
+  }
+}

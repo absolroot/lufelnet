@@ -157,6 +157,63 @@ const penetrateData = {
       ]
     }
   ],
+  "엘리자베스": [
+    {
+      "id": "elizabeth-highlight-pierce",
+      "type": "HIGHLIGHT",
+      "type_en": "HIGHLIGHT",
+      "type_jp": "ハイライト",
+      "type_cn": "HIGHLIGHT",
+      "target": "광역",
+      "target_en": "Multi",
+      "target_jp": "複数対象",
+      "target_cn": "群体",
+      "skillIcon": "/assets/img/skill-element/버프광역.png",
+      "skillName": "HIGHLIGHT",
+      "skillName_en": "HIGHLIGHT",
+      "skillName_jp": "ハイライト",
+      "skillName_cn": "HIGHLIGHT",
+      "options": [
+        "LV10",
+        "LV10+심상5",
+        "LV13",
+        "LV13+심상5"
+      ],
+      "options_en": [
+        "LV10",
+        "LV10+Mindscape5",
+        "LV13",
+        "LV13+Mindscape5"
+      ],
+      "options_jp": [
+        "LV10",
+        "LV10+イメジャリー5",
+        "LV13",
+        "LV13+イメジャリー5"
+      ],
+      "options_cn": [
+        "LV10",
+        "LV10+心象5",
+        "LV13",
+        "LV13+心象5"
+      ],
+      "values": {
+        "LV10": 4.9,
+        "LV10+심상5": 5.4,
+        "LV13": 5.2,
+        "LV13+심상5": 5.7
+      },
+      "defaultOption": "LV13+심상5",
+      "value": 5.7,
+      "skillEffectAmpAffected": true,
+      "duration": "3턴",
+      "duration_cn": "3回合",
+      "note": "",
+      "note_en": "",
+      "note_jp": "",
+      "note_cn": ""
+    }
+  ],
   "아란·서리꽃": [
     {
       "id": "anri-lumina-skill3-pierce",
@@ -1721,12 +1778,16 @@ const defenseCalcData = {
       "options": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ],
       "values": {
         "LV6": 38.8,
         "LV7": 40.7,
-        "LV8": 42.7
+        "LV8": 42.7,
+        "LV9": 44,
+        "LV10": 45.4
       },
       "defaultOption": "LV8",
       "value": 42.7,
@@ -1741,7 +1802,9 @@ const defenseCalcData = {
       "options_cn": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ]
     },
     {
@@ -1753,12 +1816,16 @@ const defenseCalcData = {
       "options": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ],
       "values": {
         "LV6": 32,
         "LV7": 33.6,
-        "LV8": 35.2
+        "LV8": 35.2,
+        "LV9": 36.3,
+        "LV10": 37.4
       },
       "defaultOption": "LV8",
       "value": 35.2,
@@ -1775,7 +1842,9 @@ const defenseCalcData = {
       "options_cn": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ]
     },
     {
@@ -1787,12 +1856,16 @@ const defenseCalcData = {
       "options": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ],
       "values": {
         "LV6": 27.1,
         "LV7": 28.5,
-        "LV8": 29.8
+        "LV8": 29.8,
+        "LV9": 30.8,
+        "LV10": 31.7
       },
       "defaultOption": "LV8",
       "value": 29.8,
@@ -1807,7 +1880,9 @@ const defenseCalcData = {
       "options_cn": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ]
     },
     {
@@ -1821,12 +1896,16 @@ const defenseCalcData = {
       "options": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ],
       "values": {
         "LV6": 20,
         "LV7": 21,
-        "LV8": 22
+        "LV8": 22,
+        "LV9": 22.7,
+        "LV10": 23.4
       },
       "defaultOption": "LV8",
       "value": 22,
@@ -1843,7 +1922,9 @@ const defenseCalcData = {
       "options_cn": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ]
     },
     {
@@ -1962,12 +2043,16 @@ const defenseCalcData = {
       "options": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ],
       "values": {
         "LV6": 41.6,
         "LV7": 44.3,
-        "LV8": 46.9
+        "LV8": 46.9,
+        "LV9": 48.8,
+        "LV10": 50.7
       },
       "defaultOption": "LV8",
       "value": 46.9,
@@ -1984,7 +2069,9 @@ const defenseCalcData = {
       "options_cn": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ]
     },
     {
@@ -2016,12 +2103,16 @@ const defenseCalcData = {
       "options": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ],
       "values": {
         "LV6": 10,
         "LV7": 10.5,
-        "LV8": 11
+        "LV8": 11,
+        "LV9": 11.4,
+        "LV10": 11.7
       },
       "defaultOption": "LV8",
       "value": 11,
@@ -2036,7 +2127,9 @@ const defenseCalcData = {
       "options_cn": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ]
     },
     {

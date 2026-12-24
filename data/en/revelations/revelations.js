@@ -122,7 +122,7 @@ const enRevelationData = {
     "main": {
         "Ego": ["Failure", "Cruelty"], // 자아
         "Purity": ["Debauch", "Change", "Wealth"], // 순수
-        "Nativity": ["Power", "Strife"], // 탄생
+        "Nativity": ["Power", "Strife", "Disappointment"], // 탄생
         "Acuity": ["Wealth", "Satiety", "Hindrance"], // 예리
         "Perseverance": ["Sorrow", "Change", "Gain", "Happiness"], // 돌파
         "Hope": ["Labor", "Ruin", "Change", "Disappointment"], // 희망
@@ -154,7 +154,7 @@ const enRevelationData = {
         "Prudence": ["Resolve"], // 신중
         "Ruin": ["Integrity", "Hope"], // 고집
         "Futility": ["Faith"], // 헛수고
-        "Disappointment": ["Freedom", "Hope"], // 실망
+        "Disappointment": ["Freedom", "Hope", "Nativity"], // 실망
         "Triumph": ["Freedom"], // 개선
         "Defeat": ["Freedom"], // 좌절
         "Worry": ["Creation"], // 우려
@@ -444,7 +444,8 @@ const enRevelationData = {
         },
         "Nativity": { // 탄생
             "Power": "When equipped by Justine & Caroline: Increase Desire Level by  5.0%.",
-            "Strife": "At the start of battle or at the start of an extra action, increase party's critical damage by <color=%s>10%</color>. This effect is permanent and stacks up to 2 times."
+            "Strife": "At the start of battle or at the start of an extra action, increase party's critical damage by <color=%s>10%</color>. This effect is permanent and stacks up to 2 times.",
+            "Disappointment": "For each type of attribute damage dealt by the user, permanently increase all allies' critical damage by 5%. Effects triggered by different attributes can stack."
         },
         "Purity": { // 순수
             "Debauch": "Gain 1 stack of [Devotion] for each different Persona skill cast. ATK increases by 10% for 2 turns, stacking up to 3 times. At 3 stacks, own Critical Effect increases by an additional 12%. The duration of [Devotion] from different Persona skills is calculated independently.",

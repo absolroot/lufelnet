@@ -379,7 +379,15 @@
             state.revelationMapping = Object.fromEntries(Object.entries(es.cards).map(([key, card]) => [key, card.name]));
             return;
         }
-        await loadScript(`${state.baseUrl}/data/kr/revelations/revelations.js${state.version}`);
+        const needsLocalized = state.lang === 'en' || state.lang === 'jp' || state.lang === 'cn';
+        const scriptsToLoad = [
+            loadScript(`${state.baseUrl}/data/kr/revelations/revelations.js${state.version}`)
+        ];
+        if (needsLocalized) {
+            scriptsToLoad.push(loadScript(`${state.baseUrl}/data/${state.lang}/revelations/revelations.js${state.version}`));
+        }
+        await Promise.all(scriptsToLoad);
+
         state.revelationDataKr = window.revelationData || null;
         state.revelationDataLocalized = null;
 
@@ -389,8 +397,7 @@
 
         state.revelationMapping = {};
 
-        if (state.lang === 'en' || state.lang === 'jp' || state.lang === 'cn') {
-            await loadScript(`${state.baseUrl}/data/${state.lang}/revelations/revelations.js${state.version}`);
+        if (needsLocalized) {
             const localized = getLocalizedRevelationData();
             if (localized) {
                 state.revelationDataLocalized = localized;

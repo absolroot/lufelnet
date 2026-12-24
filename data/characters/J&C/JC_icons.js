@@ -37,7 +37,18 @@
     '相貌・悪戯と無邪気': 'J&C 잭프로스트&잭오랜턴.png',
     '相貌・奉仕と警告': 'J&C 아가시온&스다마.png',
     '相貌・不条理と非合理': 'J&C 맨드레이크&온모라키.png',
-    '相貌・福果と禍因': 'J&C 시사&벅스.png'
+    '相貌・福果と禍因': 'J&C 시사&벅스.png',
+
+    // CN
+    '顽皮与天真的面具': 'J&C 잭프로스트&잭오랜턴.png',
+    '奉献与警示的面具': 'J&C 아가시온&스다마.png',
+    '荒谬与悖理的面具': 'J&C 맨드레이크&온모라키.png',
+    '福果与祸因的面具': 'J&C 시사&벅스.png',
+    // CN 相貌
+    '稚气': 'J&C 잭프로스트&잭오랜턴.png',
+    '教诲': 'J&C 아가시온&스다마.png',
+    '无序': 'J&C 맨드레이크&온모라키.png',
+    '因果': 'J&C 시사&벅스.png'
   };
 
   // J&C 전용 페르소나(가면) 정의
@@ -1000,9 +1011,234 @@
           el.innerHTML = html;
         }
       });
+
+      formatJCEffectTables();
     } catch (e) {
       console.warn('[JC_icons] applyJCIcons error', e);
     }
+  }
+
+  function ensureJCTableStyles() {
+    if (document.getElementById('jc-effect-table-style')) return;
+    const style = document.createElement('style');
+    style.id = 'jc-effect-table-style';
+    style.textContent = `
+      .jc-effect-table {
+        margin: 8px 0;
+        border: none;
+        border-radius: 0;
+        background: rgba(255, 255, 255, 0.025);
+        overflow: hidden;
+      }
+      .jc-effect-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 7px 10px;
+        align-items: start;
+      }
+      .jc-effect-row + .jc-effect-row {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .jc-effect-table--inline .jc-effect-row {
+        grid-template-columns: minmax(0, 65%) max-content;
+        gap: 10px;
+        align-items: center;
+      }
+      .jc-effect-key {
+        display: block;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.92);
+        line-height: 1.45;
+        word-break: keep-all;
+      }
+      .jc-effect-key .jc-icon-label {
+        display: inline;
+      }
+      .jc-effect-key .jc-persona-icon {
+        width: 18px !important;
+        height: 18px !important;
+        vertical-align: -3px !important;
+        margin-right: 3px !important;
+      }
+      .jc-effect-val {
+        min-width: 0;
+        line-height: 1.55;
+        word-break: keep-all;
+      }
+      .jc-effect-table--inline .jc-effect-val {
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.92);
+        white-space: nowrap;
+      }
+      @media (max-width: 520px) {
+        .jc-effect-row {
+          padding: 7px 8px;
+        }
+        .jc-effect-table--inline .jc-effect-row {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function splitElementLines(el) {
+    const lines = [];
+    let current = [];
+    Array.from(el.childNodes).forEach((child) => {
+      if (child.nodeType === Node.ELEMENT_NODE && child.tagName === 'BR') {
+        lines.push(current);
+        current = [];
+      } else if (child.nodeType === Node.TEXT_NODE && child.nodeValue.includes('\n')) {
+        const parts = child.nodeValue.split('\n');
+        parts.forEach((part, idx) => {
+          if (part.length > 0) {
+            current.push(document.createTextNode(part));
+          }
+          if (idx < parts.length - 1) {
+            lines.push(current);
+            current = [];
+          }
+        });
+      } else {
+        current.push(child);
+      }
+    });
+    if (current.length) lines.push(current);
+    return lines;
+  }
+
+  function parseJCRow(nodes) {
+    const keyNodes = [];
+    const valNodes = [];
+    let foundColon = false;
+    let hasIconInKey = false;
+
+    for (const node of nodes) {
+      if (foundColon) {
+        valNodes.push(node);
+        continue;
+      }
+      if (node.nodeType === Node.ELEMENT_NODE && node.classList && node.classList.contains('jc-icon-label')) {
+        hasIconInKey = true;
+        keyNodes.push(node);
+        continue;
+      }
+      if (node.nodeType === Node.TEXT_NODE) {
+        const idx = node.nodeValue.search(/[:：]/);
+        if (idx !== -1) {
+          const before = node.nodeValue.slice(0, idx);
+          const after = node.nodeValue.slice(idx + 1).replace(/^\s+/, '');
+          if (before.replace(/[『』]/g, '').trim()) {
+            keyNodes.push(document.createTextNode(before));
+          } else if (before.includes('』')) {
+            // Keep trailing quote cleanup clean
+          }
+          if (after.length > 0) {
+            valNodes.push(document.createTextNode(after));
+          }
+          foundColon = true;
+          continue;
+        }
+      }
+      keyNodes.push(node);
+    }
+
+    if (!foundColon || !hasIconInKey || valNodes.length === 0) {
+      return { isRow: false, nodes };
+    }
+
+    // Clean stray 『 or 』 around icon labels in keyNodes
+    const cleanedKeyNodes = [];
+    keyNodes.forEach((n) => {
+      if (n.nodeType === Node.TEXT_NODE) {
+        const cleaned = n.nodeValue.replace(/[『』]/g, '');
+        if (cleaned.trim()) {
+          cleanedKeyNodes.push(document.createTextNode(cleaned));
+        }
+      } else {
+        cleanedKeyNodes.push(n);
+      }
+    });
+
+    return { isRow: true, keyNodes: cleanedKeyNodes, valNodes };
+  }
+
+  function formatJCEffectTables() {
+    ensureJCTableStyles();
+
+    const targets = [
+      { el: document.querySelector('.skills-grid .skill-card[data-skill-type="skill5"] .skill-description'), inline: false },
+      { el: document.querySelector('.skills-grid .skill-card[data-skill-type="skill_highlight"] .skill-description'), inline: false },
+      { el: document.querySelector('.skills-grid .skill-card[data-skill-type="passive2"] .skill-description'), inline: false },
+      { el: document.querySelector('.ritual-item[data-ritual="0"] .ritual-description'), inline: true }
+    ].filter((t) => t.el);
+
+    targets.forEach(({ el, inline }) => {
+      if (el.querySelector('.jc-effect-table')) return;
+
+      const lines = splitElementLines(el);
+      const parsed = lines.map((nodes) => {
+        const fullText = nodes.map((n) => n.textContent || '').join('');
+        const isEmpty = !fullText.trim();
+        if (isEmpty) return { isRow: false, isEmpty: true, isFootnote: false, nodes };
+        const res = parseJCRow(nodes);
+        if (res.isRow) return res;
+        const hasColon = /^[^:：\n]{1,40}[:：]/.test(fullText.trim());
+        return { isRow: false, isEmpty: false, isFootnote: hasColon, nodes };
+      });
+      if (!parsed.some((p) => p.isRow)) return;
+
+      const frag = document.createDocumentFragment();
+      let i = 0;
+      while (i < parsed.length) {
+        if (parsed[i].isRow) {
+          const table = document.createElement('div');
+          table.className = 'jc-effect-table' + (inline ? ' jc-effect-table--inline' : '');
+          let lastValEl = null;
+          while (i < parsed.length) {
+            if (parsed[i].isRow) {
+              const row = document.createElement('div');
+              row.className = 'jc-effect-row';
+
+              const keyEl = document.createElement('div');
+              keyEl.className = 'jc-effect-key';
+              parsed[i].keyNodes.forEach((n) => keyEl.appendChild(n));
+
+              const valEl = document.createElement('div');
+              valEl.className = 'jc-effect-val';
+              parsed[i].valNodes.forEach((n) => valEl.appendChild(n));
+
+              row.appendChild(keyEl);
+              row.appendChild(valEl);
+              table.appendChild(row);
+              lastValEl = valEl;
+              i += 1;
+            } else if (!inline && !parsed[i].isEmpty && !parsed[i].isFootnote && lastValEl) {
+              lastValEl.appendChild(document.createTextNode('\n'));
+              parsed[i].nodes.forEach((n) => lastValEl.appendChild(n));
+              i += 1;
+            } else if (parsed[i].isEmpty && i + 1 < parsed.length && parsed[i + 1].isRow) {
+              i += 1;
+            } else {
+              break;
+            }
+          }
+          frag.appendChild(table);
+        } else {
+          parsed[i].nodes.forEach((n) => frag.appendChild(n));
+          if (i + 1 < parsed.length && !parsed[i + 1].isRow) {
+            frag.appendChild(document.createTextNode('\n'));
+          }
+          i += 1;
+        }
+      }
+
+      el.innerHTML = '';
+      el.appendChild(frag);
+    });
   }
 
  

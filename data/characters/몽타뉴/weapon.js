@@ -24,7 +24,7 @@ window.WeaponData["몽타뉴"] = {
 };
 
 window.enCharacterWeaponData["몽타뉴"] = {
-  "name": "Montagne Kotone",
+  "name": "Kotone Montagne",
   "weapon4-1": {
     "name": "Edelweiss",
     "health": 1728.63,

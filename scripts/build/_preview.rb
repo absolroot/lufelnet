@@ -247,7 +247,7 @@ FileUtils.mkdir_p(parent)
 Dir.mktmpdir("preview-", parent) do |temp|
   preview = LivePreview.new(root, temp)
   begin
-    server = WEBrick::HTTPServer.new(BindAddress: "127.0.0.1", Port: Integer(ENV.fetch("PORT", "4000")))
+    server = WEBrick::HTTPServer.new(BindAddress: "127.0.0.1", Port: Integer(ENV.fetch("PORT", "4404")))
     server.mount("/", PreviewFile, preview)
     trap("INT") { server.shutdown }
     trap("TERM") { server.shutdown }

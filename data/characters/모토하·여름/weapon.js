@@ -44,7 +44,7 @@ window.enCharacterWeaponData["모토하·여름"] = {
 };
 
 window.jpCharacterWeaponData["모토하·여름"] = {
-  "name": "朋子·ピーチサマー",
+  "name": "素羽・トロピカル",
   "weapon4-1": {
     "name": "プクプクスター",
     "health": 2093.13,

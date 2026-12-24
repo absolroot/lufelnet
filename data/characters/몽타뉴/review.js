@@ -1,6 +1,6 @@
 (function () {
     window.characterReview = window.characterReview || {};
-    window.characterReview["몽타뉴"] = { name_en: "Montagne Kotone", name_jp: "琴音 モンターニュ", codename: "MONT",
+    window.characterReview["몽타뉴"] = { name_en: "Kotone Montagne", name_jp: "琴音・モンターニュ", codename: "MONT",
         review: `메인 스토리를 진행하며 초기에 **확정적으로 받을 수 있는 빙결 단일 딜러**다.
 
 고유 자원인 [얼음 결정]을 모으고, 10개 이상일 때 추가 효과로 확정적인 크리티컬 공격을 수행한다.

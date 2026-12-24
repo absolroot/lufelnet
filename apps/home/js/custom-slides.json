@@ -14,7 +14,7 @@
     "background_image": "/assets/img/home/banner/mp_object_palacegallery_heng_56_bcm.webp",
     "color": "#773abd",
     "link": "",
-    "visible_langs": ["kr", "en", "jp", "cn"],
+    "visible_langs": [],
     "regions": ["cn"]
   },
   {
@@ -32,7 +32,7 @@
     "background_image": "/assets/img/home/banner/mp_object_palacegallery_heng_56_bcm.webp",
     "color": "#773abd",
     "link": "",
-    "visible_langs": ["kr", "en", "jp", "cn"],
+    "visible_langs": [],
     "regions": ["kr", "tw"]
   },
   {
@@ -141,7 +141,7 @@
     "background_bottom_mobile": 0,
     "color": "#e91e63",
     "link": "",
-    "visible_langs": ["kr", "en", "jp"],
+    "visible_langs": [],
     "regions": ["en", "jp"]
   },
   {

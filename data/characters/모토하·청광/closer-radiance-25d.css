@@ -1,0 +1,67 @@
+/* ============================================================================
+ * Lufel.net 2.5D Character Module — Closer Radiance (아라이 모토하·청광 · v3)
+ * Scoped prefix: .lufel25d-cr-* (zero collision with cha_detail.css)
+ * ============================================================================ */
+
+.lufel25d-cr-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  contain: layout paint style;
+  background: transparent;
+}
+
+.lufel25d-cr-canvas-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.lufel25d-cr-canvas-mount canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.lufel25d-cr-fallback {
+  position: relative;
+  z-index: 2;
+  max-width: 92%;
+  max-height: 92%;
+  object-fit: contain;
+}
+
+/* Lufelnet character detail portrait container sizing (preserve .carousel::before radial background) */
+.carousel:has(.is-closer-radiance-25d) {
+  clip-path: inset(-260px -180px -120px -260px);
+}
+
+.thief-anim-wrapper.is-closer-radiance-25d {
+  position: relative;
+  width: 148%;
+  max-width: none;
+  height: 900px;
+  margin: -226px 0 -34px;
+  flex-shrink: 0;
+  opacity: 0;
+}
+
+.thief-anim-wrapper.is-closer-radiance-25d[data-loaded="true"] {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .thief-anim-wrapper.is-closer-radiance-25d {
+    width: 118%;
+    height: 640px;
+    margin: -90px 0 10px;
+  }
+}

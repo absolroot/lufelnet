@@ -1,8 +1,12 @@
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { generateAssetManifest } from './generate-asset-versions.mjs';
+import { generateCssBundles } from './generate-css-bundles.mjs';
+import { generateJsBundles } from './generate-js-bundles.mjs';
 import { generateMapTileBounds } from './generate-map-tile-bounds.mjs';
 import { generateHomeGuideIndex } from './generate-home-guide-index.mjs';
+import { generateSpanishRoutes } from './generate-spanish-routes.mjs';
+import { generateSlugMaps } from './generate-slug-maps.mjs';
 
 function run(script, ...args) {
   const file = fileURLToPath(new URL(script, import.meta.url));
@@ -37,6 +41,10 @@ await Promise.all([
   Promise.resolve().then(() => {
     generateMapTileBounds();
     generateHomeGuideIndex();
+    generateCssBundles();
+    generateSpanishRoutes();
+    generateSlugMaps();
+    generateJsBundles();
   })
 ]);
 const { manifest, changed } = generateAssetManifest();

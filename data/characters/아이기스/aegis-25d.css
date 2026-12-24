@@ -1,0 +1,61 @@
+/* Lufel.net 2.5D Character Widget — Aigis (아이기스)
+ * Zero CSS filter:drop-shadow on animated layers (0 per-frame GPU blur cost).
+ * Sized to match cha_detail.css (.thief-image height: 600px, --char-scale: 1) + 80px padded canvas compensation:
+ * 600 * (1664 / 1504) = 664px, vertical margin = -(664 - 600) / 2 = -32px.
+ */
+.lufel25d-aegis-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.lufel25d-aegis-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lufel25d-aegis-fallback {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Lufelnet character detail portrait container sizing (exact 600px unpadded height match) */
+.carousel:has(.is-aegis-25d) {
+  clip-path: inset(-140px -140px -120px -140px);
+}
+
+.thief-anim-wrapper.is-aegis-25d {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: 664px;
+  margin: -32px 0 -32px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.thief-anim-wrapper.is-aegis-25d[data-loaded="true"] {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .thief-anim-wrapper.is-aegis-25d {
+    width: 100%;
+    height: 465px;
+    margin: -22px 0 -22px;
+  }
+}

@@ -11,7 +11,8 @@
     "name": "Natividad",
     "combos": {
       "힘": "Si lo equipan Justine y Caroline, su nivel de deseo aumenta un 5 %.",
-      "분쟁": "Al comenzar el combate o al inicio de una acción adicional, aumenta el daño crítico de todo el equipo un 10 %. Este efecto es permanente y se acumula hasta 2 veces."
+      "분쟁": "Al comenzar el combate o al inicio de una acción adicional, aumenta el daño crítico de todo el equipo un 10 %. Este efecto es permanente y se acumula hasta 2 veces.",
+      "실망": "Por cada elemento con el que el portador inflija daño, aumenta de forma permanente el daño crítico de todo el equipo un 5 %. Los efectos activados por distintos elementos se acumulan."
     }
   },
   "돌파": {

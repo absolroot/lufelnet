@@ -147,6 +147,7 @@
                 
                 // 필터 적용
                 sprite.filters = [colorMatrix];
+                window.MapsCore.requestRender();
                 
                 // 필터가 제대로 적용되었는지 확인
                 if (!sprite.filters || sprite.filters.length === 0) {
@@ -166,6 +167,7 @@
         removeClickedEffect(sprite) {
             if (!sprite || sprite.destroyed) return;
             sprite.filters = [];
+            window.MapsCore.requestRender();
         },
 
         // 적합성 아이콘 생성 (bosses.js 완전히 참조)

@@ -14,11 +14,23 @@
   "skill": {
     "skill1": {
       "name": "Melodía de la Lira",
-      "description": "En función del Ataque de Kotone (hasta 4684/5164/4972/5452), aumenta el daño crítico de un aliado hasta un 19.5%/21.5%/20.7%/22.7% durante 3 turnos. Se acumula hasta 3 veces. Si el objetivo tiene Vínculo de Arcana, obtiene 1 acumulación de Vínculo Poderoso, que dura 3 turnos y se acumula hasta 3 veces. Mientras Kotone esté presente, cada umbral otorga una mejora al objetivo.\n1 acumulación: el Ataque aumenta un 39.0%/43.0%/41.4%/45.4%.\n2 acumulaciones: la perforación aumenta un 14.6%/16.1%/15.5%/17.0%.\n3 acumulaciones: la amplificación de daño final aumenta un 4.9%/5.4%/5.2%/5.7%.\nCon Fortuna, los efectos de esta habilidad duran 2 turnos más."
+      "description": "En función del Ataque de Kotone (hasta 4684/5164/4972/5452), aumenta el daño crítico de un aliado hasta un 19.5%/21.5%/20.7%/22.7% durante 3 turnos. Se acumula hasta 3 veces. Si el objetivo tiene Vínculo de Arcana, obtiene 1 acumulación de Vínculo Poderoso, que dura 3 turnos y se acumula hasta 3 veces. Mientras Kotone esté presente, cada umbral otorga una mejora al objetivo.\n1 acumulación: el Ataque aumenta un 39.0%/43.0%/41.4%/45.4%.\n2 acumulaciones: la perforación aumenta un 14.6%/16.1%/15.5%/17.0%.\n3 acumulaciones: la amplificación de daño final aumenta un 4.9%/5.4%/5.2%/5.7%.\nCon Fortuna, los efectos de esta habilidad duran 2 turnos más.",
+      "sync_description": "En función del Ataque de Kotone (hasta 4684/5164/4972/5452), aumenta el daño crítico de un aliado hasta un 39.0%/43.0%/41.4%/45.4% durante 3 turnos. Se acumula hasta 3 veces. Si el objetivo tiene Vínculo de Arcana, obtiene 1 acumulación de Vínculo Poderoso, que dura 3 turnos y se acumula hasta 3 veces. Mientras Kotone esté presente, cada umbral otorga una mejora al objetivo.\n1 acumulación: el Ataque aumenta un 78.1%/86.1%/82.9%/90.9%.\n2 acumulaciones: la perforación aumenta un 19.5%/21.5%/20.7%/22.7%.\n3 acumulaciones: la amplificación de daño final aumenta un 9.8%/10.8%/10.4%/11.4%.\nCon Fortuna, los efectos de esta habilidad duran 2 turnos más.",
+      "sync_highlight_values": [
+        "39.0%/43.0%/41.4%/45.4%",
+        "78.1%/86.1%/82.9%/90.9%",
+        "19.5%/21.5%/20.7%/22.7%",
+        "9.8%/10.8%/10.4%/11.4%"
+      ]
     },
     "skill2": {
       "name": "Clamor de la Luna Ardiente",
-      "description": "Inflige 3 golpes de Fuego a todos los enemigos, cada uno equivalente al 53.9%/59.4%/57.2%/62.7% del Ataque. Si hay menos de 5 enemigos, el daño aumenta un 25% por cada enemigo que falte. Si el aliado con Vínculo de Arcana tiene 3 acumulaciones de Vínculo Poderoso, aumenta el daño que reciben todos los enemigos durante 1 turno. El aumento depende del Ataque de Kotone (hasta 4684/5164/4972/5452) y llega hasta el 29.3%/32.3%/31.1%/34.1%. Con Fortuna, el daño de la habilidad aumenta un 292.8%/322.8%/310.8%/340.8% adicional y el efecto dura 2 turnos más. Además, todos los objetivos que reciban daño pierden 2/2/2/2 puntos de derribo independientemente de sus afinidades."
+      "description": "Inflige 3 golpes de Fuego a todos los enemigos, cada uno equivalente al 53.9%/59.4%/57.2%/62.7% del Ataque. Si hay menos de 5 enemigos, el daño aumenta un 25% por cada enemigo que falte. Si el aliado con Vínculo de Arcana tiene 3 acumulaciones de Vínculo Poderoso, aumenta el daño que reciben todos los enemigos durante 1 turno. El aumento depende del Ataque de Kotone (hasta 4684/5164/4972/5452) y llega hasta el 29.3%/32.3%/31.1%/34.1%. Con Fortuna, el daño de la habilidad aumenta un 292.8%/322.8%/310.8%/340.8% adicional y el efecto dura 2 turnos más. Además, todos los objetivos que reciban daño pierden 2/2/2/2 puntos de derribo independientemente de sus afinidades.",
+      "sync_description": "Inflige 3 golpes de Fuego a todos los enemigos, cada uno equivalente al 53.9%/59.4%/57.2%/62.7% del Ataque. Si hay menos de 5 enemigos, el daño aumenta un 25% por cada enemigo que falte. Si el aliado con Vínculo de Arcana tiene 3 acumulaciones de Vínculo Poderoso, aumenta el daño que reciben todos los enemigos durante 1 turno. El aumento depende del Ataque de Kotone (hasta 4684/5164/4972/5452) y llega hasta el 58.6%/64.6%/62.2%/68.2%. Con Fortuna, el daño de la habilidad aumenta un 292.8%/322.8%/310.8%/340.8% adicional y el efecto dura 2 turnos más. Además, todos los objetivos que reciban daño pierden 5/5/5/5 puntos de derribo independientemente de sus afinidades.",
+      "sync_highlight_values": [
+        "58.6%/64.6%/62.2%/68.2%",
+        "5/5/5/5"
+      ]
     },
     "passive2": {
       "name": "Arrasada Total",
@@ -26,7 +38,12 @@
     },
     "skill3": {
       "name": "Fase Lunar Variable",
-      "description": "Según el Ataque de Kotone Shiomi (hasta un máximo de 4684/5164/4972/5452), aumenta el Ataque del grupo hasta en un 29.3%/32.3%/31.1%/34.1% durante 1 turno.\nSi el objetivo principal es un aliado sin el estado de Vínculo de Arcana (excluyendo a Kotone Shiomi), copia ciertos efectos de potenciadores otorgados por el objetivo al aliado vinculado con un 30.0%/30.0%/30.0%/30.0% multiplicador de copia basado en su efectividad original. Estos efectos duran 1 turno y ciertas ventajas no se pueden copiar.\nCuando esté en el estado de Fortuna, la duración del efecto de esta habilidad se extiende 1 turno más.\nTiempo de recarga: 2 turnos (no cuenta las acciones adicionales)."
+      "description": "Según el Ataque de Kotone Shiomi (hasta un máximo de 4684/5164/4972/5452), aumenta el Ataque del grupo hasta en un 29.3%/32.3%/31.1%/34.1% durante 1 turno.\nSi el objetivo principal es un aliado sin el estado de Vínculo de Arcana (excluyendo a Kotone Shiomi), copia ciertos efectos de potenciadores otorgados por el objetivo al aliado vinculado con un 30.0%/30.0%/30.0%/30.0% multiplicador de copia basado en su efectividad original. Estos efectos duran 1 turno y ciertas ventajas no se pueden copiar.\nCuando esté en el estado de Fortuna, la duración del efecto de esta habilidad se extiende 1 turno más.\nTiempo de recarga: 2 turnos (no cuenta las acciones adicionales).",
+      "sync_description": "Según el Ataque de Kotone Shiomi (hasta un máximo de 4684/5164/4972/5452), aumenta el Ataque del grupo hasta en un 58.6%/64.6%/62.2%/68.2% durante 1 turno.\nSi el objetivo principal es un aliado sin el estado de Vínculo de Arcana (excluyendo a Kotone Shiomi), copia ciertos efectos de potenciadores otorgados por el objetivo al aliado vinculado con un 60.0%/60.0%/60.0%/60.0% multiplicador de copia basado en su efectividad original. Estos efectos duran 1 turno y ciertas ventajas no se pueden copiar.\nCuando esté en el estado de Fortuna, la duración del efecto de esta habilidad se extiende 1 turno más.\nTiempo de recarga: 2 turnos (no cuenta las acciones adicionales).",
+      "sync_highlight_values": [
+        "58.6%/64.6%/62.2%/68.2%",
+        "60.0%/60.0%/60.0%/60.0%"
+      ]
     },
     "skill_highlight": {
       "name": "Highlight",

@@ -24,6 +24,7 @@ import fs from 'fs';
 import path from 'path';
 import https from 'https';
 import { fileURLToPath } from 'url';
+import { writePersonaSkillRanks } from './build/generate-persona-skill-ranks.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -283,6 +284,7 @@ async function run() {
     log(`No changes in mapping.json`);
   }
 
+  writePersonaSkillRanks(path.join(ROOT_DIR, 'persona'), path.join(PROJECT_ROOT, 'data', 'persona', 'skill-ranks'), regions);
   log(`✅ Done. Total Saved: ${totalSaved}. Total Not Found: ${totalNotFound}.`);
 }
 

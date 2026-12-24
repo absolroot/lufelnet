@@ -70,5 +70,32 @@
     "r4": "Floriografía: Manzanilla",
     "r5": "Floriografía: Gentiana",
     "r6": "Amistad de Corazón Verdadero"
+  },
+  "innate": {
+    "final_innate": [
+      [
+        {
+          "desc": "Aumenta el daño final de todos los aliados de Hielo."
+        }
+      ],
+      [
+        {
+          "desc": "Aumenta el multiplicador de daño de Hielo de todos los aliados de ese elemento."
+        },
+        {
+          "desc": "Reduce el daño de Hielo que reciben los aliados de ese elemento."
+        }
+      ]
+    ],
+    "innate_awake_skill": [
+      {
+        "name": "Corazón puro",
+        "desc": "Masaki Ashiya obtiene inmunidad permanente a las dolencias mentales. Al otorgar Resolución del Caballero, el objetivo se vuelve inmune a las dolencias mentales durante 2 turnos y su daño infligido aumenta un 15.0%/22.5%/30.0% y su daño crítico un 15.0%/22.5%/30.0% durante 2 turnos (el efecto se duplica si el objetivo es un aliado de Hielo)."
+      },
+      {
+        "name": "Juramento compartido",
+        "desc": "Durante el combate, obtiene los siguientes efectos según el total de acumulaciones de Heroísmo conseguidas:\nCon 2 acumulaciones: cuando cualquier aliado recibe daño letal, conserva 1 PS y recibe Protección del Caballero (una vez por combate). La potencia de los escudos de Masaki aumenta un 20% + nivel de Conciencia × 2%, y el Ataque de todos los aliados aumenta un 30% + nivel de Conciencia × 3%.\nCon 4 acumulaciones: la amplificación de daño final de todos los aliados aumenta un 10% + nivel de Conciencia × 1.5%.\nCon 6 acumulaciones: la amplificación de daño final de todos los aliados al infligir daño de Hielo aumenta un 10% + nivel de Conciencia × 1.5%."
+      }
+    ]
   }
 }

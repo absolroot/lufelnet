@@ -63,7 +63,7 @@ window.personaFiles["가브리엘"] = {
       "priority": 3
     },
     {
-      "name": "만상 소멸",
+      "name": "만상의 소멸",
       "priority": 3
     },
     {

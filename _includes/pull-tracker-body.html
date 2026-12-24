@@ -52,7 +52,6 @@
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] | default: page.alternate_urls.first[1] }}" />
 {% endif %}
 
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <div class="main-wrapper">
     <div class="navigation-path page-entrance-part">
@@ -168,16 +167,12 @@
             try { if (window.PullTrackerI18n) await window.PullTrackerI18n.init('individual'); } catch (_) { }
         })();
     </script>
-    <script src="{{ site.baseurl }}/apps/pull-tracker/js/merge-engine.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/merge-engine.js'] }}"></script>
-    <script src="{{ site.baseurl }}/apps/pull-tracker/js/lostlist.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/lostlist.js'] }}"></script>
-    <script src="{{ site.baseurl }}/apps/pull-tracker/js/charts.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/charts.js'] }}"></script>
-    <script src="{{ site.baseurl }}/apps/pull-tracker/js/import.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/import.js'] }}"></script>
-    <script src="{{ site.baseurl }}/apps/pull-tracker/js/record-manager.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/record-manager.js'] }}"></script>
 {% include pull-tracker-weapons.html %}
-    <script data-editor-src="{{ site.baseurl }}/apps/pull-tracker/js/manual-editor.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/manual-editor.js'] }}" src="{{ site.baseurl }}/apps/pull-tracker/js/manual-controls.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/manual-controls.js'] }}"></script>
-    <script src="{{ site.baseurl }}/apps/pull-tracker/js/pull-tracker.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/pull-tracker.js'] }}" data-characters-src="{{ site.baseurl }}/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}" data-tooltip-src="{{ site.baseurl }}/assets/js/tooltip.js?h={{ site.data.asset_versions.files['/assets/js/tooltip.js'] }}"></script>
-    <script src="{{ site.baseurl }}/apps/pull-tracker/js/export.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/export.js'] }}"></script>
-    <script src="{{ site.baseurl }}/apps/pull-tracker/js/drive-sync.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/drive-sync.js'] }}"></script>
+    <script
+        src="{{ site.baseurl }}/apps/pull-tracker/js/bundle-pull-tracker.min.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/bundle-pull-tracker.min.js'] }}"
+        data-editor-src="{{ site.baseurl }}/apps/pull-tracker/js/manual-editor.js?h={{ site.data.asset_versions.files['/apps/pull-tracker/js/manual-editor.js'] }}"
+        data-characters-src="{{ site.baseurl }}/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}"
+        data-tooltip-src="{{ site.baseurl }}/assets/js/tooltip.js?h={{ site.data.asset_versions.files['/assets/js/tooltip.js'] }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             try { window.BASE_URL = '{{ site.baseurl }}'; } catch (_) { }

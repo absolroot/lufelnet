@@ -10,7 +10,10 @@ window.I18N_PAGE_PERSONA_JP = {
     filterGrade: "グレード",
     countUnit: "",
     skillLevelLabel: "スキルレベル",
-    tooltipSkillLevel: "J&C所有時LV7、J&C意識6の場合LV8",
+    tooltipSkillLevel: "基本LV6、J&C所有で+1（意識6で+1）、エリザベス所有で+1（意識6で+1）、最大LV10",
+    skillLevelOption: "Lv.{level}",
+    skillLevelAll: "全レベル",
+    skillLevelRangeFallback: "Lv.6〜8のデータのみがあるスキルは、元の数値範囲を表示します。",
 
     // SEO
     seoPersonaPrefix: "ペルソナ ",

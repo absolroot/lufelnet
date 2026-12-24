@@ -25,7 +25,7 @@ window.WeaponData["야오링·사자무"] = {
 };
 
 window.enCharacterWeaponData["야오링·사자무"] = {
-  "name": "Yaoling·Lion Dance",
+  "name": "Firecracker Yaoling",
   "weapon4-1": {
     "name": "Cleansing Blade",
     "health": 1791.59,

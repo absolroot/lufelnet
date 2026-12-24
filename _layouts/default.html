@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 {% assign source_folder = page.path | split: '/' | first %}
+{% assign localized_es_url = nil %}
 {% if source_folder == 'apps' %}
   {% assign localized_path = page.url | prepend: '/es' %}
-  {% assign localized_landing = site.pages | where: 'url', localized_path | first %}
+  {% if site.data.spanish_routes.urls[localized_path] %}
+    {% assign localized_es_url = localized_path %}
+  {% endif %}
 {% endif %}
-<html lang="{% if page.language == 'kr' %}ko{% elsif page.language == 'jp' %}ja{% elsif page.language == 'cn' %}zh-CN{% elsif page.language == 'es' %}es{% else %}en{% endif %}" class="i18n-loading">
+<html lang="{% if page.language == 'kr' %}ko{% elsif page.language == 'jp' %}ja{% elsif page.language == 'cn' %}zh-CN{% elsif page.language == 'es' %}es{% else %}en{% endif %}" class="i18n-loading{% if page.character_kr_name == "엘리자베스" %} character-elizabeth{% elsif page.character_kr_name == "J&C" %} character-jc{% endif %}">
+
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  {% if localized_landing.language == 'es' %}
+
+  {% if localized_es_url %}
   <script>
     (() => {
       const target = new URL(location.href);
@@ -20,26 +25,21 @@
       } catch (_) {}
       const preferred = requested || saved || navigator.language;
       if (!/^es(?:-|$)/i.test(preferred || '')) return;
-      target.pathname = {{ localized_landing.url | prepend: site.baseurl | jsonify }};
+      target.pathname = {{ localized_es_url | prepend: site.baseurl | jsonify }};
       target.searchParams.delete('lang');
       target.searchParams.delete('v');
       location.replace(target.href);
     })();
   </script>
   {% endif %}
-  {% if page.character_kr_name %}
-  <script>
-    (function () {
-      if (new URLSearchParams(location.search).get('name')) return;
-      const characterName = {{ page.character_kr_name | jsonify }};
-      const portrait = document.createElement('link');
-      portrait.rel = 'preload';
-      portrait.as = 'image';
-      portrait.setAttribute('fetchpriority', 'high');
-      portrait.href = '{{ site.baseurl }}/assets/img/character-detail/' + encodeURIComponent(characterName + '.webp');
-      document.head.appendChild(portrait);
-    })();
-  </script>
+  {% assign char_25d = site.data.character_25d[page.character_kr_name] %}
+  {% if char_25d %}
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  {% if char_25d.preloadImage %}
+  <link rel="preload" as="image" fetchpriority="high" href="{{ site.baseurl }}{{ char_25d.preloadImage }}">
+  {% endif %}
+  {% elsif page.character_kr_name %}
+  <link rel="preload" as="image" fetchpriority="high" href="{{ site.baseurl }}/assets/img/character-detail/{{ page.character_kr_name | append: '.webp' | url_encode | replace: '+', '%20' }}">
   {% endif %}
   {% if page.preload_character_skeleton %}
   <link rel="preload" as="image" {% include responsive-image-attributes.html path='/assets/img/character-cards/card_skeleton.webp' sizes='min(40vw, 160px)' preload=true %} fetchpriority="high">
@@ -47,18 +47,20 @@
 
 
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet"></noscript>
+  {% if page.language == 'kr' or page.url contains '/kr/' or page.lang == 'ko' %}
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" crossorigin media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" crossorigin></noscript>
+  {% endif %}
   {% if page.language == 'jp' %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"></noscript>
   {% endif %}
   {% assign page_path_for_fonts = page.permalink | default: page.url | downcase %}
   {% if page_path_for_fonts contains 'revelation-setting' %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700&display=swap" rel="stylesheet"></noscript>
   {% endif %}
@@ -269,10 +271,7 @@
   {% include analytics-tag.html %}
   <script defer src="{{ site.baseurl }}/assets/js/site-behavior.js?h={{ site.data.asset_versions.files['/assets/js/site-behavior.js'] }}"></script>
 
-  <!-- 버전 관리 스크립트 -->
-  <script src="{{ site.baseurl }}/assets/js/version-manifest.js?h={{ site.data.asset_versions.files['/assets/js/version-manifest.js'] }}"></script>
-  <script src="{{ site.baseurl }}/assets/js/version-runtime.js?h={{ site.data.asset_versions.files['/assets/js/version-runtime.js'] }}"></script>
-  <script src="{{ site.baseurl }}/assets/js/version.js?h={{ site.data.asset_versions.files['/assets/js/version.js'] }}"></script>
+
   {% if content contains 'data-home-section="carousel"' %}
     {% include home-carousel-data.html %}
   {% endif %}
@@ -347,47 +346,34 @@
     window.__SEO_CONTEXT_HINT__.mode = '{{ page.tier_mode }}';
     {% endif %}
 
-    {% if site.data.character_slugs %}
-    window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
-    {% endif %}
-    {% if site.data.wonder_weapon_slugs %}
-    window.__WONDER_WEAPON_SLUG_MAP = {{ site.data.wonder_weapon_slugs | jsonify }};
-    {% endif %}
   </script>
 
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/common.css?h={{ site.data.asset_versions.files['/assets/css/default/common.css'] }}">
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/allowlist-guide.css?h={{ site.data.asset_versions.files['/assets/css/default/allowlist-guide.css'] }}">
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/nav.css?h={{ site.data.asset_versions.files['/assets/css/default/nav.css'] }}">
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/version-update.css?h={{ site.data.asset_versions.files['/assets/css/default/version-update.css'] }}">
-  <script src="{{ site.baseurl }}/assets/js/responsive-images.js?h={{ site.data.asset_versions.files['/assets/js/responsive-images.js'] }}"></script>
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/bundle-base.min.css?h={{ site.data.asset_versions.files['/assets/css/default/bundle-base.min.css'] }}">
+  {% for css_file in page.custom_css %}
+  {% capture css_asset_path %}/assets/css/{{ css_file }}.css{% endcapture %}
+  {% assign css_asset_hash = site.data.asset_versions.files[css_asset_path] %}
+  <link rel="stylesheet" href="{{ site.baseurl }}{{ css_asset_path }}?h={{ css_asset_hash }}">
+  {% endfor %}
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/bundle-ui.min.css?h={{ site.data.asset_versions.files['/assets/css/default/bundle-ui.min.css'] }}">
+
   {% if page.language == 'es' %}{% include spanish-i18n.html %}{% endif %}
-  <script src="{{ site.baseurl }}/assets/js/language-router.js?h={{ site.data.asset_versions.files['/assets/js/language-router.js'] }}"></script>
-  <script src="{{ site.baseurl }}/i18n/service/i18n-service.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-service.js'] }}"></script>
-  <script src="{{ site.baseurl }}/i18n/service/i18n-compat.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-compat.js'] }}"></script>
+  <script src="{{ site.baseurl }}/assets/js/bundle-core.min.js?h={{ site.data.asset_versions.files['/assets/js/bundle-core.min.js'] }}"></script>
   <script defer src="{{ site.baseurl }}/assets/js/share/share-hub.js?h={{ site.data.asset_versions.files['/assets/js/share/share-hub.js'] }}"></script>
   <script defer src="{{ site.baseurl }}/assets/js/character/character-data-utils.js?h={{ site.data.asset_versions.files['/assets/js/character/character-data-utils.js'] }}"
     data-kr-src="{{ site.baseurl }}/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}"
     data-global-src="{{ site.baseurl }}/data/character_info_glb.js?h={{ site.data.asset_versions.files['/data/character_info_glb.js'] }}"></script>
   <!-- <script src="{{ site.baseurl }}/assets/js/april-fools.js?h={{ site.data.asset_versions.files['/assets/js/april-fools.js'] }}&af=20260331-7"></script> -->
   <script defer src="{{ site.baseurl }}/assets/js/gsap-loader.js?h={{ site.data.asset_versions.files['/assets/js/gsap-loader.js'] }}" data-gsap-src="{{ site.baseurl }}/assets/js/gsap.min.js?h={{ site.data.asset_versions.files['/assets/js/gsap.min.js'] }}"></script>
-  <script src="{{ site.baseurl }}/assets/js/nav.js?h={{ site.data.asset_versions.files['/assets/js/nav.js'] }}"></script>
   <script defer src="{{ site.baseurl }}/assets/js/disclosure-motion.js?h={{ site.data.asset_versions.files['/assets/js/disclosure-motion.js'] }}"></script>
   <script defer src="{{ site.baseurl }}/assets/js/allowlist-guide.js?h={{ site.data.asset_versions.files['/assets/js/allowlist-guide.js'] }}"></script>
   <script defer src="{{ site.baseurl }}/assets/js/top_button.js?h={{ site.data.asset_versions.files['/assets/js/top_button.js'] }}"></script>
+  <script defer src="{{ site.baseurl }}/assets/js/search-field.js?h={{ site.data.asset_versions.files['/assets/js/search-field.js'] }}"></script>
+  <script defer src="{{ site.baseurl }}/assets/js/select.js?h={{ site.data.asset_versions.files['/assets/js/select.js'] }}"></script>
   {% unless page.language == 'es' %}
-  <script src="{{ site.baseurl }}/assets/js/seo/context-resolver.js?h={{ site.data.asset_versions.files['/assets/js/seo/context-resolver.js'] }}"></script>
-  <script src="{{ site.baseurl }}/assets/js/seo/url-normalizer.js?h={{ site.data.asset_versions.files['/assets/js/seo/url-normalizer.js'] }}"></script>
-  <script src="{{ site.baseurl }}/assets/js/seo/engine.js?h={{ site.data.asset_versions.files['/assets/js/seo/engine.js'] }}"></script>
-
+  <script defer src="{{ site.baseurl }}/assets/js/seo/bundle-seo.min.js?h={{ site.data.asset_versions.files['/assets/js/seo/bundle-seo.min.js'] }}"></script>
   {% endunless %}
 
-  {% for css_file in page.custom_css %}
-  {% capture css_asset_path %}/assets/css/{{ css_file }}.css{% endcapture %}
-  {% assign css_asset_hash = site.data.asset_versions.files[css_asset_path] %}
-  <link rel="stylesheet" href="{{ site.baseurl }}{{ css_asset_path }}?h={{ css_asset_hash }}">
-  {% endfor %}
-
-  {% if page.custom_js contains 'tooltip' %}
+  {% if page.custom_js contains 'tooltip' or page.enable_config_tooltips %}
   <script>
     window.__CONFIG_TOOLTIP_URLS__ = {
       {% assign tooltip_langs = 'kr,en,jp,cn' | split: ',' %}
@@ -403,14 +389,14 @@
   {% for js_file in page.custom_js %}
   {% capture js_asset_path %}/assets/js/{{ js_file }}.js{% endcapture %}
   {% assign js_asset_hash = site.data.asset_versions.files[js_asset_path] %}
-  <script src="{{ site.baseurl }}{{ js_asset_path }}?h={{ js_asset_hash }}"{% if js_file == 'character/character-list' %}
+  <script {% if page.defer_custom_scripts %}defer {% endif %}src="{{ site.baseurl }}{{ js_asset_path }}?h={{ js_asset_hash }}"{% if js_file == 'character/character-list' %}
     data-kr-src="{{ site.baseurl }}/data/character_info.js?h={{ site.data.asset_versions.files['/data/character_info.js'] }}"
     data-global-src="{{ site.baseurl }}/data/character_info_glb.js?h={{ site.data.asset_versions.files['/data/character_info_glb.js'] }}"{% endif %}></script>
   {% endfor %}
 
   {% for data_file in page.custom_data %}
   {% if data_file contains '://' %}
-  <script src="{{ data_file | escape }}"></script>
+  <script {% if page.defer_custom_scripts %}defer {% endif %}src="{{ data_file | escape }}"></script>
   {% else %}
     {% assign data_prefix = data_file | slice: 0, 5 %}
     {% assign data_first_char = data_file | slice: 0, 1 %}
@@ -422,21 +408,30 @@
       {% assign data_asset_path = '/data/kr/' | append: data_file %}
     {% endif %}
     {% assign data_asset_hash = site.data.asset_versions.files[data_asset_path] %}
-  <script src="{{ site.baseurl }}{{ data_asset_path | escape }}?h={{ data_asset_hash }}"></script>
+  <script {% if page.defer_custom_scripts %}defer {% endif %}src="{{ site.baseurl }}{{ data_asset_path | escape }}?h={{ data_asset_hash }}"></script>
   {% if page.language == 'es' and data_asset_path == '/data/kr/wonder/skills.js' %}
-  <script src="{{ site.baseurl }}/data/es/wonder/skills.js?h={{ site.data.asset_versions.files['/data/es/wonder/skills.js'] }}"></script>
+  <script {% if page.defer_custom_scripts %}defer {% endif %}src="{{ site.baseurl }}/data/es/wonder/skills.js?h={{ site.data.asset_versions.files['/data/es/wonder/skills.js'] }}"></script>
   {% endif %}
   {% endif %}
   {% endfor %}
-
-
-
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/character-tile.css?h={{ site.data.asset_versions.files['/assets/css/default/character-tile.css'] }}">
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/search-field.css?h={{ site.data.asset_versions.files['/assets/css/default/search-field.css'] }}">
-  <script defer src="{{ site.baseurl }}/assets/js/search-field.js?h={{ site.data.asset_versions.files['/assets/js/search-field.js'] }}"></script>
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/select.css?h={{ site.data.asset_versions.files['/assets/css/default/select.css'] }}">
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/section-card.css?h={{ site.data.asset_versions.files['/assets/css/default/section-card.css'] }}">
-  <script defer src="{{ site.baseurl }}/assets/js/select.js?h={{ site.data.asset_versions.files['/assets/js/select.js'] }}"></script>
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/assets/*" } },
+              { "not": { "href_matches": "/data/*" } },
+              { "not": { "href_matches": "/login/*" } },
+              { "not": { "href_matches": "/*\\?*" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
 </head>
 
 <body>
@@ -512,255 +507,7 @@
   </div>
 
   <!-- Service Worker 등록 및 PWA 설치 프롬프트 -->
-  <script>
-    // Service Worker 등록 (localhost 개발 환경에서는 비활성화)
-    const isLocalhost = window.location.hostname === 'localhost'
-      || window.location.hostname === '127.0.0.1'
-      || window.location.hostname === '0.0.0.0';
-
-    if ('serviceWorker' in navigator && isLocalhost) {
-      // Local dev: remove old SW/caches to avoid stale JS during debugging
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.getRegistrations()
-          .then((regs) => Promise.all(regs.map((reg) => reg.unregister())))
-          .catch(() => { });
-
-        if (window.caches && typeof window.caches.keys === 'function') {
-          window.caches.keys()
-            .then((keys) => Promise.all(keys.map((key) => window.caches.delete(key))))
-            .catch(() => { });
-        }
-      });
-    }
-
-    if ('serviceWorker' in navigator && !isLocalhost) {
-      let activeController = navigator.serviceWorker.controller;
-
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('{{ site.baseurl }}/sw.js?h={{ site.data.asset_versions.files['/sw.js'] }}')
-          .then((registration) => {
-            console.log('[PWA] Service Worker 등록 성공:', registration.scope);
-
-            // 주기적으로 업데이트 확인 (개발 중)
-            setInterval(() => {
-              registration.update();
-            }, 3600000); // 60분마다 확인
-
-            // 업데이트 확인
-            registration.addEventListener('updatefound', () => {
-              const newWorker = registration.installing;
-              newWorker.addEventListener('statechange', () => {
-                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                  console.log('[PWA] 새 버전이 사용 가능합니다. 페이지를 새로고침하세요.');
-                  // 개발 환경에서는 자동 새로고침
-                  if (window.location.hostname === 'localhost' ||
-                    window.location.hostname === '127.0.0.1') {
-                    window.location.reload();
-                  }
-                }
-              });
-            });
-          })
-          .catch((error) => {
-            console.log('[PWA] Service Worker 등록 실패:', error);
-          });
-      });
-
-      // Service Worker 업데이트 확인
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        const previousController = activeController;
-        activeController = navigator.serviceWorker.controller;
-        // The first claim enables caching without replacing an active worker.
-        if (!previousController || !activeController || previousController === activeController) return;
-
-        const shouldSuppressReload = !!window.__DISABLE_SW_AUTO_RELOAD__
-          || !!document.querySelector('.tactic-maker-page');
-
-        if (shouldSuppressReload) {
-          console.log('[PWA] controllerchange detected, auto-reload suppressed for active editor page');
-          return;
-        }
-
-        window.location.reload();
-      });
-
-    }
-
-    // PWA 설치 프롬프트
-    let deferredPrompt;
-    const installPrompt = document.getElementById('pwa-install-prompt');
-    const installMessage = document.getElementById('pwa-install-message');
-    const installBtn = document.getElementById('pwa-install-btn');
-    const dismissBtn = document.getElementById('pwa-dismiss-btn');
-
-    // 현재 언어 감지 함수
-    function getPwaDisplayLanguage() {
-      if (window.__LUFEL_SPANISH_PAGE__) return 'es';
-      const urlParams = new URLSearchParams(window.location.search);
-      const urlLang = urlParams.get('lang');
-
-      if (urlLang && ['kr', 'en', 'jp', 'cn'].includes(urlLang)) {
-        return urlLang;
-      } else if (typeof LanguageRouter !== 'undefined' && LanguageRouter.getCurrentLanguage) {
-        return LanguageRouter.getCurrentLanguage();
-      } else {
-        const savedLang = localStorage.getItem('preferredLanguage');
-        if (savedLang && ['kr', 'en', 'jp', 'cn'].includes(savedLang)) {
-          return savedLang;
-        }
-      }
-      return 'en'; // 기본값은 영어
-    }
-
-    if (typeof window.getCurrentLanguage !== 'function') window.getCurrentLanguage = getPwaDisplayLanguage;
-
-    // PWA 설치 프롬프트 다국어 텍스트
-    const pwaInstallTexts = {
-      es: {
-        message: 'Añade LufelNet a la pantalla de inicio.',
-        install: 'Instalar',
-        later: 'Más tarde',
-        alert: 'Para instalar LufelNet, usa el botón de instalación de la barra de direcciones o el menú del navegador.'
-      },
-      kr: {
-        message: '홈 화면에 추가하여 더 빠르게 접속하세요',
-        install: '설치',
-        later: '나중에',
-        alert: '주소창 오른쪽의 설치 아이콘(➕)을 클릭하거나, Chrome 메뉴(⋮) → "앱 설치"를 선택하세요.'
-      },
-      en: {
-        message: 'Add to home screen for faster access!',
-        install: 'Install',
-        later: 'Later',
-        alert: 'Click the install icon (➕) in the address bar, or select Chrome menu (⋮) → "Install app".'
-      },
-      jp: {
-        message: 'ホーム画面に追加して、より速くアクセスしましょう',
-        install: 'インストール',
-        later: '後で',
-        alert: 'アドレスバー右側のインストールアイコン(➕)をクリックするか、Chromeメニュー(⋮) → "アプリをインストール"を選択してください。'
-      },
-      cn: {
-        message: '添加到主屏幕以更快访问',
-        install: '安装',
-        later: '稍后',
-        alert: '点击地址栏右侧的安装图标(➕)，或选择Chrome菜单(⋮) → "安装应用"。'
-      }
-    };
-
-    // 프롬프트 텍스트 업데이트
-    function updatePWAInstallTexts() {
-      const lang = getPwaDisplayLanguage();
-      const texts = pwaInstallTexts[lang] || pwaInstallTexts.en;
-
-      if (installMessage) {
-        installMessage.textContent = texts.message;
-      }
-      if (installBtn) {
-        installBtn.textContent = texts.install;
-      }
-      if (dismissBtn) {
-        dismissBtn.textContent = texts.later;
-      }
-    }
-
-    // 초기 텍스트 설정
-    updatePWAInstallTexts();
-
-    // 언어 변경 감지 (URL 파라미터 변경 등)
-    let lastLang = getPwaDisplayLanguage();
-    setInterval(() => {
-      const currentLang = getPwaDisplayLanguage();
-      if (currentLang !== lastLang) {
-        lastLang = currentLang;
-        updatePWAInstallTexts();
-      }
-    }, 1000);
-
-    // 설치 프롬프트가 표시되었는지 확인
-    const installPromptShown = localStorage.getItem('pwa-install-prompt-shown');
-    const isInstalled = window.matchMedia('(display-mode: standalone)').matches ||
-      window.navigator.standalone ||
-      document.referrer.includes('android-app://');
-
-    // 이미 설치되어 있으면 프롬프트 숨김
-    if (isInstalled && installPrompt) {
-      installPrompt.style.display = 'none';
-    }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      // 기본 프롬프트 방지
-      e.preventDefault();
-      deferredPrompt = e;
-
-      // 이전에 표시한 적이 없고, 설치되지 않은 경우에만 표시
-      if (!installPromptShown && !isInstalled && installPrompt) {
-        // 텍스트 업데이트
-        updatePWAInstallTexts();
-        // 데스크톱에서는 약간의 지연 후 표시 (사용자가 페이지를 확인한 후)
-        setTimeout(() => {
-          if (deferredPrompt && !isInstalled) {
-            installPrompt.style.display = 'block';
-          }
-        }, 3000);
-      }
-    });
-
-    // 설치 버튼 클릭
-    if (installBtn) {
-      installBtn.addEventListener('click', async () => {
-        if (deferredPrompt) {
-          try {
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            console.log('[PWA] 사용자 선택:', outcome);
-
-            if (outcome === 'accepted') {
-              console.log('[PWA] 사용자가 설치를 수락했습니다.');
-            } else {
-              console.log('[PWA] 사용자가 설치를 거부했습니다.');
-            }
-
-            deferredPrompt = null;
-            if (installPrompt) {
-              installPrompt.style.display = 'none';
-            }
-            localStorage.setItem('pwa-install-prompt-shown', 'true');
-          } catch (error) {
-            console.error('[PWA] 설치 프롬프트 오류:', error);
-            // 프롬프트가 실패하면 주소창 아이콘 사용 안내
-            const lang = getPwaDisplayLanguage();
-            const texts = pwaInstallTexts[lang] || pwaInstallTexts.en;
-            alert(texts.alert);
-          }
-        } else {
-          // deferredPrompt가 없으면 수동 설치 안내
-          const lang = getPwaDisplayLanguage();
-          const texts = pwaInstallTexts[lang] || pwaInstallTexts.en;
-          alert(texts.alert);
-        }
-      });
-    }
-
-    // 나중에 버튼 클릭
-    if (dismissBtn) {
-      dismissBtn.addEventListener('click', () => {
-        if (installPrompt) {
-          installPrompt.style.display = 'none';
-        }
-        localStorage.setItem('pwa-install-prompt-shown', 'true');
-      });
-    }
-
-    // 앱이 설치되었는지 확인
-    window.addEventListener('appinstalled', () => {
-      console.log('[PWA] 앱이 설치되었습니다.');
-      if (installPrompt) {
-        installPrompt.style.display = 'none';
-      }
-      deferredPrompt = null;
-    });
-  </script>
+  <script defer src="{{ site.baseurl }}/assets/js/pwa-init.js?h={{ site.data.asset_versions.files['/assets/js/pwa-init.js'] }}" data-sw-url="{{ site.baseurl }}/sw.js?h={{ site.data.asset_versions.files['/sw.js'] }}"></script>
   <script defer src="{{ site.baseurl }}/assets/js/navigation-prefetch.js?h={{ site.data.asset_versions.files['/assets/js/navigation-prefetch.js'] }}"></script>
 </body>
 

@@ -1208,12 +1208,33 @@ setTimeout(() => {
 // 임포트가 실제 사용되는 경우에만 1회 후처리
 (function waitImportThenDecor() {
   if (typeof window.__IS_APPLYING_IMPORT === 'undefined') return;
-  const iv = setInterval(() => {
-    if (!window.__IS_APPLYING_IMPORT) {
-      clearInterval(iv);
-      if (window.wonderApplySkillInputDecor) window.wonderApplySkillInputDecor();
-    }
-  }, 200);
+  if (!window.__IS_APPLYING_IMPORT) {
+    if (window.wonderApplySkillInputDecor) window.wonderApplySkillInputDecor();
+    return;
+  }
+  let currentVal = window.__IS_APPLYING_IMPORT;
+  let done = false;
+  try {
+    Object.defineProperty(window, '__IS_APPLYING_IMPORT', {
+      configurable: true,
+      get() { return currentVal; },
+      set(next) {
+        currentVal = next;
+        if (!done && !next) {
+          done = true;
+          delete window.__IS_APPLYING_IMPORT;
+          window.__IS_APPLYING_IMPORT = next;
+          if (window.wonderApplySkillInputDecor) window.wonderApplySkillInputDecor();
+        }
+      }
+    });
+  } catch (_) {
+    window.addEventListener('load', () => {
+      if (!window.__IS_APPLYING_IMPORT && window.wonderApplySkillInputDecor) {
+        window.wonderApplySkillInputDecor();
+      }
+    }, { once: true });
+  }
 })();
 
 // 짧은 폴링: 늦게 채워지는 값에 대해서도 아이콘/오버레이 적용 보장 (최대 ~10초)

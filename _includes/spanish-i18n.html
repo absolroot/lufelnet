@@ -9,15 +9,7 @@
   {% endif %}
 {% endif %}
 <script>
-  window.__LUFEL_SPANISH_PAGE__ = { scope: {{ es_scope | jsonify }}, dataLanguage: 'en', characterSlugs: new Set([{%- for record in site.data.character_es -%}{{ record[0] | jsonify }},{%- endfor -%}]), releaseNotesUrl: "{{ site.baseurl }}/data/es/release-notes.json?h={{ site.data.asset_versions.files['/data/es/release-notes.json'] }}", routes: {
-    {%- assign spanish_pages = site.pages | where: 'language', 'es' -%}
-    {%- for entry in spanish_pages -%}{%- if entry.spanish_nav -%}
-      {{ entry.url | remove_first: '/es' | jsonify }}: {{ entry.url | jsonify }},
-      {%- assign en_alias = entry.alternate_urls.en | remove_first: '/en' -%}
-      {%- assign es_path = entry.url | remove_first: '/es' -%}
-      {%- if entry.alternate_urls.en and en_alias != es_path -%}{{ en_alias | jsonify }}: {{ entry.url | jsonify }},{%- endif -%}
-    {%- endif -%}{%- endfor -%}
-  }, resolveRoute(path) {
+  window.__LUFEL_SPANISH_PAGE__ = { scope: {{ es_scope | jsonify }}, dataLanguage: 'en', characterSlugs: new Set([{%- for record in site.data.character_es -%}{{ record[0] | jsonify }},{%- endfor -%}]), releaseNotesUrl: "{{ site.baseurl }}/data/es/release-notes.json?h={{ site.data.asset_versions.files['/data/es/release-notes.json'] }}", routes: {{ site.data.spanish_routes.nav_routes | jsonify }}, resolveRoute(path) {
     const key = path.replace(/^\/(?:en|kr|jp|cn|es)(?=\/|$)/, '') || '/';
     return this.routes[key] || path;
   } };

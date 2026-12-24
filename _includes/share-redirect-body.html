@@ -1,8 +1,7 @@
 <script src="{{ site.baseurl }}/assets/js/share/share-hub.js?h={{ site.data.asset_versions.files['/assets/js/share/share-hub.js'] }}"></script>
 <script>
-{% assign es_pages = site.pages | where: 'language', 'es' %}
-{% assign es_character = es_pages | where: 'url', '/es/share/character/' | first %}
-{% assign es_revelation = es_pages | where: 'url', '/es/share/revelation/' | first %}
+{% assign es_character = site.data.spanish_routes.urls['/es/share/character/'] %}
+{% assign es_revelation = site.data.spanish_routes.urls['/es/share/revelation/'] %}
 window.shareSpanishRoutes = {
     {% if es_character %}'/share/character/': '/es/share/character/',{% endif %}
     {% if es_revelation %}'/share/revelation/': '/es/share/revelation/',{% endif %}

@@ -8,6 +8,8 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { generateMapTileBounds } from './generate-map-tile-bounds.mjs';
 import { generateHomeGuideIndex } from './generate-home-guide-index.mjs';
+import { generateSlugMaps } from './generate-slug-maps.mjs';
+import { generateJsBundles } from './generate-js-bundles.mjs';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(SCRIPT_PATH), '..', '..');
@@ -152,6 +154,8 @@ function publicManifest(current, files) {
 export function generateAssetVersions({ check = false, publicOnly = false } = {}) {
   generateMapTileBounds({ check });
   generateHomeGuideIndex({ check });
+  generateSlugMaps({ check });
+  generateJsBundles({ check });
   return generateAssetManifest({ check, publicOnly });
 }
 

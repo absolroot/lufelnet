@@ -40,12 +40,7 @@
     }
 })();
 </script>
-{% if site.data.character_slugs %}
-<script>
 
-  window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
-</script>
-{% endif %}
 {% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
@@ -55,7 +50,6 @@
 
 <link rel="stylesheet" href="{{ site.baseurl }}/apps/second-anniversary/second-anniversary.css?h={{ site.data.asset_versions.files['/apps/second-anniversary/second-anniversary.css'] }}">
 
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <div class="main-wrapper second-anniversary-page">
     <div class="navigation-path page-entrance-part">

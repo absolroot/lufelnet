@@ -82,7 +82,7 @@
     "innate_awake_skill": [
       {
         "name": "Brillo compartido",
-        "desc": "Avance de KR/CN; los nombres de las habilidades son provisionales.\nAl usar Invitación para elegir al Compañero de Baile, Kasumi obtiene 1 acumulación adicional de Paso de Iniciación. Cada vez que Kasumi o su Compañero de Baile usa una habilidad de Persona, el daño de Bendición y el daño crítico del otro aumentan permanentemente un 17.5%/26.2%/35.0% y un 17.5%/26.2%/35.0%, respectivamente. Se acumula hasta 2 veces."
+        "desc": "Al usar Invitación para elegir al Compañero de Baile, Kasumi obtiene 1 acumulación adicional de Paso de Iniciación. Cada vez que Kasumi o su Compañero de Baile usa una habilidad de Persona, el daño de Bendición y el daño crítico del otro aumentan permanentemente un 17.5%/26.2%/35.0% y un 17.5%/26.2%/35.0%, respectivamente. Se acumula hasta 2 veces."
       },
       {
         "name": "Danza espléndida",
@@ -94,7 +94,8 @@
     "note": [
       "· ON indica la activación de Mascarada.",
       "· Usa el HIGHLIGHT después de activar la segunda habilidad y reunir 3 acumulaciones con la primera.",
-      "· Con Riko de 5★ en A6 o J&C en A1, puedes usar la tercera habilidad en los turnos 2 y 5."
+      "· Con Riko de 5★ en A6 o J&C en A1, puedes usar la tercera habilidad en los turnos 2 y 5.",
+      "· Con el Núcleo de Paisaje Mental, la recarga de Mascarada se reduce a 2 turnos; acompáñala de un aliado capaz de activar 2 habilidades por turno (p. ej., J&C A1, Riko 5★ A6 o Elizabeth) para mantener un ciclo de 2 turnos con 4 acumulaciones."
     ]
   },
   "party": {

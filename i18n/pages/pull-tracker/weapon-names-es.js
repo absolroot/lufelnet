@@ -81,6 +81,8 @@
     ["야오링","weapon5-1","Infinite Moment","Momento infinito"],
     ["야오링·사자무","weapon4-1","Cleansing Blade","Espada de Purificación"],
     ["야오링·사자무","weapon5-1","New Year's Light","Luz de Año Nuevo"],
+    ["엘리자베스","weapon4-1","Pain Inflicters","Infligidores de Dolor"],
+    ["엘리자베스","weapon5-1","Ultramarine Path","Sendero Ultramarino"],
     ["유스케","weapon4-1","Jagato","Jagato"],
     ["유스케","weapon5-1","Shadowkiller","Asesino Sombrío"],
     ["YUI","weapon4-1","Meta Directors","Meta Directores"],

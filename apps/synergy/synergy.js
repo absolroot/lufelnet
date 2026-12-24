@@ -299,22 +299,31 @@
     // friend_num.json 로드
     async function loadCharacterList() {
         try {
-            const response = await fetch(synergyFileUrl('friend_num.json'));
+            const [response, cyberResponse] = await Promise.all([
+                fetch(synergyFileUrl('friend_num.json')),
+                fetch(synergyFileUrl('cyber_freind_num.json')).catch((cyberError) => {
+                    console.warn('Cybercoop character list not loaded:', cyberError);
+                    return null;
+                })
+            ]);
             if (!response.ok) throw new Error('Failed to load character list');
-            characterList = await response.json();
-            try {
-                const cyberResponse = await fetch(synergyFileUrl('cyber_freind_num.json'));
-                if (cyberResponse.ok) {
-                    const cyberCharacterList = await cyberResponse.json();
-                    Object.entries(cyberCharacterList).forEach(([name, value]) => {
-                        characterList[name] = {
-                            ...value,
-                            cybercoop: true
-                        };
-                    });
-                }
-            } catch (cyberError) {
-                console.warn('Cybercoop character list not loaded:', cyberError);
+            const [baseList, cyberCharacterList] = await Promise.all([
+                response.json(),
+                cyberResponse && cyberResponse.ok
+                    ? cyberResponse.json().catch((cyberError) => {
+                        console.warn('Cybercoop character list not loaded:', cyberError);
+                        return null;
+                    })
+                    : Promise.resolve(null)
+            ]);
+            characterList = baseList;
+            if (cyberCharacterList) {
+                Object.entries(cyberCharacterList).forEach(([name, value]) => {
+                    characterList[name] = {
+                        ...value,
+                        cybercoop: true
+                    };
+                });
             }
             // 전역으로 업데이트 (synergy_search.js에서 사용)
             window.characterList = characterList;
@@ -445,11 +454,26 @@
 
     async function readCharacterDetail(name, lang, priority) {
         const fallback = characterList[name]?.cybercoop ? 'cn' : 'kr';
-        const local = await readSynergyFile(name, lang, priority);
-        const secondary = lang !== fallback && (lang !== 'es' || !local) ? await readSynergyFile(name, fallback, priority) : null;
+        let local = null;
+        let secondary = null;
+        let giftsPromise = null;
+        if (lang !== fallback && lang !== 'es') {
+            [local, secondary] = await Promise.all([
+                readSynergyFile(name, lang, priority),
+                readSynergyFile(name, fallback, priority)
+            ]);
+        } else if (lang === 'es') {
+            giftsPromise = readSynergyAsset('gifts-es.json', priority);
+            local = await readSynergyFile(name, lang, priority);
+            if (!local) {
+                secondary = await readSynergyFile(name, fallback, priority);
+            }
+        } else {
+            local = await readSynergyFile(name, lang, priority);
+        }
         let data = local || secondary;
         if (lang === 'es' && local?.krCnGiftIds?.length) {
-            const gifts = await readSynergyAsset('gifts-es.json', priority);
+            const gifts = await (giftsPromise || readSynergyAsset('gifts-es.json', priority));
             const regionalGifts = local.krCnGiftIds.map(id => {
                 if (!gifts?.[id]) throw new Error('Unknown KR/CN gift: ' + id);
                 return { ...gifts[id], region: 'kr-cn' };

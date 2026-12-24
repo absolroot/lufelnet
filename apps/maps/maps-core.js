@@ -96,6 +96,17 @@
     const textureCache = new Map();
     const textureCacheStats = { hits: 0, misses: 0 };
 
+    // Coalesce tile arrivals and input changes into one draw per frame.
+    let renderPending = false;
+    function requestRender() {
+        if (renderPending || !app?.renderer) return;
+        renderPending = true;
+        requestAnimationFrame(() => {
+            renderPending = false;
+            app.render();
+        });
+    }
+
     // MapsCore 클래스
     window.MapsCore = {
         // 디버그 모드 (콘솔에서 MapsCore.debugMode = true 로 활성화)
@@ -103,6 +114,7 @@
 
         // 공개 API
         getApp: () => app,
+        requestRender,
         getMapContainer: () => mapContainer,
 
         // 초기화 함수
@@ -127,6 +139,7 @@
         async initPixi() {
             try {
                 const appOptions = {
+                    autoStart: false,
                     width: window.innerWidth,
                     height: window.innerHeight,
                     backgroundColor: 0x1a1a1a,
@@ -158,6 +171,13 @@
                 mapContainer.addChild(tilesContainer);
                 mapContainer.addChild(objectsContainer);
                 app.stage.addChild(mapContainer);
+                for (const layer of [tilesContainer, objectsContainer]) {
+                    layer.on('childAdded', requestRender);
+                    layer.on('childRemoved', requestRender);
+                }
+                app.view.addEventListener('webglcontextrestored', requestRender);
+                window.addEventListener('pageshow', requestRender);
+                requestRender();
 
                 this.setupMouseEvents();
 
@@ -167,6 +187,7 @@
                         // 캔버스 CSS 크기도 업데이트
                         app.view.style.width = window.innerWidth + 'px';
                         app.view.style.height = window.innerHeight + 'px';
+                        requestRender();
                     }
                 });
 
@@ -202,6 +223,7 @@
                     mapContainer.x += dx;
                     mapContainer.y += dy;
                     lastMousePos = { x: e.clientX, y: e.clientY };
+                    requestRender();
                 }
             });
 
@@ -261,6 +283,7 @@
                     zoomLevel = Math.max(0.1, Math.min(5, touchStartZoom * delta));
                     mapContainer.scale.set(zoomLevel);
                 }
+                requestRender();
             });
 
             app.view.addEventListener('touchend', () => {
@@ -301,6 +324,7 @@
                 }
 
                 if (moved && pressedKeys.size > 0) {
+                    app.render();
                     animationId = requestAnimationFrame(handleMovement);
                 }
             };
@@ -407,6 +431,7 @@
 
             mapContainer.x += screenX - newScreenPos.x;
             mapContainer.y += screenY - newScreenPos.y;
+            requestRender();
         },
 
         // 맵 중앙 정렬
@@ -441,6 +466,7 @@
                 mapContainer.x = centerX - (mapSize[0] / 2) * zoomLevel;
                 mapContainer.y = centerY - (mapSize[1] / 2) * zoomLevel;
             }
+            requestRender();
         },
 
         // 현재 맵 ID 설정 (외부에서 호출)
@@ -497,6 +523,7 @@
                 mapContainer.y = positionData.y;
                 zoomLevel = positionData.zoom;
                 mapContainer.scale.set(zoomLevel);
+                requestRender();
 
                 return true;
             } catch (e) {

@@ -82,9 +82,11 @@ window.I18N_PAGE_SCHEDULE_JP = {
     anniversaryCnFirst: 'CN1周年',
     anniversaryGlobalOneHalf: 'グローバル1.5周年',
     anniversaryCnOneHalf: 'CN1.5周年',
+    anniversaryGlobalSecond: 'グローバル2周年',
     anniversaryCnSecond: 'CN2周年',
     anniversaryPersona30th: 'Persona 30周年',
     anniversaryCnTwoHalf: 'CN2.5周年',
+    anniversaryCnThird: 'CN3周年',
 
     // Notices
     noticeHtml: 'スポイラーに注意してください。<br>このスケジュールはGLB/JPサーバー用です。<br>アジアサーバーではバージョン4.0までは2週間ごと、4.0以降は3週間ごとに新キャラクターが実装されていましたが、GLB/JPでも同じペースになるかは確定していません。<br>このスケジュールとキャラクター実装順は過去のアジアサーバー実装履歴を基にしており、予期しない事情やイベントによりいつでも変更される可能性があります。<br><strong style="color:rgb(255, 255, 0);">キャラクター実装順はアジアサーバーと同じとは限らず、変更される場合があります。</strong><br>現時点で公開済み以降のバージョン番号は、CN/KR/TWで使用されたバージョン番号に従っています。<br>詳細なパッチ履歴は<a href="https://docs.google.com/spreadsheets/d/1KmLUs1Cpp2WuDQZYHCW1xzCVCThWCB6R2VR5pFuLixE/edit?usp=sharing" target="_blank">P5X Patch History by Sages</a>をご覧ください。',

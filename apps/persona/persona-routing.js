@@ -145,15 +145,14 @@ export function handlePersonaRouting() {
 
     if (selectCard(targetName)) return;
 
-    let attempts = 0;
-    const maxAttempts = 80; // about 8s at 100ms interval
     let finished = false;
-    let intervalId = null;
+    let timeoutId = null;
     let observer = null;
 
     const cleanup = () => {
-        if (intervalId) clearInterval(intervalId);
+        if (timeoutId) clearTimeout(timeoutId);
         if (observer) observer.disconnect();
+        window.removeEventListener('load', trySelect);
     };
 
     const finish = (selected) => {
@@ -164,24 +163,21 @@ export function handlePersonaRouting() {
     };
 
     const trySelect = () => {
+        if (finished) return false;
         if (selectCard(targetName)) {
             finish(true);
             return true;
         }
-        attempts += 1;
-        if (attempts >= maxAttempts) {
-            finish(false);
-        }
         return false;
     };
-
-    intervalId = setInterval(trySelect, 100);
 
     const cardsRoot = document.getElementById('personaCards') || document.body;
     observer = new MutationObserver(() => {
         trySelect();
     });
     observer.observe(cardsRoot, { childList: true, subtree: true });
+    window.addEventListener('load', trySelect, { once: true });
+    timeoutId = setTimeout(() => finish(false), 8000);
 
     window.__personaRoutingTask = {
         cancel: () => {

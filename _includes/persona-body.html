@@ -3,7 +3,6 @@
 {% if translation_lang != 'es' and site.data.asset_versions.files[translation_path] %}
 <script defer src="{{ site.baseurl }}{{ translation_path }}?h={{ site.data.asset_versions.files[translation_path] }}"></script>
 {% endif %}
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/skill-value-animation.css?h={{ site.data.asset_versions.files['/assets/css/skill-value-animation.css'] }}">
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <script defer src="{{ site.baseurl }}/assets/js/skill-value-animation.js?h={{ site.data.asset_versions.files['/assets/js/skill-value-animation.js'] }}"></script>
@@ -17,9 +16,9 @@ window.LufelPageLifecycle?.hold('persona-list');
 </script>
 {% endif %}
 {% if site.data.persona_slugs %}
+<script src="{{ site.baseurl }}/assets/js/persona-slug-map.js?h={{ site.data.asset_versions.files['/assets/js/persona-slug-map.js'] }}"></script>
 <script>
-  window.__PERSONA_SLUG_MAP = {{ site.data.persona_slugs | jsonify }};
-  window.personaPublishedSpanish = new Set([{% assign spanish_pages = site.pages | where: 'language','es' %}{% for entry in spanish_pages %}{% if entry.persona_kr_name %}{{ entry.persona_kr_name | jsonify }},{% endif %}{% endfor %}]);
+  window.personaPublishedSpanish = new Set({{ site.data.spanish_routes.persona_kr_names | jsonify }});
   {% if page.language == 'es' %}
   window.personaSpanishDetails = window.personaPublishedSpanish;
   window.personaSpanishNames = {{ site.data.persona_es_names | jsonify }};
@@ -121,6 +120,7 @@ window.LufelPageLifecycle?.hold('persona-list');
     <link rel="stylesheet" href="{{ site.baseurl }}/apps/persona/persona-img.css?h={{ site.data.asset_versions.files['/apps/persona/persona-img.css'] }}">
 
     <!-- 페르소나 순서 및 로더 -->
+    {% capture persona_search_path %}/data/persona/search-{{ translation_lang }}.json{% endcapture %}
     <script>
       if (new URLSearchParams(location.search).get('search')) {
         const search = document.createElement('link');
@@ -128,7 +128,7 @@ window.LufelPageLifecycle?.hold('persona-list');
         search.as = 'fetch';
         search.crossOrigin = 'anonymous';
         search.fetchPriority = 'high';
-        search.href = "{{ site.baseurl }}/data/persona/search.json?h={{ site.data.asset_versions.files['/data/persona/search.json'] }}";
+        search.href = "{{ site.baseurl }}{{ persona_search_path }}?h={{ site.data.asset_versions.files[persona_search_path] }}";
         document.head.appendChild(search);
       }
     </script>
@@ -226,7 +226,7 @@ window.LufelPageLifecycle?.hold('persona-list');
                         </div>
                         <div class="persona-skeleton-toggle">
                             <span class="persona-skeleton-line persona-skeleton-line--toggle-label"></span>
-                            <span class="persona-skeleton-toggle-buttons"></span>
+                            <span class="persona-skeleton-select"></span>
                         </div>
                     </div>
                     <div class="persona-skeleton-block persona-skeleton-block--summary">
@@ -482,9 +482,15 @@ window.LufelPageLifecycle?.hold('persona-list');
     </div>
 </div>
 <script>window.SITE_BASEURL = '{{ site.baseurl }}';</script>
-<script defer src="{{ site.baseurl }}/apps/persona/persona-list.js?h={{ site.data.asset_versions.files['/apps/persona/persona-list.js'] }}"></script>
+<script defer src="{{ site.baseurl }}/apps/persona/persona-skill-ranks.js?h={{ site.data.asset_versions.files['/apps/persona/persona-skill-ranks.js'] }}"></script>
+<script defer src="{{ site.baseurl }}/apps/persona/persona-list.js?h={{ site.data.asset_versions.files['/apps/persona/persona-list.js'] }}"
+    {% assign persona_rank_languages = 'kr,en,jp,cn' | split: ',' %}
+    {% for rank_lang in persona_rank_languages %}
+    {% assign rank_asset = '/data/persona/skill-ranks/' | append: rank_lang | append: '.json' %}
+    data-ranks-{{ rank_lang }}="{{ site.baseurl }}{{ rank_asset }}?h={{ site.data.asset_versions.files[rank_asset] }}"
+    {% endfor %}></script>
 <script defer src="{{ site.baseurl }}/apps/persona/skillfrom.js?h={{ site.data.asset_versions.files['/apps/persona/skillfrom.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/apps/persona/persona-search.js?h={{ site.data.asset_versions.files['/apps/persona/persona-search.js'] }}" data-search-src="{{ site.baseurl }}/data/persona/search.json?h={{ site.data.asset_versions.files['/data/persona/search.json'] }}"></script>
+<script defer src="{{ site.baseurl }}/apps/persona/persona-search.js?h={{ site.data.asset_versions.files['/apps/persona/persona-search.js'] }}" data-search-src="{{ site.baseurl }}{{ persona_search_path }}?h={{ site.data.asset_versions.files[persona_search_path] }}"></script>
 
 <!-- i18n 서비스 -->
 <script defer src="{{ site.baseurl }}/i18n/service/i18n-adapter.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-adapter.js'] }}"></script>

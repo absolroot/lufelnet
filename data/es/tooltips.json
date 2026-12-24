@@ -1038,7 +1038,8 @@
     "description": "Mejora los efectos de las habilidades, tácticas de ladrón y tácticas de combate que aumentan al subir de nivel. Se calcula por separado. Si el efecto modifica una estadística, se aplica directamente a la habilidad y se mantiene el límite de aumento de esa estadística.",
     "phrases": [
       "amplificación de habilidad",
-      "amplificación de habilidades"
+      "amplificación de habilidades",
+      "amplificación de efecto de habilidad"
     ],
     "source": "LufelNet"
   },
@@ -1306,7 +1307,15 @@
   "315": {
     "description": "Añade una cantidad fija después de multiplicar el Ataque por el coeficiente de daño. A continuación se aplican los modificadores de daño, la Defensa y el daño crítico.",
     "phrases": [
-      "daño de habilidad contra un enemigo"
+      "daño de habilidad contra un enemigo",
+      "aumentan ese daño"
+    ],
+    "source": "LufelNet"
+  },
+  "316": {
+    "description": "Al robar Cartas de Persona, hay la misma probabilidad de obtener Laevateinn, Bola de Nieve, Mjolnir o Gae Bolg. La probabilidad de robar Voz de Dios o Muerte Trágica es baja, pero aumenta con cada robo sin que salgan, y al 6.º robo se garantiza obtener una de ellas. La probabilidad se reinicia al usar Voz de Dios o Muerte Trágica, y nunca pueden salir ambas a la vez.",
+    "phrases": [
+      "reglas específicas"
     ],
     "source": "LufelNet"
   }

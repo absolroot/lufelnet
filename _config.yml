@@ -7,9 +7,6 @@ author: 루트
 # 플러그인 설정
 safe: true
 plugins:
-  - jekyll-feed
-  - jekyll-seo-tag
-  - jekyll-sitemap
   - jekyll-redirect-from
 
 # defaults 설정
@@ -24,9 +21,10 @@ defaults:
   - scope:
       path: "pages/character"
     values:
-      custom_css: [cha_detail, cha_detail_img, tactic-posts, tactic-share]
-      custom_js: [character/cha_video, character/cha_detail, tooltip, detail/dot-carousel,
-        marked.min, character/cha_stats, character/character-i18n, character/helpmodal, character/QEVEL]
+      enable_config_tooltips: true
+      defer_custom_scripts: true
+      custom_css: [bundle-character-detail.min]
+      custom_js: [character/bundle-character-detail.min]
       custom_data: [/data/character_info.js, revelations/revelations.js, tooltip.js, wonder/weapons.js]
   - scope:
       path: "pages/character/es"
@@ -35,6 +33,7 @@ defaults:
   - scope:
       path: "pages/persona"
     values:
+      defer_custom_scripts: true
       custom_js: [tooltip]
       custom_data: [tooltip.js, wonder/skills.js]
   - scope:
@@ -129,6 +128,9 @@ exclude:
   - config_db
   - supabase
   - "apps/patch-console/**"
+  - assets/img/character-detail/png
+  - assets/img/persona/png
+  - assets/img/character-cards/png
 
 keep_files:
   - assets

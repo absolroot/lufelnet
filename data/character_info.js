@@ -6,7 +6,7 @@ window.characterList = window.characterList || {
         "리코·매화", "마사키", "마유미", "마코토", "미나미", "미나미·여름", "미유·여름", "모르가나", "모르가나·댄싱 스타",
         "모토하", "모토하·여름", "모토하·청광", "아란", "아란·서리꽃", "몽타뉴", "몽타뉴·백조", "미오", "미츠루", "사나다", "쇼키", "쇼키·암야", "슌", "슌·프론티어",
         "세이지", "안", "안·댄싱 스타", "아야카", "아야카·여름", "아이기스", "아케치", "야오링", "야오링·사자무",
-        "원더", "유스케", "YUI", "YUI·스텔라", "유카리", "유키미", "유키 마코토", "이치고", "이치고·여름",
+        "엘리자베스", "원더", "유스케", "YUI", "YUI·스텔라", "유카리", "유키미", "유키 마코토", "이치고", "이치고·여름",
         "준페이", "코로마루", "코토네",
         "카스미", "카타야마", "키라", "키요시", "토모코", "토모코·여름", "토시야",
         "하루", "하루나", "치즈코", "J&C"
@@ -32,7 +32,34 @@ window.characterList = window.characterList || {
 
 window.characterData = window.characterData || {};
 Object.assign(window.characterData, {
+    "엘리자베스": {
+        "detailImage": "엘리자베스 - 상세.webp",
+        "limit": true,
+        "persona3": true,
+        "persona3Label": "codename",
+        "usesHighlight": true,
+        "tag": "공격력, 크리티컬 효과, 회복, 실드",
+        "tag_en": "Attack, Critical Damage, Healing, Shield",
+        "tag_jp": "攻撃力、クリティカルダメージ、回復、シールド",
+        "tag_cn": "攻击力、暴击效果、治疗、护盾",
+        "color": "#234da0",
+        "element": "만능",
+        "rarity": 5,
+        "position": "자율",
+        "release_order": 58,
+        "hidePersonaName": true,
+        "persona": "페르소나",
+        "persona_en": "Persona",
+        "persona_jp": "ペルソナ",
+        "persona_cn": "人格面具",
+        "name": "엘리자베스",
+        "name_en": "Elizabeth",
+        "name_jp": "エリザベス",
+        "name_cn": "伊莉莎白",
+        "codename": "ELIZABETH"
+    },
     "아란·서리꽃": {
+        "name_aliases": ["Anri.Lumina"],
         "limit": true,
         "tag": "축복, 주원, 이중 속성, 실드, 흡수",
         "tag_en": "",
@@ -124,6 +151,7 @@ Object.assign(window.characterData, {
         "skill_item": 7
     },
     "코토네": {
+        "name_aliases": ["椎名琴音"],
         "limit": true,
         "tag": "",
         "tag_en": "",
@@ -446,6 +474,7 @@ Object.assign(window.characterData, {
         "skill_item": 3
     },
     "슌·프론티어": {
+        "name_aliases": ["Shun·Pioneer", "Pioneer Shun", "Shun Kano·Pioneer", "SOY·Pioneer", "加納 駿・フロンティア"],
         "limit": true,
         "tag": "HP 소모, 다운, 방어력 감소, 대미지 보너스, 공격력, 실드",
         "color": "#283f9a",
@@ -461,11 +490,13 @@ Object.assign(window.characterData, {
         "name_jp": "駿・生命欲の暴走",
         "name_tw": "加納駿·拓荒",
         "codename": "SOY·Gunslinger",
+        "codename_jp": "SOY",
         "skill_item": 6,
         "name_cn": "加纳骏·拓荒",
         "persona_cn": "芒德兰"
     },
     "쇼키·암야": {
+        "name_aliases": ["Shoki·Notte", "Notte Shoki", "Shoki Ikenami·Notte", "LUCE·Notte", "池波 星輝·永夜"],
         "limit": true,
         "role_en": "Low HP Maintenance AOE Dealer",
         "role_jp": "低HP維持範囲ディーラー",
@@ -485,11 +516,13 @@ Object.assign(window.characterData, {
         "name_jp": "星輝・生命欲の暴走",
         "name_cn": "池波星辉·永夜",
         "codename": "LUCE·Tenebre",
+        "codename_jp": "LUCE",
         "skill_item": 6,
         "persona_cn": "金诺"
     },
 
     "후카": {
+        "name_aliases": ["Fuka Yamagishi"],
         "limit": true,
         "persona3": true,
         "role_en": "Ally Swap Elucidator",
@@ -539,6 +572,7 @@ Object.assign(window.characterData, {
         "persona_cn": "彭忒西勒亚"
     },
     "YUI·스텔라": {
+        "name_aliases": ["Yui·Prism", "Prism Yui", "BUI·Prism", "YUI·ステラ", "YUI·MUSUBI"],
         "limit": true,
         "tag": "총공격, 추가 효과",
         "tag_en": "All-Out Attack, Follow-Up",
@@ -553,9 +587,10 @@ Object.assign(window.characterData, {
         "persona_jp": "アプセウデス",
         "name": "YUI·스텔라",
         "name_en": "Cosmic Yui",
-        "name_jp": "YUI·MUSUBI",
+        "name_jp": "ＹＵＩ・ＭＵＳＵＢＩ",
         "name_cn": "YUI·幻彩",
         "codename": "BUI·Cosmic",
+        "codename_jp": "BUI",
         "skill_item": 5,
         "persona_cn": "艾普苏黛丝"
     },
@@ -581,6 +616,7 @@ Object.assign(window.characterData, {
         "persona_cn": "基斯基尔莉拉"
     },
     "미유·여름": {
+        "name_aliases": ["Miyu·Summer", "Summer Miyu", "Miyu Sahara·Summer", "PUPPET·Summer", "佐原 海夕 夏"],
         "limit": true,
         "role_en": "AOE Freeze Resonance Dealer",
         "role_jp": "範囲凍結意識奏功ディーラー",
@@ -599,11 +635,13 @@ Object.assign(window.characterData, {
         "name_cn": "佐原海夕·夏日",
         "name_tw": "佐原海夕·夏日",
         "codename": "PUPPET·Wavecatcher",
+        "codename_jp": "PUPPET",
         "skill_item": 5,
         "skill_item_gl": 2,
         "persona_cn": "涅墨耳忒斯"
     },
     "미나미·여름": {
+        "name_aliases": ["Minami·Summer", "Summer Minami", "Minami Miyashita·Summer", "MARIAN·Summer", "宮下 美波·夏日", "宮下 美波 夏"],
         "limit": true,
         "role_en": "Buffer with Item",
         "role_jp": "アイテムバッファー",
@@ -621,11 +659,13 @@ Object.assign(window.characterData, {
         "name_jp": "美波・ビーチフラワー",
         "name_cn": "宫下美波·夏日",
         "codename": "MARIAN·Beachflower",
+        "codename_jp": "MARIAN",
         "skill_item": 5,
         "skill_item_gl": 1,
         "persona_cn": "塔利亚"
     },
     "이치고": {
+        "name_aliases": ["鹿野 莓"],
         "limit": true,
         "role_en": "Highlight DOT Dealer",
         "role_jp": "ハイライトDOTディーラー",
@@ -640,7 +680,7 @@ Object.assign(window.characterData, {
         "persona_jp": "テルクシエペイア",
         "name": "시카노 이치고",
         "name_en": "Ichigo Shikano",
-        "name_jp": "鹿野 莓",
+        "name_jp": "鹿野 苺",
         "name_cn": "鹿野莓",
         "codename": "BERRY",
         "skill_item": 5,
@@ -821,6 +861,7 @@ Object.assign(window.characterData, {
         "persona_cn": "敏特"
     },
     "야오링·사자무": {
+        "name_aliases": ["Yaoling·Lion Dance", "RIN·Lion Dance", "李瑤鈴·獅子舞"],
         "limit": true,
         "has_innate": true,
         "tag": "변신, 화염 속성 TECHNICAL, 화상, 지속 대미지",
@@ -838,6 +879,7 @@ Object.assign(window.characterData, {
         "name_cn": "李瑶铃·太平乐",
         "name_tw": "李瑤鈴·太平樂",
         "codename": "RIN·Firecracker",
+        "codename_jp": "RIN",
         "skill_item": 4,
         "persona_cn": "孟婆·禧逢春"
     },
@@ -858,7 +900,9 @@ Object.assign(window.characterData, {
         "name_jp": "理子・生命欲の暴走",
         "name_cn": "多祢村理子·未央",
         "name_tw": "多禰村理子·未央",
+        "name_aliases": ["Riko·Tempest", "Riko Tanemura·Tempest"],
         "codename": "WIND·Tempest",
+        "codename_jp": "WIND",
         "skill_item": 4,
         "persona_cn": "千代女"
     },
@@ -922,6 +966,7 @@ Object.assign(window.characterData, {
         "name_jp": "琴音・アイスストーム",
         "name_cn": "琴音 蒙塔涅·漫舞",
         "codename": "MONT·Frostgale",
+        "codename_jp": "MONT",
         "skill_item": 3,
         "persona_cn": "忒耳普西科瑞"
     },
@@ -949,6 +994,7 @@ Object.assign(window.characterData, {
     },
     "마사키": {
         "limit": false,
+        "has_innate": true,
         "tag": "실드, 방어력, 크리티컬 확률, 대미지보너스, 공격받을 확률 증가, 효과 저항, 동결, 관통",
         "color": "#3cf2ff",
         "element": "빙결",
@@ -1025,9 +1071,10 @@ Object.assign(window.characterData, {
         "persona_jp": "プロシムナ",
         "name": "노게 토모코·여름",
         "name_en": "Seaside Tomoko",
-        "name_jp": "朋子·ピーチサマー",
+        "name_jp": "朋子・ピーチサマー",
         "name_cn": "野毛朋子·夏日",
         "codename": "MOKO·Seaside",
+        "codename_jp": "MOKO",
         "skill_item": 2,
         "persona_cn": "普罗西姆纳"
     },
@@ -1045,9 +1092,10 @@ Object.assign(window.characterData, {
         "persona_jp": "アルビルダ",
         "name": "아라이 모토하·여름",
         "name_en": "Tropical Motoha",
-        "name_jp": "素羽·トロピカル",
+        "name_jp": "素羽・トロピカル",
         "name_cn": "新井素羽·夏日",
         "codename": "CLOSER·Tropical",
+        "codename_jp": "CLOSER",
         "skill_item": 1,
         "persona_cn": "阿尔维达"
     },
@@ -1379,6 +1427,7 @@ Object.assign(window.characterData, {
         "persona_cn": "阿尔维达"
     },
     "몽타뉴": {
+        "name_aliases": ["Montagne Kotone"],
         "limit": false,
         "tag": "동결, 추가 효과",
         "color": "#483d8b",
@@ -1390,7 +1439,7 @@ Object.assign(window.characterData, {
         "persona_en": "Terpsichore",
         "persona_jp": "テルプシコレー",
         "name": "코토네 몽타뉴",
-        "name_en": "Montagne Kotone",
+        "name_en": "Kotone Montagne",
         "name_jp": "琴音・モンターニュ",
         "codename": "MONT",
         "name_cn": "琴音·蒙塔涅",

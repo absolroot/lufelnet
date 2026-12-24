@@ -1552,7 +1552,7 @@ const personaSkillList = {
         "target": "전체",
         "icon": "만능광역"
     },
-    "만상 소멸": {
+    "만상의 소멸": {
         "name_jp": "万象の消滅",
         "name_en": "Universal Annihilation",
         "name_es": "Universal Annihilation",

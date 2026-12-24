@@ -150,6 +150,12 @@ end
 
 module BuildStaticFiles
   COPY_UMASK = File.umask
+  @verify_bytes = false
+
+  class << self
+    attr_accessor :verify_bytes
+    alias verify_bytes? verify_bytes
+  end
 
   def destination(dest)
     return super unless instance_of?(Jekyll::StaticFile)
@@ -165,11 +171,12 @@ module BuildStaticFiles
     rescue Errno::ENOENT
       return super
     end
-    # Size and mtime are only a prefilter. A modified output with identical
-    # metadata must still be repaired. Links must become independent files.
+    # Skip unchanged static files by metadata by default; pass
+    # --verify-static-bytes to force full byte-by-byte comparison.
     source = File.stat(path)
     if info.file? && info.nlink == 1 && info.mtime == Time.at(source.mtime.to_i) &&
-        info.mode == (source.mode & ~COPY_UMASK) && info.size == source.size && same_build_bytes?(target)
+        info.mode == (source.mode & ~COPY_UMASK) && info.size == source.size &&
+        (!BuildStaticFiles.verify_bytes? || same_build_bytes?(target))
       return false
     end
     # Jekyll keys its process-wide mtime cache by source alone. A rendered
@@ -298,6 +305,7 @@ if Jekyll::VERSION == "3.10.0" && (ARGV & %w[--watch -w]).empty?
 end
 
 if $PROGRAM_NAME == __FILE__
+  BuildStaticFiles.verify_bytes = true if ARGV.delete("--verify-static-bytes")
   preview_overlay = ARGV.delete("--preview-overlay")
   if (index = ARGV.index("--release-pack"))
     ARGV.delete_at(index)

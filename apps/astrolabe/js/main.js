@@ -275,16 +275,43 @@
     init();
   }
 
-  // Shooting Star Logic (CSS based)
-  setInterval(() => {
-    // Constraint: Only on PC > 1600px
-    if (window.innerWidth < 1600) return;
+  // Shooting Star Logic (CSS based) - active only on wide visible viewport without reduced motion
+  (function initShootingStars() {
+    const wideViewport = window.matchMedia('(min-width: 1600px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let starTimer = null;
 
-    // Chance: 30% check every 2 seconds -> ~1 star every 6-7 seconds
-    if (Math.random() > 0.3) return;
+    function stop() {
+      if (starTimer !== null) {
+        clearTimeout(starTimer);
+        starTimer = null;
+      }
+    }
 
-    spawnCSSStar();
-  }, 2000);
+    function schedule() {
+      if (starTimer !== null) return;
+      if (document.visibilityState !== 'visible' || !wideViewport.matches || reducedMotion.matches) return;
+      starTimer = setTimeout(() => {
+        starTimer = null;
+        if (document.visibilityState !== 'visible' || !wideViewport.matches || reducedMotion.matches) return;
+        if (Math.random() <= 0.3) spawnCSSStar();
+        schedule();
+      }, 2000);
+    }
+
+    const sync = () => {
+      if (document.visibilityState === 'visible' && wideViewport.matches && !reducedMotion.matches) {
+        schedule();
+      } else {
+        stop();
+      }
+    };
+
+    document.addEventListener('visibilitychange', sync);
+    wideViewport.addEventListener('change', sync);
+    reducedMotion.addEventListener('change', sync);
+    sync();
+  })();
 
   function spawnCSSStar() {
     const container = document.getElementById('shooting-star-container');

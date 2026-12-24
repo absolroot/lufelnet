@@ -1,5 +1,33 @@
 [
   {
+    "id": "technical-master-rework",
+    "titles": {
+      "kr": "TECHNICAL 개편 가이드 - 8종 TECHNICAL 효과와 스킬 마스터",
+      "en": "TECHNICAL Rework Guide - 8 TECHNICAL Effects & Technical Precision",
+      "jp": "TECHNICAL改編ガイド - 全8種のTECHNICAL効果とテクニカル精度",
+      "cn": "TECHNICAL改版指南 - 4属性8种TECHNICAL效果与技巧精通",
+      "es": "Guía de reforma de ataques técnicos - 8 efectos y Precisión Técnica"
+    },
+    "excerpts": {
+      "kr": "KR/CN 서버 5.6.1 개편으로 확장된 4속성 8종 TECHNICAL 효과와 스킬 마스터 통합 계산식, 캐릭터별 실제 적용 현황(안·키요시·미오·사자무)을 한눈에 정리했습니다.",
+      "en": "Complete overview of the KR/CN 5.6.1 TECHNICAL rework: 8 elemental TECHNICAL effects, the unified Technical Precision formula, and character compatibility (Rin·Firecracker, MATOI, Ann, Kiyoshi).",
+      "jp": "KR/CNサーバー5.6.1改編で拡張された4属性8種のTECHNICAL効果、統一されたテクニカル精度の計算式、キャラ別の適用状況（瑤鈴・新春、澪、杏、清）をまとめました。",
+      "cn": "全面整理KR/CN 5.6.1改版后的4属性8种TECHNICAL效果、统一后的技巧精通计算公式，以及各角色实际生效情况（李瑶铃·太平乐、夏川澪、高卷杏、黑谷清）。",
+      "es": "Resumen completo de la reforma 5.6.1 (KR/CN): los 8 efectos de ataque técnico, la fórmula unificada de Precisión Técnica y el estado de compatibilidad por personaje."
+    },
+    "searchContent": {
+      "kr": "TECHNICAL 스킬 마스터 TECHNICAL 효과 속성 TECHNICAL 원소 이상 폭발 연소 서늘한 번개 얼음의 불길 화염 돌풍 얼음 봉인 천둥의 울림 폭풍 번개 폭풍의 포효 화염 빙결 전격 질풍 화상 동결 감전 풍습 받는 대미지 증가 크리티컬 효과 나츠카와 미오 리 야오링 사자무 타카마키 안 쿠로타니 키요시",
+      "en": "TECHNICAL Technical Precision Fireburn Short Circuit Iceburn Windburn Deepfreeze Thunderclap Stormbolt Gale Roar Fire Ice Electric Wind Burn Freeze Shock Windswept MATOI Rin Firecracker Ann Kiyoshi",
+      "jp": "TECHNICAL テクニカル精度 炎焼 漏電 氷焼 風焼 寒獄 雷鳴 嵐雷 嵐哮 火炎 氷結 電撃 疾風 炎上 凍結 感電 風襲 夏川澪 瑤鈴 新春 高巻杏 黒谷清",
+      "cn": "TECHNICAL 技巧精通 爆燃 凛霆 冰灼 飓焰 冰封 霆鸣 岚霆 岚啸 火焰 冰冻 电击 疾风 燃烧 冻结 触电 风袭 夏川澪 李瑶铃 太平乐 高卷杏 黑谷清",
+      "es": "TECHNICAL ataques técnicos Precisión Técnica Incendio Cortocircuito Quemadura de Hielo Quemadura de Viento Congelación Profunda Estruendo Rayo Tormentoso Rugido de Vendaval Fuego Hielo Electricidad Viento MATOI Rin Firecracker Ann Kiyoshi"
+    },
+    "category": "system",
+    "date": "2026-12-24",
+    "author": "AbsolRoot",
+    "thumbnail": "/apps/guides/data/assets/technical-master/pasted-1770743441361.png"
+  },
+  {
     "id": "sea-fishing-conditions-2026",
     "titles": {
       "kr": "2026 해상 낚시 물고기 출현 조건 정리",

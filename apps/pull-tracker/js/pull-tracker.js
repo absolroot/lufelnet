@@ -1819,7 +1819,7 @@
     const NAME_FIXUPS = {
         'Yui': 'YUI',
         "ＹＵＩ": 'YUI',
-        'Kotone Montagne': 'Montagne Kotone'
+        'Montagne Kotone': 'Kotone Montagne'
     };
 
     function applyNameFixups(raw) {

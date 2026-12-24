@@ -37,7 +37,6 @@
 body {
     background-color: var(--bg-dark);
     color: var(--text-primary);
-    font-family: 'Noto Sans KR', sans-serif;
 }
 
 /* ==========================================================================

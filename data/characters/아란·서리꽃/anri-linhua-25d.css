@@ -1,0 +1,56 @@
+/* Lufel.net 2.5D Character Widget — Anri-Linhua (히라노 아란·서리꽃)
+ * Zero CSS filter:drop-shadow on animated layers (0 per-frame GPU blur cost).
+ */
+.lufel25d-anri-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.lufel25d-anri-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.lufel25d-anri-fallback {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Lufelnet character detail portrait container sizing (preserve .carousel::before radial background) */
+.carousel:has(.is-anri-linhua-25d) {
+  clip-path: inset(-120px -120px -80px -120px);
+}
+
+.thief-anim-wrapper.is-anri-linhua-25d {
+  position: relative;
+  width: 112%;
+  max-width: none;
+  height: 640px;
+  margin: -24px 0 -16px;
+  flex-shrink: 0;
+  opacity: 0;
+}
+
+.thief-anim-wrapper.is-anri-linhua-25d[data-loaded="true"] {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .thief-anim-wrapper.is-anri-linhua-25d {
+    width: 100%;
+    height: 480px;
+    margin: -16px 0 0;
+  }
+}

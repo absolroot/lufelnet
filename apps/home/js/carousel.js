@@ -258,7 +258,6 @@
     const video = document.createElement('video');
     video.className = 'slide-bg-video';
     video.src = slide.customBgImage;
-    video.autoplay = true;
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
@@ -1320,13 +1319,15 @@
     }
   }
 
+  let carouselInView = true;
+
   function syncSlideVideoPlayback(root) {
     if (!root) return;
     const slides = root.querySelectorAll('.carousel-slide');
     slides.forEach((slideEl, slideIndex) => {
       const video = slideEl.querySelector('.slide-bg-video');
       if (!(video instanceof HTMLVideoElement)) return;
-      if (slideIndex === state.currentIndex) {
+      if (slideIndex === state.currentIndex && carouselInView && !document.hidden) {
         const playPromise = video.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(() => { });
@@ -1601,6 +1602,13 @@
   function init() {
     const root = document.getElementById(ROOT_ID);
     if (!root) return;
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(([entry]) => {
+        carouselInView = entry.isIntersecting;
+        syncSlideVideoPlayback(root);
+      }, { rootMargin: '120px' }).observe(root);
+    }
+    document.addEventListener('visibilitychange', () => syncSlideVideoPlayback(root));
     const load = () => loadSlides();
     if (window.HomeSectionState) return window.HomeSectionState.run('carousel', load);
     return load();

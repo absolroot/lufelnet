@@ -344,13 +344,24 @@
         return;
     }
 
-    const retryTimer = window.setInterval(() => {
-        if (patchGuides()) {
-            window.clearInterval(retryTimer);
-        }
-    }, 100);
+    if (!Object.prototype.hasOwnProperty.call(window, 'Guides')) {
+        let stagedGuides;
+        try {
+            Object.defineProperty(window, 'Guides', {
+                configurable: true,
+                get() { return stagedGuides; },
+                set(next) {
+                    stagedGuides = next;
+                    delete window.Guides;
+                    window.Guides = next;
+                    patchGuides();
+                }
+            });
+        } catch (_) { }
+    }
 
-    window.setTimeout(() => {
-        window.clearInterval(retryTimer);
-    }, 5000);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', patchGuides, { once: true });
+    }
+    window.addEventListener('load', patchGuides, { once: true });
 })();

@@ -53,11 +53,7 @@
     }
 })();
 </script>
-{% if site.data.character_slugs %}
-<script>
-window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
-</script>
-{% endif %}
+
 {% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
@@ -79,8 +75,7 @@ window.tacticSpanishNames = {
 
 <!-- Force Rebuild -->
 <!-- Tactic Maker CSS -->
-<link rel="stylesheet" href="{{ site.baseurl }}/apps/tactic-maker/tactic-maker.css?h={{ site.data.asset_versions.files['/apps/tactic-maker/tactic-maker.css'] }}">
-<link rel="stylesheet" href="{{ site.baseurl }}/apps/tactic-maker/tactic-board.css?h={{ site.data.asset_versions.files['/apps/tactic-maker/tactic-board.css'] }}">
+<link rel="stylesheet" href="{{ site.baseurl }}/apps/tactic-maker/bundle-tactic-maker.min.css?h={{ site.data.asset_versions.files['/apps/tactic-maker/bundle-tactic-maker.min.css'] }}">
 
 <link rel="stylesheet" href="{{ site.baseurl }}/apps/persona/persona-img.css?h={{ site.data.asset_versions.files['/apps/persona/persona-img.css'] }}">
 
@@ -391,14 +386,14 @@ window.tacticSpanishNames = {
 <script type="importmap">
     {
         "imports": {
-            {% assign maker_modules = 'ui-critical-card,capture,data-loader,need-stat-state,ui-tactic,ui-party,ui-wonder,import-export,miku-music,ui-persona-modal' | split: ',' %}
-            {% for module in maker_modules %}{% assign module_path = '/apps/tactic-maker/js/' | append: module | append: '.js' %}
-            "{{ site.baseurl }}{{ module_path }}": "{{ site.baseurl }}{{ module_path }}?h={{ site.data.asset_versions.files[module_path] }}"{% unless forloop.last %},{% endunless %}{% endfor %}
+            {% assign maker_modules = 'auto-action-prompt,capture,data-loader,event-emitter,import-export,miku-music,need-stat-data,need-stat-events,need-stat-state,store,ui-critical-card,ui-party,ui-persona-modal,ui-settings,ui-tactic,ui-wonder' | split: ',' %}
+            {% for module in maker_modules %}{% assign module_path = '/apps/tactic-maker/js/' | append: module | append: '.js' %}{% assign module_min_path = '/apps/tactic-maker/js/' | append: module | append: '.min.js' %}
+            "{{ site.baseurl }}{{ module_path }}": "{{ site.baseurl }}{{ module_min_path }}?h={{ site.data.asset_versions.files[module_min_path] }}"{% unless forloop.last %},{% endunless %}{% endfor %}
         }
     }
 </script>
 <script type="module" src="{{ site.baseurl }}/i18n/service/i18n-service.js?h={{ site.data.asset_versions.files['/i18n/service/i18n-service.js'] }}"></script>
-<script type="module" src="{{ site.baseurl }}/apps/tactic-maker/js/main.js?h={{ site.data.asset_versions.files['/apps/tactic-maker/js/main.js'] }}"></script>
+<script type="module" src="{{ site.baseurl }}/apps/tactic-maker/js/main.min.js?h={{ site.data.asset_versions.files['/apps/tactic-maker/js/main.min.js'] }}"></script>
 <script>
     // Initialize Navigation after DOM is ready (footer must exist)
     function initNavigation() {

@@ -1211,20 +1211,35 @@ function enhanceRevSelectSimple(select) {
       });
     }
   });
-  // react to value/disabled changes
+  // react to value/disabled changes without polling
   const mo = new MutationObserver(() => updateDisp());
   mo.observe(select, { attributes: true, attributeFilter: ['disabled'], childList: true, subtree: false });
   select.addEventListener('change', updateDisp);
-  // 폴링으로 programmatic value 변경 감지
-  let __lastVal = select.value;
-  let __lastDisabled = !!select.disabled;
-  setInterval(() => {
-    if (select.value !== __lastVal || !!select.disabled !== __lastDisabled) {
-      __lastVal = select.value;
-      __lastDisabled = !!select.disabled;
-      updateDisp();
-    }
-  }, 300);
+  const proto = Object.getPrototypeOf(select);
+  const valDesc = Object.getOwnPropertyDescriptor(proto, 'value');
+  if (valDesc && valDesc.get && valDesc.set) {
+    Object.defineProperty(select, 'value', {
+      configurable: true,
+      get() { return valDesc.get.call(this); },
+      set(next) {
+        const prev = valDesc.get.call(this);
+        valDesc.set.call(this, next);
+        if (prev !== valDesc.get.call(this)) updateDisp();
+      }
+    });
+  }
+  const disDesc = Object.getOwnPropertyDescriptor(proto, 'disabled');
+  if (disDesc && disDesc.get && disDesc.set) {
+    Object.defineProperty(select, 'disabled', {
+      configurable: true,
+      get() { return disDesc.get.call(this); },
+      set(next) {
+        const prev = !!disDesc.get.call(this);
+        disDesc.set.call(this, next);
+        if (prev !== !!disDesc.get.call(this)) updateDisp();
+      }
+    });
+  }
   updateDisp();
 }
 

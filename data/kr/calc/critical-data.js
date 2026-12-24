@@ -186,12 +186,16 @@ const criticalBuffData = {
       "options": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ],
       "values": {
         "LV6": 15.7,
         "LV7": 16.5,
-        "LV8": 17.2
+        "LV8": 17.2,
+        "LV9": 17.9,
+        "LV10": 18.4
       },
       "defaultOption": "LV8",
       "value": 17.2,
@@ -208,7 +212,9 @@ const criticalBuffData = {
       "options_cn": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ]
     },
     {
@@ -226,12 +232,16 @@ const criticalBuffData = {
       "options": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ],
       "values": {
         "LV6": 10.9,
         "LV7": 11.4,
-        "LV8": 12
+        "LV8": 12,
+        "LV9": 12.4,
+        "LV10": 12.7
       },
       "defaultOption": "LV8",
       "value": 12,
@@ -248,7 +258,9 @@ const criticalBuffData = {
       "options_cn": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ]
     },
     {
@@ -398,12 +410,16 @@ const criticalBuffData = {
       "options": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ],
       "values": {
         "LV6": 10,
         "LV7": 10.5,
-        "LV8": 11
+        "LV8": 11,
+        "LV9": 11.4,
+        "LV10": 11.7
       },
       "defaultOption": "LV8",
       "value": 11,
@@ -420,7 +436,9 @@ const criticalBuffData = {
       "options_cn": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ]
     },
     {
@@ -438,12 +456,16 @@ const criticalBuffData = {
       "options": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ],
       "values": {
         "LV6": 12,
         "LV7": 12.6,
-        "LV8": 13.2
+        "LV8": 13.2,
+        "LV9": 13.6,
+        "LV10": 14
       },
       "defaultOption": "LV8",
       "value": 13.2,
@@ -460,8 +482,67 @@ const criticalBuffData = {
       "options_cn": [
         "LV6",
         "LV7",
-        "LV8"
+        "LV8",
+        "LV9",
+        "LV10"
       ]
+    }
+  ],
+  "엘리자베스": [
+    {
+      "id": "elizabeth-highlight-crit-rate",
+      "type": "HIGHLIGHT",
+      "type_en": "HIGHLIGHT",
+      "type_jp": "ハイライト",
+      "type_cn": "HIGHLIGHT",
+      "target": "광역",
+      "target_en": "Multi",
+      "target_jp": "複数対象",
+      "target_cn": "群体",
+      "skillIcon": "/assets/img/skill-element/버프광역.png",
+      "skillName": "HIGHLIGHT",
+      "skillName_en": "HIGHLIGHT",
+      "skillName_jp": "ハイライト",
+      "skillName_cn": "HIGHLIGHT",
+      "options": [
+        "LV10",
+        "LV10+심상5",
+        "LV13",
+        "LV13+심상5"
+      ],
+      "options_en": [
+        "LV10",
+        "LV10+Mindscape5",
+        "LV13",
+        "LV13+Mindscape5"
+      ],
+      "options_jp": [
+        "LV10",
+        "LV10+イメジャリー5",
+        "LV13",
+        "LV13+イメジャリー5"
+      ],
+      "options_cn": [
+        "LV10",
+        "LV10+心象5",
+        "LV13",
+        "LV13+心象5"
+      ],
+      "values": {
+        "LV10": 4.9,
+        "LV10+심상5": 5.4,
+        "LV13": 5.2,
+        "LV13+심상5": 5.7
+      },
+      "defaultOption": "LV13+심상5",
+      "value": 5.7,
+      "skillEffectAmpAffected": true,
+      "duration": "3턴",
+      "duration_cn": "3回合",
+      "note": "",
+      "note_en": "",
+      "note_jp": "",
+      "note_cn": ""
     }
   ],
   "코토네": [
@@ -1271,6 +1352,60 @@ const criticalSelfData = {
         "LV1",
         "LV2"
       ]
+    }
+  ],
+  "엘리자베스": [
+    {
+      "id": "elizabeth-weapon5-crit-rate",
+      "type": "전용무기",
+      "type_cn": "专属武器",
+      "target": "자신",
+      "target_en": "Self",
+      "target_jp": "自分",
+      "target_cn": "自身",
+      "skillIcon": "/assets/img/character-weapon/엘리자베스-5-01.png",
+      "skillName": "군청의 인도",
+      "skillName_en": "Exclusive Weapon",
+      "skillName_jp": "専用武器",
+      "skillName_cn": "群青的指引",
+      "options": ["개조0&1", "개조2&3", "개조4&5", "개조6"],
+      "options_en": ["Modification 0&1", "Modification 2&3", "Modification 4&5", "Modification 6"],
+      "options_jp": ["改造0&1", "改造2&3", "改造4&5", "改造6"],
+      "options_cn": ["改造0&1", "改造2&3", "改造4&5", "改造6"],
+      "values": {"개조0&1": 18.1, "개조2&3": 23.5, "개조4&5": 28.9, "개조6": 34.3},
+      "defaultOption": "개조6",
+      "value": 34.3,
+      "skillEffectAmpAffected": false,
+      "duration": "-",
+      "duration_cn": "-",
+      "note": "",
+      "note_en": "",
+      "note_jp": "",
+      "note_cn": ""
+    },
+    {
+      "id": "elizabeth-mind-crit-rate",
+      "type": "심상",
+      "type_cn": "心象",
+      "target": "자신",
+      "target_en": "Self",
+      "target_jp": "自分",
+      "target_cn": "自身",
+      "skillIcon": "/assets/img/character-detail/item-mind_stat2.png",
+      "skillName": "진급강화",
+      "skillName_en": "Mindscape",
+      "skillName_jp": "イメジャリー",
+      "skillName_cn": "进阶强化",
+      "options": [],
+      "options_cn": [],
+      "value": 12,
+      "skillEffectAmpAffected": false,
+      "duration": "-",
+      "duration_cn": "-",
+      "note": "",
+      "note_en": "",
+      "note_jp": "",
+      "note_cn": ""
     }
   ],
   "아란·서리꽃": [

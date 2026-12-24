@@ -1,0 +1,71 @@
+/* Lufel.net 2.5D Character Widget — Berry (시카노 이치고)
+ * Zero CSS filter:drop-shadow on animated layers (0 per-frame GPU blur cost).
+ * Sized to match cha_detail_img.css (.thief-image height: 600px, --char-scale: 1.2 => 720px)
+ * with 1.035 orthographic camera padding compensation:
+ * Desktop: 720 * 1.035 = 745px, vertical margin = -(745 - 600) / 2 = -72.5px.
+ * Mobile (<=768px): 420 * 1.2 * 1.035 = 522px, vertical margin = -(522 - 420) / 2 = -51px.
+ */
+.lufel25d-berry-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  contain: layout style;
+}
+
+.lufel25d-berry-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: auto;
+}
+
+.lufel25d-berry-fallback {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Lufelnet character detail portrait container sizing (matches --char-scale: 1.2) */
+.carousel:has(.is-berry-25d) {
+  clip-path: inset(-160px -160px -140px -160px);
+}
+
+.thief-anim-wrapper.is-berry-25d {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: 745px;
+  margin: -72px 0 -73px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.thief-anim-wrapper.is-berry-25d[data-loaded="true"] {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .thief-anim-wrapper.is-berry-25d {
+    width: 100%;
+    height: 522px;
+    margin: -51px 0 -51px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lufel25d-berry-root[data-reduced-motion="true"] .lufel25d-berry-canvas {
+    opacity: 1;
+  }
+}

@@ -41,6 +41,7 @@
         ["아케치", "아케치 고로", "Goro Akechi", "CROW"],
         ["야오링", "리 야오링", "Yaoling Li", "RIN"],
         ["야오링·사자무", "리 야오링·사자무", "Firecracker Yaoling", "RIN-Firecracker"],
+        ["엘리자베스", "엘리자베스", "Elizabeth", "ELIZABETH"],
         ["유스케", "키타가와 유스케", "Yusuke Kitagawa", "FOX"],
         ["YUI", "YUI", "Yui", "BUI"],
         ["YUI·스텔라", "YUI·스텔라", "Yui Cósmica", "BUI-Prism"],

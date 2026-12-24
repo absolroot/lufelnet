@@ -44,7 +44,7 @@ window.enCharacterWeaponData["YUI·스텔라"] = {
 };
 
 window.jpCharacterWeaponData["YUI·스텔라"] = {
-  "name": "YUI·MUSUBI",
+  "name": "ＹＵＩ・ＭＵＳＵＢＩ",
   "weapon4-1": {
     "name": "デルタリング",
     "health": 1823.43,

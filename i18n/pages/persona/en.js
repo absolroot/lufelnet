@@ -10,7 +10,10 @@ window.I18N_PAGE_PERSONA_EN = {
     filterGrade: "Grade",
     countUnit: "",
     skillLevelLabel: "Skill LV",
-    tooltipSkillLevel: "LV7 with J&C, LV8 with J&C Awareness 6",
+    tooltipSkillLevel: "Base LV6: +1 with J&C (+1 at Awareness 6), +1 with Elizabeth (+1 at Awareness 6), up to LV10",
+    skillLevelOption: "Lv. {level}",
+    skillLevelAll: "All levels",
+    skillLevelRangeFallback: "For skills with only Lv. 6–8 data, the original range is shown.",
 
     // SEO
     seoPersonaPrefix: "Persona ",

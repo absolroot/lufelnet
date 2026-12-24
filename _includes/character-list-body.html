@@ -6,7 +6,6 @@
 {% if translation_lang != 'es' and site.data.asset_versions.files[translation_path] %}
 <script defer src="{{ site.baseurl }}{{ translation_path }}?h={{ site.data.asset_versions.files[translation_path] }}"></script>
 {% endif %}
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/spoiler-checkbox.css?h={{ site.data.asset_versions.files['/assets/css/default/spoiler-checkbox.css'] }}">
 {% if page.alternate_urls and page.spanish_alternate != true %}
 {% for alt in page.alternate_urls %}
 <link rel="alternate" hreflang="{{ alt[0] }}" href="{{ site.url }}{{ alt[1] }}" />
@@ -14,7 +13,6 @@
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] }}" />
 {% endif %}
 
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 {% include character-initial-resource-hashes.html %}
 <script defer src="{{ site.baseurl }}/assets/js/character/character-card-hover.js?h={{ site.data.asset_versions.files['/assets/js/character/character-card-hover.js'] }}"></script>
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>

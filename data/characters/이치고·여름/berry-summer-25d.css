@@ -1,0 +1,60 @@
+/* Lufel.net 2.5D Character Widget — Berry Summer (이치고·여름)
+ * Zero CSS filter:drop-shadow on animated layers (0 per-frame GPU blur cost).
+ * Sized to match cha_detail_img.css (--char-scale: 1.2) + padded canvas compensation.
+ */
+.lufel25d-berry-summer-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.lufel25d-berry-summer-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.lufel25d-berry-summer-fallback {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Lufelnet character detail portrait container sizing (matches --char-scale: 1.2 + padding compensation) */
+.carousel:has(.is-berry-summer-25d) {
+  clip-path: inset(-200px -180px -140px -220px);
+}
+
+.thief-anim-wrapper.is-berry-summer-25d {
+  position: relative;
+  right: 4%;
+  width: 134%;
+  max-width: none;
+  height: 820px;
+  margin: -95px 0 -95px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.thief-anim-wrapper.is-berry-summer-25d[data-loaded="true"] {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .thief-anim-wrapper.is-berry-summer-25d {
+    right: 3%;
+    width: 118%;
+    height: 600px;
+    margin: -60px 0 -50px;
+  }
+}

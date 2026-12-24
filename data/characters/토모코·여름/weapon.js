@@ -43,7 +43,7 @@ window.enCharacterWeaponData["토모코·여름"] = {
 };
 
 window.jpCharacterWeaponData["토모코·여름"] = {
-  "name": "朋子·ピーチサマー",
+  "name": "朋子・ピーチサマー",
   "weapon4-1": {
     "name": "オーシャンロッド",
     "health": 1870.83,

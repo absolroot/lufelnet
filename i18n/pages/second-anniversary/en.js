@@ -42,7 +42,7 @@ window.I18N_PAGE_SECOND_ANNIVERSARY_EN = {
             event: {
                 eyebrow: '2 event selectors',
                 titleWon: 'The default event line is Manaka + Ayaka.',
-                titleMiss: 'If the reroll misses, the second event selector is safer as Riko·Tempest.',
+                titleMiss: 'If the reroll misses, the second event selector is safer as Tempest Riko.',
                 body: 'Manaka is almost fixed for the first copy, and only the second copy really changes with account state.'
             },
             standard: {
@@ -67,7 +67,7 @@ window.I18N_PAGE_SECOND_ANNIVERSARY_EN = {
             },
             event2: {
                 eyebrow: 'Selector 2',
-                body: 'If Shieldmaiden Motoha lands, Ayaka is best. If not, a safer support like Riko·Tempest is the cleaner route.'
+                body: 'If Shieldmaiden Motoha lands, Ayaka is best. If not, a safer support like Tempest Riko is the cleaner route.'
             },
             standard: {
                 eyebrow: 'Selector 3',
@@ -157,7 +157,7 @@ window.I18N_PAGE_SECOND_ANNIVERSARY_EN = {
                 review: 'She has been rated as one of the best buffers since release, which means the pick still holds value even when team plans change later.',
                 pickWhen: 'Pick her when you want a support that will fit many future teams.',
                 caution: 'She becomes even better once you understand SP recovery requirements and multi-hit team synergies.',
-                pair: 'Works well with high-hit or high-scaling damage dealers like Makoto Yuki and Yaoling·Lion Dance.'
+                pair: 'Works well with high-hit or high-scaling damage dealers like Makoto Yuki and Firecracker Yaoling.'
             },
             mayumi: {
                 eyebrow: 'Standard pool priority 1',
@@ -216,11 +216,11 @@ window.I18N_PAGE_SECOND_ANNIVERSARY_EN = {
             },
             support: {
                 name: 'Support Focus',
-                body: 'Use the second event selector on Riko·Tempest for broader account value.'
+                body: 'Use the second event selector on Tempest Riko for broader account value.'
             },
             aoe: {
                 name: 'AOE Focus',
-                body: 'Move the second event selector into Yaoling·Lion Dance to open an AOE line quickly.'
+                body: 'Move the second event selector into Firecracker Yaoling to open an AOE line quickly.'
             },
             fallback: {
                 name: 'Reroll Fallback',
@@ -243,7 +243,7 @@ window.I18N_PAGE_SECOND_ANNIVERSARY_EN = {
             toggleMiss: 'Missed the reroll',
             analysisTitle: 'Routing note',
             analysisWon: 'If Shieldmaiden Motoha is secured, the second event selector can safely move into Ayaka for the cleanest starter party.',
-            analysisMiss: 'If the reroll misses, the second event selector should usually shift into safer support value like Riko·Tempest or Yaoling·Lion Dance.'
+            analysisMiss: 'If the reroll misses, the second event selector should usually shift into safer support value like Tempest Riko or Firecracker Yaoling.'
         },
         event1: {
             eyebrow: 'Selector 1',
@@ -295,8 +295,8 @@ window.I18N_PAGE_SECOND_ANNIVERSARY_EN = {
             rerollMissBody: 'If the reroll misses, do not force the combo line. Shift the second event selector toward broader support value.',
             eventTitle: 'Event selector direction',
             eventAyakaBody: 'Manaka plus Ayaka is the cleanest anniversary opening once Shieldmaiden Motoha is already secured.',
-            eventRikoBody: 'Riko·Tempest is the safe line when you want support value that survives many future team changes.',
-            eventYaolingBody: 'Yaoling·Lion Dance is the route that most quickly patches missing AOE pressure.',
+            eventRikoBody: 'Tempest Riko is the safe line when you want support value that survives many future team changes.',
+            eventYaolingBody: 'Firecracker Yaoling is the route that most quickly patches missing AOE pressure.',
             eventMakotoBody: 'Makoto Yuki is still strong, but the anniversary reroll target already covers the same general role.',
             standardTitle: 'Standard selector direction',
             standardMayumiBody: 'Mayumi stays first because Pierce support keeps paying off as the roster grows.',
@@ -312,7 +312,7 @@ window.I18N_PAGE_SECOND_ANNIVERSARY_EN = {
             title: '5-star selector · Up to Makoto Yuki',
             count: '2 total',
             description: 'Calculated from the limited 5-star range available through the Makoto Yuki release point.',
-            body: 'Manaka stays first. The second line is Ayaka, Riko·Tempest, Yaoling·Lion Dance, or Makoto Yuki depending on route needs.'
+            body: 'Manaka stays first. The second line is Ayaka, Tempest Riko, Firecracker Yaoling, or Makoto Yuki depending on route needs.'
         },
         standard: {
             pill: 'Standard range',

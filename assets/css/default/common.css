@@ -1,37 +1,8 @@
-@font-face {
-    font-family: 'JapaneseFont';
-    src: url('https://fonts.gstatic.com/s/notosansjp/v56/-F6jfjtqLzI2JPCgQBnw7HFyzSD-AsregP8VFBEj75s.ttf') format('truetype');
-    font-weight: 400;
-    unicode-range: U+3000-303F, U+3040-309F, U+30A0-30FF, U+FF00-FFEF, U+4E00-9FFF, U+3400-4DBF;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'JapaneseFont';
-    src: url('https://fonts.gstatic.com/s/notosansjp/v56/-F6jfjtqLzI2JPCgQBnw7HFyzSD-AsregP8VFPYk75s.ttf') format('truetype');
-    font-weight: 700;
-    unicode-range: U+3000-303F, U+3040-309F, U+30A0-30FF, U+FF00-FFEF, U+4E00-9FFF, U+3400-4DBF;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'ChineseFont';
-    src: url('https://fonts.gstatic.com/ea/notosanssc/v1/NotoSansSC-Regular.woff2') format('woff2');
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'ChineseFont';
-    src: url('https://fonts.gstatic.com/ea/notosanssc/v1/NotoSansSC-Bold.woff2') format('woff2');
-    font-weight: 700;
-    font-display: swap;
-}
-
+/* 1. EnglishFont (Geist Variable) */
 @font-face {
     font-family: 'EnglishFont';
     src: url('https://fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwSGFWfOw.woff2') format('woff2');
-    font-weight: 400;
+    font-weight: 400 800;
     unicode-range: U+0100-024F;
     font-display: swap;
 }
@@ -39,74 +10,64 @@
 @font-face {
     font-family: 'EnglishFont';
     src: url('https://fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwcGFU.woff2') format('woff2');
-    font-weight: 400;
+    font-weight: 400 800;
     unicode-range: U+0020-007E, U+00A0-00FF;
     font-display: swap;
 }
 
-@font-face {
-    font-family: 'EnglishFont';
-    src: url('https://fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwSGFWfOw.woff2') format('woff2');
-    font-weight: 600;
-    unicode-range: U+0100-024F;
-    font-display: swap;
+/* 2. 기본 (KR 기준) */
+body {
+    font-family: 'EnglishFont', 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    line-height: 1.68;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
 }
 
-@font-face {
-    font-family: 'EnglishFont';
-    src: url('https://fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwcGFU.woff2') format('woff2');
-    font-weight: 600;
-    unicode-range: U+0020-007E, U+00A0-00FF;
-    font-display: swap;
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    letter-spacing: inherit;
 }
 
-@font-face {
-    font-family: 'EnglishFont';
-    src: url('https://fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwSGFWfOw.woff2') format('woff2');
-    font-weight: 700;
-    unicode-range: U+0100-024F;
-    font-display: swap;
+/* 3. 영어 / 스페인어 */
+html[lang="en"] body,
+html[data-lang="en"] body {
+    font-family: 'EnglishFont', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.55;
+    letter-spacing: 0;
+    word-break: normal;
 }
 
-@font-face {
-    font-family: 'EnglishFont';
-    src: url('https://fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwcGFU.woff2') format('woff2');
-    font-weight: 700;
-    unicode-range: U+0020-007E, U+00A0-00FF;
-    font-display: swap;
+html[lang="es"] body,
+html[data-lang="es"] body {
+    font-family: 'EnglishFont', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.62;
+    letter-spacing: 0;
+    word-break: normal;
 }
 
-@font-face {
-    font-family: 'EnglishFont';
-    src: url('https://fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwSGFWfOw.woff2') format('woff2');
-    font-weight: 800;
-    unicode-range: U+0100-024F;
-    font-display: swap;
+/* 4. 일본어 */
+html[lang="ja"] body,
+html[data-lang="jp"] body {
+    font-family: 'EnglishFont', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'BIZ UDPGothic', 'Yu Gothic', Meiryo, sans-serif;
+    line-height: 1.8;
+    letter-spacing: 0.025em;
+    word-break: normal;
+    line-break: strict;
 }
 
-@font-face {
-    font-family: 'EnglishFont';
-    src: url('https://fonts.gstatic.com/s/geist/v4/gyByhwUxId8gMEwcGFU.woff2') format('woff2');
-    font-weight: 800;
-    unicode-range: U+0020-007E, U+00A0-00FF;
-    font-display: swap;
+/* 5. 중국어 간체 */
+html[lang="zh"] body,
+html[lang="zh-CN"] body,
+html[data-lang="cn"] body {
+    font-family: 'EnglishFont', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    line-height: 1.75;
+    letter-spacing: 0.015em;
+    word-break: normal;
 }
-
-* {
-    font-family: 'EnglishFont', 'Noto Sans', 'Apple SD Gothic Neo', "Open Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    letter-spacing: -0.02rem;
-}
-
-html[lang="ja"] * {
-    font-family: 'Noto Sans JP', 'EnglishFont', 'Noto Sans', 'Apple SD Gothic Neo', "Open Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-
-html[lang="zh"] *,
-html[lang="zh-CN"] *,
-html[data-lang="cn"] * {
-    font-family: 'ChineseFont', 'EnglishFont', 'Noto Sans', 'Apple SD Gothic Neo', "Open Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-
 /* 색 전역 선언 */
 
 :root {
@@ -149,7 +110,6 @@ body {
     caret-color: transparent;
     margin: 0;
     padding: 0;
-    line-height: 1.5;
     min-height: 100vh;
     opacity: 1;
     transition: opacity 0.3s ease;
@@ -217,10 +177,14 @@ textarea,
 }
 
 .container {
-    background:
-        linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.01) 49%, rgba(255, 255, 255, 0.01) 51%, transparent 52%) 0 0 / 30px 30px,
-        linear-gradient(-45deg, transparent 48%, rgba(255, 255, 255, 0.01) 49%, rgba(255, 255, 255, 0.01) 51%, transparent 52%) 0 0 / 30px 30px,
-        #111;
+    background-color: #111;
+    background-image:
+        url('/assets/img/ui/bg-film-grain-128.png'),
+        linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.01) 49%, rgba(255, 255, 255, 0.01) 51%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, rgba(255, 255, 255, 0.01) 49%, rgba(255, 255, 255, 0.01) 51%, transparent 52%);
+    background-size: 128px 128px, 30px 30px, 30px 30px;
+    background-repeat: repeat, repeat, repeat;
+    background-position: 0 0, 0 0, 0 0;
 }
 
 
@@ -391,6 +355,8 @@ textarea,
     padding-top: 20px;
     background-color: transparent;
     z-index: 10;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 120px;
 }
 
 @media screen and (max-width: 1200px) {
@@ -704,7 +670,7 @@ textarea,
     padding: 10px;
     box-sizing: border-box;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .mobile-logo-container img[src*="lufel.webp"],
@@ -744,7 +710,7 @@ textarea,
     height: 3px;
     background-color: #ffffff;
     margin: 5px 0;
-    transition: 0.3s;
+    transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 /* 모바일 메뉴가 열렸을 때 햄버거 버튼 애니메이션 */
@@ -774,7 +740,7 @@ textarea,
     display: none;
     /* 초기에는 숨김 */
     z-index: 1000;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .floating-top-btn img {

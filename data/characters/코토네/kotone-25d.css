@@ -1,0 +1,58 @@
+/* Lufel.net 2.5D Character Widget — Shiomi Kotone (시오미 코토네)
+ * Zero CSS filter:drop-shadow on animated layers (0 per-frame GPU blur cost).
+ */
+.lufel25d-kotone-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.lufel25d-kotone-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.lufel25d-kotone-fallback {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Lufelnet character detail portrait container sizing (matches cha_detail_img.css --char-scale: 1.3; right: 25%) */
+.carousel:has(.is-kotone-25d) {
+  clip-path: inset(-200px -180px -140px -240px);
+}
+
+.thief-anim-wrapper.is-kotone-25d {
+  position: relative;
+  right: 17%;
+  width: 124%;
+  max-width: none;
+  height: 840px;
+  margin: -120px 0 -120px;
+  flex-shrink: 0;
+  opacity: 0;
+}
+
+.thief-anim-wrapper.is-kotone-25d[data-loaded="true"] {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .thief-anim-wrapper.is-kotone-25d {
+    right: 12%;
+    width: 120%;
+    height: 620px;
+    margin: -72px 0 -64px;
+  }
+}

@@ -69,7 +69,7 @@
     }
 
     .img-container > .revelation-image-loaded {
-        animation: revelation-image-enter 240ms ease-out both;
+        animation: revelation-image-enter 240ms ease-out;
     }
 }
 

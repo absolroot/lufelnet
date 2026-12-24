@@ -108,7 +108,7 @@
     }
     return Array.from(new Set(base));
   }
-  const NAME_FIXUPS = { 'Yui':'YUI', 'ＹＵＩ':'YUI', 'Kotone Montagne':'Montagne Kotone' };
+  const NAME_FIXUPS = { 'Yui':'YUI', 'ＹＵＩ':'YUI', 'Montagne Kotone':'Kotone Montagne' };
   function applyNameFixups(raw){ try { const k=String(raw||'').trim(); return NAME_FIXUPS[k] || k; } catch(_) { return raw; } }
   function resolveCharacterClass(displayName){
     try {

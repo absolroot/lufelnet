@@ -10,7 +10,10 @@ window.I18N_PAGE_PERSONA_KR = {
     filterGrade: "등급",
     countUnit: "개",
     skillLevelLabel: "스킬 레벨",
-    tooltipSkillLevel: "J&C 보유 시 LV7, J&C 의식6일 경우 LV8",
+    tooltipSkillLevel: "기본 LV6: J&C 보유 시 +1(의식6 +1), 엘리자베스 보유 시 +1(의식6 +1), 최대 LV10",
+    skillLevelOption: "Lv. {level}",
+    skillLevelAll: "전체 레벨",
+    skillLevelRangeFallback: "일부 스킬에는 Lv. 6–8 수치만 제공됩니다. 해당 스킬은 수치 범위를 표시합니다.",
 
     // SEO
     seoPersonaPrefix: "페르소나 ",

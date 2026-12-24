@@ -90,6 +90,10 @@ export class TacticUI {
         // View-mode turn highlight target.
         this.selectedTurnIndex = null;
 
+        // Row-level diffing cache to avoid full table rebuilds on single-turn edits.
+        this.renderedRowFingerprints = [];
+        this.lastColGroupCount = -1;
+
         // Subscribe to store changes
         this.store.subscribe((event, data) => this.handleStoreUpdate(event, data));
 
@@ -480,36 +484,60 @@ export class TacticUI {
         return 'transparent';
     }
 
-    renderTurns() {
-        this.tableBody.innerHTML = '';
+    getTurnRowFingerprint(turn, turnIdx, sortedChars, mikuMelodyStateMap, charsSig, isEditMode) {
+        // Always refresh turn 0 (hosts auto-action prompts) and any turn awaiting memo focus.
+        if (turnIdx === 0) return null;
+        if (this.pendingMemoFocusKey && String(this.pendingMemoFocusKey).startsWith(`${turnIdx}:`)) return null;
 
+        const mikuSlice = [];
+        const prefix = `${turnIdx}:`;
+        mikuMelodyStateMap.forEach((value, key) => {
+            if (key.startsWith(prefix)) mikuSlice.push([key, value]);
+        });
+
+        return JSON.stringify({
+            turn: turn.turn,
+            turnIdx,
+            isEditMode,
+            selected: this.selectedTurnIndex === turnIdx,
+            charsSig,
+            columns: turn.columns,
+            mikuSlice
+        });
+    }
+
+    renderTurns() {
         const turns = this.store.state.turns;
         const sortedChars = this.sortedChars.length > 0 ? this.sortedChars : this.getSortedParty();
 
-        // Create/update colgroup for fixed column widths
+        // Create/update colgroup only when column count changes
         const table = this.tableBody.closest('table');
         if (table) {
             let colgroup = table.querySelector('colgroup');
             if (!colgroup) {
                 colgroup = document.createElement('colgroup');
                 table.insertBefore(colgroup, table.firstChild);
+                this.lastColGroupCount = -1;
             }
-            colgroup.innerHTML = '';
-            // Turn column
-            const colTurn = document.createElement('col');
-            colTurn.style.width = '48px';
-            colTurn.style.minWidth = '48px';
-            colgroup.appendChild(colTurn);
-            // Character columns - equal width
-            const charColWidth = `${(100 / sortedChars.length).toFixed(2)}%`;
-            sortedChars.forEach(() => {
-                const col = document.createElement('col');
-                col.style.width = charColWidth;
-                colgroup.appendChild(col);
-            });
+            if (this.lastColGroupCount !== sortedChars.length) {
+                colgroup.innerHTML = '';
+                const colTurn = document.createElement('col');
+                colTurn.style.width = '48px';
+                colTurn.style.minWidth = '48px';
+                colgroup.appendChild(colTurn);
+                const charColWidth = `${(100 / sortedChars.length).toFixed(2)}%`;
+                sortedChars.forEach(() => {
+                    const col = document.createElement('col');
+                    col.style.width = charColWidth;
+                    colgroup.appendChild(col);
+                });
+                this.lastColGroupCount = sortedChars.length;
+            }
         }
 
         if (turns.length === 0) {
+            this.tableBody.innerHTML = '';
+            this.renderedRowFingerprints = [];
             // Show empty state
             const tr = document.createElement('tr');
             tr.className = 'empty-state-row';
@@ -524,6 +552,11 @@ export class TacticUI {
             return;
         }
 
+        if (this.tableBody.querySelector('.empty-state-row')) {
+            this.tableBody.innerHTML = '';
+            this.renderedRowFingerprints = [];
+        }
+
         // Update sortedChars with character data for color
         sortedChars.forEach(char => {
             const charData = char.type === 'wonder'
@@ -534,8 +567,36 @@ export class TacticUI {
 
         const mikuMelodyStateMap = this.buildMikuMelodyStateMap(turns, sortedChars);
         const getT = (k, f) => (window.I18nService && window.I18nService.t ? window.I18nService.t(k, f) : (f || k));
+        const isEditMode = this.isEditMode();
+        const charsSig = sortedChars.map(c => `${c.type}:${c.name}:${c.displayName}:${c.order}:${c.color || ''}`).join('|') + '|' + (this.store.state.wonder?.weapon || '') + '|' + (this.store.state.wonder?.personas || []).join(',');
+
+        const existingRows = Array.from(this.tableBody.children);
+        const nextFingerprints = new Array(turns.length);
 
         turns.forEach((turn, turnIdx) => {
+            const fp = this.getTurnRowFingerprint(turn, turnIdx, sortedChars, mikuMelodyStateMap, charsSig, isEditMode);
+            nextFingerprints[turnIdx] = fp;
+
+            const existingRow = existingRows[turnIdx];
+            if (fp !== null && existingRow && existingRow.classList.contains('turn-row') && this.renderedRowFingerprints[turnIdx] === fp) {
+                return;
+            }
+
+            const tr = this.createTurnRow(turn, turnIdx, sortedChars, mikuMelodyStateMap, getT);
+            if (existingRow) {
+                this.tableBody.replaceChild(tr, existingRow);
+            } else {
+                this.tableBody.appendChild(tr);
+            }
+        });
+
+        while (this.tableBody.children.length > turns.length) {
+            this.tableBody.removeChild(this.tableBody.lastElementChild);
+        }
+        this.renderedRowFingerprints = nextFingerprints;
+    }
+
+    createTurnRow(turn, turnIdx, sortedChars, mikuMelodyStateMap, getT) {
             const tr = document.createElement('tr');
             tr.dataset.turnIndex = turnIdx;
             tr.className = 'turn-row';
@@ -705,8 +766,7 @@ export class TacticUI {
                 tr.appendChild(td);
             });
 
-            this.tableBody.appendChild(tr);
-        });
+            return tr;
     }
 
     getActionStateKey(turnIdx, colKey, actionIdx) {

@@ -32,38 +32,45 @@ function whenCharacterDataReady(callback) {
   }
 }
 
-// characterData 변경 감지 (주기적 체크)
+// characterData 준비 감지 (이벤트 + 프로퍼티 트랩, 폴링 제거)
 (function() {
-  let checkCount = 0;
-  const maxChecks = 200; // 최대 20초
-  
-  const checkInterval = setInterval(() => {
-    checkCount++;
-    if (isCharacterDataReady() && !characterDataReady) {
-      notifyCharacterDataReady();
-      clearInterval(checkInterval);
-    } else if (checkCount >= maxChecks) {
-      clearInterval(checkInterval);
-    }
-  }, 100);
-  
-  // DOMContentLoaded, load 이벤트에서도 확인
   const tryNotify = () => {
     if (isCharacterDataReady() && !characterDataReady) {
       notifyCharacterDataReady();
-      clearInterval(checkInterval);
+      return true;
     }
+    return characterDataReady;
   };
-  
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', tryNotify);
-  } else {
-    tryNotify();
+
+  if (tryNotify()) return;
+
+  if (!Object.prototype.hasOwnProperty.call(window, 'characterData')) {
+    let stagedData;
+    try {
+      Object.defineProperty(window, 'characterData', {
+        configurable: true,
+        get() { return stagedData; },
+        set(next) {
+          stagedData = next;
+          delete window.characterData;
+          window.characterData = next;
+          tryNotify();
+        }
+      });
+    } catch (_) {}
   }
-  
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tryNotify, { once: true });
+  } else {
+    queueMicrotask(tryNotify);
+  }
+
   window.addEventListener('load', () => {
-    setTimeout(tryNotify, 200);
-  });
+    if (!tryNotify()) {
+      setTimeout(tryNotify, 200);
+    }
+  }, { once: true });
 })();
 
 // 전역 노출

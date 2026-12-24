@@ -1,7 +1,11 @@
-async function waitForTierI18n(maxRetries = 50, delayMs = 100) {
-    while (typeof window.t !== 'function' && maxRetries > 0) {
+async function waitForTierI18n(maxWaitMs = 5000, delayMs = 25) {
+    if (typeof window.t === 'function') return;
+    if (window.I18nService && window.I18nService.ready && typeof window.I18nService.ready.then === 'function') {
+        await Promise.race([window.I18nService.ready.catch(() => {}), new Promise((resolve) => setTimeout(resolve, 1500))]);
+    }
+    const deadline = Date.now() + maxWaitMs;
+    while (typeof window.t !== 'function' && Date.now() < deadline) {
         await new Promise((resolve) => setTimeout(resolve, delayMs));
-        maxRetries--;
     }
 }
 

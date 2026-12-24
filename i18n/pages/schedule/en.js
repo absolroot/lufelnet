@@ -82,9 +82,11 @@ window.I18N_PAGE_SCHEDULE_EN = {
     anniversaryCnFirst: 'CN 1st Anniversary',
     anniversaryGlobalOneHalf: 'Global 1.5 Anniversary',
     anniversaryCnOneHalf: 'CN 1.5 Anniversary',
+    anniversaryGlobalSecond: 'Global 2nd Anniversary',
     anniversaryCnSecond: 'CN 2nd Anniversary',
     anniversaryPersona30th: 'Persona 30th Anniversary',
     anniversaryCnTwoHalf: 'CN 2.5 Anniversary',
+    anniversaryCnThird: 'CN 3rd Anniversary',
 
     // Notices
     noticeHtml: 'Be careful with spoilers.<br>This schedule is for GLB/JP servers.<br>On the Asia server, new characters previously released every 2 weeks until version 4.0 and every 3 weeks after that, but it is not confirmed whether GLB/JP will follow the same cadence.<br>This schedule and character release order is based on previous Asia server releases, but may be subject to change at any time due to unexpected circumstances or events.<br>Character release order is not guaranteed to match Asia server or remain the same.<br>Version numbers for later releases currently follow the version numbers used on the CN/KR/TW servers.<br>For detailed patch history, see <a href="https://docs.google.com/spreadsheets/d/1KmLUs1Cpp2WuDQZYHCW1xzCVCThWCB6R2VR5pFuLixE/edit?usp=sharing" target="_blank">P5X Patch History by Sages</a>.',

@@ -62,5 +62,25 @@
         "phrase": "オーダーメイド"
       }
     ]
+  },
+  {
+    "lang": "en",
+    "text": "Increase critical rate by 18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%.\nEach turn, for each type of Persona Card used, increase party's critical damage by 6.0%/7.8%/7.8%/9.6%/9.6%/11.4%/11.4% for 3 turns. Stacks up to 3 times.\nWhen 3 Persona Cards have been used in total, increase Elizabeth's final damage amplification by 10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%.",
+    "links": [
+      {
+        "id": 236,
+        "phrase": "final damage amplification"
+      }
+    ]
+  },
+  {
+    "lang": "jp",
+    "text": "クリティカル率が18.1%/18.1%/23.5%/23.5%/28.9%/28.9%/34.3%上昇する。\n毎ターン、『ペルソナカード』を１種類使用するごとに、３ターンの間、味方全体のクリティカルダメージが6.0%/7.8%/7.8%/9.6%/9.6%/11.4%/11.4%上昇する。最大３つまで累積できる。\n『ペルソナカード』を累計で３回使用した時、自身の最終ダメージ増幅が10.0%/13.0%/13.0%/16.0%/16.0%/19.0%/19.0%上昇する。",
+    "links": [
+      {
+        "id": 236,
+        "phrase": "最終ダメージ増幅"
+      }
+    ]
   }
 ]

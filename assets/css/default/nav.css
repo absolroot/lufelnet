@@ -674,7 +674,7 @@
         border: 1px solid rgba(255, 255, 255, 0.0);
         border-radius: 4px;
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: opacity 0.2s ease, visibility 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
         flex: 0 0 24px;
         padding: 0;
         min-width: 24px;

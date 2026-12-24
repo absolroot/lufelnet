@@ -62,6 +62,7 @@
         }
 
         const snapshot = captureSlide(outgoing);
+        const cleanup25D = window.LufelCarousel25D?.handoffToSnapshot?.(outgoing, snapshot);
         const forward = direction > 0;
         // Move both ends of the diagonal by the same distance, including outside the viewport.
         const [start, end] = forward
@@ -77,10 +78,14 @@
         const nextFill = fills?.[nextIndex];
         const wipeDuration = .47;
         let context;
+        const removeSnapshot = () => {
+            snapshot.remove();
+            cleanup25D?.();
+        };
         const finish = () => {
             finishTransition = null;
             context.revert();
-            snapshot.remove();
+            removeSnapshot();
         };
         context = gsap.context(() => {
             const timeline = gsap.timeline({ defaults: { ease: 'power2.out' }, onComplete: finish });
@@ -89,7 +94,7 @@
                 clipPath: end,
                 duration: wipeDuration,
                 ease: 'power1.inOut',
-                onComplete: () => snapshot.remove()
+                onComplete: removeSnapshot
             });
             if (previousFill && nextFill) {
                 const [revealStart, revealEnd] = forward

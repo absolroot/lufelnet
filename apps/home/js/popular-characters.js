@@ -8,19 +8,21 @@
     const POPULAR_CHARACTERS_OVERRIDE = { kr: null, en: null, jp: null };
     const POPULAR_CHARACTERS_FIXED = {
         kr: [
-            { name: '카스미', badge: 'NEW' },
+            { name: '엘리자베스', badge: 'NEW' },
             { name: '아란·서리꽃', badge: 'HOT' },
             { name: '미쿠', badge: 'HOT' },
             { name: '코토네', badge: 'HOT' },
         ],
         en: [
-            { name: '모토하·청광', badge: 'NEW' },
-            { name: '아란', badge: 'NEW' },
+            { name: '엘리자베스', badge: 'NEW' },
+            { name: '모토하·청광', badge: 'HOT' },
+            { name: '코토네', badge: 'HOT' },
             { name: '후카', badge: 'HOT' },
         ],
         jp: [
-            { name: '모토하·청광', badge: 'NEW' },
-            { name: '아란', badge: 'NEW' },
+            { name: '엘리자베스', badge: 'NEW' },
+            { name: '모토하·청광', badge: 'HOT' },
+            { name: '코토네', badge: 'HOT' },
             { name: '후카', badge: 'HOT' },
         ],
     };

@@ -3,8 +3,8 @@
     'use strict';
 
     // New 배지를 표시할 아이템 목록
-    const KR_NEW_ITEMS = new Set(['gallery', 'character', 'pullSimulator']);
-    const GLOBAL_NEW_ITEMS = new Set(['tier', 'gallery', 'character', 'wonderweapon', 'maps']);
+    const KR_NEW_ITEMS = new Set(['character', 'persona', 'revelations', 'pullSimulator', 'gallery']);
+    const GLOBAL_NEW_ITEMS = new Set(['character', 'persona', 'revelations', 'pullSimulator', 'schedule', 'gallery']);
 
     const HOME_RAW_LANGS = ['kr', 'en', 'jp', 'cn', 'tw', 'sea'];
     const LABEL_KEY_MAP = {
@@ -182,7 +182,7 @@
         revelations: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/qishi.png`,
         wonderweapon: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/wonder-weapon.png`,
         maps: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/maps.png`,
-        pullTracker: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/jiaohu-dollMachine.png`,
+        pullTracker: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/pull-calc.png`,
         pullTracker_global: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/pull-stat.png`,
         materialCalc: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/material.png`,
         defenseCalc: `${typeof BASE_URL !== 'undefined' ? BASE_URL : ''}/assets/img/nav/defense-calc.png`,

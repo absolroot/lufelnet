@@ -1,10 +1,9 @@
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 <link rel="preload" as="script" media="(prefers-reduced-motion: no-preference)" href="{{ site.baseurl }}/assets/js/gsap.min.js?h={{ site.data.asset_versions.files['/assets/js/gsap.min.js'] }}">
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <script>
   {% if page.language == 'es' %}
   window.wonderWeaponSpanish = {{ site.data.wonder_weapon_es | jsonify }};
-  window.wonderSpanishCharacters = { {% assign es_pages = site.pages | where: 'language','es' %}{% for entry in es_pages %}{% if entry.character_kr_name %}{{ entry.character_kr_name | jsonify }}: {{ entry.url | jsonify }},{% endif %}{% endfor %} };
+  window.wonderSpanishCharacters = {{ site.data.spanish_routes.character_urls | jsonify }};
   {% endif %}
   window.wonderWeaponRecommendations = {{ site.data.wonder_weapon_recommendations | jsonify }};
 </script>
@@ -16,9 +15,8 @@
   window.__WONDER_WEAPON_DEFAULT = {{ page.wonder_weapon_key | jsonify }};
 </script>
 {% endif %}
-{% if site.data.wonder_weapon_slugs %}
+{% if site.data.wonder_weapon_es %}
 <script>
-  window.__WONDER_WEAPON_SLUG_MAP = {{ site.data.wonder_weapon_slugs | jsonify }};
   window.wonderWeaponSpanishNames = new Set([{%- for weapon in site.data.wonder_weapon_es -%}{{ weapon[0] | jsonify }},{%- endfor -%}]);
 </script>
 {% endif %}

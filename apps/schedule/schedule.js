@@ -1703,8 +1703,9 @@
         else if (event.type === 'half') localizedName = event.server === 'global' ? t('anniversaryGlobalHalf') : t('anniversaryCnHalf');
         else if (event.type === 'first') localizedName = event.server === 'global' ? t('anniversaryGlobalFirst') : t('anniversaryCnFirst');
         else if (event.type === 'onehalf') localizedName = event.server === 'global' ? t('anniversaryGlobalOneHalf') : t('anniversaryCnOneHalf');
-        else if (event.type === 'second') localizedName = t('anniversaryCnSecond');
+        else if (event.type === 'second') localizedName = event.server === 'global' ? t('anniversaryGlobalSecond') : t('anniversaryCnSecond');
         else if (event.type === 'twohalf') localizedName = t('anniversaryCnTwoHalf');
+        else if (event.type === 'third') localizedName = t('anniversaryCnThird');
         else if (event.type === 'persona30th') localizedName = t('anniversaryPersona30th');
 
         if (!localizedName || localizedName === event.type) {
@@ -1911,13 +1912,7 @@
 
             html += `
                 <div class="released-section">
-                    <button class="released-toggle-btn" type="button" aria-controls="released-content" aria-expanded="false" onclick="toggleReleasedSection(this)">
-                        <span class="toggle-text">${t('showReleased')}</span>
-                        <span class="toggle-count">${totalReleasedCount}</span>
-                        <span class="toggle-icon">+</span>
-                    </button>
-                    <div class="released-content" id="released-content" inert
-                        data-page-entrance-stagger=":scope > .release-card" data-page-entrance-stagger-scroll>
+                    <div class="released-content" id="released-content" inert>
             `;
 
             // Combine released releases and released anniversaries, sort by date
@@ -1928,6 +1923,11 @@
 
             html += `
                     </div>
+                    <button class="released-toggle-btn" type="button" aria-controls="released-content" aria-expanded="false" onclick="toggleReleasedSection(this)">
+                        <span class="toggle-text">${t('showReleased')}</span>
+                        <span class="toggle-count">${totalReleasedCount}</span>
+                        <span class="toggle-icon">+</span>
+                    </button>
                 </div>
             `;
 
@@ -1981,28 +1981,40 @@
         }, 100);
     }
 
-    // Toggle released section
+    // Toggle released section (expand/collapse upward while keeping current scroll anchored)
     window.toggleReleasedSection = function (btn) {
         const content = document.getElementById('released-content');
         if (!content) return;
 
         const isExpanded = content.classList.contains('expanded');
+        const anchorTopBefore = btn.getBoundingClientRect().top;
+
         content.inert = isExpanded;
         btn.setAttribute('aria-expanded', String(!isExpanded));
         const toggleText = btn.querySelector('.toggle-text');
         const toggleIcon = btn.querySelector('.toggle-icon');
 
+        content.style.transition = 'none';
+        content.style.maxHeight = 'none';
+
         if (isExpanded) {
             content.classList.remove('expanded');
+            content.style.display = 'none';
             btn.classList.remove('expanded');
             toggleText.textContent = t('showReleased');
             toggleIcon.textContent = '+';
         } else {
             content.classList.add('expanded');
-            window.LufelPageEntrance?.stagger?.(content);
+            content.style.display = 'block';
             btn.classList.add('expanded');
             toggleText.textContent = t('hideReleased');
             toggleIcon.textContent = '−';
+        }
+
+        const anchorTopAfter = btn.getBoundingClientRect().top;
+        const scrollDelta = anchorTopAfter - anchorTopBefore;
+        if (Math.abs(scrollDelta) > 1) {
+            window.scrollTo({ top: Math.max(0, window.scrollY + scrollDelta), behavior: 'instant' });
         }
     };
 

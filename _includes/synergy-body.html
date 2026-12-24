@@ -5,7 +5,6 @@
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] | default: page.alternate_urls.first[1] }}" />
 {% endif %}
 
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 <script defer src="{{ site.baseurl }}/assets/js/gsap.min.js?h={{ site.data.asset_versions.files['/assets/js/gsap.min.js'] }}"></script>
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <script>
@@ -111,9 +110,6 @@ window.synergyAssetHashes = {
     </template>
 </div>
 
-<script src="{{ site.baseurl }}/apps/synergy/responsive-icons.js?h={{ site.data.asset_versions.files['/apps/synergy/responsive-icons.js'] }}"></script>
-<script src="{{ site.baseurl }}/apps/synergy/synergy_search.js?h={{ site.data.asset_versions.files['/apps/synergy/synergy_search.js'] }}"></script>
-<script src="{{ site.baseurl }}/apps/synergy/item_from.js?h={{ site.data.asset_versions.files['/apps/synergy/item_from.js'] }}"></script>
-<script src="{{ site.baseurl }}/apps/synergy/synergy.js?h={{ site.data.asset_versions.files['/apps/synergy/synergy.js'] }}"></script>
+<script src="{{ site.baseurl }}/apps/synergy/bundle-synergy.min.js?h={{ site.data.asset_versions.files['/apps/synergy/bundle-synergy.min.js'] }}"></script>
 <script defer fetchpriority="low" src="{{ site.baseurl }}/apps/synergy/discount_tooltip.js?h={{ site.data.asset_versions.files['/apps/synergy/discount_tooltip.js'] }}"></script>
 <script defer fetchpriority="low" src="{{ site.baseurl }}/apps/synergy/soulmate.js?h={{ site.data.asset_versions.files['/apps/synergy/soulmate.js'] }}"></script>

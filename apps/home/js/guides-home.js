@@ -87,10 +87,15 @@ function sortHomeGuides(guides, rawLang) {
     const displayLang = window.__LUFEL_SPANISH_PAGE__ ? 'es' : rawLang;
     const sortedGuides = guides.filter(guide => !guide.published_languages || guide.published_languages.includes(displayLang));
     const pinnedIds = getHomeGuidePinnedIds(rawLang);
+    const newestNonNotice = sortedGuides
+        .filter(guide => guide.category !== 'notice')
+        .sort((a, b) => new Date(b.date) - new Date(a.date))[0];
+    const newestId = newestNonNotice ? newestNonNotice.id : null;
     const rank = guide => {
         if (guide.category === 'notice') return 0;
+        if (guide.id === newestId) return 1;
         const index = pinnedIds.indexOf(guide.id);
-        return index === -1 ? pinnedIds.length + 1 : index + 1;
+        return index === -1 ? pinnedIds.length + 2 : index + 2;
     };
 
     sortedGuides.sort((a, b) => rank(a) - rank(b) || new Date(b.date) - new Date(a.date));

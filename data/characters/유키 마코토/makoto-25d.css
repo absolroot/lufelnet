@@ -1,0 +1,61 @@
+/* ============================================================================
+ * Lufel.net 2.5D Character Widget — Makoto Yuki (유키 마코토 · Final)
+ * Scoped prefix: .lufel25d-makoto-* (zero collision with cha_detail.css)
+ * Zero CSS filter:drop-shadow on animated layers (0 per-frame GPU blur cost).
+ * ============================================================================ */
+
+.lufel25d-makoto-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.lufel25d-makoto-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lufel25d-makoto-fallback {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Lufelnet character detail portrait container sizing (matches cha_detail_img.css --char-scale: 1.05) */
+.carousel:has(.is-makoto-25d) {
+  clip-path: inset(-120px -120px -80px -120px);
+}
+
+.thief-anim-wrapper.is-makoto-25d {
+  position: relative;
+  width: 112%;
+  max-width: none;
+  height: 660px;
+  margin: -28px 0 -18px;
+  flex-shrink: 0;
+  opacity: 0;
+}
+
+.thief-anim-wrapper.is-makoto-25d[data-loaded="true"] {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .thief-anim-wrapper.is-makoto-25d {
+    width: 102%;
+    height: 500px;
+    margin: -16px 0 0;
+  }
+}

@@ -24,6 +24,30 @@ export class AutoActionPrompt {
         this.store = store;
         this.settingsUI = settingsUI;
         this.baseUrl = baseUrl || window.BASE_URL || '';
+        this.dismissedPrompts = new Set();
+
+        if (this.store && typeof this.store.subscribe === 'function') {
+            this.store.subscribe((event) => {
+                if (event === 'fullReload') {
+                    this.dismissedPrompts.clear();
+                }
+            });
+        }
+    }
+
+    getColumnDismissKey(char, colKey) {
+        if (char?.type === 'wonder' || colKey === 'mystery' || char?.name === '원더') {
+            return 'column:wonder';
+        }
+        return `column:${char?.name || colKey}`;
+    }
+
+    getElucidatorDismissKey(elucidator) {
+        return `elucidator:${elucidator?.name || ''}`;
+    }
+
+    resetDismissed() {
+        this.dismissedPrompts.clear();
     }
 
     /**
@@ -347,6 +371,9 @@ export class AutoActionPrompt {
     checkAndShowColumnPrompt(cellHeader, char, colKey) {
         if (!this.isPromptEnabled()) return;
 
+        const dismissKey = this.getColumnDismissKey(char, colKey);
+        if (this.dismissedPrompts.has(dismissKey)) return;
+
         // Check if this column already has actions by the column owner (excluding Elucidator)
         if (this.hasActionsForColumn(colKey, char.name)) return;
 
@@ -357,7 +384,10 @@ export class AutoActionPrompt {
         const prompt = this.createPromptElement(
             colKey,
             () => this.store.applyDefaultPattern(colKey),
-            () => prompt.remove()
+            () => {
+                this.dismissedPrompts.add(dismissKey);
+                prompt.remove();
+            }
         );
 
         cellHeader.appendChild(prompt);
@@ -382,6 +412,11 @@ export class AutoActionPrompt {
         //console.log('[Elucidator Debug] Elucidator:', elucidator);
         if (!elucidator || !elucidator.name) {
             //console.log('[Elucidator Debug] No elucidator or no name');
+            return false;
+        }
+
+        const dismissKey = this.getElucidatorDismissKey(elucidator);
+        if (this.dismissedPrompts.has(dismissKey)) {
             return false;
         }
 
@@ -413,7 +448,7 @@ export class AutoActionPrompt {
                 }
             },
             () => {
-                // Just remove the header, nothing else needed
+                this.dismissedPrompts.add(dismissKey);
             }
         );
 

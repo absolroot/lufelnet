@@ -1,7 +1,8 @@
 window.recommendParty = window.recommendParty || {};
 window.recommendParty["아란·서리꽃"] = {
     "weapon": [
-        "메커니컬 심판자!"
+        "메커니컬 심판자!",
+        "크리스탈 트레저"
     ],
     "persona": [
         {

@@ -33,6 +33,54 @@
       "phrases": []
     }
   },
+  "214": {
+    "en": {
+      "description": "When an Electric skill triggers a TECHNICAL against a Shocked foe, activate [Thunderclap] to increase the skill's Critical Mult by 30%. (Provisional translation)",
+      "phrases": [
+        "[Thunderclap]",
+        "Thunderclap"
+      ]
+    },
+    "jp": {
+      "description": "電撃属性スキルが感電状態の敵にTECHNICALを発生させた時、『雷鳴』を発動し、スキルのクリティカル効果が30%上昇する。（仮訳）",
+      "phrases": [
+        "『雷鳴』",
+        "雷鳴"
+      ]
+    }
+  },
+  "215": {
+    "en": {
+      "description": "When an Electric skill triggers a TECHNICAL against a Windswept foe, or a Wind skill triggers a TECHNICAL against a Shocked foe, activate [Stormbolt] to guarantee increasing the target's Electric/Wind damage taken by 20% for 2 turns. (Provisional translation)",
+      "phrases": [
+        "[Stormbolt]",
+        "Stormbolt"
+      ]
+    },
+    "jp": {
+      "description": "電撃属性スキルが風襲状態の敵、または疾風属性スキルが感電状態の敵にTECHNICALを発生させた時、『嵐雷』を発動し、2ターンの間、対象が受ける電撃・疾風属性ダメージが必ず20%上昇する。（仮訳）",
+      "phrases": [
+        "『嵐雷』",
+        "嵐雷"
+      ]
+    }
+  },
+  "216": {
+    "en": {
+      "description": "When a Wind skill triggers a TECHNICAL against a Windswept foe, activate [Gale Roar] to deal 1 additional instance of skill damage equal to 10% of the skill's base multiplier. (Provisional translation)",
+      "phrases": [
+        "[Gale Roar]",
+        "Gale Roar"
+      ]
+    },
+    "jp": {
+      "description": "疾風属性スキルが風襲状態の敵にTECHNICALを発生させた時、『嵐哮』を発動し、元の基礎倍率の10%に相当するスキルダメージを追加で1回与える。（仮訳）",
+      "phrases": [
+        "『嵐哮』",
+        "嵐哮"
+      ]
+    }
+  },
   "220": {
     "en": {
       "description": "Temporarily raises base critical rate from 5% to 100%.",

@@ -1520,8 +1520,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // 페르소나3 캐릭터 스타일/텍스트 적용 (안전 실행)
         safeRun('persona3-css-and-text', () => {
             if (character.persona3) {
-                if (characterName !== '코토네') {
+                if (characterName !== '코토네' && !document.getElementById('persona3r-css')) {
                     const link = document.createElement('link');
+                    link.id = 'persona3r-css';
                     link.rel = 'stylesheet';
                     const hash = window.__CHARACTER_STYLE_HASHES?.persona3r;
                     link.href = `${BASE_URL}/assets/css/persona3r.css${hash ? `?h=${encodeURIComponent(hash)}` : ''}`;
@@ -1530,9 +1531,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 const codeNameEl = document.querySelector('.code-name');
                 if (codeNameEl) codeNameEl.style.display = 'none';
                 const seesEl = document.querySelector('.sees');
-                if (seesEl) seesEl.style.display = 'block';
+                if (seesEl) {
+                    if (character.persona3Label === 'codename') {
+                        seesEl.textContent = character.codename || character.name_en || character.name;
+                    } else if (character.persona3Label === 'name') {
+                        const lang = getCurrentLanguage();
+                        seesEl.textContent = character[`name_${lang}`] || character.name;
+                    }
+                    seesEl.style.display = 'block';
+                }
                 const hl = document.querySelector('[data-text="highlight"]');
-                if (hl) hl.textContent = '테우르기아';
+                if (hl) hl.textContent = character.usesHighlight ? ({ kr: '하이라이트', en: 'HIGHLIGHT', jp: 'ハイライト', cn: 'HIGHLIGHT', es: 'HIGHLIGHT' }[getCurrentLanguage()] || 'HIGHLIGHT') : '테우르기아';
             } else {
                 const hl = document.querySelector('[data-text="highlight"]');
                 if (hl) hl.textContent = '하이라이트';
@@ -2583,6 +2592,15 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) {
             console.warn('[SAFE:applyJCIcons]', e);
         }
+
+        // 엘리자베스 전용 속성 아이콘 적용
+        try {
+            if (characterName === '엘리자베스' && typeof window.applyElizabethIcons === 'function') {
+                window.applyElizabethIcons();
+            }
+        } catch (e) {
+            console.warn('[SAFE:applyElizabethIcons]', e);
+        }
         animateValues?.();
     };
 
@@ -2744,6 +2762,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // 두 섹션 중 하나라도 내용이 있으면 operation-settings 전체를 표시
         if (hasBasicContent || hasNoteContent) {
+            const isCompactSteps = Boolean(opData[characterName]?.compact_steps);
+            operationSettings.classList.toggle('operation-settings--compact', isCompactSteps);
+
             // 스킬 시퀀스의 줄바꿈 여부 체크
             const skillSequences = operationSettings.querySelectorAll('.skill-sequence');
             const hasTimeline = operationSettings.querySelector('.operation-row--timeline');
@@ -2785,10 +2806,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 operationSettings.style.display = 'flex';
                 operationSettings.style.flexDirection = 'column';
                 operationSettings.style.gap = '20px';
-                // 모든 skill-step 요소에 min-width 적용
-                operationSettings.querySelectorAll('.skill-step').forEach(step => {
-                    step.style.minWidth = '100px';
-                });
+                // 모든 skill-step 요소에 min-width 적용 (compact_steps 캐릭터는 제외)
+                if (!isCompactSteps) {
+                    operationSettings.querySelectorAll('.skill-step').forEach(step => {
+                        step.style.minWidth = '100px';
+                    });
+                }
             } else {
                 operationSettings.style.display = 'grid';
                 operationSettings.style.gridTemplateColumns = 'repeat(2, 1fr)';
@@ -2797,6 +2820,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } else {
             operationSettings.style.display = 'none';
+        }
+
+        // 엘리자베스 운영법 속성 아이콘 적용
+        try {
+            if (characterName === '엘리자베스' && typeof window.applyElizabethIcons === 'function') {
+                window.applyElizabethIcons();
+            }
+        } catch (e) {
+            console.warn('[SAFE:applyElizabethIcons:operation]', e);
         }
 
     }

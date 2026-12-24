@@ -48,7 +48,6 @@
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.alternate_urls['ko'] | default: page.alternate_urls.first[1] }}" />
 {% endif %}
 
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <link rel="stylesheet" href="{{ site.baseurl }}/apps/astrolabe/css/style.css?h={{ site.data.asset_versions.files['/apps/astrolabe/css/style.css'] }}">
 
@@ -162,17 +161,5 @@
         }
     });
 </script>
-<script defer src="{{ site.baseurl }}/apps/astrolabe/js/config.js?h={{ site.data.asset_versions.files['/apps/astrolabe/js/config.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/i18n/pages/astrolabe/kr.js?h={{ site.data.asset_versions.files['/i18n/pages/astrolabe/kr.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/i18n/pages/astrolabe/en.js?h={{ site.data.asset_versions.files['/i18n/pages/astrolabe/en.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/i18n/pages/astrolabe/jp.js?h={{ site.data.asset_versions.files['/i18n/pages/astrolabe/jp.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/i18n/pages/astrolabe/cn.js?h={{ site.data.asset_versions.files['/i18n/pages/astrolabe/cn.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/i18n/pages/astrolabe/tw.js?h={{ site.data.asset_versions.files['/i18n/pages/astrolabe/tw.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/i18n/pages/astrolabe/sea.js?h={{ site.data.asset_versions.files['/i18n/pages/astrolabe/sea.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/apps/astrolabe/js/i18n.js?h={{ site.data.asset_versions.files['/apps/astrolabe/js/i18n.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/apps/astrolabe/js/data-loader.js?h={{ site.data.asset_versions.files['/apps/astrolabe/js/data-loader.js'] }}"></script>
 {% include element-sprite-positions.html %}
-<script defer src="{{ site.baseurl }}/apps/astrolabe/js/adapt-sprite.js?h={{ site.data.asset_versions.files['/apps/astrolabe/js/adapt-sprite.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/apps/astrolabe/js/canvas-renderer.js?h={{ site.data.asset_versions.files['/apps/astrolabe/js/canvas-renderer.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/apps/astrolabe/js/node-detail.js?h={{ site.data.asset_versions.files['/apps/astrolabe/js/node-detail.js'] }}"></script>
-<script defer src="{{ site.baseurl }}/apps/astrolabe/js/main.js?h={{ site.data.asset_versions.files['/apps/astrolabe/js/main.js'] }}"></script>
+<script defer src="{{ site.baseurl }}/apps/astrolabe/js/bundle-astrolabe.min.js?h={{ site.data.asset_versions.files['/apps/astrolabe/js/bundle-astrolabe.min.js'] }}"></script>

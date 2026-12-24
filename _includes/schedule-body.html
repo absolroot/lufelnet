@@ -1,5 +1,4 @@
 {% include character-initial-resource-hashes.html %}
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <script>
 window.LufelPageLifecycle?.hold('schedule');
@@ -61,7 +60,6 @@ window.LufelPageLifecycle?.hold('schedule');
 {% endif %}{% endunless %}
 
 <!-- Schedule Page CSS -->
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/default/toolbar-action.css?h={{ site.data.asset_versions.files['/assets/css/default/toolbar-action.css'] }}">
 <link rel="stylesheet" href="{{ site.baseurl }}/apps/schedule/schedule.css?h={{ site.data.asset_versions.files['/apps/schedule/schedule.css'] }}">
 
 <!-- Main content -->
@@ -169,7 +167,7 @@ window.LufelPageLifecycle?.hold('schedule');
 <!-- Load Schedule Data & Renderer -->
 <script src="{{ site.baseurl }}/apps/schedule/data.js?h={{ site.data.asset_versions.files['/apps/schedule/data.js'] }}"></script>
 {% if page.language == 'es' %}<script src="{{ site.baseurl }}/data/es/revelations/revelations.js?h={{ site.data.asset_versions.files['/data/es/revelations/revelations.js'] }}"></script>{% endif %}
-<script src="{{ site.baseurl }}/apps/schedule/schedule.js?h={{ site.data.asset_versions.files['/apps/schedule/schedule.js'] }}"></script>
+<script src="{{ site.baseurl }}/apps/schedule/schedule.min.js?h={{ site.data.asset_versions.files['/apps/schedule/schedule.min.js'] }}"></script>
 
 <script>
     (function () {

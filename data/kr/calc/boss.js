@@ -572,7 +572,7 @@ const bossData = [
         id: 20,
         isSea: false,
         name: "아타바크",
-        name_en: "Atabaka",
+        name_en: "Atavaka",
         name_jp: "アタバク",
         icon: "",
         description: "-",

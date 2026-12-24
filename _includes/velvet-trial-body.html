@@ -93,20 +93,15 @@
         "/data/character_info.js": {{ site.data.asset_versions.files['/data/character_info.js'] | jsonify }}
     };
 </script>
-{% if site.data.character_slugs %}
-<script>
 {% if page.language == 'es' %}
+<script>
     window.__VELVET_ES_PERSONA_NAMES__ = {{ site.data.persona_es_names | jsonify }};
     window.__VELVET_ES_CHARACTER_SLUGS__ = new Set([{% for entry in site.data.character_es %}{{ entry[0] | jsonify }},{% endfor %}]);
-{% endif %}
-    window.__CHARACTER_SLUG_MAP = {{ site.data.character_slugs | jsonify }};
 </script>
 {% endif %}
 {% if site.data.persona_slugs %}
 <script defer src="{{ site.baseurl }}/data/persona/index.js?h={{ site.data.asset_versions.files['/data/persona/index.js'] }}"></script>
-<script>
-    window.__PERSONA_SLUG_MAP = {{ site.data.persona_slugs | jsonify }};
-</script>
+<script src="{{ site.baseurl }}/assets/js/persona-slug-map.js?h={{ site.data.asset_versions.files['/assets/js/persona-slug-map.js'] }}"></script>
 {% endif %}
 {% if page.velvet_trial_entity_key %}
 <script>
@@ -123,7 +118,6 @@
 </script>
 {% endif %}
 
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/page-entrance.css?h={{ site.data.asset_versions.files['/assets/css/page-entrance.css'] }}">
 <script src="{{ site.baseurl }}/assets/js/page-entrance.js?h={{ site.data.asset_versions.files['/assets/js/page-entrance.js'] }}"></script>
 <div id="nav-container"></div>
 

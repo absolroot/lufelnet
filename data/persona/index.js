@@ -42,7 +42,7 @@ window.personaIndex = {
     "wild_emblem_rainbow": true,
     "tier": "S",
     "__path": "data/persona",
-    "__hash": "79124c6536137bff"
+    "__hash": "e70384298eaa38a0"
   },
   "디오니소스": {
     "name": "디오니소스",
@@ -72,7 +72,7 @@ window.personaIndex = {
     "wild_emblem_rainbow": true,
     "tier": "S",
     "__path": "data/persona",
-    "__hash": "03bed4b8127daf29"
+    "__hash": "98827e7d96011b64"
   },
   "도미니온": {
     "name": "도미니온",

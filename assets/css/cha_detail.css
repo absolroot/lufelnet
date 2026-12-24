@@ -53,6 +53,11 @@
 
 /* J&C 전용 스타일 */
 
+html.character-jc,
+html.character-jc body {
+    background-color: #171940;
+}
+
 .carousel.is-jc::before {
     background-image: url('/data/characters/J&C/chain4.png') !important;
     height: 114%;
@@ -63,31 +68,53 @@
     opacity: 1;
 }
 
+@media (min-width: 1200px) {
+    html.character-jc .carousel::before {
+        background-image: url('/data/characters/J&C/chain4.png') !important;
+        height: 114%;
+        top: -9%;
+        left: -7%;
+
+        transform: rotate(10deg);
+        opacity: 1;
+    }
+}
+
+html.character-jc .container,
 .container.is-jc {
     --character-card-accent: #fffe79;
     --character-segmented-theme-fill: #292a3d;
     --character-segmented-theme-hover: #33344d;
     --character-segmented-theme-active: #3a3b57;
     --character-segmented-theme-text: #fffe79;
-    background: linear-gradient(to bottom, rgb(0 0 0 / 0%), rgb(0 0 0 / 13%)), linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.03) 49%, rgba(255, 255, 255, 0.03) 51%, transparent 52%), linear-gradient(-45deg, transparent 48%, rgba(255, 255, 255, 0.03) 49%, rgba(255, 255, 255, 0.03) 51%, transparent 52%), #171940;
-    ;
-    background-size: 100% 100%, 30px 30px, 30px 30px, 100% 100%;
+    background-color: #171940;
+    background-image:
+        url('/assets/img/ui/bg-film-grain-128.png'),
+        linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.03) 49%, rgba(255, 255, 255, 0.03) 51%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, rgba(255, 255, 255, 0.03) 49%, rgba(255, 255, 255, 0.03) 51%, transparent 52%),
+        linear-gradient(to bottom, #171940 0%, #141538 100%);
+    background-size: 128px 128px, 30px 30px, 30px 30px, 100% 100%;
+    background-repeat: repeat, repeat, repeat, no-repeat;
     background-attachment: scroll, scroll, scroll, scroll;
-    background-position: 0 0, 0 0, 0 0, center center;
+    background-position: 0 0, 0 0, 0 0, 0 0;
 }
 
+html.character-jc body,
 body:has(.container.is-jc) {
     --character-nature-hover: #fffe79;
 }
 
+html.character-jc .character-name::before,
 .character-name.is-jc::before {
     background: #000000 !important;
 }
 
+html.character-jc .character-name,
 .character-name.is-jc {
     color: #fffe79 !important;
 }
 
+html.character-jc .carousel-dots .dot.active,
 .carousel-dots .dot.active.is-jc {
     color: #fffd00;
 }
@@ -105,6 +132,19 @@ body:has(.container.is-jc) {
     min-width: 100%;
     display: flex;
     justify-content: center;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.carousel-inner:not(.is-dragging) .carousel-item:not(:first-child):not(.is-active),
+.carousel-inner:not(.is-dragging) .carousel-item.is-inactive {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.carousel-inner:not(.is-dragging) .carousel-item.is-active {
+    opacity: 1;
+    visibility: visible;
 }
 
 .thief-image,
@@ -947,6 +987,25 @@ h2 {
 .operation-value {
     flex: 1;
     margin-left: 16px;
+}
+
+.operation-settings--compact .operation-label {
+    min-width: 96px;
+    white-space: nowrap;
+}
+
+.operation-settings--compact .operation-value {
+    margin-left: 12px;
+}
+
+.operation-settings--compact .skill-sequence {
+    gap: 4px 6px;
+}
+
+.operation-settings--compact .skill-step {
+    min-width: auto;
+    padding: 4px 5px;
+    white-space: nowrap;
 }
 
 /* 줄바꿈이 있을 경우 앞에 띄어쓰기 추가 */
@@ -3345,7 +3404,7 @@ h2 {
     border-bottom: 0;
 }
 
-.nitro-ad-container--character-card:not(.nitro-ad-container--character-party):has([data-nitro-placement-sized]) {
+.nitro-ad-container--character-card:not(.nitro-ad-container--character-party):has([data-nitro-placement-sized], [data-nitro-reserve-space="true"]:not([data-nitro-placement-empty])) {
     margin-top: 12px;
     padding-top: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);

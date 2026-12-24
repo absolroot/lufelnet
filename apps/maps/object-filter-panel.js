@@ -438,6 +438,7 @@
                 const type = sprite.objectType;
                 sprite.visible = objectFilters[type] !== false;
             });
+            window.MapsCore.requestRender();
         },
 
         // 줌 컨트롤 초기화

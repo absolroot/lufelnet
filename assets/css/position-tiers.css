@@ -1290,9 +1290,15 @@ button {
 }
 
 .tier-criteria-arrow {
+  display: inline-flex;
+  align-items: center;
   font-size: 12px;
   color: rgba(255, 255, 255, 0.6);
   transition: transform 0.2s ease;
+}
+
+.tier-criteria-button[aria-expanded="false"] .tier-criteria-arrow {
+  transform: rotate(180deg);
 }
 
 .tier-criteria-content {

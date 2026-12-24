@@ -238,17 +238,49 @@
     };
   }
 
+  function resolve25dEntry(src, rawName) {
+    const reg25d = window.__CHARACTER_25D_REGISTRY__ || null;
+    if (!reg25d) return null;
+    const reducedMotion25d = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reducedMotion25d) return null;
+    let key = null;
+    if (src) {
+      const m = /\/assets\/img\/character-detail\/([^/?#]+)\.webp(?:[?#]|$)/i.exec(src);
+      if (m && m[1]) {
+        try { key = decodeURIComponent(m[1]); } catch (_) { key = m[1]; }
+      }
+    }
+    if (key && reg25d[key]) return { key, cfg: reg25d[key] };
+    if (rawName && reg25d[rawName]) return { key: rawName, cfg: reg25d[rawName] };
+    return null;
+  }
+
+  function apply25dPlaceholder(img, entry25d, fallbackSrc) {
+    const sz = Array.isArray(entry25d.cfg.detailSize) && entry25d.cfg.detailSize.length === 2
+      ? entry25d.cfg.detailSize
+      : [1000, 1200];
+    img.dataset.char25dName = entry25d.key;
+    img.dataset.fallbackSrc = fallbackSrc;
+    img.src = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${sz[0]}' height='${sz[1]}' viewBox='0 0 ${sz[0]} ${sz[1]}'/%3E`;
+  }
+
   function getLcpCandidateImageUrl(slide) {
     if (!slide) return null;
     if (slide.kind === 'custom') {
       const customBgImage = isVideoAssetUrl(slide.customBgImage) ? null : slide.customBgImage;
+      if (slide.customImage && resolve25dEntry(slide.customImage, null)) {
+        return customBgImage || null;
+      }
       return slide.customImage || customBgImage || null;
     }
     const isMobile = window.matchMedia && window.matchMedia('(max-width: 520px)').matches;
     const visualCandidates = (slide.fiveStar || []).slice(0, isMobile ? 2 : 3);
     if (!visualCandidates.length) return null;
     const firstVisual = (visualCandidates.length === 3) ? visualCandidates[1] : visualCandidates[0];
-    return firstVisual && firstVisual.name ? getCharacterImageUrl(firstVisual.name) : null;
+    if (!firstVisual || !firstVisual.name) return null;
+    const url = getCharacterImageUrl(firstVisual.name);
+    if (url && resolve25dEntry(url, firstVisual.name)) return null;
+    return url;
   }
 
   function applyCustomSlideVideoBackground(bg, slide, isMobileBg) {
@@ -822,6 +854,7 @@
       .slide-right { position: relative; flex: 0 0 42%; min-width: 220px; max-width: 520px; display: block; z-index: 1; justify-content: center;}
       @media (max-width: 768px) { .slide-right { flex-basis: 42%; min-width: 160px; } .slide-left { padding: 16px; } .slide-fivestar { font-size: 0.8rem; } .slide-time { font-size: 0.75rem; } .slide-countdown { font-size: 0.8rem; } .slide-name { font-size: 1.4rem !important; } }
       .char-img { position: absolute; top: 50%; right: 4%; height: auto; width: auto; max-height: 100%; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6)); transform: translateY(-50%); transition: transform 300ms ease, opacity 300ms ease; }
+      .char-img[data-char-25d-name]:not([data-lufel-25d-fallback="true"]) { opacity: 0 !important; visibility: hidden !important; transition: none !important; }
       .char-img.back { opacity: 0.85; transform: translateY(-50%) scale(1.02); z-index: 1; }
       /* 특정 이미지 예외처리 */
       .char-img.back[src*="YUI"] { right: -6% !important; }
@@ -1059,7 +1092,12 @@
         const img = document.createElement('img');
         setImageLoadingPriority(img, isPrioritySlide, isWarmSlide);
         img.alt = name.textContent;
-        setDeferredImageSource(img, slide.customImage, deferSlideMedia);
+        const custom25d = resolve25dEntry(slide.customImage, null);
+        if (custom25d) {
+          apply25dPlaceholder(img, custom25d, slide.customImage);
+        } else {
+          setDeferredImageSource(img, slide.customImage, deferSlideMedia);
+        }
         img.className = (slide.__aprilFools || slide.carouselStudioPreview) ? 'char-img front single-banner' : 'char-img front middle';
         if (slide.__aprilFools) {
           const isMobileBanner = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
@@ -1089,8 +1127,6 @@
       if (imgs.length === 3) right.classList.add('three-characters');
       // Desired visual order for 3 images: 2(center),1(left),3(right) => indices [1,0,2]
       const order = (imgs.length === 3) ? [1, 0, 2] : imgs.map((_, i) => i);
-      const reg25d = window.__CHARACTER_25D_REGISTRY__ || null;
-      const reducedMotion25d = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       order.forEach((origIdx, posIdx) => {
         const c = imgs[origIdx];
         const img = document.createElement('img');
@@ -1100,12 +1136,9 @@
         const src = getCharacterImageUrl(c.name);
         if (!src) return; // hide if no image match
         if (c.name) img.setAttribute('data-char-name', c.name);
-        const cfg25d = (!reducedMotion25d && reg25d && c.name) ? reg25d[c.name] : null;
-        if (cfg25d) {
-          const sz = Array.isArray(cfg25d.detailSize) && cfg25d.detailSize.length === 2 ? cfg25d.detailSize : [1000, 1200];
-          img.dataset.char25dName = c.name;
-          img.dataset.fallbackSrc = src;
-          img.src = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${sz[0]}' height='${sz[1]}' viewBox='0 0 ${sz[0]} ${sz[1]}'/%3E`;
+        const entry25d = resolve25dEntry(src, c.name);
+        if (entry25d) {
+          apply25dPlaceholder(img, entry25d, src);
         } else {
           setDeferredImageSource(img, src, deferSlideMedia);
         }

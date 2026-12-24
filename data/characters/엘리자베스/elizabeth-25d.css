@@ -1,0 +1,160 @@
+/* ============================================================================
+ * Lufel.net 2.5D Character Module — Elizabeth (PC076 · P5X Official Style v6)
+ * Scoped prefix: .lufel25d-eliz-* (zero collision with cha_detail.css)
+ * ============================================================================ */
+
+.lufel25d-eliz-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  contain: layout paint style;
+  background: radial-gradient(circle at 50% 50%, rgba(29, 78, 216, 0.16) 0%, rgba(5, 7, 15, 0) 72%);
+}
+
+.lufel25d-eliz-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lufel25d-eliz-clock-wrap {
+  width: min(88%, 636px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.lufel25d-eliz-clock-wrap.is-persp {
+  transform: perspective(900px) rotateX(24deg) rotateY(-14deg) rotateZ(-8deg);
+}
+
+.lufel25d-eliz-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lufel25d-eliz-roman {
+  font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  fill: #bae6fd;
+  text-anchor: middle;
+  dominant-baseline: central;
+  letter-spacing: 0.04em;
+}
+
+.lufel25d-eliz-roman.is-twelve {
+  fill: #e0f2fe;
+  font-size: 20px;
+}
+
+@keyframes lufel25d-cw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes lufel25d-ccw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+.lufel25d-eliz-outer-ring {
+  transform-origin: 200px 200px;
+  animation: lufel25d-cw 225s linear infinite;
+}
+
+.lufel25d-eliz-inner-ring {
+  transform-origin: 200px 200px;
+  opacity: 0.34;
+  animation: lufel25d-ccw 327s linear infinite;
+}
+
+.lufel25d-eliz-hour-hand {
+  transform-origin: 200px 200px;
+  animation: lufel25d-cw 423s linear infinite;
+}
+
+.lufel25d-eliz-min-hand {
+  transform-origin: 200px 200px;
+  animation: lufel25d-cw 48s linear infinite;
+}
+
+.lufel25d-eliz-root.is-paused .lufel25d-eliz-outer-ring,
+.lufel25d-eliz-root.is-paused .lufel25d-eliz-inner-ring,
+.lufel25d-eliz-root.is-paused .lufel25d-eliz-hour-hand,
+.lufel25d-eliz-root.is-paused .lufel25d-eliz-min-hand {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lufel25d-eliz-outer-ring,
+  .lufel25d-eliz-inner-ring,
+  .lufel25d-eliz-hour-hand,
+  .lufel25d-eliz-min-hand {
+    animation: none !important;
+  }
+}
+
+.lufel25d-eliz-canvas-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.lufel25d-eliz-canvas-mount canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.lufel25d-eliz-fallback {
+  position: relative;
+  z-index: 2;
+  max-width: 92%;
+  max-height: 92%;
+  object-fit: contain;
+}
+
+/* Lufelnet character detail portrait container sizing */
+html.character-elizabeth .carousel,
+.carousel:has(.is-elizabeth-25d) {
+  clip-path: inset(-150px -180px -120px -180px);
+}
+
+html.character-elizabeth .carousel::before,
+.carousel:has(.is-elizabeth-25d)::before {
+  display: none;
+  background-image: none;
+}
+
+.thief-anim-wrapper.is-elizabeth-25d {
+  position: relative;
+  width: 132%;
+  max-width: none;
+  height: 720px;
+  margin: -96px 0 -24px;
+  flex-shrink: 0;
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .thief-anim-wrapper.is-elizabeth-25d {
+    width: 100%;
+    height: 550px;
+    margin: -28px 0 0;
+  }
+}

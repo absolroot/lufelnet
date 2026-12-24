@@ -1,0 +1,708 @@
+/* 엘리자베스 상세 일러스트 */
+.character-images .thief-image[data-character="엘리자베스"][data-image-file="엘리자베스 - 상세.webp"] {
+    --char-scale: 1.3;
+}
+
+.character-images .persona-image[data-character="엘리자베스"] {
+    --char-scale: 1.1;
+}
+
+/* 엘리자베스 일러스트 뒤의 상하 장식 */
+.character-images .carousel:has(.thief-image[data-character="엘리자베스"]) .carousel-item:first-child {
+    position: relative;
+    isolation: isolate;
+}
+
+.character-images .carousel:has(.thief-image[data-character="엘리자베스"]) .carousel-item:first-child::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url('/assets/img/character-detail/엘리자베스 - 배경 위.webp'), url('/assets/img/character-detail/엘리자베스 - 배경 아래.webp');
+    background-repeat: no-repeat;
+    background-size: 100% 52%, 100% 48%;
+    background-position: center top, center bottom;
+    opacity: 0.14;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 75%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 75%, transparent);
+}
+
+/* P3 화면 구성은 유지하고 배경은 J&C와 동일하게 적용한다.
+ * 어두운 수직 그라데이션의 8비트 색상 밴딩(가로 끊김)을 막기 위해
+ * 불투명 직결 그라데이션(R/G/B 스텝 분산) + 정적 128x128 필름 그레인 타일을 사용한다. */
+html.character-elizabeth .container {
+    background-color: #171940;
+    background-image:
+        url('/assets/img/ui/bg-film-grain-128.png'),
+        linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.03) 49%, rgba(255, 255, 255, 0.03) 51%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, rgba(255, 255, 255, 0.03) 49%, rgba(255, 255, 255, 0.03) 51%, transparent 52%),
+        linear-gradient(to bottom, #171940 0%, #141538 100%);
+    background-size: 128px 128px, 30px 30px, 30px 30px, 100% 100%;
+    background-repeat: repeat, repeat, repeat, no-repeat;
+    background-attachment: scroll, scroll, scroll, scroll;
+    background-position: 0 0, 0 0, 0 0, 0 0;
+}
+
+/* 엘리자베스 스킬 2/3 소환 페르소나 우측 하단 배지 */
+.elizabeth-skill-icon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.elizabeth-skill-persona-badge {
+    position: absolute;
+    right: -5px;
+    bottom: -5px;
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+/* 엘리자베스 운영법: 2행(추천 운영 상단 풀폭 + 운영 참고 하단), 데스크톱 1줄 직선 배치 / 모바일 자연 줄바꿈 */
+html.character-elizabeth .operation-settings {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+}
+
+.operation-levels .elizabeth-op-row {
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.operation-levels .elizabeth-op-row .operation-label {
+    min-width: 104px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
+    white-space: nowrap;
+}
+
+.operation-levels .elizabeth-op-grid {
+    display: grid !important;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px 4px;
+    width: 100%;
+    align-items: center;
+}
+
+.elizabeth-op-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    gap: 4px;
+}
+
+.operation-levels .elizabeth-op-grid .skill-step {
+    min-width: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: 3px 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+    white-space: nowrap;
+}
+
+.operation-levels .elizabeth-op-grid .skill-arrow {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 2px 0 0;
+    flex-shrink: 0;
+}
+
+.elizabeth-op-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+.elizabeth-op-finale-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+.elizabeth-op-persona-badge {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+@media (max-width: 960px) {
+    .operation-levels .elizabeth-op-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px 6px;
+    }
+}
+
+@media (max-width: 768px) {
+    .operation-levels .elizabeth-op-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin-bottom: 14px;
+    }
+
+    .operation-levels .elizabeth-op-row .operation-label {
+        min-width: auto;
+        padding-top: 0;
+    }
+
+    .operation-levels .elizabeth-op-row .operation-value {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 520px) {
+    .operation-levels .elizabeth-op-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 6px;
+    }
+}
+
+/* 엘리자베스 스킬 1 속성별 효과 표/리스트 */
+.elizabeth-skill1-table {
+    margin: 8px 0;
+    border: none;
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.025);
+    overflow: hidden;
+}
+
+.elizabeth-skill1-row {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 10px;
+    padding: 6px 10px;
+    align-items: start;
+}
+
+.elizabeth-skill1-key {
+    display: inline-flex;
+    align-items: center;
+    min-width: 56px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    white-space: nowrap;
+}
+
+.elizabeth-skill1-val {
+    min-width: 0;
+    line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+    .elizabeth-skill1-row {
+        gap: 8px;
+        padding: 6px 8px;
+    }
+
+    .elizabeth-skill1-key {
+        min-width: 48px;
+    }
+}
+
+/* =========================================================
+   엘리자베스 리뷰: 페르소나 카드 & 엘리먼트 조합 다이어그램 (벨벳 글래스 셰브론)
+   ========================================================= */
+.review-content .elizabeth-card-diagram {
+    position: relative;
+    width: 100%;
+    margin: 14px 0 18px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(15, 17, 42, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.92);
+    isolation: isolate;
+    box-sizing: border-box;
+}
+
+.review-content .elizabeth-card-diagram *,
+.review-content .elizabeth-card-diagram *::before,
+.review-content .elizabeth-card-diagram *::after {
+    box-sizing: border-box;
+}
+
+.review-content .elizabeth-card-diagram img {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.review-content .ez-diagram-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.review-content .ez-diagram-canvas {
+    position: relative;
+    min-width: 760px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 78px 206px;
+    column-gap: 0;
+}
+
+.review-content .ez-col-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.045);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    color: rgba(255, 219, 112, 0.92);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    z-index: 3;
+    white-space: nowrap;
+}
+
+.review-content .ez-head-cards {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: 45% 55%;
+    padding: 0 12px 0 56px;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.review-content .ez-head-cards span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.review-content .ez-head-orb {
+    grid-column: 2;
+    grid-row: 1;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.review-content .ez-head-right {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.review-content .ez-orb-lane-bg {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+    background: rgba(255, 255, 255, 0.018);
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.review-content .ez-rows-group {
+    grid-column: 1 / span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 78px;
+    row-gap: 10px;
+    align-items: center;
+    z-index: 2;
+}
+
+.review-content .ez-group-1 {
+    grid-row: 2;
+    padding: 14px 0 10px 14px;
+}
+
+.review-content .ez-group-2 {
+    grid-row: 3;
+    padding: 10px 0 14px 14px;
+}
+
+.review-content .ez-group-3 {
+    grid-row: 4;
+    position: relative;
+    padding: 14px 0 16px 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 219, 112, 0.02);
+}
+
+.review-content .ez-row-bar {
+    --accent: #ff6b4a;
+    --accent-rgb: 255, 107, 74;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 54px;
+    padding: 0 10px 0 30px;
+    transition: transform 0.15s ease;
+}
+
+.review-content .ez-row-bar:hover {
+    transform: translateX(2px);
+}
+
+.review-content .ez-row-bar.ez-fire {
+    --accent: #ff6b4a;
+    --accent-rgb: 255, 107, 74;
+}
+
+.review-content .ez-row-bar.ez-ice {
+    --accent: #56c4ff;
+    --accent-rgb: 86, 196, 255;
+}
+
+.review-content .ez-row-bar.ez-elec {
+    --accent: #ffd54f;
+    --accent-rgb: 255, 213, 79;
+}
+
+.review-content .ez-row-bar.ez-wind {
+    --accent: #5ce082;
+    --accent-rgb: 92, 224, 130;
+}
+
+.review-content .ez-row-bar.ez-bless {
+    --accent: #ffe999;
+    --accent-rgb: 255, 233, 153;
+}
+
+.review-content .ez-row-bar.ez-curse {
+    --accent: #c77dff;
+    --accent-rgb: 199, 125, 255;
+}
+
+.review-content .ez-portrait-wrap {
+    position: absolute;
+    left: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #131634;
+    border: 2px solid rgba(var(--accent-rgb), 0.72);
+    box-shadow: 0 0 0 3px rgba(15, 17, 42, 0.85), 0 0 12px rgba(var(--accent-rgb), 0.24);
+    z-index: 5;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.review-content .ez-portrait-img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    display: block;
+}
+
+.review-content .ez-persona-tag {
+    position: absolute;
+    left: 28px;
+    bottom: -4px;
+    transform: translateX(-50%);
+    z-index: 6;
+    background: rgba(13, 15, 38, 0.94);
+    border: 1px solid rgba(var(--accent-rgb), 0.45);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.review-content .ez-bar-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 46px;
+    filter: drop-shadow(0 2px 6px rgba(6, 8, 24, 0.35));
+}
+
+.review-content .ez-seg-dmg {
+    position: relative;
+    flex: 0 0 43%;
+    height: 46px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4px 18px 4px 34px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: rgba(255, 255, 255, 0.9);
+    background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.22) 0%, rgba(var(--accent-rgb), 0.13) 100%);
+    clip-path: polygon(0% 0%, calc(100% - 13px) 0%, 100% 50%, calc(100% - 13px) 100%, 0% 100%);
+    box-shadow: inset 0 1px 0 rgba(var(--accent-rgb), 0.35), inset 0 -1px 0 rgba(var(--accent-rgb), 0.18);
+    z-index: 2;
+}
+
+.review-content .ez-seg-dmg strong {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.review-content .ez-seg-fx {
+    position: relative;
+    flex: 1;
+    height: 46px;
+    margin-left: -14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4px 20px 4px 26px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: rgba(255, 255, 255, 0.95);
+    background:
+        linear-gradient(90deg, rgba(var(--accent-rgb), 0.10) 0%, rgba(var(--accent-rgb), 0.24) 100%),
+        rgba(22, 26, 58, 0.92);
+    clip-path: polygon(0% 0%, calc(100% - 13px) 0%, 100% 50%, calc(100% - 13px) 100%, 0% 100%, 13px 50%);
+    box-shadow: inset 0 1px 0 rgba(var(--accent-rgb), 0.32), inset 0 -1px 0 rgba(var(--accent-rgb), 0.16);
+    z-index: 1;
+}
+
+.review-content .ez-seg-fx.two-line {
+    font-size: 11.5px;
+    line-height: 1.28;
+}
+
+.review-content .ez-seg-fx::after {
+    content: "";
+    position: absolute;
+    right: 6px;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    background: rgba(var(--accent-rgb), 0.26);
+    clip-path: polygon(0% 0%, 4px 0%, 100% 50%, 4px 100%, 0% 100%, calc(100% - 4px) 50%);
+    pointer-events: none;
+}
+
+.review-content .ez-orb-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 54px;
+    z-index: 3;
+}
+
+.review-content .ez-elem-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 18, 46, 0.78);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.15s ease;
+}
+
+.review-content .ez-elem-badge:hover {
+    transform: scale(1.08);
+}
+
+.review-content .ez-elem-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
+}
+
+.review-content .ez-elem-badge.is-curse .ez-elem-icon {
+    width: 19px;
+    height: 19px;
+}
+
+.review-content .ez-elem-badge.is-fire {
+    border-color: rgba(255, 107, 74, 0.5);
+    box-shadow: inset 0 0 10px rgba(255, 107, 74, 0.16);
+}
+
+.review-content .ez-elem-badge.is-ice {
+    border-color: rgba(86, 196, 255, 0.5);
+    box-shadow: inset 0 0 10px rgba(86, 196, 255, 0.16);
+}
+
+.review-content .ez-elem-badge.is-elec {
+    border-color: rgba(255, 213, 79, 0.5);
+    box-shadow: inset 0 0 10px rgba(255, 213, 79, 0.16);
+}
+
+.review-content .ez-elem-badge.is-wind {
+    border-color: rgba(92, 224, 130, 0.5);
+    box-shadow: inset 0 0 10px rgba(92, 224, 130, 0.16);
+}
+
+.review-content .ez-elem-badge.is-bless {
+    border-color: rgba(255, 233, 153, 0.52);
+    box-shadow: inset 0 0 10px rgba(255, 233, 153, 0.16);
+}
+
+.review-content .ez-elem-badge.is-curse {
+    border-color: rgba(199, 125, 255, 0.52);
+    box-shadow: inset 0 0 10px rgba(199, 125, 255, 0.18);
+}
+
+.review-content .ez-combo-box {
+    grid-column: 3;
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    align-items: center;
+    padding-right: 12px;
+    z-index: 4;
+}
+
+.review-content .ez-combo-1 {
+    grid-row: 2;
+    padding-top: 14px;
+    padding-bottom: 10px;
+}
+
+.review-content .ez-combo-2 {
+    grid-row: 3;
+    padding-top: 10px;
+    padding-bottom: 14px;
+}
+
+.review-content .ez-bracket-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+}
+
+.review-content .ez-bracket-svg {
+    width: 38px;
+    height: 86px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.review-content .ez-finale-card-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.review-content .ez-finale-card {
+    width: 66px;
+    height: 103px;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.16s ease;
+}
+
+.review-content .ez-finale-card img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
+}
+
+.review-content .ez-finale-card:hover {
+    transform: translateY(-2px);
+}
+
+.review-content .ez-finale-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.review-content .ez-bonus-box {
+    grid-column: 3;
+    grid-row: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 10px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 219, 112, 0.02);
+    z-index: 4;
+}
+
+.review-content .ez-bonus-main {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: #ffdb70;
+    letter-spacing: -0.02em;
+}
+
+.review-content .ez-bonus-sub {
+    margin-top: 7px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: rgba(255, 240, 198, 0.88);
+    background: rgba(255, 219, 112, 0.09);
+    border: 1px solid rgba(255, 219, 112, 0.25);
+    border-radius: 999px;
+    padding: 2.5px 9px;
+    white-space: nowrap;
+}
+
+.review-content .ez-mobile-hint {
+    display: none;
+    padding: 6px 10px 10px;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.56);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+@media (max-width: 820px) {
+    .review-content .ez-mobile-hint {
+        display: block;
+    }
+}

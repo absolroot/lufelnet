@@ -1,5 +1,66 @@
 {
-  "data": null,
-  "msg": "SOS not found.",
-  "status": 100
+  "data": {
+    "boss": [
+      {
+        "bonusRule": null,
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [
+                "Fire",
+                "Curse"
+              ],
+              "Weak": [
+                "Bless"
+              ]
+            },
+            "image": "B-guaiwutouxiang-baphomet.png",
+            "level": "89",
+            "name": "조종당하는 바포멧",
+            "skill": "103,81061,353,904",
+            "sn": 556101,
+            "stat": {}
+          }
+        ],
+        "scoreRatio": 2.0,
+        "sn": 78401
+      },
+      {
+        "bonusRule": null,
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [
+                "Nuclear",
+                "Bless",
+                "Curse"
+              ],
+              "Weak": [
+                "Gun"
+              ]
+            },
+            "image": "B-guaiwutouxiang-dominion.png",
+            "level": "89",
+            "name": "조종당하는 도미니온",
+            "skill": "1025,1084",
+            "sn": 556111,
+            "stat": {}
+          }
+        ],
+        "scoreRatio": 1.0,
+        "sn": 78402
+      }
+    ],
+    "buff": "무지개 수정 동굴: 아군이 서로 다른 속성의 대미지를 1종류 줄 때마다, 또는 HIGHLIGHT/테우르기아 대미지를 줄 때마다 아군 전체가 『교차하는 무지갯빛』 1중첩을 획득한다. 『교차하는 무지갯빛』: 2턴 동안 최종 대미지가 8% 증가한다(최대 5중첩).",
+    "endTime": "2027-01-21 07:30:00",
+    "startTime": "2026-12-24 08:30:00"
+  },
+  "msg": "OK",
+  "status": 0
 }

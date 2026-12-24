@@ -54,6 +54,58 @@
         "type": "Chance Most Wanted Idol Contracts"
       },
       {
+        "endTime": "2027-02-02 10:59:59",
+        "fiveStar": [
+          {
+            "name": "Elizabeth",
+            "type": "thief"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "Lufel",
+            "type": "thief"
+          },
+          {
+            "name": "Riko Tanemura",
+            "type": "thief"
+          },
+          {
+            "name": "Tomoko Noge",
+            "type": "thief"
+          }
+        ],
+        "name": "Woman in Blue",
+        "startTime": "2026-12-24 07:30:00",
+        "type": "Targeted Most Wanted Idol Contracts"
+      },
+      {
+        "endTime": "2027-02-02 10:59:59",
+        "fiveStar": [
+          {
+            "name": "Elizabeth",
+            "type": "thief"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "Lufel",
+            "type": "thief"
+          },
+          {
+            "name": "Riko Tanemura",
+            "type": "thief"
+          },
+          {
+            "name": "Tomoko Noge",
+            "type": "thief"
+          }
+        ],
+        "name": "Woman in Blue",
+        "startTime": "2026-12-24 07:30:00",
+        "type": "Chance Most Wanted Idol Contracts"
+      },
+      {
         "endTime": "2027-06-26 10:59:59",
         "fiveStar": [
           {
@@ -227,6 +279,76 @@
         ],
         "name": "Silent Pistol",
         "startTime": "2026-12-10 11:30:00",
+        "type": "Chance Arms Deals"
+      },
+      {
+        "endTime": "2027-02-02 10:59:59",
+        "fiveStar": [
+          {
+            "name": "Ultramarine Path",
+            "type": "weapon",
+            "user": "Elizabeth"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "Lava Flame",
+            "type": "weapon",
+            "user": "Lufel"
+          },
+          {
+            "name": "Moonlight Needle",
+            "type": "weapon",
+            "user": "Riko"
+          },
+          {
+            "name": "Shadow Crowns",
+            "type": "weapon",
+            "user": "Tomoko"
+          },
+          {
+            "name": "Pain Inflicters",
+            "type": "weapon",
+            "user": "Elizabeth"
+          }
+        ],
+        "name": "Silent Pistol",
+        "startTime": "2026-12-24 07:30:00",
+        "type": "Targeted Arms Deals"
+      },
+      {
+        "endTime": "2027-02-02 10:59:59",
+        "fiveStar": [
+          {
+            "name": "Ultramarine Path",
+            "type": "weapon",
+            "user": "Elizabeth"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "Lava Flame",
+            "type": "weapon",
+            "user": "Lufel"
+          },
+          {
+            "name": "Moonlight Needle",
+            "type": "weapon",
+            "user": "Riko"
+          },
+          {
+            "name": "Shadow Crowns",
+            "type": "weapon",
+            "user": "Tomoko"
+          },
+          {
+            "name": "Pain Inflicters",
+            "type": "weapon",
+            "user": "Elizabeth"
+          }
+        ],
+        "name": "Silent Pistol",
+        "startTime": "2026-12-24 07:30:00",
         "type": "Chance Arms Deals"
       },
       {

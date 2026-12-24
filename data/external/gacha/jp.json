@@ -54,6 +54,58 @@
         "type": "PICKUP怪ドル契約・CHANCE"
       },
       {
+        "endTime": "2027-02-02 10:59:59",
+        "fiveStar": [
+          {
+            "name": "エリザベス",
+            "type": "thief"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "ルフェル",
+            "type": "thief"
+          },
+          {
+            "name": "多祢村 理子",
+            "type": "thief"
+          },
+          {
+            "name": "野毛 朋子",
+            "type": "thief"
+          }
+        ],
+        "name": "群青のエレベーターガール",
+        "startTime": "2026-12-24 07:30:00",
+        "type": "PICKUP怪ドル契約・TARGET"
+      },
+      {
+        "endTime": "2027-02-02 10:59:59",
+        "fiveStar": [
+          {
+            "name": "エリザベス",
+            "type": "thief"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "ルフェル",
+            "type": "thief"
+          },
+          {
+            "name": "多祢村 理子",
+            "type": "thief"
+          },
+          {
+            "name": "野毛 朋子",
+            "type": "thief"
+          }
+        ],
+        "name": "群青のエレベーターガール",
+        "startTime": "2026-12-24 07:30:00",
+        "type": "PICKUP怪ドル契約・CHANCE"
+      },
+      {
         "endTime": "2027-06-26 10:59:59",
         "fiveStar": [
           {
@@ -227,6 +279,76 @@
         ],
         "name": "無音の硝煙",
         "startTime": "2026-12-10 11:30:00",
+        "type": "武器補給・CHANCE"
+      },
+      {
+        "endTime": "2027-02-02 10:59:59",
+        "fiveStar": [
+          {
+            "name": "群青の導き",
+            "type": "weapon",
+            "user": "エリザベス"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "ラヴァ・フレイム",
+            "type": "weapon",
+            "user": "ルフェル"
+          },
+          {
+            "name": "銀月の鉤",
+            "type": "weapon",
+            "user": "理子"
+          },
+          {
+            "name": "シャドークラウン",
+            "type": "weapon",
+            "user": "朋子"
+          },
+          {
+            "name": "荒事の心得",
+            "type": "weapon",
+            "user": "エリザベス"
+          }
+        ],
+        "name": "無音の硝煙",
+        "startTime": "2026-12-24 07:30:00",
+        "type": "武器補給・TARGET"
+      },
+      {
+        "endTime": "2027-02-02 10:59:59",
+        "fiveStar": [
+          {
+            "name": "群青の導き",
+            "type": "weapon",
+            "user": "エリザベス"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "ラヴァ・フレイム",
+            "type": "weapon",
+            "user": "ルフェル"
+          },
+          {
+            "name": "銀月の鉤",
+            "type": "weapon",
+            "user": "理子"
+          },
+          {
+            "name": "シャドークラウン",
+            "type": "weapon",
+            "user": "朋子"
+          },
+          {
+            "name": "荒事の心得",
+            "type": "weapon",
+            "user": "エリザベス"
+          }
+        ],
+        "name": "無音の硝煙",
+        "startTime": "2026-12-24 07:30:00",
         "type": "武器補給・CHANCE"
       },
       {

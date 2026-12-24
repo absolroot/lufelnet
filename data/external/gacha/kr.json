@@ -2,6 +2,58 @@
   "data": {
     "thief": [
       {
+        "endTime": "2027-01-14 08:00:00",
+        "fiveStar": [
+          {
+            "name": "엘리자베스",
+            "type": "thief"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "루페르",
+            "type": "thief"
+          },
+          {
+            "name": "타네무라 리코",
+            "type": "thief"
+          },
+          {
+            "name": "노게 토모코",
+            "type": "thief"
+          }
+        ],
+        "name": "엘리베이터 어텐던트",
+        "startTime": "2026-12-24 08:00:00",
+        "type": "이벤트 계약·확정"
+      },
+      {
+        "endTime": "2027-01-14 08:00:00",
+        "fiveStar": [
+          {
+            "name": "엘리자베스",
+            "type": "thief"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "루페르",
+            "type": "thief"
+          },
+          {
+            "name": "타네무라 리코",
+            "type": "thief"
+          },
+          {
+            "name": "노게 토모코",
+            "type": "thief"
+          }
+        ],
+        "name": "엘리베이터 어텐던트",
+        "startTime": "2026-12-24 08:00:00",
+        "type": "이벤트 계약·운명"
+      },
+      {
         "endTime": "2026-12-31 08:00:00",
         "fiveStar": [
           {
@@ -159,6 +211,76 @@
       }
     ],
     "weapon": [
+      {
+        "endTime": "2027-01-14 08:00:00",
+        "fiveStar": [
+          {
+            "name": "군청의 인도",
+            "type": "weapon",
+            "user": "엘리자베스"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "용암의 불꽃",
+            "type": "weapon",
+            "user": "루페르"
+          },
+          {
+            "name": "제월의 은고리",
+            "type": "weapon",
+            "user": "타네무라 리코"
+          },
+          {
+            "name": "섀도 크라운",
+            "type": "weapon",
+            "user": "노게 토모코"
+          },
+          {
+            "name": "무투의 마음가짐",
+            "type": "weapon",
+            "user": "엘리자베스"
+          }
+        ],
+        "name": "소리 없는 전쟁·확정",
+        "startTime": "2026-12-24 08:00:00",
+        "type": "무기 이벤트 보급·확정"
+      },
+      {
+        "endTime": "2027-01-14 08:00:00",
+        "fiveStar": [
+          {
+            "name": "군청의 인도",
+            "type": "weapon",
+            "user": "엘리자베스"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "용암의 불꽃",
+            "type": "weapon",
+            "user": "루페르"
+          },
+          {
+            "name": "제월의 은고리",
+            "type": "weapon",
+            "user": "타네무라 리코"
+          },
+          {
+            "name": "섀도 크라운",
+            "type": "weapon",
+            "user": "노게 토모코"
+          },
+          {
+            "name": "무투의 마음가짐",
+            "type": "weapon",
+            "user": "엘리자베스"
+          }
+        ],
+        "name": "소리 없는 전쟁·운명",
+        "startTime": "2026-12-24 08:00:00",
+        "type": "무기 이벤트 보급·운명"
+      },
       {
         "endTime": "2026-12-31 08:00:00",
         "fiveStar": [

@@ -1,5 +1,138 @@
 {
-  "data": null,
-  "msg": "Guild boss not found.",
-  "status": 100
+  "data": {
+    "boss": [
+      {
+        "affixs": [
+          {
+            "detail": "敵人每受到1次來自怪盜的傷害，使該名怪盜造成傷害提升4%，持續3回合，可疊加10層",
+            "name": "多重連攜"
+          },
+          {
+            "detail": "所有怪盜造成的火焰最終傷害提高50%",
+            "name": "火焰特化"
+          },
+          {
+            "detail": "反抗怪盜造成傷害提高20%",
+            "name": "反抗特化"
+          },
+          {
+            "detail": "所有怪盜無法暴擊，人格面具技能/追加效果造成的最終傷害提高，提高值=暴擊率*(暴擊效果-100%)。（最多計入100%暴擊率）",
+            "name": "穩定領域"
+          }
+        ],
+        "enemy": {
+          "adapt": {
+            "Absorb": [],
+            "Nullify": [],
+            "Reflect": [],
+            "Resistant": [
+              "Ice",
+              "Electric",
+              "Wind",
+              "Curse"
+            ],
+            "Weak": [
+              "Fire"
+            ]
+          },
+          "image": "B-guaiwutouxiang-BaalZebul.png",
+          "level": "78",
+          "name": "豐饒的巴力西卜",
+          "skill": "905,404,353,1404,803",
+          "sn": 743111,
+          "stat": {}
+        }
+      },
+      {
+        "affixs": [
+          {
+            "detail": "所有怪盜追加效果的暴擊效果提升25%、攻擊力提升25%",
+            "name": "追加特化"
+          },
+          {
+            "detail": "所有怪盜造成的疾風最終傷害提高50%",
+            "name": "疾風特化"
+          },
+          {
+            "detail": "支配怪盜造成傷害提高20%",
+            "name": "支配特化"
+          },
+          {
+            "detail": "所有怪盜無法暴擊，人格面具技能/追加效果造成的最終傷害提高，提高值=暴擊率*(暴擊效果-100%)。（最多計入100%暴擊率）",
+            "name": "穩定領域"
+          }
+        ],
+        "enemy": {
+          "adapt": {
+            "Absorb": [],
+            "Nullify": [],
+            "Reflect": [],
+            "Resistant": [
+              "Ice",
+              "Electric",
+              "Curse"
+            ],
+            "Weak": [
+              "Wind"
+            ]
+          },
+          "image": "B-guaiwutouxiang-Samael.png",
+          "level": "78",
+          "name": "毀滅的薩麥爾",
+          "skill": "862,905",
+          "sn": 749111,
+          "stat": {}
+        }
+      },
+      {
+        "affixs": [
+          {
+            "detail": "所有怪盜追加效果的暴擊效果提升25%、攻擊力提升25%",
+            "name": "追加特化"
+          },
+          {
+            "detail": "所有怪盜造成的冰凍最終傷害提高50%",
+            "name": "冰凍特化"
+          },
+          {
+            "detail": "支配怪盜造成傷害提高20%",
+            "name": "支配特化"
+          },
+          {
+            "detail": "所有怪盜無法暴擊，人格面具技能/追加效果造成的最終傷害提高，提高值=暴擊率*(暴擊效果-100%)。（最多計入100%暴擊率）",
+            "name": "穩定領域"
+          }
+        ],
+        "enemy": {
+          "adapt": {
+            "Absorb": [],
+            "Nullify": [],
+            "Reflect": [],
+            "Resistant": [
+              "Gun",
+              "Fire",
+              "Nuclear"
+            ],
+            "Weak": [
+              "Ice"
+            ]
+          },
+          "image": "B-guaiwutouxiang-surtr.png",
+          "level": "78",
+          "name": "熾熱的斯爾特",
+          "skill": "108,103,1023,1008",
+          "sn": 733111,
+          "stat": {}
+        }
+      }
+    ],
+    "endTime": "2027-01-21 07:30:00",
+    "mode": {
+      "detail": "首領受到一定傷害會進入虛弱狀態，處於虛弱狀態時全力輸出對其造成大量傷害，可獲取大量的戰鬥積分。",
+      "name": "噬魘夢境"
+    },
+    "startTime": "2026-12-24 07:00:00"
+  },
+  "msg": "OK",
+  "status": 0
 }

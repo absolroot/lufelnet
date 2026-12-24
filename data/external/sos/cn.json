@@ -1,5 +1,66 @@
 {
-  "data": null,
-  "msg": "SOS not found.",
-  "status": 100
+  "data": {
+    "boss": [
+      {
+        "bonusRule": null,
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [
+                "Fire",
+                "Curse"
+              ],
+              "Weak": [
+                "Bless"
+              ]
+            },
+            "image": "B-guaiwutouxiang-baphomet.png",
+            "level": "89",
+            "name": "被操控的巴风特",
+            "skill": "103,81061,353,904",
+            "sn": 556101,
+            "stat": {}
+          }
+        ],
+        "scoreRatio": 2.0,
+        "sn": 78401
+      },
+      {
+        "bonusRule": null,
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [
+                "Nuclear",
+                "Bless",
+                "Curse"
+              ],
+              "Weak": [
+                "Gun"
+              ]
+            },
+            "image": "B-guaiwutouxiang-dominion.png",
+            "level": "89",
+            "name": "被操控的主天使",
+            "skill": "1025,1084",
+            "sn": 556111,
+            "stat": {}
+          }
+        ],
+        "scoreRatio": 1.0,
+        "sn": 78402
+      }
+    ],
+    "buff": "虹晶岩窟: 我方每造成1种不同属性的伤害，使所有同伴获得1层『虹辉交映』；我方同伴造成HIGHLIGHT、神通法伤害，使所有同伴获得1层『虹辉交映』。\n『虹辉交映』：最终伤害提升8%，持续2回合，最多叠加5层。",
+    "endTime": "2027-01-14 06:30:00",
+    "startTime": "2026-12-24 07:30:00"
+  },
+  "msg": "OK",
+  "status": 0
 }

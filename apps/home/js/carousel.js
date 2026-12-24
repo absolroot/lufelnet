@@ -261,7 +261,13 @@
       : [1000, 1200];
     img.dataset.char25dName = entry25d.key;
     img.dataset.fallbackSrc = fallbackSrc;
-    img.src = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${sz[0]}' height='${sz[1]}' viewBox='0 0 ${sz[0]} ${sz[1]}'/%3E`;
+    if (!img.getAttribute('data-char-name')) {
+      img.setAttribute('data-char-name', entry25d.key);
+    }
+    // Preserve the canonical encoded character path in the SVG data-URI fragment so
+    // existing `[src*="..."]` / `[src$="..."]` positioning rules in carousel.css still match.
+    const srcHint = `/assets/img/character-detail/${encodeURIComponent(entry25d.key)}.webp`;
+    img.src = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${sz[0]}' height='${sz[1]}' viewBox='0 0 ${sz[0]} ${sz[1]}'/%3E#${srcHint}`;
   }
 
   function getLcpCandidateImageUrl(slide) {

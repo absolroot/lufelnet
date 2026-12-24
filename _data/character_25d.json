@@ -7,7 +7,7 @@
     "jsPath": "/data/characters/엘리자베스/elizabeth-25d.js",
     "assetBase": "/assets/img/character-25d/elizabeth",
     "preloadImage": "/assets/img/character-25d/elizabeth/elizabeth.webp",
-    "waitForReady": false,
+    "waitForReady": true,
     "mountOpts": {
       "bgMode": "dh-persp",
       "bgOpacity": 0.36

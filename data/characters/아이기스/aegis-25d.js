@@ -112,6 +112,7 @@
     var charH = 2.0;
     var charW = charH * (W / H);
     var padWorldH = charH * (PH / H);
+    var padWorldW = charW * (PW / W);
 
     var scene = new THREE.Scene();
     var camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -5, 5);
@@ -448,6 +449,10 @@
       var aspect = w / h;
       var halfH = padWorldH * 0.5;
       var halfW = halfH * aspect;
+      if (halfW < padWorldW * 0.5) {
+        halfW = padWorldW * 0.5;
+        halfH = halfW / aspect;
+      }
       camera.left = -halfW;
       camera.right = halfW;
       camera.top = halfH;

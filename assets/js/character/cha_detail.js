@@ -1529,16 +1529,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     document.head.appendChild(link);
                 }
                 const codeNameEl = document.querySelector('.code-name');
-                if (codeNameEl) codeNameEl.style.display = 'none';
                 const seesEl = document.querySelector('.sees');
-                if (seesEl) {
-                    if (character.persona3Label === 'codename') {
-                        seesEl.textContent = character.codename || character.name_en || character.name;
-                    } else if (character.persona3Label === 'name') {
-                        const lang = getCurrentLanguage();
-                        seesEl.textContent = character[`name_${lang}`] || character.name;
+                if (character.persona3Label === 'codename') {
+                    if (codeNameEl) codeNameEl.style.display = '';
+                    if (seesEl) seesEl.style.display = 'none';
+                } else {
+                    if (codeNameEl) codeNameEl.style.display = 'none';
+                    if (seesEl) {
+                        if (character.persona3Label === 'name') {
+                            const lang = getCurrentLanguage();
+                            seesEl.textContent = character[`name_${lang}`] || character.name;
+                        }
+                        seesEl.style.display = 'block';
                     }
-                    seesEl.style.display = 'block';
                 }
                 const hl = document.querySelector('[data-text="highlight"]');
                 if (hl) hl.textContent = character.usesHighlight ? ({ kr: '하이라이트', en: 'HIGHLIGHT', jp: 'ハイライト', cn: 'HIGHLIGHT', es: 'HIGHLIGHT' }[getCurrentLanguage()] || 'HIGHLIGHT') : '테우르기아';

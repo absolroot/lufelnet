@@ -20,7 +20,7 @@
 
 @media (max-width: 768px) {
   .character-images .is-marian-beachflower-25d {
-    width: 378px;
+    width: min(100%, 378px);
     height: 463px;
     right: 10px;
     bottom: 10px;

@@ -88,6 +88,7 @@
       jsHash: {{ site.data.asset_versions.files[cfg.jsPath] | jsonify }},
       assetBase: {{ cfg.assetBase | jsonify }},
       waitForReady: {{ cfg.waitForReady | jsonify }},
+      detailSize: {{ cfg.detailSize | jsonify }},
       mountOpts: {{ cfg.mountOpts | jsonify }}
     }{% unless forloop.last %},{% endunless %}
     {%- endfor %}

@@ -141,7 +141,8 @@
       '#home-carousel-root .carousel-25d-host .lufel25d-eliz-bg {',
       '  display: none !important;',
       '}',
-      '#home-carousel-root .carousel-slide .char-img[' + READY_ATTR + '="true"] {',
+      '#home-carousel-root .carousel-slide .char-img[' + READY_ATTR + '="true"],',
+      '#home-carousel-root .carousel-slide .char-img[data-char-25d-name]:not([data-lufel-25d-fallback="true"]) {',
       '  opacity: 0 !important;',
       '  visibility: hidden !important;',
       '  transition: none !important;',
@@ -196,6 +197,9 @@
   }
 
   function extractCharacterName(img) {
+    if (img && img.dataset && img.dataset.char25dName) {
+      return img.dataset.char25dName;
+    }
     var raw = img.getAttribute('src') || img.dataset.deferredSrc || '';
     if (!raw) return null;
     var match = CHAR_IMG_RE.exec(raw);
@@ -205,6 +209,13 @@
     } catch (_) {
       return match[1];
     }
+  }
+
+  function restoreFallback2D(img) {
+    if (!img || !img.dataset || !img.dataset.fallbackSrc) return;
+    if (img.getAttribute('data-lufel-25d-fallback') === 'true') return;
+    img.setAttribute('data-lufel-25d-fallback', 'true');
+    img.src = img.dataset.fallbackSrc;
   }
 
   function waitForImageReady(img) {
@@ -420,9 +431,13 @@
     try {
       mountFn = await ensureCharacterModule(config);
     } catch (_) {
+      restoreFallback2D(img);
       return;
     }
-    if (!mountFn || epoch !== mountEpoch || !slide.classList.contains('carousel-slide--active')) return;
+    if (!mountFn || epoch !== mountEpoch || !slide.classList.contains('carousel-slide--active')) {
+      if (!mountFn) restoreFallback2D(img);
+      return;
+    }
 
     var framing = FRAMING_BY_SLUG[config.slug] || { scaleW: 1.06, scaleH: 1.06, shiftX: 0, shiftY: 0 };
     var host = document.createElement('div');
@@ -470,19 +485,17 @@
       instance = mountFn(host, mountOpts);
     } catch (_) {
       host.remove();
+      restoreFallback2D(img);
       return;
     }
     if (!instance) {
       host.remove();
+      restoreFallback2D(img);
       return;
     }
 
     entry.instance = instance;
     activeEntries.push(entry);
-
-    if (!config.waitForReady) {
-      entry.readyTimer = setTimeout(markReady, 160);
-    }
 
     if (typeof ResizeObserver === 'function') {
       entry.resizeObserver = new ResizeObserver(function () {
@@ -504,6 +517,11 @@
     syncScheduled = false;
     if (prefersReducedMotion()) {
       destroyAllActive();
+      var reducedRoot = document.getElementById(ROOT_ID);
+      if (reducedRoot) {
+        var fallbackImgs = reducedRoot.querySelectorAll('img.char-img[data-fallback-src]');
+        for (var f = 0; f < fallbackImgs.length; f++) restoreFallback2D(fallbackImgs[f]);
+      }
       return;
     }
 

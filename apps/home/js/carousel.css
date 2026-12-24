@@ -6,7 +6,8 @@
   top: 95%;
 }
 
-.char-img.single-banner[src*="%EC%95%84%EB%9E%80%C2%B7%EC%84%9C%EB%A6%AC%EA%BD%83.webp"] {
+.char-img.single-banner[src*="%EC%95%84%EB%9E%80%C2%B7%EC%84%9C%EB%A6%AC%EA%BD%83.webp"],
+.char-img.single-banner[data-char-name="아란·서리꽃"] {
   top: 100%;
 }
 
@@ -23,7 +24,8 @@
   opacity: 1;
 }
 
-.slide-right.three-characters img.char-img[src*="%EC%95%84%EC%9D%B4%EA%B8%B0%EC%8A%A4"] {
+.slide-right.three-characters img.char-img[src*="%EC%95%84%EC%9D%B4%EA%B8%B0%EC%8A%A4"],
+.slide-right.three-characters img.char-img[data-char-name="아이기스"] {
   width: auto;
   max-height: none;
   height: 125%;
@@ -33,7 +35,8 @@
   opacity: 1;
 }
 
-.slide-right.three-characters img.char-img[src*="%EB%AA%A8%ED%86%A0%ED%95%98%C2%B7%EC%B2%AD%EA%B4%91"] {
+.slide-right.three-characters img.char-img[src*="%EB%AA%A8%ED%86%A0%ED%95%98%C2%B7%EC%B2%AD%EA%B4%91"],
+.slide-right.three-characters img.char-img[data-char-name="모토하·청광"] {
   width: auto;
   max-height: none;
   height: 200%;
@@ -92,7 +95,8 @@
 }
 
 /*코로마루*/
-.char-img.single-banner[src*="%EC%BD%94%EB%A1%9C%EB%A7%88%EB%A3%A8"] {
+.char-img.single-banner[src*="%EC%BD%94%EB%A1%9C%EB%A7%88%EB%A3%A8"],
+.char-img.single-banner[data-char-name="코로마루"] {
   scale: 0.9;
 }
 
@@ -121,17 +125,20 @@
 
 
 /* 사하라 미유·여름 */
-.char-img.middle[src*="%EB%AF%B8%EC%9C%A0%C2%B7%EC%97%AC%EB%A6%84"] {
+.char-img.middle[src*="%EB%AF%B8%EC%9C%A0%C2%B7%EC%97%AC%EB%A6%84"],
+.char-img.middle[data-char-name="미유·여름"] {
   scale: 0.75 !important;
 }
 
-.char-img.single-banner[src*="%EB%AF%B8%EC%9C%A0%C2%B7%EC%97%AC%EB%A6%84"] {
+.char-img.single-banner[src*="%EB%AF%B8%EC%9C%A0%C2%B7%EC%97%AC%EB%A6%84"],
+.char-img.single-banner[data-char-name="미유·여름"] {
   transform: scale(1.2);
   top: 7%;
 }
 
 @media (max-width: 768px) {
-  .char-img.single-banner[src*="%EB%AF%B8%EC%9C%A0%C2%B7%EC%97%AC%EB%A6%84"] {
+  .char-img.single-banner[src*="%EB%AF%B8%EC%9C%A0%C2%B7%EC%97%AC%EB%A6%84"],
+  .char-img.single-banner[data-char-name="미유·여름"] {
     top: 77%;
     transform: translateY(-60%) scale(1.65) !important;
   }

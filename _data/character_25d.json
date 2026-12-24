@@ -11,7 +11,11 @@
     "mountOpts": {
       "bgMode": "dh-persp",
       "bgOpacity": 0.36
-    }
+    },
+    "detailSize": [
+      1944,
+      1756
+    ]
   },
   "모토하·청광": {
     "slug": "closer-radiance",
@@ -22,7 +26,11 @@
     "assetBase": "/assets/img/character-25d/closer-radiance",
     "preloadImage": "/assets/img/character-25d/closer-radiance/closer_radiance.webp",
     "waitForReady": true,
-    "mountOpts": {}
+    "mountOpts": {},
+    "detailSize": [
+      2020,
+      2380
+    ]
   },
   "아란·서리꽃": {
     "slug": "anri-linhua",
@@ -33,7 +41,11 @@
     "assetBase": "/assets/img/character-25d/anri-linhua",
     "preloadImage": "/assets/img/character-25d/anri-linhua/anri_linhua.webp",
     "waitForReady": true,
-    "mountOpts": {}
+    "mountOpts": {},
+    "detailSize": [
+      1516,
+      1932
+    ]
   },
   "코토네": {
     "slug": "kotone",
@@ -44,7 +56,11 @@
     "assetBase": "/assets/img/character-25d/kotone",
     "preloadImage": "/assets/img/character-25d/kotone/kotone_body.webp",
     "waitForReady": true,
-    "mountOpts": {}
+    "mountOpts": {},
+    "detailSize": [
+      1304,
+      1892
+    ]
   },
   "유키 마코토": {
     "slug": "makoto",
@@ -60,7 +76,11 @@
       "gun": 0.55,
       "hair": 0.65,
       "jacket": 0.85
-    }
+    },
+    "detailSize": [
+      847,
+      1152
+    ]
   },
   "이치고·여름": {
     "slug": "berry-summer",
@@ -76,7 +96,11 @@
       "water": 0.4,
       "crab": 0.4,
       "bust": 0.55
-    }
+    },
+    "detailSize": [
+      1584,
+      1456
+    ]
   },
   "미유·여름": {
     "slug": "puppet-wavecatcher",
@@ -87,7 +111,11 @@
     "assetBase": "/assets/img/character-25d/puppet-wavecatcher",
     "preloadImage": "/assets/img/character-25d/puppet-wavecatcher/body.webp",
     "waitForReady": true,
-    "mountOpts": {}
+    "mountOpts": {},
+    "detailSize": [
+      1260,
+      908
+    ]
   },
   "아야카·여름": {
     "slug": "chord-summer",
@@ -98,7 +126,11 @@
     "assetBase": "/assets/img/character-25d/chord-summer",
     "preloadImage": "/assets/img/character-25d/chord-summer/base_body.webp",
     "waitForReady": true,
-    "mountOpts": {}
+    "mountOpts": {},
+    "detailSize": [
+      560,
+      1116
+    ]
   },
   "아이기스": {
     "slug": "aegis",
@@ -111,7 +143,11 @@
     "waitForReady": true,
     "mountOpts": {
       "amp": 0.66
-    }
+    },
+    "detailSize": [
+      1028,
+      1504
+    ]
   },
   "이치고": {
     "slug": "berry",
@@ -122,7 +158,11 @@
     "assetBase": "/assets/img/character-25d/berry",
     "preloadImage": "/assets/img/character-25d/berry/berry.webp",
     "waitForReady": true,
-    "mountOpts": {}
+    "mountOpts": {},
+    "detailSize": [
+      1087,
+      1816
+    ]
   },
   "코로마루": {
     "slug": "koromaru",
@@ -133,7 +173,11 @@
     "assetBase": "/assets/img/character-25d/koromaru",
     "preloadImage": "/assets/img/character-25d/koromaru/base_body.webp",
     "waitForReady": true,
-    "mountOpts": {}
+    "mountOpts": {},
+    "detailSize": [
+      1343,
+      1312
+    ]
   },
   "미나미·여름": {
     "slug": "marian-beachflower",
@@ -144,6 +188,10 @@
     "assetBase": "/assets/img/character-25d/marian-beachflower",
     "preloadImage": "/assets/img/character-25d/marian-beachflower/base_body.webp",
     "waitForReady": true,
-    "mountOpts": {}
+    "mountOpts": {},
+    "detailSize": [
+      1280,
+      1569
+    ]
   }
 }

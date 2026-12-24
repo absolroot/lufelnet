@@ -105,6 +105,7 @@
                 await window.I18nService.init('character', window.__CHARACTER_ES_TEXT ? 'es' : pageLang);
             }
         } catch (e) { console.warn('[SAFE:I18nService.init]', e); }
+        document.documentElement.classList.remove('i18n-loading');
 
         try {
             const homeLink = document.getElementById('character-home-link');

@@ -36,7 +36,7 @@
   {% if char_25d %}
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   {% if char_25d.preloadImage %}
-  <link rel="preload" as="image" fetchpriority="high" href="{{ site.baseurl }}{{ char_25d.preloadImage }}">
+  <link rel="preload" as="image" crossorigin="anonymous" fetchpriority="high" href="{{ site.baseurl }}{{ char_25d.preloadImage }}">
   {% endif %}
   {% elsif page.character_kr_name %}
   <link rel="preload" as="image" fetchpriority="high" href="{{ site.baseurl }}/assets/img/character-detail/{{ page.character_kr_name | append: '.webp' | url_encode | replace: '+', '%20' }}">

@@ -222,16 +222,21 @@
 
     const texLoader = new THREE.TextureLoader();
     const textures = [];
+    let allLoaded = false;
     let loadedCount = 0;
     const TOTAL_TEX = 6;
+    function onTexDone() {
+      loadedCount++;
+      if (loadedCount === TOTAL_TEX && !destroyed) {
+        allLoaded = true;
+        updateCards(orbitU);
+        renderer.render(scene, camera);
+        syncRunning();
+        if (typeof opts.onReady === 'function') opts.onReady();
+      }
+    }
     function loadTex(url) {
-      const t = texLoader.load(url, function () {
-        loadedCount++;
-        if (loadedCount === TOTAL_TEX) {
-          renderer.render(scene, camera);
-          if (typeof opts.onReady === 'function') opts.onReady();
-        }
-      });
+      const t = texLoader.load(url, onTexDone, undefined, onTexDone);
       t.generateMipmaps = false;
       t.minFilter = THREE.LinearFilter;
       t.magFilter = THREE.LinearFilter;
@@ -766,7 +771,7 @@
       camera.position.z = baseZ * aspectScale;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
-      if (reducedMotion) renderer.render(scene, camera);
+      if (allLoaded && reducedMotion) renderer.render(scene, camera);
     }
     handleResize();
 
@@ -790,7 +795,7 @@
     let lastRenderNow = performance.now();
 
     function syncRunning() {
-      const shouldRun = !destroyed && !reducedMotion && !manualPaused && inViewport && tabVisible;
+      const shouldRun = allLoaded && !destroyed && !reducedMotion && !manualPaused && inViewport && tabVisible;
       root.classList.toggle('is-paused', !shouldRun);
       if (shouldRun && !rafId) {
         lastRenderNow = performance.now();
@@ -885,8 +890,10 @@
     renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
 
     updateCards(0);
-    renderer.render(scene, camera);
-    syncRunning();
+    if (allLoaded) {
+      renderer.render(scene, camera);
+      syncRunning();
+    }
 
     return {
       pause: function () { manualPaused = true; syncRunning(); },

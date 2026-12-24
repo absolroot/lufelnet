@@ -1089,6 +1089,8 @@
       if (imgs.length === 3) right.classList.add('three-characters');
       // Desired visual order for 3 images: 2(center),1(left),3(right) => indices [1,0,2]
       const order = (imgs.length === 3) ? [1, 0, 2] : imgs.map((_, i) => i);
+      const reg25d = window.__CHARACTER_25D_REGISTRY__ || null;
+      const reducedMotion25d = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       order.forEach((origIdx, posIdx) => {
         const c = imgs[origIdx];
         const img = document.createElement('img');
@@ -1097,7 +1099,16 @@
         img.alt = c.name || 'character';
         const src = getCharacterImageUrl(c.name);
         if (!src) return; // hide if no image match
-        setDeferredImageSource(img, src, deferSlideMedia);
+        if (c.name) img.setAttribute('data-char-name', c.name);
+        const cfg25d = (!reducedMotion25d && reg25d && c.name) ? reg25d[c.name] : null;
+        if (cfg25d) {
+          const sz = Array.isArray(cfg25d.detailSize) && cfg25d.detailSize.length === 2 ? cfg25d.detailSize : [1000, 1200];
+          img.dataset.char25dName = c.name;
+          img.dataset.fallbackSrc = src;
+          img.src = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${sz[0]}' height='${sz[1]}' viewBox='0 0 ${sz[0]} ${sz[1]}'/%3E`;
+        } else {
+          setDeferredImageSource(img, src, deferSlideMedia);
+        }
         img.className = 'char-img';
         if (imgs.length === 1) {
           img.classList.add('front', 'single-banner');

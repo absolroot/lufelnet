@@ -2,7 +2,7 @@
   "data": {
     "boss": [
       {
-        "bonusRule": "All ally Electric attack Score x 3",
+        "bonusRule": "All ally Electric, Almighty attack Score x 3",
         "enemy": [
           {
             "adapt": {
@@ -19,7 +19,7 @@
             "level": "89",
             "name": "スカアハ",
             "skill": "1016,1404,257",
-            "sn": "544101",
+            "sn": "556101",
             "stat": {}
           },
           {
@@ -41,15 +41,15 @@
             "level": "89",
             "name": "クー・フーリン",
             "skill": "1023,1154",
-            "sn": "544102",
+            "sn": "556102",
             "stat": {}
           }
         ],
         "scoreRatio": 2.0,
-        "sn": "448401"
+        "sn": "458401"
       },
       {
-        "bonusRule": "All ally Fire attack Score x 3",
+        "bonusRule": "All ally Bless, Almighty attack Score x 3",
         "enemy": [
           {
             "adapt": {
@@ -59,26 +59,26 @@
               "Resistant": [
                 "Ice",
                 "Electric",
-                "Bless",
                 "Curse"
               ],
               "Weak": [
-                "Fire"
+                "Fire",
+                "Bless"
               ]
             },
-            "image": "B-guaiwutouxiang-lilith.png",
+            "image": "B-guaiwutouxiang-chernobog.png",
             "level": "89",
-            "name": "リリス",
-            "skill": "607,603",
-            "sn": "544111",
+            "name": "チェルノボグ",
+            "skill": "1016,1026",
+            "sn": "556111",
             "stat": {}
           }
         ],
-        "scoreRatio": 2.0,
-        "sn": "448402"
+        "scoreRatio": 1.0,
+        "sn": "458402"
       }
     ],
-    "buff": "高圧怒涛: 戦闘開始時、味方は『狂戦意』状態になる。\n『狂戦意』：スキル／ハイライト／テウルギア／意識奏功でダメージを与える時、選択した対象１体ごとに、与える最終ダメージが２０%上昇する。",
+    "buff": "虹晶の洞: 戦闘中、味方が異なる属性のダメージを１種類与えるごとに、味方全体は『虹晶の輝き』を１つ獲得する。味方がハイライト／テウルギアでダメージを与えた時、味方全体は『虹晶の輝き』を１つ獲得する。最大５つまで累積できる（各属性ごとに最大１つ獲得できる）。\n『虹晶の輝き』：2ターンの間、最終ダメージが８%上昇する。",
     "endTime": "2027-01-07 10:30:00",
     "startTime": "2026-12-24 07:30:00"
   },

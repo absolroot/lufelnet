@@ -2,7 +2,7 @@
   "data": {
     "boss": [
       {
-        "bonusRule": "All ally Electric attack Score x 3",
+        "bonusRule": "All ally Electric, Almighty attack Score x 3",
         "enemy": [
           {
             "adapt": {
@@ -19,7 +19,7 @@
             "level": "89",
             "name": "Scathach",
             "skill": "1016,1404,257",
-            "sn": "544101",
+            "sn": "556101",
             "stat": {}
           },
           {
@@ -41,15 +41,15 @@
             "level": "89",
             "name": "Cu Chulainn",
             "skill": "1023,1154",
-            "sn": "544102",
+            "sn": "556102",
             "stat": {}
           }
         ],
         "scoreRatio": 2.0,
-        "sn": "448401"
+        "sn": "458401"
       },
       {
-        "bonusRule": "All ally Fire attack Score x 3",
+        "bonusRule": "All ally Bless, Almighty attack Score x 3",
         "enemy": [
           {
             "adapt": {
@@ -59,26 +59,26 @@
               "Resistant": [
                 "Ice",
                 "Electric",
-                "Bless",
                 "Curse"
               ],
               "Weak": [
-                "Fire"
+                "Fire",
+                "Bless"
               ]
             },
-            "image": "B-guaiwutouxiang-lilith.png",
+            "image": "B-guaiwutouxiang-chernobog.png",
             "level": "89",
-            "name": "Lilith",
-            "skill": "607,603",
-            "sn": "544111",
+            "name": "Chernobog",
+            "skill": "1016,1026",
+            "sn": "556111",
             "stat": {}
           }
         ],
-        "scoreRatio": 2.0,
-        "sn": "448402"
+        "scoreRatio": 1.0,
+        "sn": "458402"
       }
     ],
-    "buff": "Raging Surge: At the start of battle, allies gain Berserk Wave.\nBerserk Wave: When dealing skill, Highlight, Theurgy, or Resonance damage, for each selected target, increase final damage dealt by 20%.",
+    "buff": "Prism Cavern: During battle, for each different type of attribute damage dealt by allies, all allies gain 1 Sparkling Prism. When allies deal Highlight or Theurgy damage, all allies gain 1 Sparkling Prism. Stacks up to 5 times (can gain up to 1 stack for each attribute).\nSparkling Prism: Increase final damage by 8% for 2 turns.",
     "endTime": "2027-01-07 10:30:00",
     "startTime": "2026-12-24 07:30:00"
   },

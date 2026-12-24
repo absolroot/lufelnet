@@ -56,7 +56,8 @@ Object.assign(window.characterData, {
         "name_en": "Elizabeth",
         "name_jp": "エリザベス",
         "name_cn": "伊莉莎白",
-        "codename": "ELIZABETH"
+        "codename": "ELIZABETH",
+        "skill_item": 2
     },
     "아란·서리꽃": {
         "name_aliases": ["Anri.Lumina"],

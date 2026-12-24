@@ -341,7 +341,7 @@
             "shopName": "Crystal Healing"
           },
           {
-            "discountPrice": 2850,
+            "discountPrice": 2700,
             "isHidden": 0,
             "mapName": null,
             "maxBuy": 3,
@@ -613,7 +613,7 @@
             "shopName": "Crystal Healing"
           },
           {
-            "discountPrice": 35800,
+            "discountPrice": 34800,
             "isHidden": 0,
             "mapName": null,
             "maxBuy": 1,
@@ -764,7 +764,7 @@
               "source": [
                 "shop"
               ],
-              "tips": "Used to craft Camellia Tea, Osmanthus Tea, Preserved Flowers, Violet Bouquets, and Osmanthus Bouquets at the workbench.",
+              "tips": "Used to craft Camellia Tea, Osmanthus Tea, Preserved Flowers, Violet Bouquets, Osmanthus Bouquets, and Eternal Love at the workbench.",
               "type": "Material"
             },
             "itemCount": 1
@@ -911,7 +911,7 @@
         "rank": 9
       },
       {
-        "description": "Blue and higher rarity tasks appear more often.",
+        "description": "Tasks above blue rarity appear more often.",
         "icon": "xielizhe-icon-mont03.png",
         "name": "Love and Longing",
         "rank": 13

@@ -15,8 +15,8 @@
   },
   "fixed_skill": {
     "cost": "SP 22",
-    "desc": "Decrease all foes' Attack by 18.1%/19.0%/19.9% for 3 turns.",
-    "level": "6/7/8",
+    "desc": "Decrease all foes' Attack by 18.1%/19.0%/19.9%/20.5%/21.2% for 3 turns.",
+    "level": "6/7/8/9/10",
     "name": "Matarunda"
   },
   "innate_skill": [
@@ -24,28 +24,28 @@
       "cost": "",
       "desc": "Decrease Physical damage taken by 8.7%.",
       "learn_level": "6",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Physical Reduction III"
     },
     {
       "cost": "",
       "desc": "Decrease Gun damage taken by 8.7%.",
       "learn_level": "12",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Gun Reduction III"
     },
     {
       "cost": "",
       "desc": "Decrease Fire damage taken by 8.7%.",
       "learn_level": "18",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Fire Reduction III"
     },
     {
       "cost": "",
       "desc": "Decrease Curse damage taken by 8.7%.",
       "learn_level": "25",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Curse Reduction III"
     }
   ],
@@ -70,8 +70,8 @@
   "rank": 5,
   "showtime_skill": {
     "cost": "",
-    "desc": "Grant a shield to party equal to 48.6%/52.0%/55.4% Attack + 1471/1854/2275 for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Grant a shield to party equal to 48.6%/52.0%/55.4%/57.8%/60.2% Attack + 1471/1854/2275/2591/2925 for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

@@ -14,8 +14,8 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Deal Wind damage to 1 foe equal to 192.0%/201.6%/211.2% of Attack with a 75% chance to inflict Windswept.\nIf the target already has Windswept, reset effect duration and increase this skill's damage by 27.0%/28.4%/29.7%. Also, increase foes' Wind damage taken by 27.0%/28.4%/29.7% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Wind damage to 1 foe equal to 192.0%/201.6%/211.2%/217.9%/224.6% of Attack with a 75% chance to inflict Windswept.\nIf the target already has Windswept, reset effect duration and increase this skill's damage by 27.0%/28.4%/29.7%/30.6%/31.6%. Also, increase foes' Wind damage taken by 27.0%/28.4%/29.7%/30.6%/31.6% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Wind of Nirvana"
   },
   "innate_skill": [
@@ -23,28 +23,28 @@
       "cost": "",
       "desc": "Increase Wind damage by 8.7%.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Wind Boost III"
     },
     {
       "cost": "SP 21",
-      "desc": "Deal Wind damage to all foes equal to 60.8/63.8/66.9% of Attack. 33.8/35.5/37.2% chance to inflict Windswept for 2 turns.",
+      "desc": "Deal Wind damage to all foes equal to 60.8/63.8/66.9/69.0/71.1% of Attack. 33.8/35.5/37.2/38.4/39.5% chance to inflict Windswept for 2 turns.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Magarudyne"
     },
     {
       "cost": "",
       "desc": "At the start of battle, increase Attack by 15.7% for 2 turns.",
       "learn_level": "30",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Attack Master III"
     },
     {
       "cost": "SP 20",
-      "desc": "Deal Almighty damage to all foes equal to 43.5/45.7/47.8% of Attack, ignoring their Defense.",
+      "desc": "Deal Almighty damage to all foes equal to 43.5/45.7/47.8/49.4/50.9% of Attack, ignoring their Defense.",
       "learn_level": "40",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Megidolaon"
     }
   ],
@@ -73,8 +73,8 @@
   "rank": 8,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Wind damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Wind damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

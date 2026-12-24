@@ -13,8 +13,8 @@
   },
   "fixed_skill": {
     "cost": "SP 27",
-    "desc": "Grants a shield equal to 33.5%/35.2%/36.8% Attack + 1014/1254/1513 to 1 ally. When a shielded ally takes damage, attacker has 35.0%/36.8%/38.5% chance of being Frozen. Lasts for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Grants a shield equal to 33.5%/35.2%/36.8%/38.0%/39.2% Attack + 1014/1254/1513/1705/1906 to 1 ally. When a shielded ally takes damage, attacker has 35.0%/36.8%/38.5%/39.7%/40.9% chance of being Frozen. Lasts for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Devotion of the Flesh"
   },
   "innate_skill": [
@@ -22,14 +22,14 @@
       "cost": "",
       "desc": "Increase shield effect by 4.2%.",
       "learn_level": "4",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Shield Boost I"
     },
     {
       "cost": "",
       "desc": "Increase Freeze accuracy by 8.8%.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Freeze Boost I"
     }
   ],
@@ -50,8 +50,8 @@
   "rank": 1,
   "showtime_skill": {
     "cost": "",
-    "desc": "Grant a shield to party equal to 48.6%/52.0%/55.4% Attack + 1471/1854/2275 for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Grant a shield to party equal to 48.6%/52.0%/55.4%/57.8%/60.2% Attack + 1471/1854/2275/2591/2925 for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

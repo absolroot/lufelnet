@@ -12,8 +12,8 @@
   },
   "fixed_skill": {
     "cost": "SP 19",
-    "desc": "Deal Psy damage to 1 foe equal to 113.3/117.2/121.1% of Attack. Deal a Technical and increase damage by 35% for foes with a spiritual ailment.",
-    "level": "6/7/8",
+    "desc": "Deal Psy damage to 1 foe equal to 113.3/117.2/121.1/123.8/126.6% of Attack. Deal a Technical and increase damage by 35% for foes with a spiritual ailment.",
+    "level": "6/7/8/9/10",
     "name": "Psi"
   },
   "innate_skill": [
@@ -21,21 +21,21 @@
       "cost": "",
       "desc": "Increase Forget resistance by 8.8%.",
       "learn_level": "4",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Resist Forget I"
     },
     {
       "cost": "SP 19",
-      "desc": "Deal Psy damage to all foes equal to 61.4/63.4/65.4% of Attack. Deal a Technical and increase damage by 35% for foes with a spiritual ailment.",
+      "desc": "Deal Psy damage to all foes equal to 61.4/63.4/65.4/66.8/68.2% of Attack. Deal a Technical and increase damage by 35% for foes with a spiritual ailment.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Mapsi"
     },
     {
       "cost": "",
       "desc": "Increase Psychokinesis damage by 4.7%.",
       "learn_level": "12",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Psy Boost I"
     }
   ],
@@ -56,8 +56,8 @@
   "rank": 2,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Psychokinesis damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Psychokinesis damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

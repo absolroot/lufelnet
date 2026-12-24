@@ -16,8 +16,8 @@
   },
   "fixed_skill": {
     "cost": "SP 22",
-    "desc": "Decrease all foes' Attack by 18.1%/19.0%/19.9% for 3 turns.",
-    "level": "6/7/8",
+    "desc": "Decrease all foes' Attack by 18.1%/19.0%/19.9%/20.5%/21.2% for 3 turns.",
+    "level": "6/7/8/9/10",
     "name": "Matarunda"
   },
   "innate_skill": [
@@ -25,28 +25,28 @@
       "cost": "",
       "desc": "Increase ailment accuracy by 13%.",
       "learn_level": "6",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Accuracy Boost III"
     },
     {
       "cost": "",
       "desc": "Increase Curse damage by 8.7%.",
       "learn_level": "12",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Curse Boost III"
     },
     {
       "cost": "SP 21",
-      "desc": "Deal Curse damage to 1 foe equal to 132.5/140.8/149.1% of Attack. Inflict 1 to 2 Curse stacks on the foe.",
+      "desc": "Deal Curse damage to 1 foe equal to 132.5/140.8/149.1/154.9/160.7% of Attack. Inflict 1 to 2 Curse stacks on the foe.",
       "learn_level": "18",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Eigaon"
     },
     {
       "cost": "SP 20",
-      "desc": "Deal Curse damage to 1 foe equal to 90.6/99.3/108.0% of Attack. Low chance to deal Curse insta-kill effect to foes with 50% or less HP. Increase chance based on foe's lost HP.",
+      "desc": "Deal Curse damage to 1 foe equal to 90.6/99.3/108.0/114.1/120.2% of Attack. Low chance to deal Curse insta-kill effect to foes with 50% or less HP. Increase chance based on foe's lost HP.",
       "learn_level": "25",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Mudoon"
     }
   ],
@@ -71,8 +71,8 @@
   "rank": 5,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Curse damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Curse damage to all foes equal to 90.0%/96.3%/102.6%/107.0%/111.4% of Attack. Increase damage taken by 19.6%/21.0%/22.3%/23.3%/24.3% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

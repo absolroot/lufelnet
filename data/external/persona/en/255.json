@@ -14,37 +14,37 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Deal Bless damage to all foes equal to 79.4%/83.4%/87.3% of Attack. Grant all allies 2 Blessing stacks. For each Blessing on user, increase skill damage by 5%, up to 25%.",
-    "level": "6/7/8",
+    "desc": "Deal Bless damage to all foes equal to 79.4%/83.4%/87.3%/90.1%/92.9% of Attack. Grant all allies 2 Blessing stacks. For each Blessing on user, increase skill damage by 5%, up to 25%.",
+    "level": "6/7/8/9/10",
     "name": "Shining Salvation"
   },
   "innate_skill": [
     {
       "cost": "체력 9.0%",
-      "desc": "Deal Physical damage to 1 foe equal to 154.5/162.2/170.0% of Attack.",
+      "desc": "Deal Physical damage to 1 foe equal to 154.5/162.2/170.0/175.4/180.8% of Attack.",
       "learn_level": "9",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Megaton Raid"
     },
     {
       "cost": "SP 20",
-      "desc": "Deal Bless damage to 1 foe equal to 90.6/99.3/108.0% of Attack. Low chance to deal a Bless insta-kill effect to foes with 50% or less HP. Increase chance based on foe's lost HP.",
+      "desc": "Deal Bless damage to 1 foe equal to 90.6/99.3/108.0/114.1/120.2% of Attack. Low chance to deal a Bless insta-kill effect to foes with 50% or less HP. Increase chance based on foe's lost HP.",
       "learn_level": "18",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Hamaon"
     },
     {
       "cost": "",
       "desc": "Increase the success rate of insta-kill skills by 5.4%.",
       "learn_level": "27",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Divine Guidance III"
     },
     {
       "cost": "",
       "desc": "Increase Attack by 10.8%.",
       "learn_level": "36",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Attack Boost III"
     }
   ],
@@ -73,8 +73,8 @@
   "rank": 6,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Bless damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Bless damage to all foes equal to 180.0%/192.6%/205.2%/214.0%/222.8% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

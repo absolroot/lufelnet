@@ -14,8 +14,8 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Deal Curse damage to all foes equal to 77.9%/83.4%/88.9% of Attack. Inflict 1-2 Curse stacks.",
-    "level": "6/7/8",
+    "desc": "Deal Curse damage to all foes equal to 77.9%/83.4%/88.9%/92.8%/96.6% of Attack. Inflict 1-2 Curse stacks.",
+    "level": "6/7/8/9/10",
     "name": "Wicked Brand"
   },
   "innate_skill": [
@@ -23,28 +23,28 @@
       "cost": "",
       "desc": "Increase ailment accuracy by 10%.",
       "learn_level": "5",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Accuracy Boost II"
     },
     {
       "cost": "SP 20",
-      "desc": "Deal Curse damage to all foes equal to 61.8/65.5/69.2% of Attack. Chance to inflict 1 Curse stack on foes.",
+      "desc": "Deal Curse damage to all foes equal to 61.8/65.5/69.2/71.8/74.4% of Attack. Chance to inflict 1 Curse stack on foes.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Maeiga"
     },
     {
       "cost": "체력 8.0%",
-      "desc": "Deal Physical damage to all foes equal to 40.8/42.8/44.9% of Attack. 1.7/1.8/1.9% chance to inflict Brainwash for 2 turns.",
+      "desc": "Deal Physical damage to all foes equal to 40.8/42.8/44.9/46.3/47.7% of Attack. 1.7/1.8/1.9/1.9/2.0% chance to inflict Brainwash for 2 turns.",
       "learn_level": "15",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Brain Buster"
     },
     {
       "cost": "체력 9.0%",
-      "desc": "Decrease this skill's accuracy by 15%, increase critical rate by 16%, and deal Gun damage to all foes equal to 14.9/15.6/16.4% of Attack (3 hits).",
+      "desc": "Decrease this skill's accuracy by 15%, increase critical rate by 16%, and deal Gun damage to all foes equal to 14.9/15.6/16.4/16.9/17.4% of Attack (3 hits).",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Triple Down"
     }
   ],
@@ -69,8 +69,8 @@
   "rank": 4,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Curse damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Curse damage to all foes equal to 90.0%/96.3%/102.6%/107.0%/111.4% of Attack. Increase damage taken by 19.6%/21.0%/22.3%/23.3%/24.3% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

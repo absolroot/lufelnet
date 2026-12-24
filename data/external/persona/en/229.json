@@ -12,8 +12,8 @@
   },
   "fixed_skill": {
     "cost": "체력 9.0%",
-    "desc": "Deal Physical damage to all foes equal to 74.3%/78.0%/81.7% of Attack. For each debuff on foes, increase damage by 12%. Stacks up to 3 times. If foes are Sleeping, it is counted as 3 debuffs.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to all foes equal to 74.3%/78.0%/81.7%/84.3%/86.9% of Attack. For each debuff on foes, increase damage by 12%. Stacks up to 3 times. If foes are Sleeping, it is counted as 3 debuffs.",
+    "level": "6/7/8/9/10",
     "name": "Spirit Binding"
   },
   "innate_skill": [
@@ -21,28 +21,28 @@
       "cost": "",
       "desc": "At the start of battle, increase Attack by 12.1% for 2 turns.",
       "learn_level": "5",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Attack Master II"
     },
     {
       "cost": "",
       "desc": "Increase Sleep accuracy by 12.5%.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Sleep Boost II"
     },
     {
       "cost": "SP 22",
-      "desc": "43.6/45.8/48.0% chance to inflict Sleep on 1 foe for 2 turns.",
+      "desc": "43.6/45.8/48.0/49.5/51.0% chance to inflict Sleep on 1 foe for 2 turns.",
       "learn_level": "15",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Dormina"
     },
     {
       "cost": "",
       "desc": "Increase critical rate by 5%.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Apt Pupil II"
     }
   ],
@@ -63,8 +63,8 @@
   "rank": 3,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Physical damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to all foes equal to 180.0%/192.6%/205.2%/214.0%/222.8% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

@@ -12,8 +12,8 @@
   },
   "fixed_skill": {
     "cost": "SP 22",
-    "desc": "Decrease all foes' Defense by 27.1%/28.5%/29.8% for 3 turns.",
-    "level": "6/7/8",
+    "desc": "Decrease all foes' Defense by 27.1%/28.5%/29.8%/30.8%/31.7% for 3 turns.",
+    "level": "6/7/8/9/10",
     "name": "Marakunda"
   },
   "innate_skill": [
@@ -21,28 +21,28 @@
       "cost": "",
       "desc": "Increase Fire damage by 8.7%.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Fire Boost III"
     },
     {
       "cost": "SP 21",
-      "desc": "Deal Fire damage to 1 foe equal to 121.7/127.8/133.9% of Attack. 67.6/71.0/74.4% chance to inflict Burn for 2 turns.",
+      "desc": "Deal Fire damage to 1 foe equal to 121.7/127.8/133.9/138.1/142.4% of Attack. 67.6/71.0/74.4/76.7/79.1% chance to inflict Burn for 2 turns.",
       "learn_level": "16",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Agidyne"
     },
     {
       "cost": "체력 9.0%",
-      "desc": "Deal Physical damage to 1 foe equal to 154.5/162.2/170.0% of Attack.",
+      "desc": "Deal Physical damage to 1 foe equal to 154.5/162.2/170.0/175.4/180.8% of Attack.",
       "learn_level": "24",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Brave Blade"
     },
     {
       "cost": "",
       "desc": "Increase ailment resistance by 13%.",
       "learn_level": "32",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Resistance Boost III"
     }
   ],
@@ -71,8 +71,8 @@
   "rank": 6,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Fire damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Fire damage to all foes equal to 90.0%/96.3%/102.6%/107.0%/111.4% of Attack. Increase damage taken by 19.6%/21.0%/22.3%/23.3%/24.3% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

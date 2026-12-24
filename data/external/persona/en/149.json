@@ -14,37 +14,37 @@
   },
   "fixed_skill": {
     "cost": "체력 9.0%",
-    "desc": "Deal Physical damage to 1 foe equal to 148.0%/155.4%/162.8% of Attack. If target's HP is below 50%, increase damage by 40%.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to 1 foe equal to 148.0%/155.4%/162.8%/168.0%/173.2% of Attack. If target's HP is below 50%, increase damage by 40%.",
+    "level": "6/7/8/9/10",
     "name": "Sharp Claws"
   },
   "innate_skill": [
     {
       "cost": "SP 21",
-      "desc": "Deal Ice damage to 1 foe equal to 121.7/127.8/133.9% of Attack. 67.6/71.0/74.4% chance to inflict Freeze for 2 turns.",
+      "desc": "Deal Ice damage to 1 foe equal to 121.7/127.8/133.9/138.1/142.4% of Attack. 67.6/71.0/74.4/76.7/79.1% chance to inflict Freeze for 2 turns.",
       "learn_level": "6",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Bufudyne"
     },
     {
       "cost": "",
       "desc": "Increase Ice damage by 8.7%.",
       "learn_level": "12",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Ice Boost III"
     },
     {
       "cost": "",
       "desc": "Increase Physical damage by 8.7%.",
       "learn_level": "18",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Phys Boost III"
     },
     {
       "cost": "",
       "desc": "Increase critical rate by 6.5%.",
       "learn_level": "25",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Apt Pupil III"
     }
   ],
@@ -69,8 +69,8 @@
   "rank": 5,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Physical damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

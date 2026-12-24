@@ -12,8 +12,8 @@
   },
   "fixed_skill": {
     "cost": "체력 7.0%",
-    "desc": "Deal Physical damage to 1 foe equal to 82.4/86.5/90.6% of Attack. 12.4/13.0/13.6% chance to inflict Enrage for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to 1 foe equal to 82.4/86.5/90.6/93.5/96.4% of Attack. 12.4/13.0/13.6/14.1/14.5% chance to inflict Enrage for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Hysterical Slap"
   },
   "innate_skill": [
@@ -21,21 +21,21 @@
       "cost": "",
       "desc": "At the start of battle, increase Attack by 8.5% for 2 turns.",
       "learn_level": "4",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Attack Master I"
     },
     {
       "cost": "",
       "desc": "8% chance to repel Physical attacks, dealing Physical damage equal to 70% of Attack.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Counter I"
     },
     {
       "cost": "",
       "desc": "Decrease Physical damage taken by 4.7%.",
       "learn_level": "12",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Physical Reduction I"
     }
   ],
@@ -56,8 +56,8 @@
   "rank": 2,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Ice damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Ice damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

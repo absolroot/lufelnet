@@ -13,23 +13,23 @@
   },
   "fixed_skill": {
     "cost": "SP 19",
-    "desc": "Deal Curse damage to 1 foe equal to 116.5/123.2/129.9% of Attack. Inflict 0 to 1 Curse stacks on the foe.",
-    "level": "6/7/8",
+    "desc": "Deal Curse damage to 1 foe equal to 116.5/123.2/129.9/134.6/139.3% of Attack. Inflict 0 to 1 Curse stacks on the foe.",
+    "level": "6/7/8/9/10",
     "name": "Eiha"
   },
   "innate_skill": [
     {
       "cost": "SP 19",
-      "desc": "Deal Almighty damage to 1 foe equal to 41.4/43.5/45.5% of Attack, ignoring their Defense. Restore user's HP equal to 41.4/43.5/45.5% of Attack.",
+      "desc": "Deal Almighty damage to 1 foe equal to 41.4/43.5/45.5/47.0/48.4% of Attack, ignoring their Defense. Restore user's HP equal to 41.4/43.5/45.5/47.0/48.4% of Attack.",
       "learn_level": "4",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Life Drain"
     },
     {
       "cost": "",
       "desc": "Increase HP by 5.1%.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "HP Boost I"
     }
   ],
@@ -50,8 +50,8 @@
   "rank": 1,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Curse damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Curse damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

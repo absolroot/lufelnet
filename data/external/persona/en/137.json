@@ -14,8 +14,8 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Increase all foes' Curse damage taken by 17.5%/18.4%/19.2%. Increase by 2.0%/2.1%/2.2% more for every 30% of user's ailment accuracy (up to 10%) for 2 turns. If foe's HP is below 50%, chance to insta-kill.",
-    "level": "6/7/8",
+    "desc": "Increase all foes' Curse damage taken by 17.5%/18.4%/19.2%/19.9%/20.5%. Increase by 2.0%/2.1%/2.2%/2.3%/2.3% more for every 30% of user's ailment accuracy (up to 10%) for 2 turns. If foe's HP is below 50%, chance to insta-kill.",
+    "level": "6/7/8/9/10",
     "name": "Die For Me!"
   },
   "innate_skill": [
@@ -23,28 +23,28 @@
       "cost": "",
       "desc": "Increase the success rate of insta-kill skills by 6.8%.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Call of the Abyss IV"
     },
     {
       "cost": "",
       "desc": "Decrease Curse damage taken by 10.8%.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Curse Reduction IV"
     },
     {
       "cost": "",
       "desc": "Increase Speed by 15. Decrease Defense by 12%.",
       "learn_level": "30",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Agility Master IV"
     },
     {
       "cost": "SP 21",
-      "desc": "Deal Curse damage to all foes equal to 66.5/70.7/74.9% of Attack. Chance to inflict 1 Curse stack on foes.",
+      "desc": "Deal Curse damage to all foes equal to 66.5/70.7/74.9/77.8/80.8% of Attack. Chance to inflict 1 Curse stack on foes.",
       "learn_level": "40",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Maeigaon"
     }
   ],
@@ -73,8 +73,8 @@
   "rank": 8,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Curse damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Curse damage to all foes equal to 90.0%/96.3%/102.6%/107.0%/111.4% of Attack. Increase damage taken by 19.6%/21.0%/22.3%/23.3%/24.3% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

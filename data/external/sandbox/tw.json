@@ -1,5 +1,598 @@
 {
-  "data": null,
-  "msg": "Sandbox not found.",
-  "status": 100
+  "data": {
+    "endTime": "2027-01-21 05:00:00",
+    "nodes": {
+      "2601": {
+        "affix": [
+          {
+            "desc": "支配怪盜最終傷害提高60%",
+            "name": "支配磁場",
+            "sn": 4502
+          }
+        ],
+        "award": [
+          {
+            "count": 1500,
+            "img": "item-302001.png",
+            "name": "玲瓏辰星"
+          },
+          {
+            "count": 45,
+            "img": "item-302021.png",
+            "name": "星屑之瓶·低階"
+          },
+          {
+            "count": 8,
+            "img": "item-20003.png",
+            "name": "速通券·日常"
+          }
+        ],
+        "connected": [],
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-nagaraja.png",
+            "level": "66",
+            "name": "躁動的那伽之王",
+            "skill": "303,307,1317",
+            "sn": 640511,
+            "stat": {}
+          },
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-quetzalcoatl.png",
+            "level": "66",
+            "name": "躁動的羽蛇神",
+            "skill": "406,403,1084",
+            "sn": 640512,
+            "stat": {}
+          },
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-yurung.png",
+            "level": "66",
+            "name": "躁動的虹蛇",
+            "skill": "306,902,1317",
+            "sn": 640513,
+            "stat": {}
+          },
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-yurung.png",
+            "level": "66",
+            "name": "躁動的虹蛇",
+            "skill": "306,902,1317",
+            "sn": 640514,
+            "stat": {}
+          }
+        ],
+        "id": 2601,
+        "img": "tianerong-xingpan-point03.png",
+        "isActive": true,
+        "name": "監測點·κ",
+        "pos": [
+          0.0,
+          -400.0
+        ],
+        "unlockCond": null
+      },
+      "2602": {
+        "affix": [
+          {
+            "desc": "反抗怪盜最終傷害提高60%",
+            "name": "反抗磁場",
+            "sn": 4501
+          }
+        ],
+        "award": [
+          {
+            "count": 1875,
+            "img": "item-302001.png",
+            "name": "玲瓏辰星"
+          },
+          {
+            "count": 55,
+            "img": "item-302021.png",
+            "name": "星屑之瓶·低階"
+          },
+          {
+            "count": 35,
+            "img": "item-302011.png",
+            "name": "明星水晶球·低階"
+          },
+          {
+            "count": 10,
+            "img": "item-20003.png",
+            "name": "速通券·日常"
+          }
+        ],
+        "connected": [
+          2601,
+          2603
+        ],
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-thor.png",
+            "level": "72",
+            "name": "躁動的托爾",
+            "skill": "307,1006",
+            "sn": 640611,
+            "stat": {}
+          }
+        ],
+        "id": 2602,
+        "img": "tianerong-xingpan-point03.png",
+        "isActive": true,
+        "name": "監測點·ζ",
+        "pos": [
+          220.00000000000003,
+          -280.0
+        ],
+        "unlockCond": null
+      },
+      "2603": {
+        "affix": [
+          {
+            "desc": "『S.E.E.S.』成員最終傷害提升60%",
+            "name": "月之磁場",
+            "sn": 4592
+          }
+        ],
+        "award": [
+          {
+            "count": 50,
+            "img": "item-3.png",
+            "name": "異界晶珀"
+          },
+          {
+            "count": 100,
+            "img": "item-302021.png",
+            "name": "星屑之瓶·低階"
+          },
+          {
+            "count": 65,
+            "img": "item-302011.png",
+            "name": "明星水晶球·低階"
+          },
+          {
+            "count": 1,
+            "img": "item-302012.png",
+            "name": "明星水晶球·高階"
+          },
+          {
+            "count": 20,
+            "img": "item-20003.png",
+            "name": "速通券·日常"
+          }
+        ],
+        "connected": [
+          2602,
+          2605
+        ],
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-asura.png",
+            "level": "76",
+            "name": "兇惡的阿修羅王",
+            "skill": "607,1023,603,604",
+            "sn": 643021,
+            "stat": {}
+          },
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-lakshmi.png",
+            "level": "76",
+            "name": "兇惡的吉祥天",
+            "skill": "203,1503,1507",
+            "sn": 643022,
+            "stat": {}
+          }
+        ],
+        "id": 2603,
+        "img": "tianerong-xingpan-point01.png",
+        "isActive": true,
+        "name": "監測點·ω",
+        "pos": [
+          400.0,
+          6.7999999999999545
+        ],
+        "unlockCond": null
+      },
+      "2604": {
+        "affix": [
+          {
+            "desc": "所有敵人每受到1次來自怪盜的傷害，使該名怪盜最終傷害提升4%，持續3回合，可疊加15層",
+            "name": "多重磁場",
+            "sn": 4571
+          }
+        ],
+        "award": [
+          {
+            "count": 2700,
+            "img": "item-302001.png",
+            "name": "玲瓏辰星"
+          },
+          {
+            "count": 70,
+            "img": "item-302021.png",
+            "name": "星屑之瓶·低階"
+          },
+          {
+            "count": 50,
+            "img": "item-302011.png",
+            "name": "明星水晶球·低階"
+          },
+          {
+            "count": 15,
+            "img": "item-20003.png",
+            "name": "速通券·日常"
+          }
+        ],
+        "connected": [],
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-moloch.png",
+            "level": "78",
+            "name": "乖戾的摩洛",
+            "skill": "103,503",
+            "sn": 641011,
+            "stat": {}
+          }
+        ],
+        "id": 2604,
+        "img": "tianerong-xingpan-point03.png",
+        "isActive": true,
+        "name": "監測點·ε",
+        "pos": [
+          0.0,
+          -238.79999999999998
+        ],
+        "unlockCond": [
+          {
+            "type": "clearSpecificNode",
+            "value": 2601
+          }
+        ]
+      },
+      "2605": {
+        "affix": [
+          {
+            "desc": "所有隊員使用萬能屬性技能時，使所有同伴最終傷害提升60%，持續2回合",
+            "name": "萬能磁場",
+            "sn": 4515
+          }
+        ],
+        "award": [
+          {
+            "count": 50,
+            "img": "item-3.png",
+            "name": "異界晶珀"
+          },
+          {
+            "count": 275,
+            "img": "item-302021.png",
+            "name": "星屑之瓶·低階"
+          },
+          {
+            "count": 160,
+            "img": "item-302011.png",
+            "name": "明星水晶球·低階"
+          },
+          {
+            "count": 3,
+            "img": "item-302012.png",
+            "name": "明星水晶球·高階"
+          },
+          {
+            "count": 60,
+            "img": "item-20003.png",
+            "name": "速通券·日常"
+          }
+        ],
+        "connected": [
+          2603,
+          2607
+        ],
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-jikokuten.png",
+            "level": "82",
+            "name": "兇惡的持國天",
+            "skill": "2309,1408,1005,1084,1019,1002",
+            "sn": 645211,
+            "stat": {}
+          },
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-zouchouten.png",
+            "level": "82",
+            "name": "兇惡的增長天",
+            "skill": "302,1025,2310,1002",
+            "sn": 645212,
+            "stat": {}
+          },
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-koumokuten.png",
+            "level": "82",
+            "name": "兇惡的廣目天",
+            "skill": "2311,1005,1011,1002",
+            "sn": 645213,
+            "stat": {}
+          },
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-bishamonten.png",
+            "level": "82",
+            "name": "兇惡的毗沙門天",
+            "skill": "2313,603,607,601,1005",
+            "sn": 645214,
+            "stat": {}
+          }
+        ],
+        "id": 2605,
+        "img": "tianerong-xingpan-point02.png",
+        "isActive": true,
+        "name": "監測點·β1",
+        "pos": [
+          0.0,
+          446.79999999999995
+        ],
+        "unlockCond": [
+          {
+            "type": "clearNodesCount",
+            "value": 4
+          }
+        ]
+      },
+      "2606": {
+        "affix": [
+          {
+            "desc": "念動/核熱/祝福/詛咒屬性隊員最終傷害提高60%",
+            "name": "屬性磁場Ⅱ",
+            "sn": 4512
+          }
+        ],
+        "award": [
+          {
+            "count": 1875,
+            "img": "item-302001.png",
+            "name": "玲瓏辰星"
+          },
+          {
+            "count": 55,
+            "img": "item-302021.png",
+            "name": "星屑之瓶·低階"
+          },
+          {
+            "count": 35,
+            "img": "item-302011.png",
+            "name": "明星水晶球·低階"
+          },
+          {
+            "count": 10,
+            "img": "item-20003.png",
+            "name": "速通券·日常"
+          }
+        ],
+        "connected": [
+          2601,
+          2607
+        ],
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-sraosha.png",
+            "level": "80",
+            "name": "乖戾的斯拉歐加",
+            "skill": "707,703,712",
+            "sn": 641541,
+            "stat": {}
+          }
+        ],
+        "id": 2606,
+        "img": "tianerong-xingpan-point03.png",
+        "isActive": true,
+        "name": "監測點·δ",
+        "pos": [
+          -193.2,
+          -360.0
+        ],
+        "unlockCond": null
+      },
+      "2607": {
+        "affix": [
+          {
+            "desc": "所有怪盜釋放總攻擊時，最終傷害提高100%",
+            "name": "總攻磁場",
+            "sn": 4537
+          }
+        ],
+        "award": [
+          {
+            "count": 90,
+            "img": "item-302021.png",
+            "name": "星屑之瓶·低階"
+          },
+          {
+            "count": 55,
+            "img": "item-302011.png",
+            "name": "明星水晶球·低階"
+          },
+          {
+            "count": 1,
+            "img": "item-302012.png",
+            "name": "明星水晶球·高階"
+          },
+          {
+            "count": 20,
+            "img": "item-20003.png",
+            "name": "速通券·日常"
+          }
+        ],
+        "connected": [
+          2606,
+          2605
+        ],
+        "enemy": [
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-siva.png",
+            "level": "82",
+            "name": "兇惡的濕婆",
+            "skill": "307,905,508,1104",
+            "sn": 644211,
+            "stat": {}
+          },
+          {
+            "adapt": {
+              "Absorb": [],
+              "Nullify": [],
+              "Reflect": [],
+              "Resistant": [],
+              "Weak": []
+            },
+            "image": "B-guaiwutouxiang-vishnu.png",
+            "level": "82",
+            "name": "兇惡的毗濕奴",
+            "skill": "407,905,408,1104",
+            "sn": 644212,
+            "stat": {}
+          }
+        ],
+        "id": 2607,
+        "img": "tianerong-xingpan-point01.png",
+        "isActive": true,
+        "name": "監測點·θ",
+        "pos": [
+          0.0,
+          -3.1999999999999886
+        ],
+        "unlockCond": null
+      },
+      "2612": {
+        "affix": [],
+        "award": [],
+        "connected": [],
+        "enemy": [],
+        "id": 2612,
+        "img": "tianerong-xingpan-point03.png",
+        "isActive": false,
+        "name": "監測點·ι",
+        "pos": [
+          -220.00000000000003,
+          -123.20000000000005
+        ],
+        "unlockCond": null
+      },
+      "2613": {
+        "affix": [],
+        "award": [],
+        "connected": [
+          2605
+        ],
+        "enemy": [],
+        "id": 2613,
+        "img": "tianerong-xingpan-point03.png",
+        "isActive": false,
+        "name": "監測點·α2",
+        "pos": [
+          -160.0,
+          546.8
+        ],
+        "unlockCond": null
+      }
+    },
+    "startTime": "2026-12-22 05:00:00"
+  },
+  "msg": "OK",
+  "status": 0
 }

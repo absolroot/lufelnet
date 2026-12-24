@@ -14,37 +14,37 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Deal Psychokinesis damage to all foes equal to 101.4%/106.5%/111.5% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Psychokinesis damage to all foes equal to 101.4%/106.5%/111.5%/115.1%/118.6% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Spirit Strike"
   },
   "innate_skill": [
     {
       "cost": "SP 22",
-      "desc": "Deal Psy damage to all foes equal to 77.1/80.6/84.1% of Attack. Deal a Technical and increase damage by 50% for foes with a spiritual ailment.",
+      "desc": "Deal Psy damage to all foes equal to 77.1/80.6/84.1/86.6/89.0% of Attack. Deal a Technical and increase damage by 50% for foes with a spiritual ailment.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Psycho Blast"
     },
     {
       "cost": "",
       "desc": "Increase damage by 10.8%.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Battle Acumen IV"
     },
     {
       "cost": "",
       "desc": "Restore 6.5% of max HP and SP after winning a battle.",
       "learn_level": "30",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Life Aid IV"
     },
     {
       "cost": "",
       "desc": "Decrease SP cost of skills by 6%.",
       "learn_level": "40",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Spell Master IV"
     }
   ],
@@ -73,8 +73,8 @@
   "rank": 8,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Psychokinesis damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Psychokinesis damage to all foes equal to 180.0%/192.6%/205.2%/214.0%/222.8% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

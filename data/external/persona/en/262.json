@@ -14,37 +14,37 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Increase party's Attack by 12.0%/12.6%/13.2%. For every 500 of the user's Attack, increase allies' Attack by 0.8%/0.8%/0.8% more (up to 6%). Lasts for 3 turns.\nAlso, grant Purifying Flames to the main target for 3 turns.\nPurifying Flames: When dealing skill damage to foes, 75% chance to inflict Burn on 1 random foe.",
-    "level": "6/7/8",
+    "desc": "Increase party's Attack by 12.0%/12.6%/13.2%/13.6%/14.0%. For every 500 of the user's Attack, increase allies' Attack by 0.8%/0.8%/0.8%/0.8%/0.8% more (up to 6%). Lasts for 3 turns.\nAlso, grant Purifying Flames to the main target for 3 turns.\nPurifying Flames: When dealing skill damage to foes, 75% chance to inflict Burn on 1 random foe.",
+    "level": "6/7/8/9/10",
     "name": "Purifying Flames"
   },
   "innate_skill": [
     {
       "cost": "SP 21",
-      "desc": "Deal Fire damage to 1 foe equal to 121.7/127.8/133.9% of Attack. 67.6/71.0/74.4% chance to inflict Burn for 2 turns.",
+      "desc": "Deal Fire damage to 1 foe equal to 121.7/127.8/133.9/138.1/142.4% of Attack. 67.6/71.0/74.4/76.7/79.1% chance to inflict Burn for 2 turns.",
       "learn_level": "10",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Agidyne"
     },
     {
       "cost": "",
       "desc": "Increase Burn accuracy by 16.3%.",
       "learn_level": "20",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Burn Boost III"
     },
     {
       "cost": "",
       "desc": "Increase Fire damage by 8.7%.",
       "learn_level": "30",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Fire Boost III"
     },
     {
       "cost": "SP 21",
-      "desc": "Deal Bless damage to all foes equal to 65.8/70.0/74.2% of Attack. Gain 1 to 2 Blessing stacks.",
+      "desc": "Deal Bless damage to all foes equal to 65.8/70.0/74.2/77.1/80.1% of Attack. Gain 1 to 2 Blessing stacks.",
       "learn_level": "40",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Makougaon"
     }
   ],
@@ -73,8 +73,8 @@
   "rank": 7,
   "showtime_skill": {
     "cost": "",
-    "desc": "Increase party's damage by 29.5%/31.6%/33.6% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Increase party's damage by 29.5%/31.6%/33.6%/35.1%/36.5% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

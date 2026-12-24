@@ -12,8 +12,8 @@
   },
   "fixed_skill": {
     "cost": "SP 22",
-    "desc": "65.1/68.4/71.6% chance to inflict Forget on 1 foe for 2 turns.",
-    "level": "6/7/8",
+    "desc": "65.1/68.4/71.6/73.9/76.2% chance to inflict Forget on 1 foe for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Makajama"
   },
   "innate_skill": [
@@ -21,21 +21,21 @@
       "cost": "",
       "desc": "Increase ailment accuracy by 7%.",
       "learn_level": "4",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Accuracy Boost I"
     },
     {
       "cost": "SP 22",
-      "desc": "Increase 1 ally's Attack by 15.5%/16.3%/17.0%. For every 500 of the user's Attack, increase the target's Attack by 1.3%/1.4%/1.4% more, up to 10.4%/10.9%/11.4%. Lasts for 3 turns.",
+      "desc": "Increase 1 ally's Attack by 15.5%/16.3%/17.0%/17.6%/18.1%. For every 500 of the user's Attack, increase the target's Attack by 1.3%/1.4%/1.4%/1.5%/1.5% more, up to 10.4%/10.9%/11.4%/11.8%/12.2%. Lasts for 3 turns.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Tarukaja"
     },
     {
       "cost": "",
       "desc": "Decreases damage taken by 6.1% when it rains.",
       "learn_level": "12",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Raindrop Barrier I"
     }
   ],
@@ -56,8 +56,8 @@
   "rank": 2,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Wind damage to all foes equal to 90.0%/96.3%/102.6% of Attack. Increase damage taken by 19.6%/21.0%/22.3% for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Wind damage to all foes equal to 90.0%/96.3%/102.6%/107.0%/111.4% of Attack. Increase damage taken by 19.6%/21.0%/22.3%/23.3%/24.3% for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

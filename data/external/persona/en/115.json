@@ -15,8 +15,8 @@
   },
   "fixed_skill": {
     "cost": "SP 24",
-    "desc": "Deal Electric damage to all foes equal to 112.0%/117.6%/123.2% of Attack. When Thunder Lord's Majesty reaches 3 stacks, 80% chance to inflict Shock on all foes for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Electric damage to all foes equal to 112.0%/117.6%/123.2%/127.1%/131.0% of Attack. When Thunder Lord's Majesty reaches 3 stacks, 80% chance to inflict Shock on all foes for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Thunder Caller"
   },
   "innate_skill": [
@@ -24,28 +24,28 @@
       "cost": "",
       "desc": "Increase critical rate by 8.1%.",
       "learn_level": "9",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Apt Pupil IV"
     },
     {
       "cost": "",
       "desc": "Increase Shock accuracy by 20.3%.",
       "learn_level": "18",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Shock Boost IV"
     },
     {
       "cost": "",
       "desc": "Decrease SP cost of skills by 6%.",
       "learn_level": "27",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Spell Master IV"
     },
     {
       "cost": "SP 22",
-      "desc": "Deal Electric damage to all foes equal to 64.8/68.0/71.3% of Attack. 36.0/37.8/39.6% chance to inflict Shock for 2 turns.",
+      "desc": "Deal Electric damage to all foes equal to 64.8/68.0/71.3/73.5/75.8% of Attack. 36.0/37.8/39.6/40.9/42.1% chance to inflict Shock for 2 turns.",
       "learn_level": "36",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Wild Thunder"
     }
   ],
@@ -74,8 +74,8 @@
   "rank": 7,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Electric damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Electric damage to all foes equal to 180.0%/192.6%/205.2%/214.0%/222.8% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

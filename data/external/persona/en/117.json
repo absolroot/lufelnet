@@ -12,8 +12,8 @@
   },
   "fixed_skill": {
     "cost": "SP 19",
-    "desc": "Deal Wind damage to 1 foe equal to 106.2/111.5/116.8% of Attack. 59.0/62.0/64.9% chance to inflict Windswept for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Wind damage to 1 foe equal to 106.2/111.5/116.8/120.5/124.3% of Attack. 59.0/62.0/64.9/67.0/69.0% chance to inflict Windswept for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Garu"
   },
   "innate_skill": [
@@ -21,14 +21,14 @@
       "cost": "",
       "desc": "Increase Speed by 6.",
       "learn_level": "4",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Agility Master I"
     },
     {
       "cost": "",
       "desc": "Increase critical rate by 3.5%.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Apt Pupil I"
     }
   ],
@@ -49,8 +49,8 @@
   "rank": 1,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Wind damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Wind damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

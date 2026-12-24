@@ -11,8 +11,8 @@
   },
   "fixed_skill": {
     "cost": "체력 6.0%",
-    "desc": "Deal Physical damage to all foes equal to 30.0/31.5/33.0% of Attack (1 to 3 hits).",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to all foes equal to 30.0/31.5/33.0/34.0/35.1% of Attack (1 to 3 hits).",
+    "level": "6/7/8/9/10",
     "name": "Rampage"
   },
   "innate_skill": [
@@ -20,21 +20,21 @@
       "cost": "",
       "desc": "Increase Speed by 6.",
       "learn_level": "4",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Agility Master I"
     },
     {
       "cost": "",
       "desc": "Increase Physical damage by 4.7%.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Phys Boost I"
     },
     {
       "cost": "",
       "desc": "Increase critical rate by 4.2% when ambushing.",
       "learn_level": "12",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Fortified Moxy I"
     }
   ],
@@ -55,8 +55,8 @@
   "rank": 2,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Physical damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Physical damage to all foes equal to 180.0%/192.6%/205.2%/214.0%/222.8% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

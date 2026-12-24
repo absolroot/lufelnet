@@ -11,8 +11,8 @@
   },
   "fixed_skill": {
     "cost": "SP 27",
-    "desc": "Grant a shield to party equal to 22.8%/23.9%/25.1% of user's Attack + 690/853/1030 for 2 turns. While shielded, increase Defense by 30%.",
-    "level": "6/7/8",
+    "desc": "Grant a shield to party equal to 22.8%/23.9%/25.1%/25.9%/26.7% of user's Attack + 690/853/1030/1160/1297 for 2 turns. While shielded, increase Defense by 30%.",
+    "level": "6/7/8/9/10",
     "name": "Snow King's Protection"
   },
   "innate_skill": [
@@ -20,28 +20,28 @@
       "cost": "",
       "desc": "At the start of battle, increase party's Defense by 14.7% for 2 turns or until user changes Personas.",
       "learn_level": "9",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Auto-Maraku IV"
     },
     {
       "cost": "",
       "desc": "Decrease damage taken by 10.8%.",
       "learn_level": "18",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Reduction Boost IV"
     },
     {
       "cost": "",
       "desc": "Decrease Ice damage taken by 10.8%.",
       "learn_level": "27",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Ice Reduction IV"
     },
     {
       "cost": "",
       "desc": "Decrease Speed by 15. Increase HP by 36%.",
       "learn_level": "36",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Ironclad Resolve IV"
     }
   ],
@@ -70,8 +70,8 @@
   "rank": 7,
   "showtime_skill": {
     "cost": "",
-    "desc": "Grant a shield to party equal to 48.6%/52.0%/55.4% Attack + 1471/1854/2275 for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Grant a shield to party equal to 48.6%/52.0%/55.4%/57.8%/60.2% Attack + 1471/1854/2275/2591/2925 for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

@@ -15,7 +15,7 @@
   "fixed_skill": {
     "cost": "SP 27",
     "desc": "Deal Fire damage to 1 foe. 80% chance to inflict Burn for 2 turns.",
-    "level": "6/7/8",
+    "level": "6/7/8/9/10",
     "name": "Mada's Skill 1"
   },
   "innate_skill": [
@@ -23,21 +23,21 @@
       "cost": "",
       "desc": "Increase Attack by 5.8%.",
       "learn_level": "1",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Attack Boost I"
     },
     {
       "cost": "",
       "desc": "Increase critical damage by 7%.",
       "learn_level": "30",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Pinpoint I"
     },
     {
       "cost": "",
       "desc": "Increase Physical damage by 4.7%.",
       "learn_level": "50",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Phys Boost I"
     }
   ],
@@ -78,8 +78,8 @@
   "rank": 8,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Fire damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Fire damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

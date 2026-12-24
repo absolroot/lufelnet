@@ -15,37 +15,37 @@
   },
   "fixed_skill": {
     "cost": "SP 21",
-    "desc": "Deal Electric damage to 1 foe equal to 121.7/127.8/133.9% of Attack. 67.6/71.0/74.4% chance to inflict Shock for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Electric damage to 1 foe equal to 121.7/127.8/133.9/138.1/142.4% of Attack. 67.6/71.0/74.4/76.7/79.1% chance to inflict Shock for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Ziodyne"
   },
   "innate_skill": [
     {
       "cost": "SP 22",
-      "desc": "16.3/17.1/17.9% chance to inflict Dizzy on all foes for 2 turns.",
+      "desc": "16.3/17.1/17.9/18.5/19.1% chance to inflict Dizzy on all foes for 2 turns.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Nocturnal Flash"
     },
     {
       "cost": "",
       "desc": "Restores 6.0% of max HP and 8 SP when ambushing.",
       "learn_level": "16",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Heat Up III"
     },
     {
       "cost": "",
       "desc": "Increase SP recovery rate by 5.7%.",
       "learn_level": "24",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Nurture III"
     },
     {
       "cost": "",
       "desc": "Increase damage by 8.7%.",
       "learn_level": "32",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Battle Acumen III"
     }
   ],
@@ -74,8 +74,8 @@
   "rank": 6,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Electric damage to 1 foe equal to 360.0%/385.2%/410.4% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Electric damage to 1 foe equal to 360.0%/385.2%/410.4%/428.0%/445.7% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

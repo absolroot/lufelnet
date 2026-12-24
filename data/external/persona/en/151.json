@@ -13,8 +13,8 @@
   },
   "fixed_skill": {
     "cost": "SP 27",
-    "desc": "Restore 1 ally's HP equal to 32.7%/34.3%/36.0% of Attack + 989/1224/1477. Gain 2 Lotus stacks for 1 turn. While user has Lotus, after each enemy and ally action, when an ally's HP is below 50%, spend 1 Lotus stack to restore HP equal to 8.4%/8.8%/9.2% of Attack + 254/314/379.",
-    "level": "6/7/8",
+    "desc": "Restore 1 ally's HP equal to 32.7%/34.3%/36.0%/37.1%/38.3% of Attack + 989/1224/1477/1664/1860. Gain 2 Lotus stacks for 1 turn. While user has Lotus, after each enemy and ally action, when an ally's HP is below 50%, spend 1 Lotus stack to restore HP equal to 8.4%/8.8%/9.2%/9.5%/9.8% of Attack + 254/314/379/427/477.",
+    "level": "6/7/8/9/10",
     "name": "Flowers of the Pure Land"
   },
   "innate_skill": [
@@ -22,28 +22,28 @@
       "cost": "",
       "desc": "Increase healing by 9.7%.",
       "learn_level": "9",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Healing Boost IV"
     },
     {
       "cost": "",
       "desc": "Increase damage by 10.8%.",
       "learn_level": "18",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Battle Acumen IV"
     },
     {
       "cost": "",
       "desc": "At the start of battle, increase Defense by 29.4% for 2 turns.",
       "learn_level": "27",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Defense Master IV"
     },
     {
       "cost": "SP 25",
-      "desc": "Restore party's HP by 19.0/20.0/20.9% of Attack + 575/711/858.",
+      "desc": "Restore party's HP by 19.0/20.0/20.9/21.6/22.2% of Attack + 575/711/858/967/1081.",
       "learn_level": "36",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Mediarahan"
     }
   ],
@@ -72,8 +72,8 @@
   "rank": 7,
   "showtime_skill": {
     "cost": "",
-    "desc": "Restore HP to party equal to 48.6%/52.0%/55.4% Attack + 1471/1854/2275.",
-    "level": "6/7/8",
+    "desc": "Restore HP to party equal to 48.6%/52.0%/55.4%/57.8%/60.2% Attack + 1471/1854/2275/2591/2925.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

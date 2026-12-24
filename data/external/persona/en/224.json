@@ -13,8 +13,8 @@
   },
   "fixed_skill": {
     "cost": "SP 19",
-    "desc": "Deal Ice damage to all foes equal to 53.1/55.8/58.4% of Attack. 29.5/31.0/32.4% chance to inflict Freeze for 2 turns.",
-    "level": "6/7/8",
+    "desc": "Deal Ice damage to all foes equal to 53.1/55.8/58.4/60.3/62.1% of Attack. 29.5/31.0/32.4/33.5/34.5% chance to inflict Freeze for 2 turns.",
+    "level": "6/7/8/9/10",
     "name": "Mabufu"
   },
   "innate_skill": [
@@ -22,14 +22,14 @@
       "cost": "",
       "desc": "Decrease critical hit taken rate by 3.5%.",
       "learn_level": "4",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Sharp Student I"
     },
     {
       "cost": "",
       "desc": "Increase Ice damage by 4.7%.",
       "learn_level": "8",
-      "level": "6/7/8",
+      "level": "6/7/8/9/10",
       "name": "Ice Boost I"
     }
   ],
@@ -50,8 +50,8 @@
   "rank": 1,
   "showtime_skill": {
     "cost": "",
-    "desc": "Deal Ice damage to all foes equal to 180.0%/192.6%/205.2% of Attack.",
-    "level": "6/7/8",
+    "desc": "Deal Ice damage to all foes equal to 180.0%/192.6%/205.2%/214.0%/222.8% of Attack.",
+    "level": "6/7/8/9/10",
     "name": "Highlight"
   }
 }

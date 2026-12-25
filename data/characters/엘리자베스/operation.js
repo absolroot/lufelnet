@@ -89,18 +89,22 @@ window.operationData["엘리자베스"] = {
         }
     ],
     "note": [
+        "· 복잡해 보이지만 그냥 화염&빙결(2턴) / 전격&질풍(2턴)을 번갈아 사용하면 된다.",
         "· 축복 또는 주원 카드가 등장하면 먼저 사용한 뒤 이어서 다른 속성 카드를 사용한다.",
         "· 2개 속성(화염/빙결, 전격/질풍) 중 다음 턴에는 직전 턴과 다른 속성을 사용한다."
     ],
     "note_en": [
+        "· It looks complex, but you simply alternate between Fire & Ice (2 turns) and Electric & Wind (2 turns).",
         "· When Bless or Curse Persona Cards appear, use them first and immediately follow up with another attribute card.",
         "· Between each dual-element pair (Fire/Ice, Electric/Wind), use the other attribute on the following turn."
     ],
     "note_jp": [
+        "· 複雑に見えるが、火炎＆氷結（2ターン）と電撃＆疾風（2ターン）を交互に使うだけでよい。",
         "· 祝福または呪怨カードが出現した場合は先に選択し、続けて他の属性カードを使用する。",
         "· 2属性（火炎／氷結、電撃／疾風）のうち、次のターンでは前のターンと異なる属性を使用する。"
     ],
     "note_cn": [
+        "· 看起来复杂，其实只要交替使用火炎&冰结（2回合）和电击&疾风（2回合）即可。",
         "· 抽到祝福或诅咒卡时，先使用后再继续选择其他属性卡牌。",
         "· 两种属性（火炎/冰结、电击/疾风）中，下一回合使用与上一回合不同的属性。"
     ]

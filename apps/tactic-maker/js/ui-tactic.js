@@ -1703,7 +1703,7 @@ export class TacticUI {
             // Character skills - 스킬1, 스킬2, 스킬3 with element icons
             const charName = char.name;
             const charData = (window.characterData || {})[char.name] || {};
-            const isPersona3 = charData.persona3 === true && charData.persona3p !== true;
+            const isPersona3 = charData.persona3 === true && charData.persona3p !== true && charData.usesHighlight !== true;
 
             // J&C special handling - has 2 skills based on role, no skill3, and 2 HIGHLIGHTs
             if (charName === 'J&C') {
@@ -3065,9 +3065,9 @@ export class TacticUI {
                 select.appendChild(opt);
             }
 
-            // Persona 3 Portable characters use HIGHLIGHT even when persona3 is also true.
+            // Persona 3 Portable characters and explicit HIGHLIGHT users (e.g. Elizabeth) use HIGHLIGHT even when persona3 is also true.
             const charData = (window.characterData || {})[char.name] || {};
-            const isPersona3 = charData.persona3 === true && charData.persona3p !== true;
+            const isPersona3 = charData.persona3 === true && charData.persona3p !== true && charData.usesHighlight !== true;
 
             // Common actions
             const commonGroup = document.createElement('optgroup');

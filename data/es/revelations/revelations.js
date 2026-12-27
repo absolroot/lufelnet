@@ -304,9 +304,7 @@
       "en": "Purity",
       "jp": "純粋"
     },
-    "types": [
-      "미출시"
-    ]
+    "types": []
   },
   "반성": {
     "name": "Fracaso",
@@ -738,9 +736,7 @@
       "en": "Debauch",
       "jp": "堕落"
     },
-    "types": [
-      "미출시"
-    ]
+    "types": []
   },
   "강인": {
     "name": "Tenacidad",
@@ -748,12 +744,11 @@
     "set4": "Aumenta el Ataque un 25 % durante 2 turnos. Al asestar un golpe crítico, se vuelve a aplicar el efecto.",
     "aliases": {
       "cn": "坚韧",
-      "en": "Strength",
+      "en": "Tenacity",
       "jp": "強靭"
     },
     "types": [
-      "총격",
-      "미출시"
+      "총격"
     ]
   }
 }, {"effect":{"버프":["탄생","성장","결심"]}});

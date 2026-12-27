@@ -324,19 +324,19 @@ ${diagramKr}
 
 <br>
 
-**피날레 발동과 기본 사이클**
+**피날레 발동과 사이클**
 
-턴 종료 시 화염·빙결 조합으로 **영웅의 피날레**, 전격·질풍 조합으로 **요정의 피날레**를 발동한다. 이때 **축복 또는 주원 원소를 함께 소모한 강화 버전으로 발동하면 효과가 크게 강화**되므로, 축복·주원 카드가 등장하면 먼저 사용해 강화 조건을 맞춰두는 것이 핵심이다.
+턴 종료 시 화염·빙결 조합으로 **영웅의 피날레**, 전격·질풍 조합으로 **요정의 피날레**를 발동한다. 이때 **축복 또는 주원 원소를 함께 소모한 강화 버전으로 발동하면 효과가 크게 강화**되므로, 축복·주원 카드가 등장하면 먼저 사용해 강화 조건을 맞춰두는 것이 기본이다.
 
-기본 사이클은 화염·빙결 2턴(영웅의 피날레)과 전격·질풍 2턴(요정의 피날레)을 번갈아 돌리며 패시브 2(서로 다른 속성 대미지 중첩)와 탄생·실망 계시 효과를 유지하는 방식으로 운영한다.
+일반적인 운영은 화염·빙결 2턴(영웅의 피날레)과 전격·질풍 2턴(요정의 피날레)을 번갈아 돌리며 패시브 2와 탄생·실망 계시 효과를 유지하는 방식이다. 점수전에서는 3~4턴에 각 속성 페어 중 1종씩만 미리 채워 두고, 파티 버프가 겹치는 **5턴에 강화 영웅의 피날레 → 6턴에 강화 요정의 피날레**를 연달아 발동하는 사이클을 쓴다.
 
 <br>
 
 **의식 단계에 따른 운영 차이**
 
-의식 0에서는 축복·주원 카드의 등장이 확정되지 않고 초기 『다시 뽑기』 횟수도 1회뿐이라, 매 사이클 원하는 속성 조합과 강화 피날레를 맞추는 데 카드 운과 리롤 관리가 필요하다.
+의식 0에서는 축복·주원 카드가 확정 등장하지 않고 SP도 소모되며, 초기 『다시 뽑기』 횟수도 1회뿐이다. SP가 부족할 때는 천장 외의 축복·주원 카드를 무리해서 쓰기보다, 6회 드로우 천장이 걸리는 4턴에 맞춰 강화 영웅의 피날레를 발동하는 편이 안정적이다.
 
-**의식 1**을 해금하면 매 드로우마다 축복 또는 주원 카드가 1장 확정 등장하고 SP 소모도 사라지며, 초기 다시 뽑기 횟수가 4회 늘어난다. 사실상 매 턴 2회 행동과 강화 피날레 발동이 안정화되므로 체감 편의성 차이가 가장 큰 구간이다. **의식 6**에서는 두 피날레 중 하나만 발동해도 나머지 하나가 함께 발동해(영웅의 피날레 선발동) 전격·질풍 위주 사이클만으로도 양쪽 효과를 동시에 유지할 수 있다.
+**의식 1**부터는 매 드로우마다 축복 또는 주원 카드가 1장 확정 등장하고 SP 소모도 사라지며, 초기 다시 뽑기 횟수가 4회 늘어난다. 매 턴 2회 행동과 강화 피날레를 꾸준히 돌릴 수 있어 전용 무기보다 우선해 고려할 만큼 운영 체감 차이가 크다. **의식 6**에서는 두 피날레 중 하나만 발동해도 나머지 하나가 함께 발동해(영웅의 피날레 선발동) 전격·질풍 위주 사이클만으로도 양쪽 효과를 동시에 유지할 수 있다.
 
 ---
 
@@ -352,19 +352,19 @@ ${diagramEn}
 
 <br>
 
-**Finale Activation and Basic Rotation**
+**Finale Activation & Standard vs. Burst Rotation**
 
 At the end of her turn, combining Fire and Ice Elements activates **Heroic Finale**, while Electric and Wind activate **Fae Finale**. **Activating either Finale while also consuming a Bless or Curse Element significantly enhances its effects**, so playing a Bless or Curse card first whenever available is the core of her rotation.
 
-Her standard rotation alternates 2 turns of Fire/Ice (Heroic Finale) and 2 turns of Electric/Wind (Fae Finale) to maintain Passive 2 stacks from different elemental hits alongside the Nativity + Disappointment Revelation set effect.
+Her standard loop alternates 2 turns of Fire/Ice (Heroic Finale) and 2 turns of Electric/Wind (Fae Finale) to maintain Passive 2 stacks and the Nativity + Disappointment Revelation effect. For high-score burst, pre-load 1 element from each pair on Turns 3–4, then fire an enhanced **Heroic Finale on Turn 5 → enhanced Fae Finale on Turn 6** back-to-back during peak party buffs.
 
 <br>
 
 **Awareness Breakpoints**
 
-At A0, Bless and Curse cards are not guaranteed to appear on every draw and she starts with only 1 Redraw, so consistently aligning enhanced Finales requires careful reroll management and some draw luck.
+At A0, Bless/Curse draws are not guaranteed, consume SP, and start with only 1 Redraw; when SP is tight, holding off on non-pity Bless/Curse plays to align the Turn 4 (6th-draw) pity for an enhanced Heroic Finale keeps the rotation stable.
 
-**A1** is her biggest quality-of-life spike: every draw guarantees 1 Bless or Curse card with 0 SP cost, and she starts battle with 4 additional Redraws, stabilizing double actions and enhanced Finales every cycle. At **A6**, triggering either Finale automatically activates the other as well (with Heroic Finale first), allowing an Electric/Wind-focused cycle to sustain both effects simultaneously.
+**A1** is her biggest rotation spike—outweighing her 5★ signature weapon in practical consistency: every draw guarantees 1 Bless or Curse card at 0 SP cost and adds 4 initial Redraws, locking in double actions and enhanced Finales every cycle. At **A6**, triggering either Finale automatically activates the other as well (with Heroic Finale first), allowing an Electric/Wind-focused cycle to sustain both effects simultaneously.
 
 ---
 
@@ -380,19 +380,19 @@ ${diagramJp}
 
 <br>
 
-**フィナーレ発動と基本サイクル**
+**フィナーレ発動と基本・高火力サイクル**
 
 行動終了時に火炎＋氷結で**英雄のフィナーレ**、電撃＋疾風で**妖精のフィナーレ**を発動する。このとき**祝福または呪怨エレメントを一緒に消費して強化版として発動すると効果が大幅に強化**されるため、祝福・呪怨カードが出た際は先に使って強化条件を整えるのが基本となる。
 
-基本ローテーションは火炎・氷結の2ターン（英雄のフィナーレ）と電撃・疾風の2ターン（妖精のフィナーレ）を交互に回し、パッシブ2（異なる属性ダメージの累積）と誕生・失望の啓示セット効果を維持する形で運用する。
+基本ローテーションは火炎・氷結の2ターン（英雄のフィナーレ）と電撃・疾風の2ターン（妖精のフィナーレ）を交互に回す形。スコア狙いでは3〜4ターン目に各ペアから1属性ずつ仕込んでおき、パーティバフが重なる**5ターン目の強化・英雄のフィナーレ → 6ターン目の強化・妖精のフィナーレ**連続発動を狙う。
 
 <br>
 
 **意識段階による運用の違い**
 
-意識0では祝福・呪怨カードの出現が確定しておらず、戦闘開始時の『引き直し』回数も1回のみのため、毎サイクル狙い通りに強化フィナーレを揃えるには引き運とリロール管理が必要になる。
+意識0では祝福・呪怨の出現が確定せずSPも消費し、初期の『引き直し』も1回のみのため、SPが厳しい場合は天井外の祝福・呪怨を温存して4ターン目（6回目ドロー天井）に強化・英雄のフィナーレを合わせる運用が安定する。
 
-**意識1**を解放すると毎ドロー必ず祝福または呪怨カードが1枚出現しSP消費も0になるうえ、初期の引き直し回数が4回増加する。実質毎ターン2回行動と強化フィナーレの維持が安定するため、使用感の差が最も大きい段階だ。**意識6**では片方のフィナーレを発動するだけでもう一方も同時発動（英雄のフィナーレが先）するようになり、電撃・疾風中心のサイクルだけでも両方の効果を維持できる。
+**意識1**を解放すると毎ドロー必ず祝福または呪怨カードが0 SPで1枚出現し、初期の引き直し回数が4回増加する。毎ターン2回行動と強化フィナーレの維持が安定するため、モチーフ武器以上に体感回転力が大きく向上する最重要ラインだ。**意識6**では片方のフィナーレを発動するだけでもう一方も同時発動（英雄のフィナーレが先）するようになり、電撃・疾風中心のサイクルだけでも両方の効果を維持できる。
 
 ---
 
@@ -408,19 +408,19 @@ ${diagramCn}
 
 <br>
 
-**终幕发动与基础循环**
+**终幕发动与常规·高分循环**
 
 回合结束时，集齐火焰+冰冻可发动**英雄的终幕**，集齐电击+疾风可发动**妖精的终幕**。**若在发动时额外消耗祝福或诅咒元素触发强化版本，技能效果会大幅提升**，因此抽到祝福或诅咒卡时优先使用以备好强化条件是核心思路。
 
-常规循环以火焰·冰冻2回合（英雄的终幕）与电击·疾风2回合（妖精的终幕）交替进行，同时维持被动2（不同属性伤害叠层）与诞生·失望启示套装效果。
+常规循环以火焰·冰冻2回合（英雄的终幕）与电击·疾风2回合（妖精的终幕）交替进行。高分爆发则可在3~4回合提前各铺垫1张不同组合的属性卡，在全队增益叠加时于**5回合强化英雄的终幕 → 6回合强化妖精的终幕**连续爆发。
 
 <br>
 
 **意识阶段的运营差异**
 
-0意识下祝福·诅咒卡并非必定出现，且开局仅有1次『重新抽取』，想要每轮稳定凑齐强化终幕需要一定的抽卡运气与重抽管理。
+0意识下祝福·诅咒卡并非必定出现且消耗SP，开局仅有1次『重新抽取』，SP紧张时可保留非保底的祝福·诅咒卡，留到第4回合（第6次抽卡保底）稳定打出强化英雄的终幕。
 
-解锁**1意识**后，每次抽卡必定出现1张祝福或诅咒卡且不消耗SP，同时开局重抽次数增加4次，基本实现每回合稳定双动与强化终幕覆盖，是手感提升最明显的节点。**6意识**时发动任意一个终幕都会同时触发另一个（英雄的终幕优先），仅靠电击·疾风循环即可同时维持双方效果。
+解锁**1意识**后，每次抽卡必定出现1张0 SP的祝福或诅咒卡且开局重抽次数增加4次，稳定双动与强化终幕循环带来的周转提升甚至高于专武，是最关键的抽取节点。**6意识**时发动任意一个终幕都会同时触发另一个（英雄的终幕优先），仅靠电击·疾风循环即可同时维持双方效果。
 
 ---
 

@@ -208,6 +208,58 @@
         "name": "Dazzling Encore",
         "startTime": "2026-12-18 10:30:00",
         "type": "Chance Most Wanted Idol Contracts"
+      },
+      {
+        "endTime": "2027-01-08 09:59:59",
+        "fiveStar": [
+          {
+            "name": "Ichigo Shikano",
+            "type": "thief"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "Kayo Tomiyama",
+            "type": "thief"
+          },
+          {
+            "name": "Yukimi Fujikawa",
+            "type": "thief"
+          },
+          {
+            "name": "Toshiya Sumi",
+            "type": "thief"
+          }
+        ],
+        "name": "Kyun Kyun Cutie",
+        "startTime": "2026-12-27 10:30:00",
+        "type": "Targeted Most Wanted Idol Contracts"
+      },
+      {
+        "endTime": "2027-01-08 09:59:59",
+        "fiveStar": [
+          {
+            "name": "Ichigo Shikano",
+            "type": "thief"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "Kayo Tomiyama",
+            "type": "thief"
+          },
+          {
+            "name": "Yukimi Fujikawa",
+            "type": "thief"
+          },
+          {
+            "name": "Toshiya Sumi",
+            "type": "thief"
+          }
+        ],
+        "name": "Kyun Kyun Cutie",
+        "startTime": "2026-12-27 10:30:00",
+        "type": "Chance Most Wanted Idol Contracts"
       }
     ],
     "weapon": [
@@ -454,6 +506,76 @@
         ],
         "name": "Silent Pistol",
         "startTime": "2026-12-18 10:30:00",
+        "type": "Chance Arms Deals"
+      },
+      {
+        "endTime": "2027-01-08 09:59:59",
+        "fiveStar": [
+          {
+            "name": "My Destiny",
+            "type": "weapon",
+            "user": "Ichigo"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "Emerald Charmer",
+            "type": "weapon",
+            "user": "Tomiyama"
+          },
+          {
+            "name": "Heavy Metal Pain",
+            "type": "weapon",
+            "user": "Yukimi"
+          },
+          {
+            "name": "Scarlet Scepter",
+            "type": "weapon",
+            "user": "Sumi"
+          },
+          {
+            "name": "Love Letter",
+            "type": "weapon",
+            "user": "Ichigo"
+          }
+        ],
+        "name": "Silent Pistol",
+        "startTime": "2026-12-27 10:30:00",
+        "type": "Targeted Arms Deals"
+      },
+      {
+        "endTime": "2027-01-08 09:59:59",
+        "fiveStar": [
+          {
+            "name": "My Destiny",
+            "type": "weapon",
+            "user": "Ichigo"
+          }
+        ],
+        "fourStar": [
+          {
+            "name": "Emerald Charmer",
+            "type": "weapon",
+            "user": "Tomiyama"
+          },
+          {
+            "name": "Heavy Metal Pain",
+            "type": "weapon",
+            "user": "Yukimi"
+          },
+          {
+            "name": "Scarlet Scepter",
+            "type": "weapon",
+            "user": "Sumi"
+          },
+          {
+            "name": "Love Letter",
+            "type": "weapon",
+            "user": "Ichigo"
+          }
+        ],
+        "name": "Silent Pistol",
+        "startTime": "2026-12-27 10:30:00",
         "type": "Chance Arms Deals"
       }
     ]

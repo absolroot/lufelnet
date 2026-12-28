@@ -1008,10 +1008,25 @@ h2 {
     white-space: nowrap;
 }
 
-/* 줄바꿈이 있을 경우 앞에 띄어쓰기 추가 */
+/* 줄바꿈이 있을 경우 글머리 기호 기준으로 들여쓰기 정렬 */
 .operation-note {
     line-height: 1.6;
     margin-bottom: 4px;
+}
+
+.operation-note--bullet {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 6px;
+    align-items: start;
+}
+
+.operation-note-marker {
+    line-height: inherit;
+}
+
+.operation-note-text {
+    min-width: 0;
 }
 
 

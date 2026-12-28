@@ -91,28 +91,28 @@ window.operationData["엘리자베스"] = {
     "note": [
         "· 기본 운영은 화염&빙결(2턴)과 전격&질풍(2턴)을 번갈아 사용하는 2턴 교대 사이클이다. 같은 페어 안에서는 다음 턴에 직전 턴과 다른 속성을 사용한다.",
         "· 축복 또는 주원 카드가 등장하면 먼저 사용해 추가 행동을 얻은 뒤 다른 속성 카드를 이어서 사용한다. HIGHLIGHT는 2턴 또는 5·6턴 피날레 직전에 맞춰 사용하는 편이 좋다.",
-        "· 고점(마음의 바다·흉몽)에서는 3~4턴에 각 속성 페어 중 1종씩만 미리 채워 두고, 파티 버프가 겹치는 5턴에 강화 영웅의 피날레 → 6턴에 강화 요정의 피날레를 연달아 발동한다. 의식 6도 동일하게 5·6턴에 몰아 넣는 구성이 강하다.",
+        "· 고점(마음의 바다·흉몽)에서는 3~4턴에 각 속성 페어 중 1종씩만 미리 채워 두고, 파티 버프가 겹치는 5턴에 강화 영웅의 피날레 → 6턴에 강화 요정의 피날레를 연달아 발동한다.",
         "· 의식 0은 축복·주원 등장 확률과 SP 소모 제약이 있어, SP가 부족할 때는 천장 외의 축복·주원 카드를 아끼고 4턴(6회 드로우 천장)에 강화 영웅의 피날레를 맞추는 편이 안정적이다.",
         "· 자동 전투 AI는 속성 페어 유지와 다시 뽑기를 제대로 활용하지 못해 수동 조작을 권장한다."
     ],
     "note_en": [
         "· For a simple, stable baseline, alternate Fire & Ice (2 turns) and Electric & Wind (2 turns), picking the other element in the pair on the following turn.",
         "· When Bless or Curse Persona Cards appear, use them first for the free extra action and immediately follow up with another attribute card. Fire HIGHLIGHT right before Turn 2 or the Turn 5–6 burst window.",
-        "· For high-score burst, pre-load 1 element from each pair on T3–T4, then fire an enhanced Heroic Finale on T5 followed by an enhanced Fae Finale on T6 during peak party buffs (effective for A6 dual Finales as well).",
+        "· For high-score burst, pre-load 1 element from each pair on T3–T4, then fire an enhanced Heroic Finale on T5 followed by an enhanced Fae Finale on T6 during peak party buffs.",
         "· At A0, Bless/Curse RNG and SP cost make it safer to skip non-pity Bless/Curse cards when SP is tight and align the 6th-draw pity on T4 for an enhanced Heroic Finale.",
         "· Auto-battle AI frequently breaks incomplete pairs and wastes redraws, so manual play is strongly recommended."
     ],
     "note_jp": [
         "· 基本運用は、火炎＆氷結（2ターン）と電撃＆疾風（2ターン）を交互に回す2ターン交代ループ。同じペア内では次のターンに直前と異なる属性を使用する。",
         "· 祝福または呪怨カードが出現した場合は先に使用して追加行動を得てから別の属性カードへ繋げる。HIGHLIGHTは2ターン目または5・6ターン目のバースト直前に合わせるのが有効。",
-        "· 高スコア狙いでは3〜4ターン目に各ペアから1属性ずつ仕込んでおき、パーティバフが重なる5ターン目に強化・英雄のフィナーレ → 6ターン目に強化・妖精のフィナーレを連続発動する（意識6の同時発動でも有効）。",
+        "· 高スコア狙いでは3〜4ターン目に各ペアから1属性ずつ仕込んでおき、パーティバフが重なる5ターン目に強化・英雄のフィナーレ → 6ターン目に強化・妖精のフィナーレを連続発動する。",
         "· 意識0は祝福・呪怨の出現運とSP消費の制約があるため、SPが厳しい場合は天井外の祝福・呪怨を温存し、4ターン目（6回目ドロー天井）に強化・英雄のフィナーレを合わせる運用が安定する。",
         "· オート戦闘AIはペア維持や引き直しを適切に扱えないため手動操作を推奨。"
     ],
     "note_cn": [
         "· 常规循环为火焰&冰结（2回合）与电击&疾风（2回合）交替进行的2回合轮换，同一组合内下一回合选择与上一回合不同的属性。",
         "· 抽到祝福或诅咒卡时优先使用以触发额外行动，再衔接其他属性卡牌。HIGHLIGHT建议在2回合或5·6回合爆发窗口前释放。",
-        "· 高分爆发时可在3~4回合提前各铺垫1张不同组合的属性卡，在全队增益叠加的5回合发动强化英雄的终幕 → 6回合连续发动强化妖精的终幕（6意识双终幕同样适用）。",
+        "· 高分爆发时可在3~4回合提前各铺垫1张不同组合的属性卡，在全队增益叠加的5回合发动强化英雄的终幕 → 6回合连续发动强化妖精的终幕。",
         "· 0意识受祝福·诅咒出现随机性与SP消耗限制，SP紧张时可保留非保底祝福·诅咒卡，留到第4回合（第6次抽卡保底）稳定打出强化英雄的终幕。",
         "· 自动战斗AI难以稳定维持元素组合与合理重抽，强烈建议手动操作。"
     ]

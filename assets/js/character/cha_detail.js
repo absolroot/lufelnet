@@ -2757,7 +2757,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const mobileHiddenNotes = (spanish || opData[characterName]).mobile_hidden_notes || [];
             noteContent.innerHTML = noteArray
                 .filter(note => note && note.trim() !== '')
-                .map((note, index) => `<div class="operation-note${mobileHiddenNotes.includes(index) ? ' operation-note--mobile-hidden' : ''}">${note}</div>`)
+                .map((note, index) => {
+                    const hiddenClass = mobileHiddenNotes.includes(index) ? ' operation-note--mobile-hidden' : '';
+                    const bulletMatch = note.match(/^\s*([·•])\s+([\s\S]*)$/);
+                    if (bulletMatch) {
+                        return `<div class="operation-note operation-note--bullet${hiddenClass}"><span class="operation-note-marker" aria-hidden="true">${bulletMatch[1]}</span><span class="operation-note-text">${bulletMatch[2]}</span></div>`;
+                    }
+                    return `<div class="operation-note${hiddenClass}">${note}</div>`;
+                })
                 .join('');
         } else {
             noteContent.innerHTML = ''; // 내용만 비우기

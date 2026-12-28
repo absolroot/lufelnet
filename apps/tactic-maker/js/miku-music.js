@@ -51,27 +51,32 @@ const MUSIC_NAME_MAP = {
 };
 
 const UI_LABELS = {
-    es: { music: 'Canción', notSelected: 'Sin seleccionar' },
+    es: { music: 'Canción', card: 'Carta de Persona', notSelected: 'Sin seleccionar' },
     kr: {
         music: '음악',
+        card: '페르소나 카드',
         notSelected: '선택 안함'
     },
     en: {
         music: 'Music',
+        card: 'Persona Card',
         notSelected: 'Not selected'
     },
     jp: {
         music: '楽曲',
+        card: 'ペルソナカード',
         notSelected: '選択なし'
     },
     cn: {
         music: '音乐',
+        card: '人格面具卡',
         notSelected: '未选择'
     }
 };
 
 function getCurrentLang() {
     if (typeof window !== 'undefined') {
+        if (window.__LUFEL_SPANISH_PAGE__) return 'es';
         if (window.I18nService && typeof window.I18nService.getCurrentLanguage === 'function') {
             return window.I18nService.getCurrentLanguage();
         }
@@ -185,4 +190,161 @@ export function getMikuMusicOptions(characterName, actionName, baseUrl = '', opt
     });
 
     return items;
+}
+
+export const ELIZABETH_CHARACTER = '엘리자베스';
+
+export const ELIZABETH_CARD_KEYS = [
+    '화염', '빙결', '전격', '질풍', '축복', '주원',
+    '화염빙결', '전격질풍', '축복주원'
+];
+
+const ELIZABETH_SKILL_LABELS = {
+    kr: { 1: '페르소나 카드', 2: '영웅의 피날레', 3: '요정의 피날레' },
+    en: { 1: 'Persona Card', 2: 'Heroic Finale', 3: 'Fae Finale' },
+    jp: { 1: 'ペルソナカード', 2: '英雄のフィナーレ', 3: '妖精のフィナーレ' },
+    cn: { 1: '人格面具卡', 2: '英雄的终幕', 3: '妖精的终幕' },
+    es: { 1: 'Carta de Persona', 2: 'Final Heroico', 3: 'Final Feérico' }
+};
+
+const ELIZABETH_CARD_NAME_MAP = {
+    kr: {
+        '화염': '화염 (업화)',
+        '빙결': '빙결 (결빙)',
+        '전격': '전격 (우레)',
+        '질풍': '질풍 (폭풍)',
+        '축복': '축복 (서광)',
+        '주원': '주원 (원한)',
+        '화염빙결': '화염/빙결',
+        '전격질풍': '전격/질풍',
+        '축복주원': '축복/주원'
+    },
+    en: {
+        '화염': 'Fire (Laevateinn)',
+        '빙결': 'Ice (Snowball)',
+        '전격': 'Electric (Mjolnir)',
+        '질풍': 'Wind (Gae Bolg)',
+        '축복': 'Bless (Voice of God)',
+        '주원': 'Curse (Tragic Death)',
+        '화염빙결': 'Fire/Ice',
+        '전격질풍': 'Electric/Wind',
+        '축복주원': 'Bless/Curse'
+    },
+    jp: {
+        '화염': '火炎 (獄炎)',
+        '빙결': '氷結 (凍氷)',
+        '전격': '電撃 (迅雷)',
+        '질풍': '疾風 (大嵐)',
+        '축복': '祝福 (瑞光)',
+        '주원': '呪怨 (怨恨)',
+        '화염빙결': '火炎/氷結',
+        '전격질풍': '電撃/疾風',
+        '축복주원': '祝福/呪怨'
+    },
+    cn: {
+        '화염': '火焰 (狱炎)',
+        '빙결': '冰冻 (冻冰)',
+        '전격': '电击 (迅雷)',
+        '질풍': '疾风 (风暴)',
+        '축복': '祝福 (瑞光)',
+        '주원': '诅咒 (怨恨)',
+        '화염빙결': '火焰/冰冻',
+        '전격질풍': '电击/疾风',
+        '축복주원': '祝福/诅咒'
+    },
+    es: {
+        '화염': 'Fuego (Laevateinn)',
+        '빙결': 'Hielo (Bola de Nieve)',
+        '전격': 'Rayo (Mjolnir)',
+        '질풍': 'Viento (Gae Bolg)',
+        '축복': 'Bendición (Voz de Dios)',
+        '주원': 'Maldición (Muerte Trágica)',
+        '화염빙결': 'Fuego/Hielo',
+        '전격질풍': 'Rayo/Viento',
+        '축복주원': 'Bendición/Maldición'
+    }
+};
+
+export function getElizabethSkillLabel(skillNumber, lang = getCurrentLang()) {
+    const map = ELIZABETH_SKILL_LABELS[lang] || ELIZABETH_SKILL_LABELS.kr;
+    return map[skillNumber] || '';
+}
+
+export function normalizeElizabethAction(characterName, actionName) {
+    const raw = String(actionName || '').trim();
+    if (String(characterName || '') === ELIZABETH_CHARACTER && /^(?:Theurgia|Theurgy|테우르기아|テウルギア)$/i.test(raw)) {
+        return 'HIGHLIGHT';
+    }
+    return raw;
+}
+
+export function isElizabethCardAction(characterName, actionName) {
+    return String(characterName || '') === ELIZABETH_CHARACTER && getSkillNumberFromAction(actionName) === 1;
+}
+
+export function normalizeElizabethCard(characterName, actionName, value) {
+    if (!isElizabethCardAction(characterName, actionName)) return '';
+    const raw = String(value || '').trim();
+    if (!raw) return '';
+    if (ELIZABETH_CARD_KEYS.includes(raw)) return raw;
+    const lower = raw.toLowerCase();
+    if (/^(fire[\s/&+_-]*ice|ice[\s/&+_-]*fire|화염[\s/&+_-]*빙결|빙결[\s/&+_-]*화염)$/.test(lower)) return '화염빙결';
+    if (/^((?:elec|electric|lightning)[\s/&+_-]*wind|wind[\s/&+_-]*(?:elec|electric|lightning)|전격[\s/&+_-]*질풍|질풍[\s/&+_-]*전격)$/.test(lower)) return '전격질풍';
+    if (/^((?:bless|light)[\s/&+_-]*(?:curse|death)|(?:curse|death)[\s/&+_-]*(?:bless|light)|축복[\s/&+_-]*주원|주원[\s/&+_-]*축복)$/.test(lower)) return '축복주원';
+    if (/^(fire|laevateinn|업화|火炎|火焰|fuego)$/.test(lower)) return '화염';
+    if (/^(ice|snowball|결빙|氷結|冰冻|hielo)$/.test(lower)) return '빙결';
+    if (/^(elec|electric|lightning|mjolnir|우레|電撃|电击|rayo)$/.test(lower)) return '전격';
+    if (/^(wind|gae\s*bolg|폭풍|疾風|疾风|viento)$/.test(lower)) return '질풍';
+    if (/^(bless|light|voice of god|서광|祝福|bendici[oó]n)$/.test(lower)) return '축복';
+    if (/^(curse|death|tragic death|원한|呪怨|诅咒|maldici[oó]n)$/.test(lower)) return '주원';
+    return '';
+}
+
+export function getElizabethCardName(cardKey, lang = getCurrentLang()) {
+    const names = ELIZABETH_CARD_NAME_MAP[lang] || ELIZABETH_CARD_NAME_MAP.kr;
+    return names[cardKey] || (ELIZABETH_CARD_NAME_MAP.kr && ELIZABETH_CARD_NAME_MAP.kr[cardKey]) || cardKey;
+}
+
+export function getElizabethCardIconUrl(cardKey, baseUrl = '') {
+    if (!ELIZABETH_CARD_KEYS.includes(cardKey)) return '';
+    return `${baseUrl}/assets/img/skill-element/${encodeURIComponent(cardKey)}.png`;
+}
+
+export function getElizabethCardOptions(characterName, actionName, baseUrl = '', options = {}) {
+    if (!isElizabethCardAction(characterName, actionName)) return [];
+    const items = [];
+    if (options.includeBlank !== false) {
+        items.push({
+            label: '-',
+            title: getMikuMusicUILabel('notSelected', 'Not selected'),
+            value: '',
+            image: ''
+        });
+    }
+    ELIZABETH_CARD_KEYS.forEach(key => {
+        const name = getElizabethCardName(key);
+        items.push({
+            label: name,
+            title: name,
+            value: key,
+            image: getElizabethCardIconUrl(key, baseUrl)
+        });
+    });
+    return items;
+}
+
+export function hasActionSubOption(characterName, actionName) {
+    return isMikuAction(characterName, actionName) || isElizabethCardAction(characterName, actionName);
+}
+
+export function getActionSubOptions(characterName, actionName, baseUrl = '', options = {}) {
+    if (isMikuAction(characterName, actionName)) return getMikuMusicOptions(characterName, actionName, baseUrl, options);
+    if (isElizabethCardAction(characterName, actionName)) return getElizabethCardOptions(characterName, actionName, baseUrl, options);
+    return [];
+}
+
+export function getActionSubOptionName(characterName, value, lang = getCurrentLang()) {
+    if (!value) return '';
+    if (String(characterName || '') === ELIZABETH_CHARACTER) return getElizabethCardName(value, lang);
+    return getMikuMusicName(value, lang);
 }

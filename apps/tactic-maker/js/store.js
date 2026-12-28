@@ -1,4 +1,4 @@
-import { normalizeMikuMusic } from './miku-music.js';
+import { normalizeMikuMusic, normalizeElizabethAction, normalizeElizabethCard } from './miku-music.js';
 
 const EMPTY_NATURE_SKILL = {
     nature: '',
@@ -389,6 +389,7 @@ export class TacticStore {
                         if (actionType === '테우르기아') {
                             actionType = 'Theurgia';
                         }
+                        actionType = normalizeElizabethAction(fullCharData.name, actionType);
                         
                         const newAction = {
                             character: fullCharData.name,
@@ -396,6 +397,7 @@ export class TacticStore {
                             wonderPersonaIndex: -1,
                             action: actionType,
                             mikuMusic: normalizeMikuMusic(fullCharData.name, actionType, ''),
+                            elizabethCard: normalizeElizabethCard(fullCharData.name, actionType, ''),
                             memo: ''
                         };
                         turn.columns[orderKey].push(newAction);
@@ -833,16 +835,22 @@ export class TacticStore {
         // Normalize action data
         // NOTE: action.type(auto/manual) is deprecated; keep the field out for new actions.
         const isNote = !!actionData.isNote;
+        const normalizedAction = isNote ? '' : normalizeElizabethAction(actionData.character || '', actionData.action || '');
         const action = {
             isNote,
             character: actionData.character || '',
             wonderPersona: actionData.wonderPersona || '',
             wonderPersonaIndex: actionData.wonderPersonaIndex ?? -1,
-            action: actionData.action || '',
+            action: normalizedAction,
             mikuMusic: normalizeMikuMusic(
                 actionData.character || '',
-                actionData.action || '',
+                normalizedAction,
                 actionData.mikuMusic ?? actionData.music ?? ''
+            ),
+            elizabethCard: normalizeElizabethCard(
+                actionData.character || '',
+                normalizedAction,
+                actionData.elizabethCard ?? ''
             ),
             memo: actionData.memo || '',
             ...(isNote ? { memoColor: actionData.memoColor || '' } : {})
@@ -864,10 +872,18 @@ export class TacticStore {
 
         const action = turn.columns[columnKey][actionIndex];
         const nextAction = { ...action, ...updates };
+        if (!nextAction.isNote) {
+            nextAction.action = normalizeElizabethAction(nextAction.character, nextAction.action);
+        }
         nextAction.mikuMusic = normalizeMikuMusic(
             nextAction.character,
             nextAction.action,
             nextAction.mikuMusic ?? nextAction.music ?? ''
+        );
+        nextAction.elizabethCard = normalizeElizabethCard(
+            nextAction.character,
+            nextAction.action,
+            nextAction.elizabethCard ?? ''
         );
         if (Object.prototype.hasOwnProperty.call(nextAction, 'music')) {
             delete nextAction.music;
@@ -965,10 +981,18 @@ export class TacticStore {
                     columns[columnKey] = Array.isArray(actions)
                         ? actions.map(action => {
                             const nextAction = { ...action };
+                            if (!nextAction.isNote) {
+                                nextAction.action = normalizeElizabethAction(nextAction.character, nextAction.action);
+                            }
                             nextAction.mikuMusic = normalizeMikuMusic(
                                 nextAction.character,
                                 nextAction.action,
                                 nextAction.mikuMusic ?? nextAction.music ?? ''
+                            );
+                            nextAction.elizabethCard = normalizeElizabethCard(
+                                nextAction.character,
+                                nextAction.action,
+                                nextAction.elizabethCard ?? ''
                             );
                             if (Object.prototype.hasOwnProperty.call(nextAction, 'music')) {
                                 delete nextAction.music;

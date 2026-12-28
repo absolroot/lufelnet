@@ -11,7 +11,7 @@ import {
     getDefaultGlobalSkillEffectAmpState,
     setGlobalSkillEffectAmpState
 } from './need-stat-state.js';
-import { normalizeMikuMusic } from './miku-music.js';
+import { normalizeMikuMusic, normalizeElizabethAction, normalizeElizabethCard } from './miku-music.js';
 import { DataLoader } from './data-loader.js';
 
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbx6PjXsslrfZTN599BQp69teGi8FCz8bo8O1ZvGu3PK75IY4_P79EJttHbP0893wnv8/exec';
@@ -685,6 +685,7 @@ export class ImportExport {
                 }
             }
 
+            actionName = normalizeElizabethAction(actor, actionName);
             return {
                 type: legacyAction?.type === 0 ? 'auto' : 'manual',
                 character: actor,
@@ -692,6 +693,7 @@ export class ImportExport {
                 wonderPersonaIndex: personaIndex,
                 action: actionName,
                 mikuMusic: normalizeMikuMusic(actor, actionName, legacyAction?.mikuMusic ?? legacyAction?.music ?? ''),
+                elizabethCard: normalizeElizabethCard(actor, actionName, legacyAction?.elizabethCard ?? ''),
                 memo
             };
         };
@@ -801,6 +803,7 @@ export class ImportExport {
                     }
                 }
 
+                actionName = normalizeElizabethAction(action.c || '', actionName);
                 columns[columnKey].push({
                     type: action.m ? 'manual' : 'auto',
                     character: action.c || '',
@@ -808,6 +811,7 @@ export class ImportExport {
                     wonderPersonaIndex: personaIndex,
                     action: actionName,
                     mikuMusic: normalizeMikuMusic(action.c || '', actionName, action.mu ?? action.music ?? action.mikuMusic ?? ''),
+                    elizabethCard: normalizeElizabethCard(action.c || '', actionName, action.ec ?? action.elizabethCard ?? ''),
                     memo: action.mm || ''
                 });
             });
@@ -980,15 +984,22 @@ export class ImportExport {
             const columnActions = columns[orderKey] || [];
             columnActions.forEach(action => {
                 const isNote = !!action.isNote || (!action.character && !action.action && !!action.memo);
+                const exportChar = isNote ? '' : (action.character || orderToChar[orderKey] || '');
+                const exportAct = isNote ? '' : normalizeElizabethAction(exportChar, action.action || '');
                 const exportAction = {
                     type: action.type === 'auto' ? 0 : 1,
-                    character: isNote ? '' : (action.character || orderToChar[orderKey] || ''),
+                    character: exportChar,
                     wonderPersona: '',
-                    action: isNote ? '' : (action.action || ''),
+                    action: exportAct,
                     mikuMusic: isNote ? '' : normalizeMikuMusic(
-                        action.character || orderToChar[orderKey] || '',
-                        action.action || '',
+                        exportChar,
+                        exportAct,
                         action.mikuMusic ?? action.music ?? ''
+                    ),
+                    elizabethCard: isNote ? '' : normalizeElizabethCard(
+                        exportChar,
+                        exportAct,
+                        action.elizabethCard ?? ''
                     ),
                     memo: action.memo || ''
                 };

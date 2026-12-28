@@ -24,7 +24,7 @@ window.operationData["미쿠"] = {
             "value": "- › 2불 › 1H › 2춘 › 3고 › 2불 › 1H"
         },
         {
-            "label": "Critical Effect",
+            "label": "Critical Damage",
             "value": "- › 1H › 2춘 › 1불 › 3고 › 1H › 2춘"
         },
         {

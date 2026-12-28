@@ -194,7 +194,7 @@ const enRevelationData = {
         },
         "Cruelty": { // 결단
             "set2": "Increase DMG Dealt by 10%.",
-            "set4": "Increase Attack by 15%. When the user spends [Rhapsody Beat], gain an additional 20% Critical Effect for 2 turns.",
+            "set4": "Increase Attack by 15%. When the user spends [Rhapsody Beat], gain an additional 20% Critical Damage for 2 turns.",
             "type": ["크리티컬 효과", "미출시"]
         },
         "Control": { // 주권
@@ -359,7 +359,7 @@ const enRevelationData = {
             "Change": "For each foe on the field, increase Electric damage by 8%. Maximum of 32%.",
             "Sorrow": "Increase continuous damage by 16%.",
             "Gain": "Increase Attack based on missing HP. Increase Attack by a maximum of 40% when HP is down to 40%.",
-            "Happiness": "When all allies' HP is below 10%, increase Critical Effect by 20%. This effect does not stack."
+            "Happiness": "When all allies' HP is below 10%, increase Critical Damage by 20%. This effect does not stack."
         },
         "Hope": {
             "Disappointment": "(KR/CN preview, LufelNet translation) When the wearer deals dual-element damage, their Attack increases by 35% and their CRIT DMG increases by 24%. Dealing Highlight damage can also trigger the 4-piece effect of Disappointment.",
@@ -448,7 +448,7 @@ const enRevelationData = {
             "Disappointment": "For each type of attribute damage dealt by the user, permanently increase all allies' critical damage by 5%. Effects triggered by different attributes can stack."
         },
         "Purity": { // 순수
-            "Debauch": "Gain 1 stack of [Devotion] for each different Persona skill cast. ATK increases by 10% for 2 turns, stacking up to 3 times. At 3 stacks, own Critical Effect increases by an additional 12%. The duration of [Devotion] from different Persona skills is calculated independently.",
+            "Debauch": "Gain 1 stack of [Devotion] for each different Persona skill cast. ATK increases by 10% for 2 turns, stacking up to 3 times. At 3 stacks, own Critical Damage increases by an additional 12%. The duration of [Devotion] from different Persona skills is calculated independently.",
             "Change": "When using HIGHLIGHT, increases ATK by 30% and DMG Dealt by 25%.",
             "Wealth": "During battle, increase ATK by 20%. After landing a Crit, grant all allies a 12% DMG Bonus for 1 turn."
             //"type": ["미출시"]

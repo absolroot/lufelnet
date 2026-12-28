@@ -5,15 +5,20 @@
 
 import { AutoActionPrompt } from './auto-action-prompt.js';
 import {
+    ELIZABETH_CHARACTER,
     MIKU_CHARACTER,
     MIKU_MELODY_KEYS,
+    getActionSubOptionName,
+    getActionSubOptions,
+    getElizabethSkillLabel,
     getMikuMelodyItems,
-    getMikuMusicName,
-    getMikuMusicOptions,
     getMikuMusicUILabel,
     getSkillNumberFromAction,
+    hasActionSubOption,
+    isElizabethCardAction,
     isFixedMikuMusicAction,
-    isMikuAction,
+    normalizeElizabethAction,
+    normalizeElizabethCard,
     normalizeMikuMusic
 } from './miku-music.js';
 
@@ -1733,10 +1738,11 @@ export class TacticUI {
                 const skill2Icon = this.getSkillElementIcon(charName, 'skill2');
                 const skill3Icon = this.getSkillElementIcon(charName, 'skill3');
                 const highlightIcon = this.getSkillElementIcon(charName, 'skill_highlight');
+                const isElizabeth = charName === ELIZABETH_CHARACTER;
 
-                options.push({ label: labels.skill1, value: '스킬1', image: skill1Icon });
-                options.push({ label: labels.skill2, value: '스킬2', image: skill2Icon });
-                options.push({ label: labels.skill3, value: '스킬3', image: skill3Icon });
+                options.push({ label: isElizabeth ? getElizabethSkillLabel(1) : labels.skill1, value: '스킬1', image: skill1Icon });
+                options.push({ label: isElizabeth ? getElizabethSkillLabel(2) : labels.skill2, value: '스킬2', image: skill2Icon });
+                options.push({ label: isElizabeth ? getElizabethSkillLabel(3) : labels.skill3, value: '스킬3', image: skill3Icon });
 
                 // Common actions
                 options.push({ label: labels.commonSkillGroup, isHeader: true });
@@ -1959,11 +1965,16 @@ export class TacticUI {
 
             const initialActor = action.character || (char?.name || '원더');
             const initialPersona = action.wonderPersona || '';
-            const initialActionVal = action.action || '';
+            const initialActionVal = normalizeElizabethAction(initialActor, action.action || '');
             const initialMikuMusic = normalizeMikuMusic(
                 initialActor,
                 initialActionVal,
                 action.mikuMusic ?? action.music ?? ''
+            );
+            const initialElizabethCard = normalizeElizabethCard(
+                initialActor,
+                initialActionVal,
+                action.elizabethCard ?? ''
             );
 
             // 2. Define State Variables for this item closure
@@ -1971,6 +1982,7 @@ export class TacticUI {
             let currentPersona = initialPersona;
             let currentAction = initialActionVal;
             let currentMikuMusic = initialMikuMusic;
+            let currentElizabethCard = initialElizabethCard;
 
             // Dropdown component refs (set after creation)
             let actorDD = null;
@@ -1981,23 +1993,29 @@ export class TacticUI {
             const syncMikuMusicDropdown = () => {
                 if (!mikuMusicDD) return;
 
-                mikuMusicDD.updateOptions(getMikuMusicOptions(currentActor, currentAction, this.baseUrl));
-                mikuMusicDD.setValue(currentMikuMusic);
+                const currentSubVal = isElizabethCardAction(currentActor, currentAction)
+                    ? currentElizabethCard
+                    : currentMikuMusic;
+                mikuMusicDD.updateOptions(getActionSubOptions(currentActor, currentAction, this.baseUrl));
+                mikuMusicDD.setValue(currentSubVal);
 
-                const canShowMikuMusic = isMikuAction(currentActor, currentAction) && (this.isEditMode() || !!currentMikuMusic);
-                mikuMusicDD.container.classList.toggle('is-visible', canShowMikuMusic);
+                const canShowSub = hasActionSubOption(currentActor, currentAction) && (this.isEditMode() || !!currentSubVal);
+                mikuMusicDD.container.classList.toggle('is-visible', canShowSub);
                 mikuMusicDD.container.classList.toggle('miku-music-fixed', isFixedMikuMusicAction(currentActor, currentAction));
-                mikuMusicDD.container.title = currentMikuMusic ? getMikuMusicName(currentMikuMusic) : '';
+                mikuMusicDD.container.title = currentSubVal ? getActionSubOptionName(currentActor, currentSubVal) : '';
             };
 
             // 3. Define Commit Function
-            const commitStore = (a, p, act, explicitPersonaIndex = null, musicValue = currentMikuMusic) => {
-                const nextMikuMusic = normalizeMikuMusic(a, act, musicValue);
+            const commitStore = (a, p, act, explicitPersonaIndex = null, musicValue = currentMikuMusic, cardValue = currentElizabethCard) => {
+                const normalizedAct = normalizeElizabethAction(a, act);
+                const nextMikuMusic = normalizeMikuMusic(a, normalizedAct, musicValue);
+                const nextElizabethCard = normalizeElizabethCard(a, normalizedAct, cardValue);
                 // Keep local closure state in sync
                 currentActor = a;
                 currentPersona = p;
-                currentAction = act;
+                currentAction = normalizedAct;
                 currentMikuMusic = nextMikuMusic;
+                currentElizabethCard = nextElizabethCard;
 
                 let pIndex = -1;
                 if (a === '원더' && p) {
@@ -2013,8 +2031,9 @@ export class TacticUI {
                     character: a,
                     wonderPersona: p,
                     wonderPersonaIndex: pIndex,
-                    action: act,
+                    action: normalizedAct,
                     mikuMusic: nextMikuMusic,
+                    elizabethCard: nextElizabethCard,
                     memo: action.memo // preserve existing memo
                 });
                 syncMikuMusicDropdown();
@@ -2032,6 +2051,7 @@ export class TacticUI {
                         wonderPersonaIndex: -1,
                         action: '',
                         mikuMusic: '',
+                        elizabethCard: '',
                         memo: action.memo || ''
                     });
                     return;
@@ -2051,7 +2071,7 @@ export class TacticUI {
                         : (this.getFirstActivePersonaSkill(personas[0]) || '방어');
                 }
 
-                commitStore(newActor, newPersona, newAction, null, '');
+                commitStore(newActor, newPersona, newAction, null, '', '');
             };
 
             const handlePersonaChange = (newP) => {
@@ -2121,8 +2141,12 @@ export class TacticUI {
                 commitStore(currentActor, currentPersona, newA);
             };
 
-            const handleMikuMusicChange = (newMusic) => {
-                commitStore(currentActor, currentPersona, currentAction, null, newMusic);
+            const handleMikuMusicChange = (newSubVal) => {
+                if (isElizabethCardAction(currentActor, currentAction)) {
+                    commitStore(currentActor, currentPersona, currentAction, null, '', newSubVal);
+                } else {
+                    commitStore(currentActor, currentPersona, currentAction, null, newSubVal, '');
+                }
             };
 
             // 5. Create Components
@@ -2165,14 +2189,15 @@ export class TacticUI {
             actionDD = this.createCustomDropdown(actionOpts, initialActionVal, handleActionChange);
             actionDD.container.classList.add('action-dropdown');
 
-            const musicOptions = getMikuMusicOptions(initialActor, initialActionVal, this.baseUrl);
-            mikuMusicDD = this.createCustomDropdown(musicOptions, initialMikuMusic, handleMikuMusicChange);
+            const initialSubVal = isElizabethCardAction(initialActor, initialActionVal) ? initialElizabethCard : initialMikuMusic;
+            const subOptions = getActionSubOptions(initialActor, initialActionVal, this.baseUrl);
+            mikuMusicDD = this.createCustomDropdown(subOptions, initialSubVal, handleMikuMusicChange);
             mikuMusicDD.container.classList.add('miku-music-dropdown');
-            const canShowMikuMusic = isMikuAction(initialActor, initialActionVal) && (this.isEditMode() || !!initialMikuMusic);
-            mikuMusicDD.container.classList.toggle('is-visible', canShowMikuMusic);
+            const canShowSub = hasActionSubOption(initialActor, initialActionVal) && (this.isEditMode() || !!initialSubVal);
+            mikuMusicDD.container.classList.toggle('is-visible', canShowSub);
             mikuMusicDD.container.classList.toggle('miku-music-fixed', isFixedMikuMusicAction(initialActor, initialActionVal));
-            if (initialMikuMusic) {
-                mikuMusicDD.container.title = getMikuMusicName(initialMikuMusic);
+            if (initialSubVal) {
+                mikuMusicDD.container.title = getActionSubOptionName(initialActor, initialSubVal);
             }
 
             // Non-edit mode: add skill tooltip on action dropdown
@@ -2598,10 +2623,19 @@ export class TacticUI {
         const valueInput = modal.querySelector('.miku-music-select-value');
         if (!group || !optionsWrap || !valueInput) return;
 
-        const normalizedValue = normalizeMikuMusic(characterName, actionName, value);
-        const options = getMikuMusicOptions(characterName, actionName, this.baseUrl);
-        const visible = isMikuAction(characterName, actionName);
+        const isEz = isElizabethCardAction(characterName, actionName);
+        const normalizedValue = isEz
+            ? normalizeElizabethCard(characterName, actionName, value)
+            : normalizeMikuMusic(characterName, actionName, value);
+        const options = getActionSubOptions(characterName, actionName, this.baseUrl);
+        const visible = hasActionSubOption(characterName, actionName);
         const fixed = isFixedMikuMusicAction(characterName, actionName);
+        const labelEl = group.querySelector('label');
+        if (labelEl) {
+            labelEl.textContent = isEz
+                ? getMikuMusicUILabel('card', '페르소나 카드')
+                : getMikuMusicUILabel('music', '음악');
+        }
 
         group.style.display = visible ? 'block' : 'none';
         group.classList.toggle('miku-music-fixed', fixed);
@@ -2798,14 +2832,18 @@ export class TacticUI {
                 this.updateDropdownDisplay(modal, pVal);
             }
 
+            const modalActor = existingAction.character || initialCharName;
+            const modalAction = normalizeElizabethAction(modalActor, existingAction.action || '');
             if (actionSelect && !isNote) {
-                actionSelect.value = existingAction.action || '';
+                actionSelect.value = modalAction;
             }
             this.renderMikuMusicModalControl(
                 modal,
-                existingAction.character || initialCharName,
-                existingAction.action || '',
-                existingAction.mikuMusic ?? existingAction.music ?? ''
+                modalActor,
+                modalAction,
+                isElizabethCardAction(modalActor, modalAction)
+                    ? (existingAction.elizabethCard ?? '')
+                    : (existingAction.mikuMusic ?? existingAction.music ?? '')
             );
             memoInput.value = existingAction.memo || '';
         } else {
@@ -2828,10 +2866,13 @@ export class TacticUI {
             const isWonderSelected = selectedCharacterName === '원더';
             const isNoteSelected = selectedCharacterName === '__NOTE__';
             let personaValue = isWonderSelected ? personaValueInput.value : '';
-            const actionValue = (actionSelect && !isNoteSelected) ? actionSelect.value : '';
+            const actionValue = (actionSelect && !isNoteSelected) ? normalizeElizabethAction(selectedCharacterName, actionSelect.value) : '';
             const mikuMusicValue = isNoteSelected
                 ? ''
                 : normalizeMikuMusic(selectedCharacterName, actionValue, mikuMusicValueInput?.value || '');
+            const elizabethCardValue = isNoteSelected
+                ? ''
+                : normalizeElizabethCard(selectedCharacterName, actionValue, mikuMusicValueInput?.value || '');
             const memoValue = memoInput.value;
 
             const actionPersonaOverride = isWonderSelected && actionSelect
@@ -2862,6 +2903,7 @@ export class TacticUI {
                 wonderPersonaIndex: personaIndex,
                 action: isNoteSelected ? '' : actionValue,
                 mikuMusic: mikuMusicValue,
+                elizabethCard: elizabethCardValue,
                 memo: memoValue,
                 ...(isNoteSelected ? { memoColor: existingAction?.memoColor || '' } : {})
             };
@@ -3057,7 +3099,10 @@ export class TacticUI {
             select.appendChild(specialGroup);
         } else {
             // Party member actions - 3 skills
-            const skillLabels = [labels.skill1, labels.skill2, labels.skill3];
+            const isElizabeth = char.name === ELIZABETH_CHARACTER;
+            const skillLabels = isElizabeth
+                ? [getElizabethSkillLabel(1), getElizabethSkillLabel(2), getElizabethSkillLabel(3)]
+                : [labels.skill1, labels.skill2, labels.skill3];
             for (let i = 0; i < 3; i++) {
                 const opt = document.createElement('option');
                 opt.value = `스킬${i + 1}`;

@@ -74,7 +74,7 @@ window.operationData["리코·매화"] = {
     ],
     "note_en": [
         "· ↺ = Auto use",
-        "· The buff of the passive critical effect is not limited",
+        "· The buff of the passive critical damage is not limited",
         "· If the party is not a Wind Assassin party, the skill 0 cycle is 3-2"
     ],
     "note_jp": [

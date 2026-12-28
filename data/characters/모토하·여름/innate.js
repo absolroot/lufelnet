@@ -49,7 +49,7 @@ window.innateData["모토하·여름"] = {
       "desc_cn": "释放『海浪追逐者』后，自身永久获得20.0%/30.0%/40.0%的攻击力提升、22.5%/33.8%/45.0%的暴击效果提升，最多可叠加2层。",
       "name": "몰려드는 파도",
       "name_en": "Rising Tide",
-      "desc_en": "After using Surf 'n' Shine, permanently increase Tropical Motoha's Attack by 20.0%/30.0%/40.0% and Critical Effect by 22.5%/33.8%/45.0%. Stacks up to 2 times.",
+      "desc_en": "After using Surf 'n' Shine, permanently increase Tropical Motoha's Attack by 20.0%/30.0%/40.0% and Critical Damage by 22.5%/33.8%/45.0%. Stacks up to 2 times.",
       "desc": "『파도 추격자』 시전 후, 자신의 공격력이 20.0%/30.0%/40.0%, 크리티컬 효과가 22.5%/33.8%/45.0% 영구 증가한다(2회 중첩 가능).",
       "name_jp": "潮の高まり",
       "desc_jp": "『サーフ＆シャイン』使用後、自身の攻撃力が永続的に20.0%/30.0%/40.0%上昇し、クリティカル効果が22.5%/33.8%/45.0%上昇する。最大2つまで累積できる。"
